@@ -680,7 +680,7 @@ function detectCommunities() {
 const svg = d3.select("#svg"), view = d3.select("#view");
 const zoom = d3.zoom().scaleExtent([0.2, 6]).on("zoom", ev => view.attr("transform", ev.transform));
 svg.call(zoom).on("click", () => select(null));
-const radius = n => $("sizeBy").value === "reach" ? 10 + Math.sqrt(n.reach || 0) * 6 : 10 + Math.sqrt(n.degree) * 2.4;
+const radius = n => $("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0) * 6 : 13 + Math.sqrt(n.degree) * 2.6;
 // transform that centers a type's icon in a circle of radius r, filling about 60% of its width
 const iconFit = (type, r) => { const t = TYPES[type], k = (r * 1.16) / Math.max(t.w, t.h); return `translate(${-t.w * k / 2},${-t.h * k / 2}) scale(${k})`; };
 const comColor = i => state.communities[i].none ? "var(--other)" : SLOT(i);
@@ -702,7 +702,7 @@ function layout() {
   state.sim.on("tick", tick);
 }
 function fit(animate) {
-  const { width, height } = $("stage").getBoundingClientRect(), pad = 60;
+  const { width, height } = $("stage").getBoundingClientRect(), pad = 44;
   const xs = d3.extent(state.nodes, d => d.x), ys = d3.extent(state.nodes, d => d.y);
   const w = Math.max(xs[1] - xs[0], 1), h = Math.max(ys[1] - ys[0], 1);
   const s = Math.min(2, (width - 2 * pad) / w, (height - 2 * pad) / h);
