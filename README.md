@@ -20,8 +20,8 @@ relationship was invented to test the viewer.
 | The vocabulary as RDF | `ontology/precip-dataset-risk.ttl`, `ontology/precip-dataset-risk.jsonld` | "Get the data" button |
 | The JSON-LD context on its own | `ontology/context.jsonld` | "Get the data" button |
 | Crosswalk: each field of the earlier JSON and where it is in the JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
-| Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Use with AI assistants" |
-| Index for AI assistants | `llms.txt` | "Use with AI assistants" button |
+| Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Ask AI" |
+| Index for AI assistants | `llms.txt` | "Ask AI" button |
 | The earlier plain JSON (schema 4.0.0) | `data/kg.json` | "Get the data" button |
 
 ### If you used the earlier JSON
@@ -221,7 +221,7 @@ information is published as text:
 | `llm/communities.md` | Louvain groups and the links that cross between them |
 | `llm/graph.json` | Compact nodes and links |
 
-On the page, "Use with AI assistants" explains all of this to visitors and has a question box
+On the page, "Ask AI" explains all of this to visitors and has a question box
 with "Ask Claude", "Ask ChatGPT" and "Copy prompt" buttons. The buttons open
 `https://claude.ai/new?q=...` and `https://chatgpt.com/?hints=search&q=...` with a prompt that
 holds only the question and the address of `llms.txt`; no data goes in the prompt, so it does
@@ -250,5 +250,5 @@ The files are split so that each stays small as the data grows: an assistant rea
 a table, and only the record files a question needs. Community
 detection in these files needs `pip install networkx`; without it that one file says so.
 
-The record-type icons are from Font Awesome Free (https://fontawesome.com), icons licensed
+The record-type icons and the wand on the "Ask AI" button are from Font Awesome Free (https://fontawesome.com), icons licensed
 CC BY 4.0; the SVG paths are embedded in `index.html`.

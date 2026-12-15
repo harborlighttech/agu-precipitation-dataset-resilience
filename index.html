@@ -100,6 +100,8 @@
   .node:hover .bg { stroke: var(--primary); }
   .node.sel .bg { stroke: var(--primary); stroke-width: 3.5; }
   .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+  #aiBtn { display: inline-flex; align-items: center; white-space: nowrap; }
+  button .bi { width: 14px; height: 14px; flex: none; fill: currentColor; margin-right: 7px; }
   .linkhit { stroke: transparent; stroke-width: 12; cursor: pointer; }
   .linkhit:focus { outline: none; stroke: rgba(0,125,186,.18); }
   .link.picked { stroke: var(--secondary); stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
@@ -190,7 +192,7 @@
     <div class="titles"><div class="eyebrow">Dataset risk · knowledge graph</div><h1>Climate data knowledge graph</h1></div>
     <input id="search" list="names" placeholder="Find a record by name or id" autocomplete="off" aria-label="Find a record"><datalist id="names"></datalist>
     <button id="helpBtn" class="primary" type="button">How to use this tool</button>
-    <button id="aiBtn" type="button" title="Ask Claude or ChatGPT questions about this data">Use with AI assistants</button>
+    <button id="aiBtn" type="button" title="Ask Claude or ChatGPT questions about this data"><svg class="bi" viewBox="0 0 576 512" aria-hidden="true"><path d="M263.4-27L278.2 9.8 315 24.6c3 1.2 5 4.2 5 7.4s-2 6.2-5 7.4L278.2 54.2 263.4 91c-1.2 3-4.2 5-7.4 5s-6.2-2-7.4-5L233.8 54.2 197 39.4c-3-1.2-5-4.2-5-7.4s2-6.2 5-7.4L233.8 9.8 248.6-27c1.2-3 4.2-5 7.4-5s6.2 2 7.4 5zM110.7 41.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7L59.8 164.2 9.7 142.7C3.8 140.2 0 134.4 0 128s3.8-12.2 9.7-14.7L59.8 91.8 81.3 41.7C83.8 35.8 89.6 32 96 32s12.2 3.8 14.7 9.7zM464 304c6.4 0 12.2 3.8 14.7 9.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7l-21.5-50.1-50.1-21.5c-5.9-2.5-9.7-8.3-9.7-14.7s3.8-12.2 9.7-14.7l50.1-21.5 21.5-50.1c2.5-5.9 8.3-9.7 14.7-9.7zM460 0c11 0 21.6 4.4 29.5 12.2l42.3 42.3C539.6 62.4 544 73 544 84s-4.4 21.6-12.2 29.5l-88.2 88.2-101.3-101.3 88.2-88.2C438.4 4.4 449 0 460 0zM44.2 398.5L308.4 134.3 409.7 235.6 145.5 499.8C137.6 507.6 127 512 116 512s-21.6-4.4-29.5-12.2L44.2 457.5C36.4 449.6 32 439 32 428s4.4-21.6 12.2-29.5z"/></svg>Ask AI</button>
     <button id="dataBtn" type="button" title="The graph as linked data (JSON-LD), the vocabulary that defines its terms, and the crosswalk from the earlier JSON">Get the data</button>
   </div>
   <div class="toolbar">
@@ -451,14 +453,14 @@
     </section>
     <section>
       <h3>Ask an assistant how to use it</h3>
-      <p>"Use with AI assistants" has a ready question on reusing the graph. The assistant reads the guide and the vocabulary and can write a query or loading script for your tool.</p>
+      <p>"Ask AI" has a ready question on reusing the graph. The assistant reads the guide and the vocabulary and can write a query or loading script for your tool.</p>
       <p><button id="reuseAsk" type="button" class="primary">Open that question</button></p>
     </section>
   </div>
 </dialog>
 <dialog id="ai" class="guide" aria-labelledby="aiTitle">
   <div class="head">
-    <div class="top"><h2 id="aiTitle">Use with AI assistants</h2><button id="aiClose" type="button">Close</button></div>
+    <div class="top"><h2 id="aiTitle">Ask AI</h2><button id="aiClose" type="button">Close</button></div>
     <nav class="gnav" aria-label="Sections of this guide">
       <a data-to="a-ask">Ask a question</a><a data-to="a-why">How it works</a><a data-to="a-files">What the assistant reads</a><a data-to="a-tips">Getting good answers</a><a data-to="a-other">Other assistants</a><a data-to="a-limits">Limits</a><a data-to="a-maintain">Keeping it current</a>
     </nav>
@@ -586,7 +588,7 @@
  * ------------------------------------------------------------------ */
 const DEFAULT_DATA_URL = "data/kg.jsonld";
 
-/* Icons: Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com
+/* Icons (record types, and the wand on the Ask AI button): Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com
  * License: https://fontawesome.com/license/free (icons CC BY 4.0). Paths are embedded unchanged. */
 const TYPES = {
   datasets: { label: "Dataset", icon: "database", w: 448, h: 512, d: "M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2S96.4 246.5 49.5 229.8c-17.6-6.3-34.7-14.2-49.5-24L0 288c0 44.2 100.3 80 224 80s224-35.8 224-80l0-82.2zm0-77.8l0-48C448 35.8 347.7 0 224 0S0 35.8 0 80l0 48c0 44.2 100.3 80 224 80s224-35.8 224-80zM398.5 389.8C351.6 406.5 289.9 416 224 416S96.4 406.5 49.5 389.8c-17.6-6.3-34.7-14.2-49.5-24L0 432c0 44.2 100.3 80 224 80s224-35.8 224-80l0-66.2c-14.8 9.8-31.8 17.7-49.5 24z" },
@@ -934,7 +936,7 @@ function legend() {
 function overview() {
   const m = state.meta;
   let h = `<h2>${esc(m.title || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.updated || "?")}</div>`;
-  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Use with AI assistants</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
+  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
   h += "<h3>Communities</h3>";
   state.communities.forEach(c => {
     const mix = TYPE_KEYS.map(t => [TYPES[t].label, state.nodes.filter(n => n.community === c.index && n.type === t).length]).filter(d => d[1]).map(d => `${d[1]} ${d[0].toLowerCase()}${d[1] > 1 ? "s" : ""}`).join(", ");
