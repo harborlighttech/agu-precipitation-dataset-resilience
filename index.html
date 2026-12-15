@@ -688,13 +688,13 @@ const colorOf = n => $("colorBy").value === "type" ? SLOT(TYPE_KEYS.indexOf(n.ty
 
 function layout() {
   const { width, height } = $("stage").getBoundingClientRect();
-  const k = state.communities.length, R = k > 1 ? 90 + 38 * Math.sqrt(state.nodes.length) : 0, squash = Math.max(0.55, Math.min(1, height / width));
+  const k = state.communities.length, R = k > 1 ? 72 + 32 * Math.sqrt(state.nodes.length) : 0, squash = Math.max(0.55, Math.min(1, height / width));
   const centers = state.communities.map((c, i) => ({ x: width / 2 + R * Math.cos(2 * Math.PI * i / k - Math.PI / 2), y: height / 2 + R * squash * Math.sin(2 * Math.PI * i / k - Math.PI / 2) }));
   if (state.sim) state.sim.stop();
   state.sim = d3.forceSimulation(state.nodes)
-    .force("link", d3.forceLink(state.links).id(d => d.id).distance(l => l.source.community === l.target.community ? 100 : 240).strength(l => !l.active ? 0 : l.source.community === l.target.community ? 0.5 : 0.04))
-    .force("charge", d3.forceManyBody().strength(-560))
-    .force("collide", d3.forceCollide().radius(d => radius(d) + 15))
+    .force("link", d3.forceLink(state.links).id(d => d.id).distance(l => l.source.community === l.target.community ? 82 : 220).strength(l => !l.active ? 0 : l.source.community === l.target.community ? 0.5 : 0.04))
+    .force("charge", d3.forceManyBody().strength(-430))
+    .force("collide", d3.forceCollide().radius(d => radius(d) + 11))
     .force("x", d3.forceX(d => centers[d.community].x).strength(0.16))
     .force("y", d3.forceY(d => centers[d.community].y).strength(0.16))
     .stop();
