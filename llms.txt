@@ -29,8 +29,16 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 - [Criticality](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/criticality.md): datasets downstream, chance of failure and risk-weighted rank for every record
 - [Communities](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/communities.md): groups found with the Louvain method, and the links that cross between them
 
+## The graph itself: linked data anyone can reuse
+
+- [The graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.
+- [How to reuse the graph](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/reuse.md): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples
+- [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties (prefix pdr); also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/) and [JSON-LD](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld)
+- [Crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/crosswalk.csv): where each field of the earlier JSON is in the JSON-LD; also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/)
+
 ## Which file answers which question
 
+- How can I use this graph in my own tools, or what does a term in it mean? reuse.md, then the vocabulary.
 - Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.
 - If a person leaves, or a system or funding source fails, what is affected? criticality.md ("Downstream dataset ids"), or that record's own file.
 - What does a dataset rely on? The "Links" list in its record file, and dependencies.md.
@@ -42,8 +50,5 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 - [Everything in one file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt)
 - [Compact graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json): nodes with scores, links with relationship labels
 - [Full source data (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json): every field of every record; large
-- [Linked data (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): the same records as RDF, using schema.org and the project vocabulary; large
-- [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties
-- [Vocabulary (web page)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/): the same definitions as a table
-- [Crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/): where each field of the JSON is in the JSON-LD
+- [JSON-LD context](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/context.jsonld)
 - [Interactive viewer](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/): for people; requires JavaScript

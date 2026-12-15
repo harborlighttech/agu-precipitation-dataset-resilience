@@ -1,11 +1,51 @@
 # Climate data knowledge graph viewer
 
-A static site that draws the knowledge graph in `data/kg.json` as a node graph.
-Communities are found with the Louvain method and used to group and color the nodes.
+A static site that draws a knowledge graph of climate datasets, and the people, organizations,
+systems, instruments, platforms and funding they depend on, as a node graph. The graph is published
+as linked data (`data/kg.jsonld`: schema.org plus a small project vocabulary), which is the file the
+page reads. Communities are found with the Louvain method and used to group and color the nodes.
 Click a node to see what it is and to highlight its links.
+
+Site: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/
 
 **The data in `data/` is synthetic.** Every organization, dataset, person, score and
 relationship was invented to test the viewer.
+
+## Where things are on the website
+
+| What | Address (under the site address above) | On the page |
+|---|---|---|
+| The graph as JSON-LD | `data/kg.jsonld` | "Get the data" button |
+| The vocabulary (ontology): readable term list | `ontology/` | "Get the data" button |
+| The vocabulary as RDF | `ontology/precip-dataset-risk.ttl`, `ontology/precip-dataset-risk.jsonld` | "Get the data" button |
+| The JSON-LD context on its own | `ontology/context.jsonld` | "Get the data" button |
+| Crosswalk: each field of the earlier JSON and where it is in the JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
+| Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Use with AI assistants" |
+| Index for AI assistants | `llms.txt` | "Use with AI assistants" button |
+| The earlier plain JSON (schema 4.0.0) | `data/kg.json` | "Get the data" button |
+
+### If you used the earlier JSON
+
+`data/kg.json` is still written and published, but the page and the assistant files now read
+`data/kg.jsonld`. What changed:
+
+- **Field names.** Groupings such as `basicInformation` and `riskAssessment` are gone; each field is a
+  property on the record or on a nested node. The crosswalk lists all 815 fields: 537 go to the project
+  vocabulary, 255 to schema.org, 1 to PROV, and 22 are left out with a note saying where the same
+  information is.
+- **Ids.** Records point at each other by `@id` (a DOI or ROR, otherwise
+  `urn:org:agu:precip-dataset-risk:{concept}:{uuid}`). The short spreadsheet id (`ds-...`, `p-...`) is
+  kept on every record as an identifier named "Record id".
+- **Dependencies.** Rows of the `dependencies` tab and the lists nested inside records (a dataset's
+  required people, systems, funding and input datasets; a system's upstream and downstream systems) are
+  merged into one `pdr:Dependency` per pair of records. With the synthetic data that is 103: the 76 rows,
+  with 74 nested entries merged into them and 27 nested entries that had no row. Where both describe a
+  pair, the row's relationship and criticality are kept.
+- **R\*.** The score, its four variables and each checklist condition are `schema:Review` and
+  `schema:Rating` nodes.
+- **Not carried over.** A dataset's own platform list (read the platform from the Instrument record), so
+  the map no longer draws a direct dataset-to-platform link; people's persistent identifiers.
+- **`pidProvider`** is kept, as `pdr:pidProvider` on the DOI's identifier node.
 
 ## Files
 
@@ -67,23 +107,24 @@ run `python tools/sheet_to_json.py --xlsx <file> --out data/kg.json`.
 
 ## How links are found
 
-The app links two records when any field of one holds the `id` of the other, and it
-adds every record in `dependencies` as a link between its source and target. Louvain
-runs on that undirected graph (a pair with several relationships gets a higher weight).
+The app reads `data/kg.jsonld`. It links two records when any property of one points at the
+other, directly or through a nested node (a Role, a Review and so on), and it adds every
+`pdr:Dependency` as a link between its source and target. Louvain runs on that undirected
+graph (a pair with several relationships gets a higher weight).
 
 "Communities from" in the page chooses what Louvain runs on:
 
 - **All links**: every link, as above.
-- **Dependencies only**: just the records in `dependencies`, weighted by criticality
-  (critical 4, high 3, medium 2, low 1; unstated 2). Other links are still drawn, faint and
+- **Dependencies only**: just the dependencies, weighted by criticality
+  (critical 4; high or important 3; medium 2; low, helpful or supplementary 1; unstated 2). Other links are still drawn, faint and
   dashed, and still show when you click a node. Records that no dependency mentions are
   gray and belong to no community.
 
 ## Most critical nodes
 
 The side panel ranks nodes by **datasets downstream**: how many datasets would be affected,
-directly or through a chain, if that node failed. It is traced through the `dependencies`
-records only, at the level chosen in "Dependencies traced" (default: high and critical).
+directly or through a chain, if that node failed. It is traced through the merged
+dependencies only, at the level chosen in "Dependencies traced" (default: high and critical).
 
 Direction: a dependency record reads "source *relationship* target". The source depends on
 the target (`Requires`), except when the relationship starts with funds, produces,
@@ -95,10 +136,10 @@ record. The scales are a starting point, set in `likelihood()` in `index.html`:
 | Type | Field | Scale |
 |---|---|---|
 | Dataset | R* composite score | score / 100 |
-| Person | `careerStatus.separationRisk.level` | high 0.7, medium 0.4, low 0.15; plus 0.2 with no successor identified |
-| Funding source | `stabilityAssessment.fundingStability` | at risk 0.8, uncertain 0.5, stable 0.15 |
-| System | `riskAssessment.overallRiskLevel` | critical 0.9, high 0.7, medium 0.4, low 0.15 |
-| Organization | `continuityAndRisk.organizationalRiskLevel` | as for systems |
+| Person | `pdr:separationRiskLevel`, `pdr:successorIdentified` | high 0.7, medium 0.4, low 0.15; plus 0.2 with no successor identified |
+| Funding source | `pdr:fundingStability` | at risk 0.8, uncertain 0.5, stable 0.15 |
+| System | `pdr:systemRiskLevel` | critical 0.9, high 0.7, medium 0.4, low 0.15 |
+| Organization | `pdr:organizationalRiskLevel` | as for systems |
 
 "Size by: Downstream datasets" sizes the nodes by the same count.
 
@@ -161,6 +202,7 @@ information is published as text:
 | `llms-full.txt` | Everything below in one file |
 | `llm/overview.md` | Counts, datasets ranked by R*, most critical records |
 | `llm/interpret.md` | The R* formula, dependency direction, criticality, communities, limits |
+| `llm/reuse.md` | How to reuse the JSON-LD graph: addresses of the graph and vocabulary, how ids, dependencies and R* are written, worked Python and SPARQL examples |
 | `llm/datasets.md`, `people.md`, ... | One table per record type: main figures and a link to each record's file |
 | `llm/records/<id>.md` | One small file per record: key facts, criticality, every link |
 | `sitemap.xml` | The addresses above, for search engines |
@@ -181,7 +223,12 @@ To use it by hand, give the assistant the address of `llms.txt` and ask your que
 "Read https://<user>.github.io/<repo>/llms.txt and tell me which datasets are affected if the
 gauge QC lead leaves."
 
-These files are generated from `data/kg.json`. `tools/sheet_to_json.py` rebuilds them every
+`llms.txt` has its own section pointing to the graph (`data/kg.jsonld`), the vocabulary and the
+crosswalk, so an assistant knows where the linked data is and how to read it. The question box on the
+page offers "How can I reuse this knowledge graph's JSON-LD in my own tools?" among its ready
+questions, and the "Get the data" dialog has a button that opens it.
+
+These files are generated from `data/kg.json` (field text) and its JSON-LD form (links and dependencies). `tools/sheet_to_json.py` rebuilds them every
 time it runs; to rebuild them alone, or after moving the site to another address:
 
 ```

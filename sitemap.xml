@@ -8,10 +8,13 @@
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/context.jsonld</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/crosswalk.csv</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/overview.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/interpret.md</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/reuse.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/people.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/organizations.md</loc><lastmod>2026-12-15</lastmod></url>

@@ -8,6 +8,7 @@ with JavaScript. This script writes the same information as Markdown and compact
   llms-full.txt       everything below in one file
   llm/overview.md     counts, the datasets ranked by R*, the most critical records
   llm/interpret.md    what the fields, scores and groups mean, and their limits
+  llm/reuse.md        how to reuse the JSON-LD graph: addresses, vocabulary, patterns, examples
   llm/datasets.md     one table row per dataset, linking to its own file (also people,
   llm/....md          organizations, systems, instruments, platforms, funding)
   llm/records/<id>.md one small file per record: key facts, criticality, every link
@@ -285,6 +286,109 @@ def record_md(G, n):
     return "\n".join(out) + "\n"
 
 
+REUSE = """# Reusing the graph as linked data (JSON-LD)
+
+{banner}The whole knowledge graph is one public JSON-LD file. Anyone may load it into an RDF store, a graph
+library or a script. This page says where it is and how to read it.
+
+## Addresses
+- The graph: {base}data/kg.jsonld  ({n_records} records, {n_deps} dependencies)
+- The vocabulary (definitions of this project's own classes and properties):
+  - as a page: {base}ontology/
+  - as Turtle: {base}ontology/precip-dataset-risk.ttl
+  - as JSON-LD: {base}ontology/precip-dataset-risk.jsonld
+- The JSON-LD context on its own: {base}ontology/context.jsonld
+- Crosswalk from the earlier JSON fields to the JSON-LD properties: {base}crosswalk/ (CSV: {base}crosswalk/crosswalk.csv)
+- The earlier plain JSON, still published: {base}data/kg.json
+
+## Vocabularies
+- schema.org is the default: a term with no prefix is `https://schema.org/<term>`.
+- `pdr:` is this project's vocabulary, namespace `urn:org:agu:precip-dataset-risk:vocab:`. It is used only where
+  schema.org has no good match. The namespace is a URN and cannot be opened; read the definitions in the vocabulary files.
+- `prov:` is W3C PROV (`prov:wasDerivedFrom` between datasets).
+- Dataset fields follow Science-on-Schema.org 1.3.0 where it has a recommendation.
+
+## Record types
+| Record | @type |
+|---|---|
+| Dataset | `Dataset` (schema.org) |
+| Person | `Person` |
+| Organization | `Organization` |
+| Funding source | `FundingAgency` |
+| System | `pdr:System` |
+| Instrument | `pdr:Instrument` |
+| Platform | `pdr:Platform` |
+| Dependency | `pdr:Dependency` |
+
+One more `Dataset` node, with the address of the file as its `@id`, describes the knowledge graph itself
+(name, version, schemaVersion, dateModified, license, `pdr:isSyntheticData`).
+
+## Identifiers
+- A record's `@id` is its DOI or ROR where it has one, otherwise `urn:org:agu:precip-dataset-risk:{{concept}}:{{uuid}}`.
+- Every record has `identifier` entries of type `PropertyValue`. The one with `name` "Record id" holds the short id
+  used in the other files here (`ds-...`, `p-...`, `sys-...`). A DOI entry has `propertyID`
+  `https://registry.identifiers.org/registry/doi`, `value` `doi:10...`, and `pdr:pidProvider`.
+- Records point at each other by `@id`. Properties of this vocabulary that hold a link are declared `@id`-typed in
+  the context, so their values are plain strings in the file but IRIs once parsed.
+
+## Patterns to know
+- Dependencies: a `pdr:Dependency` has `pdr:dependencySource`, `pdr:dependencyTarget`, `pdr:relationshipType`,
+  `pdr:criticality`, and sometimes `pdr:dependencyRole`. The source depends on the target, except when the relationship
+  type starts with funds, produces, calibrates, validates, provides, supports or feeds; then the target depends on the source.
+  There is one Dependency per pair of records.
+- R* assessment: each dataset has `review` pointing to a `Review`. `reviewRating` is the composite score
+  (`ratingValue`, 0 to 100, higher means more vulnerable). `pdr:componentRating` holds four `Rating` nodes with
+  `reviewAspect` D, P, RRS or DIRS. Each of those has `pdr:factorRating` nodes, one per checklist condition, with
+  `pdr:factorPresent`. `bestRating` and `worstRating` say which end is good (for RRS, 100 is best).
+  `pdr:overallRiskLevel` on the Review is the assessor's label. `pdr:usesFramework` points to the description of the method.
+- Links that need extra facts are wrapped in a `Role`: for example `pdr:primaryArchive` → `Role` → `pdr:primaryArchive`
+  (the organization) with `pdr:archiveLevel` beside it. The same is done for secondary archives, international partners,
+  a person's secondary affiliations and the datasets and systems a person is critical to.
+- Yes/No facts are `true` / `false`. Empty fields are absent.
+- People are pseudonymized: role labels as names, no personal identifiers.
+
+## Example: load and query with Python (rdflib)
+```python
+from rdflib import Graph
+g = Graph()
+g.parse("{base}data/kg.jsonld", format="json-ld")
+g.parse("{base}ontology/precip-dataset-risk.ttl", format="turtle")   # optional: labels and definitions
+
+q = \"\"\"
+PREFIX schema: <https://schema.org/>
+PREFIX pdr: <urn:org:agu:precip-dataset-risk:vocab:>
+SELECT ?name ?score ?level WHERE {{
+  ?ds a schema:Dataset ; schema:name ?name ; schema:review ?r .
+  ?r schema:reviewRating/schema:ratingValue ?score ; pdr:overallRiskLevel ?level .
+}} ORDER BY DESC(?score)
+\"\"\"
+for name, score, level in g.query(q):
+    print(name, score, level)
+```
+
+What a dataset critically depends on (remember the direction rule above):
+```sparql
+PREFIX schema: <https://schema.org/>
+PREFIX pdr: <urn:org:agu:precip-dataset-risk:vocab:>
+SELECT ?dataset ?needs ?relationship WHERE {{
+  ?d a pdr:Dependency ; pdr:dependencySource ?s ; pdr:dependencyTarget ?t ; pdr:criticality "Critical" .
+  OPTIONAL {{ ?d pdr:relationshipType ?relationship }}
+  ?s a schema:Dataset ; schema:name ?dataset . ?t schema:name ?needs .
+  FILTER(!BOUND(?relationship) || !REGEX(?relationship, "^(funds|produces|calibrates|validates|provides|supports|feeds)", "i"))
+}}
+```
+
+In JavaScript the file is ordinary JSON: `(await (await fetch(url)).json())["@graph"]` is the list of nodes, and the
+web page at {base} reads it that way. Use a JSON-LD library (jsonld.js) if you need expanded IRIs.
+
+## When helping someone reuse it
+- Point them to the graph and the vocabulary addresses above, and to the crosswalk if they know the earlier JSON.
+- Look terms up in the vocabulary before explaining them; do not guess what a `pdr:` property means.
+- The figures in criticality.md and communities.md (datasets downstream, risk-weighted, communities) are computed by
+  this site from the graph; they are not stored in the JSON-LD.
+{synthetic_line}"""
+
+
 INTERPRET = """# How to interpret this knowledge graph
 
 ## What it is
@@ -383,6 +487,10 @@ def build(data, base, outdir):
             records[safe(n["id"])] = banner + record_md(G, n).replace("## ", "# ", 1)
         files[fname] = "\n".join(rows) + "\n"
 
+    # ---- reuse guide
+    files["reuse.md"] = REUSE.format(base=base if base.endswith("/") else base + "/", banner=banner, n_records=len(nodes), n_deps=len(G.deps),
+                                     synthetic_line="- The current file holds synthetic test data. Say so; the structure and vocabulary are what can be reused.\n" if synthetic else "")
+
     # ---- dependencies
     d = ["# Dependencies", "", banner + f"{len(G.dep_sentences)} records. Each line is rewritten so the dependent comes first.", "",
          "| Record | Category | Dependent | depends on | Stated relationship | Criticality |", "|---|---|---|---|---|---|"]
@@ -459,7 +567,13 @@ def build(data, base, outdir):
               f"- [Dependencies]({u('llm/dependencies.md')}): every dependency as \"X depends on Y\" with its criticality",
               f"- [Criticality]({u('llm/criticality.md')}): datasets downstream, chance of failure and risk-weighted rank for every record",
               f"- [Communities]({u('llm/communities.md')}): groups found with the Louvain method, and the links that cross between them", "",
+              "## The graph itself: linked data anyone can reuse", "",
+              f"- [The graph (JSON-LD)]({u('data/kg.jsonld')}): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.",
+              f"- [How to reuse the graph]({u('llm/reuse.md')}): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples",
+              f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties (prefix pdr); also as [a page]({u('ontology/')}) and [JSON-LD]({u('ontology/precip-dataset-risk.jsonld')})",
+              f"- [Crosswalk]({u('crosswalk/crosswalk.csv')}): where each field of the earlier JSON is in the JSON-LD; also as [a page]({u('crosswalk/')})", "",
               "## Which file answers which question", "",
+              "- How can I use this graph in my own tools, or what does a term in it mean? reuse.md, then the vocabulary.",
               "- Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.",
               "- If a person leaves, or a system or funding source fails, what is affected? criticality.md (\"Downstream dataset ids\"), or that record's own file.",
               "- What does a dataset rely on? The \"Links\" list in its record file, and dependencies.md.",
@@ -469,16 +583,13 @@ def build(data, base, outdir):
               f"- [Everything in one file]({u('llms-full.txt')})",
               f"- [Compact graph (JSON)]({u('llm/graph.json')}): nodes with scores, links with relationship labels",
               f"- [Full source data (JSON)]({u('data/kg.json')}): every field of every record; large",
-              f"- [Linked data (JSON-LD)]({u('data/kg.jsonld')}): the same records as RDF, using schema.org and the project vocabulary; large",
-              f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties",
-              f"- [Vocabulary (web page)]({u('ontology/')}): the same definitions as a table",
-              f"- [Crosswalk]({u('crosswalk/')}): where each field of the JSON is in the JSON-LD",
+              f"- [JSON-LD context]({u('ontology/context.jsonld')})",
               f"- [Interactive viewer]({u('')}): for people; requires JavaScript", ""]
     open(os.path.join(outdir, "llms.txt"), "w", encoding="utf-8").write("\n".join(index))
-    order = ["overview.md", "interpret.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
+    order = ["overview.md", "interpret.md", "reuse.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
     full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
