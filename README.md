@@ -139,3 +139,6 @@ python tools/build_llm_files.py --base-url https://<user>.github.io/<repo>/
 
 Commit `llms.txt`, `llms-full.txt` and the `llm/` folder along with `data/kg.json`. Community
 detection in these files needs `pip install networkx`; without it that one file says so.
+
+The record-type icons are from Font Awesome Free (https://fontawesome.com), icons licensed
+CC BY 4.0; the SVG paths are embedded in `index.html`.
