@@ -63,8 +63,18 @@
   button.primary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
   button.primary:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
   #search { width: 230px; }
-  .ailink { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary); text-underline-offset: 3px; }
-  .ailink:hover { color: var(--primary); }
+  .guide .body a[data-file], .guide .body a#aiIndexLink { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; }
+  .guide code { font: 500 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--page); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; color: var(--ink); }
+  .guide pre { font: 400 12.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--page); border: 1px solid var(--axis); border-radius: 4px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; color: var(--ink); margin: 8px 0; }
+  .askbox { border: 1px solid var(--axis); border-top: 4px solid var(--secondary); border-radius: 6px; padding: 14px 16px 6px; margin: 14px 0; background: var(--surface); font-family: var(--f-display); }
+  .askbox textarea { width: 100%; margin-top: 4px; font: 500 15px/1.4 var(--f-display); color: var(--ink); border: 1px solid var(--axis); border-radius: 4px; padding: 9px 10px; resize: vertical; }
+  .askbox textarea:focus { outline: 2px solid var(--secondary); outline-offset: 1px; border-color: var(--secondary); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .chips button { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; background: var(--mark-bg); border-color: var(--mark-bg); color: var(--primary); border-radius: 999px; padding: 5px 11px; text-align: left; }
+  .chips button:hover { border-color: var(--secondary); color: var(--secondary); }
+  .askbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .askbtns .muted { font-size: 12px; }
+  .askbox details summary { margin-top: 12px; }
   #url { flex: 1; min-width: 160px; font-size: 12px; }
   input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--secondary); width: 130px; height: 30px; }
   #resv { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0; min-width: 22px; }
@@ -135,29 +145,29 @@
   /* ---- guide ---- */
   dialog { border: 1px solid var(--axis); border-radius: 6px; padding: 0; width: min(900px, 95vw); max-height: 90vh; overflow: auto; color: var(--ink); background: var(--surface); }
   dialog::backdrop { background: rgba(36, 76, 90, .55); }
-  #help .head { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 16px 26px 12px; border-bottom: 1px solid var(--axis); border-top: 4px solid var(--secondary); }
-  #help .top { display: flex; justify-content: space-between; align-items: center; }
-  #help .head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.028em; color: var(--primary); }
-  #helpNav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  #helpNav a { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--axis); background: var(--page); border-radius: 4px; padding: 4px 9px; cursor: pointer; color: var(--ink2); }
-  #helpNav a:hover { border-color: var(--secondary); color: var(--secondary); background: var(--mark-bg); }
-  #help .body { padding: 8px 26px 28px; font: 400 16px/1.62 var(--f-body); color: var(--ink2); }
-  #help .body b { color: var(--ink); font-weight: 600; }
-  #help .body a[data-to] { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-  #help section { padding-top: 6px; border-top: 1px solid var(--line); margin-top: 24px; }
-  #help section:first-child { border-top: 0; margin-top: 4px; }
-  #help h3 { font: 800 19px/1.25 var(--f-display); letter-spacing: -.02em; color: var(--primary); margin: 18px 0 8px; }
-  #help p { margin: 8px 0; }
-  #help ul { margin: 8px 0; padding-left: 22px; }
-  #help li { margin: 5px 0; }
-  #help li::marker { color: var(--secondary); }
-  #help table { font: 400 13.5px/1.5 var(--f-display); margin: 10px 0 14px; }
-  #help td { padding: 8px 12px 8px 0; color: var(--ink2); }
-  #help td:first-child { color: var(--ink); font-weight: 700; width: 28%; }
-  #help .note { border-left: 4px solid var(--secondary); padding: 10px 14px; margin: 12px 0; background: var(--mark-bg); color: var(--ink); border-radius: 0 4px 4px 0; }
-  #help table.grid td, #help table.grid th { border: 1px solid var(--axis); padding: 10px 12px; text-align: left; cursor: default; font-size: 13.5px; white-space: normal; text-transform: none; letter-spacing: 0; }
-  #help table.grid th { background: var(--page); color: var(--ink); font-weight: 700; }
-  #help table.grid td:first-child { width: 22%; background: var(--page); }
+  .guide .head { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 16px 26px 12px; border-bottom: 1px solid var(--axis); border-top: 4px solid var(--secondary); }
+  .guide .top { display: flex; justify-content: space-between; align-items: center; }
+  .guide .head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.028em; color: var(--primary); }
+  .gnav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .gnav a { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--axis); background: var(--page); border-radius: 4px; padding: 4px 9px; cursor: pointer; color: var(--ink2); }
+  .gnav a:hover { border-color: var(--secondary); color: var(--secondary); background: var(--mark-bg); }
+  .guide .body { padding: 8px 26px 28px; font: 400 16px/1.62 var(--f-body); color: var(--ink2); }
+  .guide .body b { color: var(--ink); font-weight: 600; }
+  .guide .body a[data-to] { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .guide section { padding-top: 6px; border-top: 1px solid var(--line); margin-top: 24px; }
+  .guide section:first-child { border-top: 0; margin-top: 4px; }
+  .guide h3 { font: 800 19px/1.25 var(--f-display); letter-spacing: -.02em; color: var(--primary); margin: 18px 0 8px; }
+  .guide p { margin: 8px 0; }
+  .guide ul { margin: 8px 0; padding-left: 22px; }
+  .guide li { margin: 5px 0; }
+  .guide li::marker { color: var(--secondary); }
+  .guide table { font: 400 13.5px/1.5 var(--f-display); margin: 10px 0 14px; }
+  .guide td { padding: 8px 12px 8px 0; color: var(--ink2); }
+  .guide td:first-child { color: var(--ink); font-weight: 700; width: 28%; }
+  .guide .note { border-left: 4px solid var(--secondary); padding: 10px 14px; margin: 12px 0; background: var(--mark-bg); color: var(--ink); border-radius: 0 4px 4px 0; }
+  .guide table.grid td, .guide table.grid th { border: 1px solid var(--axis); padding: 10px 12px; text-align: left; cursor: default; font-size: 13.5px; white-space: normal; text-transform: none; letter-spacing: 0; }
+  .guide table.grid th { background: var(--page); color: var(--ink); font-weight: 700; }
+  .guide table.grid td:first-child { width: 22%; background: var(--page); }
 
   @media (max-width: 760px) { main { flex-direction: column; } aside { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--axis); max-height: 45vh; } }
 </style>
@@ -168,7 +178,7 @@
     <div class="titles"><div class="eyebrow">Dataset risk · knowledge graph</div><h1>Climate data knowledge graph</h1></div>
     <input id="search" list="names" placeholder="Find a record by name or id" autocomplete="off" aria-label="Find a record"><datalist id="names"></datalist>
     <button id="helpBtn" class="primary" type="button">How to use this tool</button>
-    <a class="ailink" href="llms.txt" title="The same data as plain text files, for AI assistants such as Claude or ChatGPT">Data for AI assistants</a>
+    <button id="aiBtn" type="button" title="Ask Claude or ChatGPT questions about this data">Use with AI assistants</button>
   </div>
   <div class="toolbar">
     <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option></select></label>
@@ -204,10 +214,10 @@
   <aside id="panel"></aside>
 </main>
 
-<dialog id="help" aria-labelledby="helpTitle">
+<dialog id="help" class="guide" aria-labelledby="helpTitle">
   <div class="head">
     <div class="top"><h2 id="helpTitle">How to use this tool</h2><button id="helpClose" type="button">Close</button></div>
-    <nav id="helpNav" aria-label="Sections of this guide">
+    <nav class="gnav" aria-label="Sections of this guide">
       <a data-to="h-gist">In brief</a><a data-to="h-map">Reading the map</a><a data-to="h-explore">Exploring</a><a data-to="h-groups">Groups</a><a data-to="h-settings">Grouping settings</a><a data-to="h-rstar">R* score</a><a data-to="h-critical">What matters most</a><a data-to="h-questions">Common questions</a><a data-to="h-care">Limits</a><a data-to="h-terms">Terms</a>
     </nav>
   </div>
@@ -390,6 +400,114 @@
         <tr><td>R*</td><td>A dataset's vulnerability score, 0 to 100; higher is more vulnerable.</td></tr>
         <tr><td>Criticality</td><td>How much rests on a record.</td></tr>
       </table>
+    </section>
+  </div>
+</dialog>
+<dialog id="ai" class="guide" aria-labelledby="aiTitle">
+  <div class="head">
+    <div class="top"><h2 id="aiTitle">Use with AI assistants</h2><button id="aiClose" type="button">Close</button></div>
+    <nav class="gnav" aria-label="Sections of this guide">
+      <a data-to="a-ask">Ask a question</a><a data-to="a-why">How it works</a><a data-to="a-files">What the assistant reads</a><a data-to="a-tips">Getting good answers</a><a data-to="a-other">Other assistants</a><a data-to="a-limits">Limits</a><a data-to="a-maintain">Keeping it current</a>
+    </nav>
+  </div>
+  <div class="body">
+
+    <section id="a-ask">
+      <h3>Ask a question</h3>
+      <p>You can put questions about this knowledge graph to an AI assistant such as Claude or ChatGPT in plain language, for example "which datasets are most at risk, and why?". Type a question, or pick one, and open it in the assistant of your choice. The assistant is told where to find the data and how to read it.</p>
+      <div class="askbox">
+        <label class="field" for="aiQ">Your question</label>
+        <textarea id="aiQ" rows="2" spellcheck="true"></textarea>
+        <div id="aiChips" class="chips" aria-label="Example questions"></div>
+        <div class="askbtns">
+          <button id="askClaude" class="primary" type="button">Ask Claude</button>
+          <button id="askChatGPT" class="primary" type="button">Ask ChatGPT</button>
+          <button id="copyPrompt" type="button">Copy prompt</button>
+          <span id="copyDone" class="muted" role="status"></span>
+        </div>
+        <details><summary>See the full prompt that will be sent</summary><pre id="aiPrompt"></pre></details>
+      </div>
+      <p>Each button opens the assistant in a new tab with the prompt filled in. You need an account with that service. Claude shows the prompt for you to review and send; ChatGPT may send it straight away.</p>
+    </section>
+
+    <section id="a-why">
+      <h3>How it works</h3>
+      <p>This page draws the map in your browser, so an assistant that simply opens the page sees an empty shell with no data. To get round that, the site also publishes the same information as plain text files that an assistant can read directly.</p>
+      <ul>
+        <li><b>An index file, <a id="aiIndexLink" target="_blank" rel="noopener">llms.txt</a>,</b> tells the assistant what this site is, lists the text files, and says which file answers which kind of question.</li>
+        <li><b>The assistant fetches the index, then the files it needs,</b> and answers from them. It does not see the map, the colors or what you have clicked.</li>
+        <li><b>The text files hold the same numbers as this page:</b> the R* scores, the dependencies, the datasets downstream of each record and the risk-weighted ranking.</li>
+      </ul>
+    </section>
+
+    <section id="a-files">
+      <h3>What the assistant reads</h3>
+      <p>All of these are public files on this site. You can open them yourself to check an answer.</p>
+      <table>
+        <tr><td><a data-file="llms.txt">llms.txt</a></td><td>The index. What the site is, a link to every file below, and which file to open for which question. Give an assistant this address and nothing else.</td></tr>
+        <tr><td><a data-file="llm/overview.md">llm/overview.md</a></td><td>Counts of each kind of record, every dataset ranked by R* with its four component scores, and the most critical records.</td></tr>
+        <tr><td><a data-file="llm/interpret.md">llm/interpret.md</a></td><td>How to read the data: the R* formula, which way a dependency runs, what "datasets downstream", "chance of failure" and "risk-weighted" mean, what a community is, and the limits of the data.</td></tr>
+        <tr><td><a data-file="llm/datasets.md">llm/datasets.md</a></td><td>One section per dataset: key facts, the R* breakdown with the checklist factors that apply, recorded single points of failure, criticality, and every link to another record.</td></tr>
+        <tr><td><a data-file="llm/people.md">llm/people.md</a>, <a data-file="llm/organizations.md">organizations.md</a>, <a data-file="llm/systems.md">systems.md</a>, <a data-file="llm/instruments.md">instruments.md</a>, <a data-file="llm/platforms.md">platforms.md</a>, <a data-file="llm/funding.md">funding.md</a></td><td>The same for each other kind of record. People include retirement and succession information; funding includes stability.</td></tr>
+        <tr><td><a data-file="llm/dependencies.md">llm/dependencies.md</a></td><td>Every recorded dependency rewritten as "X depends on Y", with its criticality.</td></tr>
+        <tr><td><a data-file="llm/criticality.md">llm/criticality.md</a></td><td>For every record: datasets downstream (with their ids), direct dependents, chance of failure and what it was based on, and the risk-weighted figure.</td></tr>
+        <tr><td><a data-file="llm/communities.md">llm/communities.md</a></td><td>The groups found with the Louvain method, for all links and for dependencies only, and the links that cross between groups.</td></tr>
+        <tr><td><a data-file="llms-full.txt">llms-full.txt</a></td><td>Everything above in one file, for assistants that work better from a single document.</td></tr>
+        <tr><td><a data-file="llm/graph.json">llm/graph.json</a></td><td>A compact machine-readable version: each record with its scores, each link with its relationship labels. Useful when the assistant can run code.</td></tr>
+        <tr><td><a data-file="data/kg.json">data/kg.json</a></td><td>The full source data, every field of every record. Large; an assistant should need it only for a detail the files above leave out.</td></tr>
+      </table>
+    </section>
+
+    <section id="a-tips">
+      <h3>Getting good answers</h3>
+      <ul>
+        <li><b>Name the thing you mean.</b> Use the name shown on the map or the id from the side panel, such as <code>ds-gauge-daily</code>. Ids remove any doubt about which record you mean.</li>
+        <li><b>Ask for the evidence.</b> "Which file and which record ids did you use?" lets you check the answer against the map.</li>
+        <li><b>Ask "why", not only "which".</b> The dataset sections list the checklist factors behind each score, so the assistant can explain what drives a high R*.</li>
+        <li><b>Ask follow-up questions</b> in the same chat. The assistant has already read the files.</li>
+        <li><b>Ask for comparisons and what-ifs.</b> "Compare the two highest-risk datasets" or "what is affected if this funding ends?" work well, because the downstream lists are already worked out.</li>
+        <li><b>Check surprising answers here.</b> Find the record on the map and read its Criticality and Links sections.</li>
+      </ul>
+      <p><b>Questions that work well</b></p>
+      <ul>
+        <li>Which datasets are most at risk, and what is driving each score?</li>
+        <li>If a named person left tomorrow, which datasets would be affected?</li>
+        <li>Which single person, system or funding source should we protect first, and why?</li>
+        <li>What does a named dataset depend on, and which of those dependencies are fragile?</li>
+        <li>Which groups of records share a fate, and where could a failure spread between groups?</li>
+        <li>Write a one-paragraph briefing on the three most urgent risks.</li>
+      </ul>
+    </section>
+
+    <section id="a-other">
+      <h3>Other assistants</h3>
+      <p>Any assistant that can open web pages can use these files. Press <b>Copy prompt</b> above and paste it into the assistant, or type your own request that starts with the index address:</p>
+      <pre id="aiIndexUrl"></pre>
+      <p>If an assistant cannot browse the web, download <a data-file="llms-full.txt">llms-full.txt</a> and attach it to your message instead.</p>
+    </section>
+
+    <section id="a-limits">
+      <h3>Limits to keep in mind</h3>
+      <div class="note">An assistant's answer is a reading of the data, not the data. For anything that matters, confirm it on the map or in the files.</div>
+      <ul>
+        <li><b>The assistant must be able to browse the web.</b> If web access is switched off, or its service declines to open this site, it will say it cannot read the files, or it may answer from general knowledge. An answer with no record names or ids from this site is a sign that it did not read them.</li>
+        <li><b>Assistants can misread or miscount.</b> They are good at finding and explaining, less reliable at arithmetic across many records. The figures in the files are already calculated; ask the assistant to quote them, not to recompute them.</li>
+        <li><b>It knows only what is recorded.</b> The same limits apply as for the map: a record with no dependencies entered looks unimportant when it may not be.</li>
+        <li><b>The files are a snapshot.</b> They are rebuilt when the data is updated, and each one states the date.</li>
+        <li><b>Test data is labelled.</b> If the data on this site is synthetic, every file says so and asks the assistant to say so too.</li>
+        <li><b>Your question goes to the assistant's provider.</b> The data here is already public, but do not add private information to your question that you would not share with that service.</li>
+        <li><b>Group membership can differ slightly from the map.</b> The files compute the groups with a different software library than this page.</li>
+      </ul>
+    </section>
+
+    <section id="a-maintain">
+      <h3>Keeping it current (for the site maintainer)</h3>
+      <ul>
+        <li>The text files are generated from <code>data/kg.json</code> by <code>tools/build_llm_files.py</code>.</li>
+        <li><code>tools/sheet_to_json.py</code> runs that step automatically each time the spreadsheet is converted, so one command updates the map and the assistant files together.</li>
+        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code> and the <code>llm/</code> folder along with <code>data/kg.json</code>.</li>
+        <li>If the site moves to a new address, rebuild with <code>--base-url</code> so the links inside <code>llms.txt</code> point to the right place.</li>
+      </ul>
     </section>
   </div>
 </dialog>
@@ -665,7 +783,7 @@ function legend() {
 function overview() {
   const m = state.data.metadata || {};
   let h = `<h2>${esc(m.templateName || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.lastUpdated || "?")}</div>`;
-  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
+  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Use with AI assistants</a> lets you ask questions in plain language. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
   h += "<h3>Communities</h3>";
   state.communities.forEach(c => {
     const mix = TYPE_KEYS.map(t => [TYPES[t].label, state.nodes.filter(n => n.community === c.index && n.type === t).length]).filter(d => d[1]).map(d => `${d[1]} ${d[0].toLowerCase()}${d[1] > 1 ? "s" : ""}`).join(", ");
@@ -685,7 +803,7 @@ function overview() {
     ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">${rstar(n)} · ${esc(n.entity.riskAssessment.overallRiskLevel || "")}</span></div>`; });
   }
   $("panel").innerHTML = h; wireLinks();
-  $("helpLink").onclick = openHelp;
+  $("helpLink").onclick = openHelp; $("aiLink").onclick = openAI;
   $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => { state.critSort = th.dataset.sort; overview(); });
 }
 const rstar = n => { const s = ((n.entity.riskAssessment || {}).rStarCompositeScore || {}).score; return typeof s === "number" ? s : null; };
@@ -750,7 +868,50 @@ async function load(url) {
 $("colorBy").onchange = () => { legend(); applyStyles(); tick(); };
 function openHelp() { const d = $("help"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
 $("helpBtn").onclick = openHelp;
-$("help").querySelectorAll("[data-to]").forEach(a => a.onclick = () => { const t = $(a.dataset.to); $("help").scrollTo({ top: t.offsetTop - $("help").querySelector(".head").offsetHeight - 6, behavior: "smooth" }); });
+document.querySelectorAll("dialog.guide [data-to]").forEach(a => a.onclick = () => { const d = a.closest("dialog"), t = $(a.dataset.to); d.scrollTo({ top: t.offsetTop - d.querySelector(".head").offsetHeight - 6, behavior: "smooth" }); });
+
+/* ---------- AI assistants ---------- *
+ * PUBLIC_BASE is the public address of this site. It is used for the links handed to an
+ * assistant whenever the page is opened from somewhere an assistant cannot reach
+ * (a local file, localhost or a preview).                                              */
+const PUBLIC_BASE = "https://harborlighttech.github.io/agu-precipitation-dataset-resilience/";
+const siteBase = () => (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && !/claude|anthropic|usercontent/.test(location.hostname))
+  ? new URL(".", location.href).href : PUBLIC_BASE;
+const fileUrl = f => siteBase() + f;
+function buildPrompt() {
+  const q = $("aiQ").value.trim() || "Give me a short overview of this knowledge graph and its three most urgent risks.";
+  return `Please read ${fileUrl("llms.txt")} first. It is the index for a knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with an R* vulnerability score for each dataset. The index lists plain-text files and says which one answers which kind of question. Open the files you need (start with llm/interpret.md to see how to read the scores), then answer the question below.\n\nWhen you answer: use only what those files say, name the records you relied on with their ids, quote figures from the files instead of recalculating them, and say so if the files mark the data as synthetic test data. If you cannot open the files, tell me instead of answering from general knowledge.\n\nQuestion: ${q}`;
+}
+function refreshAI() {
+  const sel = state.selected ? state.byId.get(state.selected) : null, top = (state.nodes || []).slice().sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+  const qs = [];
+  if (sel) {
+    if (sel.type === "datasets") qs.push(`Why is the dataset "${sel.name}" (${sel.id}) rated as it is, and what does it depend on?`);
+    else qs.push(`If "${sel.name}" (${sel.id}) failed or left, which datasets would be affected and how badly?`);
+  }
+  qs.push("Which datasets are most at risk, and what is driving each score?", "Which single person, system or funding source should we protect first, and why?",
+          "Where could a failure spread from one group of datasets to another?", "Write a one-paragraph briefing on the three most urgent risks.", "What important information looks like it has not been recorded yet?");
+  $("aiChips").innerHTML = qs.map(q => `<button type="button">${esc(q)}</button>`).join("");
+  $("aiChips").querySelectorAll("button").forEach(b => b.onclick = () => { $("aiQ").value = b.textContent; $("aiPrompt").textContent = buildPrompt(); });
+  if (!$("aiQ").value.trim() || $("aiQ").dataset.auto === "1") { $("aiQ").value = qs[0]; $("aiQ").dataset.auto = "1"; }
+  $("aiPrompt").textContent = buildPrompt();
+  $("aiIndexUrl").textContent = fileUrl("llms.txt");
+  $("aiIndexLink").href = fileUrl("llms.txt");
+  $("ai").querySelectorAll("[data-file]").forEach(a => { a.href = fileUrl(a.dataset.file); a.target = "_blank"; a.rel = "noopener"; });
+}
+function openAI() { refreshAI(); const d = $("ai"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
+$("aiBtn").onclick = openAI;
+$("aiClose").onclick = () => $("ai").close();
+$("ai").addEventListener("click", e => { if (e.target === $("ai")) $("ai").close(); });
+$("aiQ").oninput = () => { $("aiQ").dataset.auto = "0"; $("aiPrompt").textContent = buildPrompt(); };
+$("askClaude").onclick = () => window.open("https://claude.ai/new?q=" + encodeURIComponent(buildPrompt()), "_blank", "noopener");
+$("askChatGPT").onclick = () => window.open("https://chatgpt.com/?hints=search&q=" + encodeURIComponent(buildPrompt()), "_blank", "noopener");
+$("copyPrompt").onclick = async () => {
+  const text = buildPrompt();
+  try { await navigator.clipboard.writeText(text); $("copyDone").textContent = "Copied."; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("aiPrompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("aiPrompt").closest("details").open = true; $("copyDone").textContent = "Select the prompt below and copy it."; }
+  setTimeout(() => $("copyDone").textContent = "", 4000);
+};
 $("helpClose").onclick = () => $("help").close();
 $("help").addEventListener("click", e => { if (e.target === $("help")) $("help").close(); });
 $("sizeBy").onchange = () => { if (state.data) recompute(false); };

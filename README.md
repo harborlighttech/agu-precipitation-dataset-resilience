@@ -120,7 +120,13 @@ information is published as text:
 | `llm/communities.md` | Louvain groups and the links that cross between them |
 | `llm/graph.json` | Compact nodes and links |
 
-To use it, give the assistant the address of `llms.txt` and ask your question, for example:
+On the page, "Use with AI assistants" explains all of this to visitors and has a question box
+with "Ask Claude", "Ask ChatGPT" and "Copy prompt" buttons. The buttons open
+`https://claude.ai/new?q=...` and `https://chatgpt.com/?hints=search&q=...` with a prompt that
+points the assistant at `llms.txt`. The site address used in that prompt comes from the page's
+own address, or from `PUBLIC_BASE` in `index.html` when the page is opened locally.
+
+To use it by hand, give the assistant the address of `llms.txt` and ask your question, for example:
 "Read https://<user>.github.io/<repo>/llms.txt and tell me which datasets are affected if the
 gauge QC lead leaves."
 
