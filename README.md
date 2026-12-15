@@ -143,6 +143,12 @@ record. The scales are a starting point, set in `likelihood()` in `index.html`:
 
 "Size by: Downstream datasets" sizes the nodes by the same count.
 
+"On click, show: Cascading impact" switches what a click highlights from a node's direct links to
+everything downstream of it: each affected record is marked with the number of steps from the clicked
+node, the dependency links that carry the effect are drawn in a second color, and the panel lists
+the affected records step by step (all record types, not only datasets). It uses the same tracing
+and the same "Dependencies traced" level.
+
 ## Look and feel
 
 Fonts and colors follow https://data.agu.org/impactful-datasets/ : Montserrat for headings and

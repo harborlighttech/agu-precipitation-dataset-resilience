@@ -100,6 +100,10 @@
   .node:hover .bg { stroke: var(--primary); }
   .node.sel .bg { stroke: var(--primary); stroke-width: 3.5; }
   .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+  .link.casc { stroke: var(--c2); stroke-opacity: .95; stroke-width: 2.4; stroke-dasharray: none; }
+  .node.hit1 .bg { stroke: var(--c2); stroke-width: 3; }
+  .node .step { font: 800 14px var(--f-display); fill: var(--c2); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; text-anchor: middle; pointer-events: none; }
+  .stepno { display: inline-block; min-width: 20px; text-align: center; font: 800 11px var(--f-display); color: var(--c2); border: 1.5px solid var(--c2); border-radius: 999px; padding: 0 5px; margin-right: 6px; }
   .dim { opacity: .13; }
   .link.dim { stroke-opacity: .06; opacity: 1; }
   .hit { fill: transparent; stroke: none !important; }
@@ -191,6 +195,7 @@
     <label class="field" title="Which links the Louvain method uses. Dependencies only: just the records in the dependencies collection, weighted by criticality (critical 4, high 3, medium 2, low 1).">Communities from <select id="basis"><option value="all">All links</option><option value="deps">Dependencies only</option></select></label>
     <label class="field" title="Higher values split the graph into more, smaller communities">Resolution <span class="row"><input id="res" type="range" min="0.4" max="2" step="0.1" value="1"><span id="resv">1.0</span></span></label>
     <label class="field" title="What node size shows. Downstream datasets: how many datasets would be affected if this node failed, following the dependency records.">Size by <select id="sizeBy"><option value="links">Number of links</option><option value="reach">Downstream datasets</option></select></label>
+    <label class="field" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: everything that would be affected if it failed, following dependencies step by step.">On click, show <select id="mode"><option value="links">Direct links</option><option value="cascade">Cascading impact</option></select></label>
     <label class="field" title="Which dependency records count when tracing what is downstream of a node">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
     <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
   </div>
@@ -261,6 +266,7 @@
       <h3>Exploring</h3>
       <ul>
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
+        <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map now highlights everything that would be affected if that record failed: the records that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. The panel lists the same records step by step. It follows the dependencies at the level set in "Dependencies traced", so try "All" to include the weaker ones. It shows what is recorded as depending on what; it does not say a failure is likely.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
         <li><b>Scroll</b> to zoom, <b>drag the background</b> to move the map, <b>drag an icon</b> to pull it aside.</li>
@@ -722,7 +728,34 @@ function computeCriticality() {
     n.like = likelihood(n);
     n.priority = n.like ? n.reach * n.like.p : null;
   }
-  state.depsTraced = used;
+  state.depsTraced = used; state.dependents = dependents;
+}
+/* Everything that would be affected if n failed: breadth-first through "depends on", at the criticality level
+ * chosen in "Dependencies traced". depth: id -> number of steps from n. edges: the dependency links that carry it. */
+function cascade(n) {
+  const depth = new Map(), edges = new Set(), queue = [n.id], dist = new Map([[n.id, 0]]);
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const next of state.dependents.get(cur) || []) {
+      if (!dist.has(next)) { dist.set(next, dist.get(cur) + 1); depth.set(next, dist.get(next)); queue.push(next); }
+      if (dist.get(next) > dist.get(cur)) { edges.add(cur + "|" + next); edges.add(next + "|" + cur); }
+    }
+  }
+  return { depth, edges };
+}
+function cascadeHtml(n) {
+  const c = cascade(n), level = $("critMin").selectedOptions[0].textContent.toLowerCase();
+  let h = `<h3>Cascading impact</h3>`;
+  if (!c.depth.size) return h + `<p class="muted">Nothing recorded depends on this record at the level traced (${esc(level)}). That can mean no dependency has been entered yet.</p>`;
+  const steps = d3.groups([...c.depth], d => d[1]).sort((a, b) => a[0] - b[0]);
+  const nDs = [...c.depth.keys()].filter(id => state.byId.get(id).type === "datasets").length;
+  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${c.depth.size} record${c.depth.size === 1 ? "" : "s"} would be affected (${nDs} dataset${nDs === 1 ? "" : "s"}), in ${steps.length} step${steps.length === 1 ? "" : "s"}. Dependencies traced: ${esc(level)}. The numbers on the map are the steps.</p>`;
+  steps.forEach(([step, items]) => {
+    const names = items.map(d => state.byId.get(d[0])).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
+    h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` +
+         names.map(x => `<a data-go="${esc(x.id)}" style="cursor:pointer;text-decoration:underline">${esc(x.short)}</a> <span class="muted">${TYPES[x.type].label.toLowerCase()}</span>`).join(", ") + `</div></div>`;
+  });
+  return h;
 }
 
 /* ---------- Louvain ---------- */
@@ -798,13 +831,15 @@ function draw() {
     g.append("circle").attr("class", "hit");
     g.append("circle").attr("class", "bg");
     g.append("path").attr("class", "ic");
-    g.append("text").attr("dy", "0.32em");
+    g.append("text").attr("class", "lab").attr("dy", "0.32em");
+    g.append("text").attr("class", "step");
     return g;
   });
   node.select(".hit").attr("r", d => radius(d) + 6);
   node.select(".bg").attr("r", radius).attr("fill", colorOf);
   node.select(".ic").attr("d", d => TYPES[d.type].d).attr("transform", d => iconFit(d.type, radius(d)));
-  node.select("text").attr("x", d => radius(d) + 4).text(d => d.short);
+  node.select("text.lab").attr("x", d => radius(d) + 4).text(d => d.short);
+  node.select("text.step").attr("x", d => -radius(d) * .78).attr("y", d => -radius(d) * .78);
   node.on("click", (ev, d) => { ev.stopPropagation(); select(d.id); })
       .on("keydown", (ev, d) => { if (ev.key === "Enter") select(d.id); })
       .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.name)}</b><br>${TYPES[d.type].label} · ${d.degree} link${d.degree === 1 ? "" : "s"} · ${d.reach} dataset${d.reach === 1 ? "" : "s"} downstream · ${esc(state.communities[d.community].label)}`))
@@ -832,18 +867,23 @@ function tick() {
 }
 function applyStyles() {
   const sel = state.selected ? state.byId.get(state.selected) : null;
-  const near = new Set(sel ? [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)] : []);
+  const casc = sel && $("mode").value === "cascade" ? cascade(sel) : null;        // null: highlight direct links
+  const near = new Set(!sel ? [] : casc ? [sel.id, ...casc.depth.keys()] : [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)]);
+  const inCascade = d => casc && casc.edges.has(d.source.id + "|" + d.target.id);
   d3.select("#nodes").selectAll("g.node")
     .attr("display", d => state.hidden.has(d.type) ? "none" : null)
     .classed("sel", d => sel && d.id === sel.id)
+    .classed("hit1", d => !!casc && casc.depth.has(d.id))
     .classed("dim", d => sel && !near.has(d.id))
-    .select("text").attr("display", d => (sel ? near.has(d.id) : d.type === "datasets" || d.type === "organizations") ? null : "none");
+    .select("text.lab").attr("display", d => (sel ? near.has(d.id) : d.type === "datasets" || d.type === "organizations") ? null : "none");
+  d3.select("#nodes").selectAll("g.node").select("text.step").text(d => casc && casc.depth.has(d.id) ? casc.depth.get(d.id) : "");
   d3.select("#nodes").selectAll("g.node").select(".bg").attr("fill", colorOf);
   d3.select("#links").selectAll("line")
     .attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
     .classed("off", d => !d.active)
-    .classed("hi", d => sel && (d.source.id === sel.id || d.target.id === sel.id))
-    .classed("dim", d => sel && d.source.id !== sel.id && d.target.id !== sel.id);
+    .classed("casc", d => inCascade(d))
+    .classed("hi", d => sel && !casc && (d.source.id === sel.id || d.target.id === sel.id))
+    .classed("dim", d => sel && (casc ? !inCascade(d) : d.source.id !== sel.id && d.target.id !== sel.id));
   d3.select("#hlabels").selectAll("text").classed("dim", !!sel);
 }
 function showTip(ev, html) { const t = $("tip"), r = $("stage").getBoundingClientRect(); t.innerHTML = html; t.style.display = "block"; t.style.left = Math.min(ev.clientX - r.left + 14, r.width - 290) + "px"; t.style.top = (ev.clientY - r.top + 14) + "px"; }
@@ -907,6 +947,7 @@ function detail(n) {
     });
     h += "</table>";
   }
+  if ($("mode").value === "cascade") h += cascadeHtml(n);
   h += `<h3>Criticality</h3><table><tr><td>Datasets downstream</td><td>${n.reach}${n.reach ? ": " + n.downstream.sort((a, b) => a.short.localeCompare(b.short)).map(d => `<a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a>`).join(", ") : ""}</td></tr><tr><td>Direct dependents</td><td>${n.direct}</td></tr><tr><td>Chance of failure (rough)</td><td>${n.like ? `${n.like.p.toFixed(2)} <span class="muted">from ${esc(n.like.why)}</span>` : `<span class="muted">no field to base it on</span>`}</td></tr><tr><td>Risk-weighted</td><td>${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr></table>`;
   h += `<h3>Links (${n.degree})</h3>`;
   const groups = d3.groups(n.links.map(l => ({ l, other: l.source.id === n.id ? l.target : l.source })), d => d.other.type);
@@ -1017,6 +1058,7 @@ $("copyUrl").onclick = () => copyText(fileUrl("llms.txt"), $("aiIndexUrl"), "Add
 $("helpClose").onclick = () => $("help").close();
 $("help").addEventListener("click", e => { if (e.target === $("help")) $("help").close(); });
 $("sizeBy").onchange = () => { if (state.data) recompute(false); };
+$("mode").onchange = () => { if (state.data) select(state.selected); };
 $("critMin").onchange = () => { if (!state.data) return; if ($("sizeBy").value === "reach") recompute(false); else { computeCriticality(); select(state.selected); } };
 $("basis").onchange = () => { if (state.data) recompute(false); };
 $("res").oninput = () => { $("resv").textContent = (+$("res").value).toFixed(1); if (state.data) recompute(false); };
