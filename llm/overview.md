@@ -4,7 +4,7 @@
 
 Schema 4.0.0, data last updated 2026-12-15.
 
-Records: 14 datasets, 18 people, 8 organizations, 8 systems, 8 instruments, 6 platforms, 6 funding sources; 76 dependency records; 258 links in total.
+Records: 14 datasets, 18 people, 8 organizations, 8 systems, 8 instruments, 6 platforms, 6 funding sources; 103 dependencies; 250 links in total.
 
 ## Datasets by R* vulnerability (0–100, higher = more vulnerable)
 
@@ -35,12 +35,12 @@ Records: 14 datasets, 18 people, 8 organizations, 8 systems, 8 instruments, 6 pl
 | Cooperative Observer Network Program | `fund-coop` | Funding source | 9 | 0.80 | 7.2 |
 | Satellite Precipitation Processing System | `sys-satproc` | System | 8 | 0.90 | 7.2 |
 | Hourly Station Precipitation Observations | `ds-gauge-hourly` | Dataset | 8 | 0.80 | 6.4 |
+| Distribution Service Manager (P-08) | `p-08` | Person | 8 | 0.35 | 2.8 |
 | Precipitation Mission Operations Appropriation | `fund-mission` | Funding source | 8 | 0.15 | 1.2 |
 | Processing System Engineer (P-07) | `p-07` | Person | 8 | 0.15 | 1.2 |
+| Satellite Data Distribution Service | `sys-satdist` | System | 8 | 0.15 | 1.2 |
+| Archive Manager (P-03) | `p-03` | Person | 7 | 0.70 | 4.9 |
 | Mission Project Scientist (P-05) | `p-05` | Person | 7 | 0.70 | 4.9 |
+| Deep Archive Tape Library | `sys-archive` | System | 7 | 0.40 | 2.8 |
 | Radiometer Calibration Specialist (P-09) | `p-09` | Person | 6 | 0.90 | 5.4 |
 | Daily Station Precipitation Record | `ds-gauge-daily` | Dataset | 6 | 0.79 | 4.7 |
-| Gridded Analysis Scientist (P-12) | `p-12` | Person | 6 | 0.60 | 3.6 |
-| Spaceborne Radar Reflectivity Profiles, Level 1 | `ds-sat-radar-l1` | Dataset | 6 | 0.41 | 2.5 |
-| Distribution Service Manager (P-08) | `p-08` | Person | 6 | 0.35 | 2.1 |
-| Satellite Data Distribution Service | `sys-satdist` | System | 6 | 0.15 | 0.9 |

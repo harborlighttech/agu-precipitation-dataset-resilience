@@ -13,13 +13,13 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 0.0.
 
 Links (10):
-- Dataset GEO-IR (`ds-geo-ir`): other → international partners
-- Dataset MSMP (`ds-sat-merged`): other → international partners
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → operator; other → international partners
-- Dataset SRR-L1 (`ds-sat-radar-l1`): other → international partners
+- Dataset GEO-IR (`ds-geo-ir`): other → international partner
+- Dataset MSMP (`ds-sat-merged`): other → international partner
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → international partner
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → international partner
 - Funding source International Mission Partnership Agreement (`fund-intl`): other → funding agency
-- Funding source Algorithm Development Research Grant (`fund-univ`): this → primary funding source
-- Organization SAOC (`org-saoc`): other → domestic partners; other → international partners; this → domestic partners; this → mous
-- Organization USRI (`org-usri`): other → domestic partners; other → international partners; this → domestic partners
-- Person International Data Liaison (P-17) (`p-17`): other → primary employer
-- Platform Polar Orbiter B (`pf-polar`): other → owner; other → operator
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → funder
+- Organization SAOC (`org-saoc`): other → domestic partner; other → international partner; this → domestic partner; this → agreement partner
+- Organization USRI (`org-usri`): other → domestic partner; other → international partner; this → domestic partner
+- Person International Data Liaison (P-17) (`p-17`): other → works for
+- Platform Polar Orbiter B (`pf-polar`): other → owner organization; other → operator organization

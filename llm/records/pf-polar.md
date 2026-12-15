@@ -9,7 +9,6 @@
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
-Links (3):
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; other → platforms
-- Instrument MWS (`ins-mws`): other → deployment; this → instruments
-- Organization IPMO (`org-ipmo`): this → owner; this → operator
+Links (2):
+- Instrument MWS (`ins-mws`): other → mounted on platform; this → carries instrument
+- Organization IPMO (`org-ipmo`): this → owner organization; this → operator organization

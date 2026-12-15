@@ -9,7 +9,6 @@
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
-Links (3):
-- Dataset RQPE (`ds-radar-qpe`): other → instruments; other → platforms
-- Instrument SBR (`ins-sbr`): other → deployment; this → instruments
-- Organization HMRL (`org-hmrl`): this → owner; this → operator
+Links (2):
+- Instrument SBR (`ins-sbr`): other → mounted on platform; this → carries instrument
+- Organization HMRL (`org-hmrl`): this → owner organization; this → operator organization

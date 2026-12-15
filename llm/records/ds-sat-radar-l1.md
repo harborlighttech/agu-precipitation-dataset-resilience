@@ -32,16 +32,15 @@
 
 Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`)); 1 direct dependent(s); chance of failure 0.41 (from R* score 41.5); risk-weighted 2.5.
 
-Links (12):
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → input datasets; this → calibrates [critical dependency]
-- Funding source International Mission Partnership Agreement (`fund-intl`): this → required funding; other → datasets
-- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument DFR (`ins-dfr`): this → instruments; other → produced datasets
-- Organization CCP (`org-ccp`): this → secondary archives
-- Organization IPMO (`org-ipmo`): this → international partners
-- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
-- Person Mission Project Scientist (P-05) (`p-05`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Platform Core Precipitation Observatory (`pf-core`): this → instruments; this → platforms
-- System SDDS (`sys-satdist`): this → required systems
-- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+Links (11):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → is based on; this → calibrates as calibration [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): this → requires funding; other → funds dataset; this → depends on [unstated dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument DFR (`ins-dfr`): this → measurement technique; other → produces dataset
+- Organization CCP (`org-ccp`): this → secondary archive
+- Organization IPMO (`org-ipmo`): this → international partner
+- Organization SAOC (`org-saoc`): this → responsible organization; this → primary archive
+- Person Mission Project Scientist (P-05) (`p-05`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [important dependency]
+- System SDDS (`sys-satdist`): this → requires system; this → depends on as distribution [important dependency]
+- System SPPS (`sys-satproc`): this → requires system; this → requires as processing [critical dependency]

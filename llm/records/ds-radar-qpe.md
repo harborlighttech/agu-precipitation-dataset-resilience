@@ -32,13 +32,12 @@
 
 Criticality: 1 dataset(s) downstream (RGMH (`ds-radar-gauge`)); 1 direct dependent(s); chance of failure 0.39 (from R* score 39.0); risk-weighted 0.4.
 
-Links (9):
-- Dataset RGMH (`ds-radar-gauge`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset SDSD (`ds-site-dsd`): this → input datasets; other → validates [low dependency]
-- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument SBR (`ins-sbr`): this → instruments; other → produced datasets
-- Organization HMRL (`org-hmrl`): this → responsible organization; this → operator; this → primary archive
-- Person Radar QPE Scientist (P-13) (`p-13`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Platform Weather Radar Network (`pf-radar`): this → instruments; this → platforms
-- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+Links (8):
+- Dataset RGMH (`ds-radar-gauge`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset SDSD (`ds-site-dsd`): this → is based on; other → validates as validation [low dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument SBR (`ins-sbr`): this → measurement technique; other → produces dataset
+- Organization HMRL (`org-hmrl`): this → responsible organization; this → primary archive
+- Person Radar QPE Scientist (P-13) (`p-13`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [important dependency]
+- System RMQS (`sys-mosaic`): this → requires system; this → requires as processing [critical dependency]

@@ -34,14 +34,13 @@ Single points of failure recorded: Person: Gauge Network Coordinator holds undoc
 
 Criticality: 8 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 2 direct dependent(s); chance of failure 0.80 (from R* score 79.5); risk-weighted 6.4.
 
-Links (10):
-- Dataset DSPR (`ds-gauge-daily`): other → input datasets; other → derived from; other → requires [high dependency]
-- Dataset RGMH (`ds-radar-gauge`): other → input datasets; this → calibrates [critical dependency]
-- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument TBG (`ins-tbg`): this → instruments; other → produced datasets
+Links (9):
+- Dataset DSPR (`ds-gauge-daily`): other → is based on; other → was derived from; other → requires as source [high dependency]
+- Dataset RGMH (`ds-radar-gauge`): other → is based on; this → calibrates as calibration [critical dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument TBG (`ins-tbg`): this → measurement technique; other → produces dataset
 - Organization CDAC (`org-cdac`): this → primary archive
-- Organization NWRC (`org-nwrc`): this → responsible organization; this → operator
-- Person Gauge Network Coordinator (P-10) (`p-10`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
-- Platform Cooperative Gauge Network (`pf-gauge`): this → instruments; this → platforms
-- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+- Organization NWRC (`org-nwrc`): this → responsible organization
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → requires as qc lead [critical dependency]
+- System GIQC (`sys-gaugeqc`): this → requires system; this → requires as processing [critical dependency]

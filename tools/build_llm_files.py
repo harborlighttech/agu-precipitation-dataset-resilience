@@ -36,7 +36,7 @@ FILES = {"datasets": "datasets.md", "people": "people.md", "organizations": "org
          "instruments": "instruments.md", "platforms": "platforms.md", "fundingSources": "funding.md"}
 # The next four definitions mirror index.html so the text files agree with the page.
 PROVIDES = re.compile(r"^(funds|produces|calibrates|validates|provides|supports|feeds)", re.I)
-CRIT_RANK = {"critical": 4, "high": 3, "medium": 2, "low": 1}
+CRIT_RANK = {"critical": 4, "high": 3, "important": 3, "medium": 2, "low": 1, "helpful": 1, "supplementary": 1}
 LEVEL = {"critical": 0.9, "high": 0.7, "medium": 0.4, "low": 0.15}
 GENERIC = re.compile(r"^(dataset|person|system|organization|org|funding|platform|instrument|partner|recipient)$", re.I)
 
@@ -58,7 +58,9 @@ def low(v):
 
 
 class Graph:
-    def __init__(self, data):
+    def __init__(self, data, ld=None):
+        """data: the JSON (field text for the record files). ld: the same data as JSON-LD, which is
+        what the page reads; links and dependencies are taken from it so the two always agree."""
         self.data, self.nodes, self.pairs = data, {}, {}
         for t in TYPES:
             for e in data.get(t) or []:
@@ -66,14 +68,10 @@ class Graph:
                     b = e.get("basicInformation") or {}
                     self.nodes[e["id"]] = {"id": e["id"], "type": t, "name": b.get("name") or e["id"],
                                            "short": b.get("shortName") or b.get("name") or e["id"], "entity": e}
-        for n in self.nodes.values():                       # any field holding another record's id is a link
-            for k, v in n["entity"].items():
-                if k != "id":
-                    self._scan(n["id"], v, k, "")
-        for d in data.get("dependencies") or []:            # explicit dependency records
-            dd = d.get("dependencyDetails") or {}
-            self._add(dd.get("sourceId"), dd.get("targetId"), low(dd.get("relationshipType")) or "depends on",
-                      dependency=d.get("id"), criticality=g(d, "criticalityAssessment.criticality"))
+        if ld is None:
+            import json_to_jsonld
+            ld = json_to_jsonld.Converter(data).run()
+        self._from_jsonld(ld)
         self.links = list(self.pairs.values())
         self.adj = defaultdict(list)
         for l in self.links:
@@ -89,17 +87,60 @@ class Graph:
         if not any(r["from"] == a and r["label"] == label for r in link["relations"]):
             link["relations"].append({"from": a, "to": b, "label": label, **{k: v for k, v in extra.items() if v}})
 
-    def _scan(self, owner, v, key, parent):
-        if isinstance(v, str):
-            if v in self.nodes:
-                k = re.sub(r"Id$", "", key)
-                self._add(owner, v, humanize(parent if GENERIC.match(k) and parent else k))
-        elif isinstance(v, list):
-            for x in v:
-                self._scan(owner, x, key, parent)
-        elif isinstance(v, dict):
-            for k, x in v.items():
-                self._scan(owner, x, k, key)
+    def _from_jsonld(self, ld):
+        """Mirrors fromJsonLd() in index.html: a link is any property of a record that points at another
+        record, directly or through a nested node; pdr:Dependency nodes are links that carry criticality."""
+        index, rid = {}, {}
+        def collect(v):
+            if isinstance(v, list):
+                for x in v:
+                    collect(x)
+            elif isinstance(v, dict):
+                if "@id" in v and len(v) > 1:
+                    index[v["@id"]] = v
+                for x in v.values():
+                    collect(x)
+        collect(ld.get("@graph") or [])
+        for iri, n in index.items():
+            ids = n.get("identifier")
+            for i in ids if isinstance(ids, list) else [ids]:
+                if isinstance(i, dict) and i.get("name") == "Record id":
+                    rid[iri] = i.get("value")
+        is_dep = lambda n: n.get("@type") == "pdr:Dependency"
+        def scan(owner, v, key, seen):
+            if isinstance(v, list):
+                for x in v:
+                    scan(owner, x, key, seen)
+                return
+            iri = v if isinstance(v, str) else v.get("@id") if isinstance(v, dict) else None
+            if iri in rid and rid[iri] in self.nodes:
+                self._add(owner, rid[iri], humanize(key.split(":")[-1]))
+                return
+            node = v if isinstance(v, dict) and len(v) > 1 else index.get(iri) if isinstance(v, (str, dict)) else None
+            if isinstance(v, dict) and "@id" in v and len(v) == 1:
+                node = index.get(iri)
+            if node is None or is_dep(node) or id(node) in seen or (node.get("@id") in rid and rid[node["@id"]] in self.nodes):
+                return
+            seen.add(id(node))
+            for k, x in node.items():
+                if not k.startswith("@"):
+                    scan(owner, x, k, seen)
+        for iri, n in index.items():
+            if rid.get(iri) in self.nodes:
+                for k, x in n.items():
+                    if not k.startswith("@"):
+                        scan(rid[iri], x, k, {id(n)})
+        self.deps = []
+        for n in index.values():
+            if not is_dep(n):
+                continue
+            s, t = rid.get(n.get("pdr:dependencySource")), rid.get(n.get("pdr:dependencyTarget"))
+            rel, crit = n.get("pdr:relationshipType") or "", n.get("pdr:criticality") or ""
+            role = n.get("pdr:dependencyRole") or ""
+            did = rid.get(n["@id"]) or "nested"
+            self.deps.append({"id": did, "kind": n.get("pdr:dependencyKind"), "source": s, "target": t, "rel": rel, "role": role, "crit": crit})
+            label = low(rel) or "depends on"
+            self._add(s, t, label + (f" as {low(role)}" if role else ""), dependency=did, criticality=crit)
 
     def rstar(self, n):
         s = g(n["entity"], "riskAssessment.rStarCompositeScore.score")
@@ -127,14 +168,14 @@ class Graph:
     def _criticality(self, minimum=3):
         dependents = defaultdict(set)
         self.dep_sentences = []
-        for d in self.data.get("dependencies") or []:
-            dd = d.get("dependencyDetails") or {}
-            s, t, rel = dd.get("sourceId"), dd.get("targetId"), dd.get("relationshipType") or "depends on"
+        for d in self.deps:
+            s, t, rel = d["source"], d["target"], d["rel"] or "depends on"
             if s not in self.nodes or t not in self.nodes:
                 continue
-            crit = low(g(d, "criticalityAssessment.criticality"))
+            crit = low(d["crit"])
             provider, dependent = (s, t) if PROVIDES.match(rel) else (t, s)
-            self.dep_sentences.append((d.get("id"), d.get("subtype"), dependent, provider, rel, crit or "unstated"))
+            stated = rel + (f" ({d['role']})" if d["role"] else "")
+            self.dep_sentences.append((d["id"] if d["id"] != "nested" else "", d["kind"], dependent, provider, stated, crit or "unstated"))
             if CRIT_RANK.get(crit, 2) >= minimum:
                 dependents[provider].add(dependent)
         for n in self.nodes.values():
@@ -238,7 +279,7 @@ def record_md(G, n):
         other = l["target"] if l["source"] == n["id"] else l["source"]
         rels = []
         for r in l["relations"]:
-            crit = f" [{low(r['criticality'])} dependency]" if r.get("dependency") else ""
+            crit = f" [{low(r.get('criticality')) or 'unstated'} dependency]" if r.get("dependency") else ""
             rels.append((f"this → {r['label']}" if r["from"] == n["id"] else f"other → {r['label']}") + crit)
         out.append(f"- {TYPES[G.nodes[other]['type']]} {ref(G, other)}: " + "; ".join(rels))
     return "\n".join(out) + "\n"
@@ -249,7 +290,8 @@ INTERPRET = """# How to interpret this knowledge graph
 ## What it is
 A graph of what it takes to keep a set of climate datasets alive. Records are datasets, people,
 organizations, systems, instruments, platforms and funding sources. A link exists when one record
-names another's id in any field, or when a record in `dependencies` joins them.
+refers to another in any field, or when a dependency joins them. The page and these files are both
+built from the linked-data file `data/kg.jsonld`.
 
 ## R* score (datasets only)
 R* = 0.40·D + 0.30·P + 0.20·(100 − RRS) + 0.10·DIRS, on a 0–100 scale. Higher = more vulnerable.
@@ -264,6 +306,10 @@ The risk level label (critical/high/medium/low) is entered by the assessor, not 
 A dependency record reads "source relationship target". With `Requires` the source depends on the target.
 With Funds, Produces, Calibrates, Validates, Provides, Supports or Feeds, the target depends on the source.
 In `dependencies.md` every record is already rewritten as "X depends on Y".
+A dependency comes from a row of the `dependencies` tab, from a list inside a record (a dataset's required
+people, systems, funding and input datasets; a system's upstream and downstream systems), or both. Where
+both describe the same pair there is one dependency, and the row's relationship and criticality are used.
+Criticality words are read as: critical; high or important; medium; low, helpful or supplementary.
 
 ## Criticality
 - Datasets downstream: how many datasets would be affected if a record failed, following dependency records of high or critical criticality through any number of steps.
@@ -279,7 +325,7 @@ on the same people, systems or funding.
 
 ## Limits
 - Only recorded facts are present. Zero downstream datasets, or no links, means nothing has been entered, not that nothing depends on the record.
-- Criticality uses only the `dependencies` records, not links that exist only as fields.
+- Criticality uses dependencies only, not other links between records.
 - Community membership can change with small edits to the data.
 - Scores are a snapshot as of the metadata `lastUpdated` date.
 """
@@ -297,7 +343,7 @@ def build(data, base, outdir):
     plural = lambda t: "people" if t == "people" else TYPES[t].lower() + "s"
     counts = ", ".join(f"{sum(1 for n in nodes if n['type'] == t)} {plural(t)}" for t in TYPES)
     o = [f"# Overview: {meta.get('templateName', 'Knowledge graph')}", "", banner + f"Schema {meta.get('schemaVersion', '?')}, data last updated {meta.get('lastUpdated', '?')}.",
-         "", f"Records: {counts}; {len(data.get('dependencies') or [])} dependency records; {len(G.links)} links in total.", "",
+         "", f"Records: {counts}; {len(G.deps)} dependencies; {len(G.links)} links in total.", "",
          "## Datasets by R* vulnerability (0–100, higher = more vulnerable)", "", "| Dataset | id | R* | Risk level | D | P | RRS | DIRS | Datasets downstream |", "|---|---|---|---|---|---|---|---|---|"]
     for n in sorted((n for n in nodes if n["type"] == "datasets"), key=lambda n: -(G.rstar(n) or -1)):
         c = g(n["entity"], "riskAssessment.rStarComponents", {})
@@ -341,7 +387,7 @@ def build(data, base, outdir):
     d = ["# Dependencies", "", banner + f"{len(G.dep_sentences)} records. Each line is rewritten so the dependent comes first.", "",
          "| Record | Category | Dependent | depends on | Stated relationship | Criticality |", "|---|---|---|---|---|---|"]
     for did, sub, dependent, provider, rel, crit in G.dep_sentences:
-        d.append(f"| `{did}` | {sub or ''} | {ref(G, dependent)} | {ref(G, provider)} | {rel} | {crit} |")
+        d.append(f"| {('`' + did + '`') if did else 'from the record itself'} | {sub or ''} | {ref(G, dependent)} | {ref(G, provider)} | {rel} | {crit} |")
     files["dependencies.md"] = "\n".join(d) + "\n"
 
     # ---- criticality
@@ -426,12 +472,13 @@ def build(data, base, outdir):
               f"- [Linked data (JSON-LD)]({u('data/kg.jsonld')}): the same records as RDF, using schema.org and the project vocabulary; large",
               f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties",
               f"- [Vocabulary (web page)]({u('ontology/')}): the same definitions as a table",
+              f"- [Crosswalk]({u('crosswalk/')}): where each field of the JSON is in the JSON-LD",
               f"- [Interactive viewer]({u('')}): for people; requires JavaScript", ""]
     open(os.path.join(outdir, "llms.txt"), "w", encoding="utf-8").write("\n".join(index))
     order = ["overview.md", "interpret.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
     full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

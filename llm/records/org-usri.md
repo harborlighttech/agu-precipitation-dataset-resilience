@@ -13,12 +13,12 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.15 (from risk level low); risk-weighted 0.0.
 
 Links (9):
-- Funding source Algorithm Development Research Grant (`fund-univ`): this → primary funding source; other → primary recipient; other → amount allocations
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → funder; other → primary recipient; other → allocation recipient
 - Instrument DFR (`ins-dfr`): other → calibration facility
 - Instrument IRI (`ins-iri`): other → calibration facility
 - Instrument MWI (`ins-mwi`): other → calibration facility
 - Instrument MWS (`ins-mws`): other → calibration facility
-- Organization SAOC (`org-saoc`): other → domestic partners; other → mous; this → domestic partners; this → mous
-- Organization IPMO (`org-ipmo`): this → domestic partners; this → international partners; other → domestic partners
-- Person Radiometer Calibration Specialist (P-09) (`p-09`): other → primary employer
-- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): other → primary employer
+- Organization SAOC (`org-saoc`): other → domestic partner; other → agreement partner; this → domestic partner; this → agreement partner
+- Organization IPMO (`org-ipmo`): this → domestic partner; this → international partner; other → domestic partner
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): other → works for
+- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): other → works for

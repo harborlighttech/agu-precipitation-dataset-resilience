@@ -25,6 +25,8 @@ BASE_URL = "https://harborlighttech.github.io/agu-precipitation-dataset-resilien
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EMPTY = ("", None, [], {})
 YES, NO = {"yes", "true", "y"}, {"no", "false", "n"}
+# Same rule as the viewer: for these relationship types the source provides and the target depends on it.
+PROVIDES = re.compile(r"^(funds|produces|calibrates|validates|provides|supports|feeds)", re.I)
 VARS = {"D_dataVulnerability": "D", "P_peopleVulnerability": "P", "RRS_repositoryResilience": "RRS", "DIRS_dataIntegrityRisk": "DIRS"}
 
 
@@ -67,6 +69,7 @@ class Converter:
         if problems:
             sys.exit("mapping problems:\n  " + "\n  ".join(problems))
         self.graph, self.unmapped, self.ids = [], {}, {}
+        self.embedded, self.merge_report = [], {"merged": 0, "added": 0, "conflicts": 0}
         for coll, concept in M.CONCEPT.items():
             for rec in kg.get(coll, []):
                 self.ids[rec["id"]] = self.record_iri(coll, rec)
@@ -187,11 +190,13 @@ class Converter:
             if shortcut:
                 add(node, self.key(shortcut), target if shortcut.startswith("schema:") else target["@id"])
             me = node["@id"]
-            src, dst = (target["@id"], me) if reverse else (me, target["@id"])
-            dep = {"@id": urn("dependency", f"{owner}/{p}/{item.get(idkey)}"), "@type": "pdr:Dependency",
-                   "pdr:dependencySource": src, "pdr:dependencyTarget": dst}
+            dependent, provider = (target["@id"], me) if reverse else (me, target["@id"])
+            dep = {"@id": urn("dependency", f"{owner}/{p}/{item.get(idkey)}"), "@type": "pdr:Dependency"}
             self.walk(coll, {k: v for k, v in item.items() if k != idkey}, p, dep, owner)
-            self.graph.append(dep)
+            # Write the two ends so the direction rule in the definition of pdr:dependencySource holds.
+            src, dst = (provider, dependent) if PROVIDES.match(str(dep.get("pdr:relationshipType", ""))) else (dependent, provider)
+            dep["pdr:dependencySource"], dep["pdr:dependencyTarget"] = src, dst
+            self.embedded.append(((dependent, provider), dep))
 
     # ---- record types
     def record(self, coll, rec):
@@ -205,7 +210,9 @@ class Converter:
         g = lambda path, d=None: self.get(rec, path, d)
         doi = g("persistentIdentifiers.doi") or g("citationAndProvenance.datasetDOI")
         if is_url(doi):
-            add(node, "identifier", self.doi_identifier(doi))
+            ident = self.doi_identifier(doi)
+            add(ident, "pdr:pidProvider", g("persistentIdentifiers.pidProvider"))
+            add(node, "identifier", ident)
             add(node, "sameAs", doi) if node["@id"] != doi else None
         for scheme, val in (g("persistentIdentifiers.otherPIDs", {}) or {}).items():
             add(node, "identifier", self.pid(scheme, val) if val not in EMPTY else None)
@@ -424,11 +431,37 @@ class Converter:
             self.graph.append(var)
         self.graph.append(f)
 
+    def merge_dependencies(self):
+        """One Dependency node per pair of records. A row of the dependencies tab is kept as it is;
+        a nested entry that describes the same pair only fills in what the row leaves empty."""
+        index = {}
+        for n in self.graph:
+            if n.get("@type") == "pdr:Dependency":
+                s, t = n.get("pdr:dependencySource"), n.get("pdr:dependencyTarget")
+                provides = PROVIDES.match(str(n.get("pdr:relationshipType", "")))
+                index.setdefault((t, s) if provides else (s, t), n)
+        for key, dep in self.embedded:
+            kept = index.get(key)
+            if kept is None:
+                index[key] = dep
+                self.graph.append(dep)
+                self.merge_report["added"] += 1
+                continue
+            self.merge_report["merged"] += 1
+            for k, v in dep.items():
+                if k in ("@id", "@type", "pdr:dependencySource", "pdr:dependencyTarget"):
+                    continue
+                if k not in kept:
+                    kept[k] = v
+                elif kept[k] != v:
+                    self.merge_report["conflicts"] += 1
+
     def run(self):
         self.about()
         for coll in M.CONCEPT:
             for rec in self.kg.get(coll, []):
                 self.record(coll, rec)
+        self.merge_dependencies()
         return {"@context": B.data_context(self.terms), "@graph": self.graph}
 
 
@@ -437,6 +470,9 @@ def convert(src, out):
     doc = conv.run()
     json.dump(doc, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"json-ld: {len(doc['@graph'])} top-level nodes -> {out}")
+    r = conv.merge_report
+    print(f"dependencies: {r['merged']} nested entries merged into an existing record, {r['added']} kept as new records, "
+          f"{r['conflicts']} values left out because the existing record already had a different one")
     if conv.unmapped:
         print("fields with data but no mapping (left out):")
         for k, n in sorted(conv.unmapped.items()):

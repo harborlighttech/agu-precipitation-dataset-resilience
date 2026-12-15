@@ -45,7 +45,8 @@ temporalResolution|D||s|The time spacing of the data or the measurement, for exa
 hIndex|D||i|The h-index of the dataset or person: the largest h such that h works citing or by it have at least h citations each.|ds:scientificCitations.h-index;pe:productivityMetrics.h-index
 mitigationStrategy|D||s|What is done, or planned, to reduce the risk or soften the loss.|pe:successionPlanning.mitigationStrategy;dep:mitigation.mitigationStrategy;ds:singlePointsOfFailure[].mitigation;sys:riskFactors[].mitigation
 criticality|D||s|How much the dependent record relies on the other: critical, high (important), medium or low (helpful, supplementary).|dep:criticalityAssessment.criticality;ds:inputDatasets[].criticality;ds:requiredPeople[].criticalityLevel;ds:requiredSystems[].criticalityLevel;sys:upstreamSystems[].criticalityLevel;sys:downstreamSystems[].criticalityLevel;sys:externalDependencies[].criticality
-relationshipType|D||s|The kind of reliance a dependency expresses, for example processes, funds, calibrates, archives or provides data.|dep:dependencyDetails.relationshipType;ds:inputDatasets[].relationship;ds:requiredPeople[].role;ds:requiredSystems[].role;sys:upstreamSystems[].relationship;sys:downstreamSystems[].relationship
+relationshipType|D||s|The kind of reliance a dependency expresses, for example processes, funds, calibrates, archives or provides data.|dep:dependencyDetails.relationshipType;sys:upstreamSystems[].relationship;sys:downstreamSystems[].relationship
+dependencyRole|D|~schema:roleName|s|The part the thing depended on plays for the record that depends on it, for example principal investigator, data manager, processing, distribution or source data.|ds:inputDatasets[].relationship;ds:requiredPeople[].role;ds:requiredSystems[].role
 dependencyKind|D|~schema:additionalType|s|The broad category of a dependency, for example person, system, location, funding, library or commercial service.|dep:subtype;ds:singlePointsOfFailure[].type;ds:externalDependencies[].type;sys:externalDependencies[].type
 politicalSensitivity|D||s|How exposed the organization or funding line is to political change: high, medium or low.|org:fundingAndStability.politicalSensitivity;fund:stabilityAssessment.politicalSensitivity
 politicalRiskFactor|D||s|A named political circumstance that could threaten the organization or funding line.|org:fundingAndStability.politicalRiskFactors[];fund:stabilityAssessment.politicalRiskFactors[]
@@ -69,6 +70,7 @@ primaryAgency|D|~schema:publisher|s|The US federal agency chiefly responsible fo
 primaryAgencyDivision|D|~schema:publisher|s|The division, centre or programme within the primary agency that is responsible for the dataset.|ds:federalContext.primaryAgencyDivision
 mandateAuthority|D||s|The law, executive order or congressional mandate under which the dataset is produced.|ds:federalContext.federalMandateAuthority
 interagencyAgreement|D||s|An agreement between agencies that covers the dataset.|ds:federalContext.interagencyAgreements[]
+pidProvider|D||s|The agency that registered the persistent identifier, for example DataCite, EZID or Crossref.|
 pidStatus|D||s|Whether a persistent identifier has been assigned: assigned, pending or none.|ds:persistentIdentifiers.pidStatus
 dataSteward|O|schema:contributor|schema:Person|The person who looks after the dataset day to day.|ds:dataGovernance.dataStewardId
 responsibleOrganization|O|schema:provider|schema:Organization|The organization accountable for the dataset.|ds:dataGovernance.responsibleOrganizationId

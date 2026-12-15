@@ -35,13 +35,13 @@ Single points of failure recorded: Person: CDR Principal Investigator holds undo
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.42 (from R* score 42.5); risk-weighted 0.0.
 
 Links (10):
-- Dataset GEO-IR (`ds-geo-ir`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; other → calibrates [critical dependency]
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
-- Organization CCP (`org-ccp`): this → secondary archives
+- Dataset GEO-IR (`ds-geo-ir`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → is based on; other → calibrates as calibration [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archive
 - Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
-- Person CDR Principal Investigator (P-01) (`p-01`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person CDR Production Lead (P-02) (`p-02`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- System CRPP (`sys-cdr`): this → required systems; this → requires [critical dependency]
-- System COS (`sys-cloud`): this → required systems
-- System CDP (`sys-portal`): this → required systems
+- Person CDR Principal Investigator (P-01) (`p-01`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person CDR Production Lead (P-02) (`p-02`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [important dependency]
+- System CRPP (`sys-cdr`): this → requires system; this → requires as processing [critical dependency]
+- System COS (`sys-cloud`): this → requires system; this → depends on as storage [important dependency]
+- System CDP (`sys-portal`): this → requires system; this → depends on as distribution [important dependency]

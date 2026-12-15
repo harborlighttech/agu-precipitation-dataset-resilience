@@ -461,54 +461,6 @@
    ]
   },
   {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:dad805bf-3722-53e5-b4c6-9028d420ecb5",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:7e7973c4-f1aa-59bd-8e3a-fcb1266f1061",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:f4a290d3-8ace-5b19-af90-a239b0e68082",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:54f99890-894c-5a1d-bd99-ae17ece8dd59",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:bf5c7003-5686-582f-9e49-8df62c4464cb",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:360812b3-144d-59c6-b1be-af7dd311bcbd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:56f226fb-a0a9-5091-9886-7327b7774f12",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:f3949972-b0b0-5ace-8298-38c54f256cfd",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3600000
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ff239e0c-b517-5173-a3d9-d7a538994628",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:d4999afb-5382-5869-91c0-ddfd23b01a90",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 300000
-  },
-  {
    "@id": "urn:org:agu:precip-dataset-risk:review:eb48e021-a4a6-51e0-a830-e2138f8b7824",
    "@type": "Review",
    "name": "R* vulnerability assessment",
@@ -847,7 +799,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-001",
-     "url": "https://doi.org/10.5555/syn-precip-001"
+     "url": "https://doi.org/10.5555/syn-precip-001",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -1103,62 +1056,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:eb48e021-a4a6-51e0-a830-e2138f8b7824"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:342359b2-9dea-5609-bb47-f80cf13d5907",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-001",
-   "pdr:relationshipType": "Calibration",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:4b75d6ae-a8a2-5e86-825f-28ae996dfe12",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:fd05b548-e0b1-5262-8538-cb2b7f32af69",
-   "pdr:relationshipType": "Calibration Specialist",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3ac58c46-d89f-5b13-83b4-21793cc53271",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:54f99890-894c-5a1d-bd99-ae17ece8dd59",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ec688a6e-cab9-574a-b0cb-a5a5f9cc7bfd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:a3865ccf-0191-5e82-8180-063130185ca4",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:574f5df3-9969-58a1-9405-a9f5db7cbe0f",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:f3949972-b0b0-5ace-8298-38c54f256cfd",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 400000
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3df02723-9124-56ae-96af-579463e955df",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ce9acfd3-f196-5a74-b630-fad4c8a0e012",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 1100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:daa15b87-2624-55db-8057-76b0f848bc3c",
@@ -1499,7 +1396,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-002",
-     "url": "https://doi.org/10.5555/syn-precip-002"
+     "url": "https://doi.org/10.5555/syn-precip-002",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -1770,30 +1668,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:daa15b87-2624-55db-8057-76b0f848bc3c"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3703e485-4b7d-53b2-aae4-ccfea09f9cbd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:5f62ec40-5606-546e-80d0-924bee3e6ebc",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:faa2d499-e115-5c25-a93c-08de22f76bd1",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:f88149d1-9fa3-5794-bb8b-be734df6c67b",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:f3949972-b0b0-5ace-8298-38c54f256cfd",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:19a5a889-3737-54e9-b4b8-23dbeeaa5ae4",
@@ -2134,7 +2008,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-003",
-     "url": "https://doi.org/10.5555/syn-precip-003"
+     "url": "https://doi.org/10.5555/syn-precip-003",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -2381,86 +2256,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:19a5a889-3737-54e9-b4b8-23dbeeaa5ae4"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:e889ef38-8256-52d4-b3e1-2f16a43de89b",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-002",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ce39845b-ea8e-5780-af25-907653061daf",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:1cb9d97d-29aa-5aa0-8132-bb6f4cc8e3fd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:relationshipType": "Calibration",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:37a6c60c-b044-501f-9f77-445f70cacb0b",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:34891df3-6d6d-5367-9124-00793ea88c8b",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:4ccf2612-30dc-50bd-b37a-3420091d9491",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:7e7973c4-f1aa-59bd-8e3a-fcb1266f1061",
-   "pdr:relationshipType": "Co-I",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:c31660bd-45c5-5e0d-b4c5-2ad7b63594c8",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c03170a1-705f-59cf-9a46-a951c7a5ee34",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Helpful"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:33c65d9d-cfce-528e-9e66-80aef786b5fd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ad30a7ed-7ce7-5011-af5d-225dd406ac6a",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:fd744a1d-13ab-51d5-84ce-0a6b1d8d5804",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:f3949972-b0b0-5ace-8298-38c54f256cfd",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3200000
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:36b913ee-4bdc-59d3-a2f8-b887232d25de",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:d4999afb-5382-5869-91c0-ddfd23b01a90",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 2600000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:10bf6052-f8cd-59a0-9439-79efb49db100",
@@ -2801,7 +2596,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-004",
-     "url": "https://doi.org/10.5555/syn-precip-004"
+     "url": "https://doi.org/10.5555/syn-precip-004",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -3081,38 +2877,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:10bf6052-f8cd-59a0-9439-79efb49db100"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:47bb958b-98ed-513f-9c1f-8052a1d36ef3",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c7e19952-6eb4-51e9-bc7a-cfd9b8f0c8b5",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:e4421d10-8923-5376-97df-777cc72bbfa5",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:109ceeac-9a5a-51f8-840d-18c8f72c963b",
-   "pdr:relationshipType": "QC Lead",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:f43be9ad-24e1-576e-a57d-e0729ceb3455",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:b630bf82-e340-5337-87e4-03da7f76b02a",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:bdcf84f0-fb72-583e-9186-ead155452a74",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 1800000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:027f4809-1115-5431-ad8d-20a21ad640e8",
@@ -3453,7 +3217,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-005",
-     "url": "https://doi.org/10.5555/syn-precip-005"
+     "url": "https://doi.org/10.5555/syn-precip-005",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -3687,54 +3452,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:027f4809-1115-5431-ad8d-20a21ad640e8"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:d71043f0-4d14-516e-a688-1c24a081e787",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:858074b9-4b43-5808-8a66-5f013eb785ac",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c7e19952-6eb4-51e9-bc7a-cfd9b8f0c8b5",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:118dc9c2-a2e1-5cc3-817e-99ede5384308",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:109ceeac-9a5a-51f8-840d-18c8f72c963b",
-   "pdr:relationshipType": "QC Lead",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:a81d23d6-61a4-5d44-87ef-078f167f9df6",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:9f42a9ed-9646-552e-ac1d-9f9903d9f845",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22",
-   "pdr:relationshipType": "Archive",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:55dfd3a9-4781-5730-9d87-1c8844459b1f",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:bdcf84f0-fb72-583e-9186-ead155452a74",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 1100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:1cda89c5-5777-5755-8df4-cbf86e850e89",
@@ -4075,7 +3792,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-006",
-     "url": "https://doi.org/10.5555/syn-precip-006"
+     "url": "https://doi.org/10.5555/syn-precip-006",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -4323,54 +4041,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:1cda89c5-5777-5755-8df4-cbf86e850e89"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:b73a3378-7651-564b-a0c4-85eab99f28c6",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:28447cc7-3bd7-5bf2-87ef-2280b6fae032",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:719ce14e-dd14-52d9-b7cb-d36428155e73",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:33e5a30f-66b7-5930-a9b5-e62699b9a894",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:109ceeac-9a5a-51f8-840d-18c8f72c963b",
-   "pdr:relationshipType": "QC Lead",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:19ecb151-4451-508d-9d3b-8f8958f657f7",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:864d524a-148d-5809-836c-0326ee5a518f",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:bdcf84f0-fb72-583e-9186-ead155452a74",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3300000
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3ecca925-8cd4-57fb-a334-83c99e7a1e2e",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 2200000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:7be6917c-5ad5-5011-be10-d6c99ceafc27",
@@ -4711,7 +4381,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-007",
-     "url": "https://doi.org/10.5555/syn-precip-007"
+     "url": "https://doi.org/10.5555/syn-precip-007",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -4951,46 +4622,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:7be6917c-5ad5-5011-be10-d6c99ceafc27"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:4e698575-4b53-5546-b1a2-758a7b7a9db3",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-010",
-   "pdr:relationshipType": "Validation",
-   "pdr:criticality": "Supplementary"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:7a844de0-92b5-5625-8cb4-6955d19df5ca",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:11ef76c0-fb41-55ee-a4ea-eb2e1665673a",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:0d5d6383-9884-5c58-bfdc-8b0a565146ed",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:5f28be6f-5275-556c-adc8-55a554b05249",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:bb2c9639-9935-53c7-859c-719fba141533",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:2b8bfda8-f8fc-52e9-95ce-a42e26786557",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:b9788a29-700e-51b3-8e25-54ac877a2241",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 4000000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:d8a5c196-5002-5742-81af-477e27ed8038",
@@ -5331,7 +4962,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-008",
-     "url": "https://doi.org/10.5555/syn-precip-008"
+     "url": "https://doi.org/10.5555/syn-precip-008",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -5561,62 +5193,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:d8a5c196-5002-5742-81af-477e27ed8038"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:107236bb-7681-5c0b-b6a7-ba39e3ee6099",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-008",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:44e1c8b2-a9ab-577f-af47-82251072726c",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-005",
-   "pdr:relationshipType": "Calibration",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:486ea137-0ea4-5230-a527-519399a83560",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:11ef76c0-fb41-55ee-a4ea-eb2e1665673a",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:6964325b-953d-5c60-8a84-2d46ac9f23cd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:5f28be6f-5275-556c-adc8-55a554b05249",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:1ac5e3ef-7c2d-5e24-8db0-5e9a5e17792d",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ccd8aca3-92b9-5ce4-9b8c-a1d8146231d5",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:15255fa1-0608-5fcc-bb9a-b01a43d84166",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:b9788a29-700e-51b3-8e25-54ac877a2241",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3600000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:f2a34cd2-9458-5137-90df-02579ee74ff3",
@@ -5957,7 +5533,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-009",
-     "url": "https://doi.org/10.5555/syn-precip-009"
+     "url": "https://doi.org/10.5555/syn-precip-009",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -6202,30 +5779,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:f2a34cd2-9458-5137-90df-02579ee74ff3"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:74a6c42e-f590-5657-a0e3-28ed88b0aecf",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-010",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:1ddbf64a-e62f-53ac-9d89-5b3f186fb07c",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:1afdf702-6db1-5c2b-80d3-5e8cff05a07e",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-010",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:bd8436dd-580d-591f-b19a-ccb7f94a4ae7",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-010",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:b9788a29-700e-51b3-8e25-54ac877a2241",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 400000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:a08833c5-9b87-5bf0-af8c-74f28e9de5ec",
@@ -6566,7 +6119,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-010",
-     "url": "https://doi.org/10.5555/syn-precip-010"
+     "url": "https://doi.org/10.5555/syn-precip-010",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -6797,86 +6351,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:a08833c5-9b87-5bf0-af8c-74f28e9de5ec"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:61ed3931-f5b8-5cf0-97bb-0c0bc00ccf0f",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-004",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:e2e14bae-5382-5ec7-b449-2c72e0f6103d",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:1fc7db93-e427-51a7-9990-a349b0e501b5",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:40c3f9e5-8d1d-5b4c-afdb-c4467b09aff7",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c1e574fc-c0e6-5c7e-a3de-e8eb076fca09",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:374797d0-46bc-5973-8dad-8dbf0ce44c33",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:67d09d33-6810-5641-812d-e51479d9409c",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:86f2762d-1f65-5e1a-a217-d4e4dea68a26",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:1e406fc5-7023-5506-a8cb-0bef65a3940a",
-   "pdr:relationshipType": "Archive Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:94c0100a-f4bb-5e64-a5f4-61b8e7d15e45",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:4507864f-026f-5b2b-aa61-24bb13edf041",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22",
-   "pdr:relationshipType": "Archive",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:6f278025-ed33-54bf-808e-8c69705b77bd",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:fe9ba01f-9064-5ad8-8e44-af4fad4bc5b2",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3800000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:e29387bf-cf0b-50ba-a991-84f8aeba9cf0",
@@ -7217,7 +6691,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-011",
-     "url": "https://doi.org/10.5555/syn-precip-011"
+     "url": "https://doi.org/10.5555/syn-precip-011",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -7492,70 +6967,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:e29387bf-cf0b-50ba-a991-84f8aeba9cf0"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:501e9149-b3e6-597b-b6e3-385d0cb0f79c",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:relationshipType": "Calibration",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:40f52c31-8cf8-5283-9ab9-eeb1d5b20b13",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-003",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:45f0b143-51d9-517a-bd1f-12662788d7e6",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c1e574fc-c0e6-5c7e-a3de-e8eb076fca09",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:d8287305-c461-56cb-a535-79dc827b51d2",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:67d09d33-6810-5641-812d-e51479d9409c",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:e57a0784-efa3-5ac6-9863-f45e23dc16a7",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:9861edc3-9c93-52c6-b1dd-d27c6d56509a",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:relationshipType": "Storage",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:ecb7fbfe-cf6c-52c6-a457-a6513896e129",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:c9caaae4-8297-5245-b90b-41907424f936",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 2200000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:e2b4dbca-9221-57ca-b946-53c5b94371fa",
@@ -7896,7 +7307,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-012",
-     "url": "https://doi.org/10.5555/syn-precip-012"
+     "url": "https://doi.org/10.5555/syn-precip-012",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -8150,70 +7562,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:e2b4dbca-9221-57ca-b946-53c5b94371fa"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:77a2cc5e-0987-5bdc-b616-b8994eebe85c",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:relationshipType": "Validation",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:e630c48b-8709-53bc-a018-3187a78c84b0",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-006",
-   "pdr:relationshipType": "Validation",
-   "pdr:criticality": "Supplementary"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:99b1f44a-d90a-5c0a-b5b6-81d543bf589b",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:e1697985-9bbe-5fd9-82af-39f40317d67e",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:06321612-a277-5d26-b0e0-2c85fab37de4",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:3cdf484f-736a-50a4-841a-68a9139361ea",
-   "pdr:relationshipType": "Data Manager",
-   "pdr:criticality": "Helpful"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:8f657cb6-24b4-519a-841b-4cfa79184d30",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:relationshipType": "Storage",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:7178f0db-76b1-5a46-8138-701aefb3f3e5",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:199adff6-1923-58d1-904c-03e44a5a3b77",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 2200000
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3c48bdcb-273c-5d70-9f87-4c9d82ad6048",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ce9acfd3-f196-5a74-b630-fad4c8a0e012",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 3300000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:84270eee-0f5f-526c-9a39-2d3aa9995be3",
@@ -8554,7 +7902,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-013",
-     "url": "https://doi.org/10.5555/syn-precip-013"
+     "url": "https://doi.org/10.5555/syn-precip-013",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -8800,54 +8149,6 @@
    "review": {
     "@id": "urn:org:agu:precip-dataset-risk:review:84270eee-0f5f-526c-9a39-2d3aa9995be3"
    }
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:b0b291da-c4cb-5a84-b196-c2909c58b6e0",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-011",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:cbc45232-f186-5bf8-8c62-ce841dbcbc78",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "https://doi.org/10.5555/syn-precip-007",
-   "pdr:relationshipType": "Source",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:90591e51-afe5-56a2-9d4f-f56266db2fe4",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:76d74d05-d238-5e3b-ae7a-b660903f169d",
-   "pdr:relationshipType": "PI",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:c307ff07-ddf0-5c95-bf3e-ead9e5f74d4e",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:relationshipType": "Processing",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:c897f197-9d20-5bd6-a631-81bf9cf071af",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:relationshipType": "Distribution",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:d2f7439f-262c-5936-8d46-63f0a28ade46",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8",
-   "pdr:fundingPurpose": "Operations",
-   "pdr:annualFundingAmount": 2100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:review:bbd74e3a-2131-5d32-97b8-53ba5f190105",
@@ -9188,7 +8489,8 @@
      "propertyID": "https://registry.identifiers.org/registry/doi",
      "name": "DOI",
      "value": "doi:10.5555/syn-precip-014",
-     "url": "https://doi.org/10.5555/syn-precip-014"
+     "url": "https://doi.org/10.5555/syn-precip-014",
+     "pdr:pidProvider": "DataCite"
     },
     {
      "@type": "PropertyValue",
@@ -11372,14 +10674,6 @@
    }
   },
   {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:301109ee-b86f-59e1-b2b8-446407b3d1e9",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
-  },
-  {
    "@id": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
    "@type": "pdr:System",
    "identifier": {
@@ -11516,22 +10810,6 @@
    "pdr:recordCreated": "2023-03-11",
    "pdr:recordLastModified": "2023-05-09",
    "pdr:nextReviewDate": "2027-10-20"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:3fa16d14-8253-5550-a5a5-dbf2da3c57a8",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:e1ac2e99-adc0-58df-9c7a-a559a40d26d3",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:a4b5fb2e-a7d7-531c-aaaf-292087197050",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
@@ -11671,22 +10949,6 @@
    "pdr:recordCreated": "2024-01-16",
    "pdr:recordLastModified": "2026-06-27",
    "pdr:nextReviewDate": "2028-11-28"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:c652aee8-162c-5e12-8805-811d92d1c8ba",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:31aaeafc-1383-5f3d-87ab-28b299b60afb",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
@@ -11830,14 +11092,6 @@
    "pdr:nextReviewDate": "2028-11-07"
   },
   {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:fddc93c8-9654-5eb3-92cf-8bf4baf86a5f",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
-  },
-  {
    "@id": "urn:org:agu:precip-dataset-risk:system:9d0b9dfb-49b2-5e87-840d-1f770186f1bb",
    "@type": "pdr:System",
    "identifier": {
@@ -11974,22 +11228,6 @@
    "pdr:recordCreated": "2023-12-18",
    "pdr:recordLastModified": "2023-07-17",
    "pdr:nextReviewDate": "2028-11-21"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:d3d00925-3e91-5620-b852-a657f859abf2",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:28524648-9b0b-58ae-89ee-cad63b6f3472",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:system:96f50297-f514-5ccf-97fe-4e419434da5e",
@@ -12133,14 +11371,6 @@
    "pdr:nextReviewDate": "2028-04-11"
   },
   {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:b5fac667-6b49-5a7f-9144-dedbb9553a9e",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
-  },
-  {
    "@id": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22",
    "@type": "pdr:System",
    "identifier": {
@@ -12281,22 +11511,6 @@
    "pdr:nextReviewDate": "2027-02-13"
   },
   {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:5f936328-4b24-5a1d-9385-23f50a411576",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:54560d38-bba3-547f-9bb3-bd6160a39c40",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:relationshipType": "Consumes data",
-   "pdr:criticality": "Important"
-  },
-  {
    "@id": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
    "@type": "pdr:System",
    "identifier": {
@@ -12434,14 +11648,6 @@
    "pdr:recordCreated": "2022-12-09",
    "pdr:recordLastModified": "2025-11-05",
    "pdr:nextReviewDate": "2027-02-28"
-  },
-  {
-   "@id": "urn:org:agu:precip-dataset-risk:dependency:37da5b62-3486-5ed3-8859-491fdcc2a423",
-   "@type": "pdr:Dependency",
-   "pdr:dependencySource": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
-   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76",
-   "pdr:relationshipType": "Provides data",
-   "pdr:criticality": "Critical"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb",
@@ -13490,7 +12696,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-10-07",
-   "pdr:recordLastModified": "2024-04-02"
+   "pdr:recordLastModified": "2024-04-02",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:9a1b728c-19e1-53ad-92a2-98ff570462a2",
@@ -13520,7 +12727,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-12-06",
-   "pdr:recordLastModified": "2022-12-22"
+   "pdr:recordLastModified": "2022-12-22",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5d60521b-593f-549c-8ae4-3636a64c674e",
@@ -13550,7 +12758,9 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-11-17",
-   "pdr:recordLastModified": "2025-09-23"
+   "pdr:recordLastModified": "2025-09-23",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3600000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5567267e-9724-5432-a686-6c9ad39087c5",
@@ -13580,7 +12790,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-03-21",
-   "pdr:recordLastModified": "2026-11-03"
+   "pdr:recordLastModified": "2026-11-03",
+   "pdr:dependencyRole": "Calibration"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:bd87dd82-4dab-579b-8572-112c3b2947e4",
@@ -13610,7 +12821,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-06-13",
-   "pdr:recordLastModified": "2026-11-07"
+   "pdr:recordLastModified": "2026-11-07",
+   "pdr:dependencyRole": "Calibration Specialist"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5d756c25-1ba4-5719-8835-b8ebc96d7ee8",
@@ -13640,7 +12852,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-04-13",
-   "pdr:recordLastModified": "2022-11-19"
+   "pdr:recordLastModified": "2022-11-19",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:dc28205c-189b-51ce-8f76-36f66b0555ca",
@@ -13670,7 +12883,9 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-06-05",
-   "pdr:recordLastModified": "2026-10-10"
+   "pdr:recordLastModified": "2026-10-10",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 400000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5e951bce-4155-5309-9705-598a8bd92e4d",
@@ -13700,7 +12915,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2022-11-24",
-   "pdr:recordLastModified": "2023-07-23"
+   "pdr:recordLastModified": "2023-07-23",
+   "pdr:dependencyRole": "Distribution"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5f3d959f-e7e7-5002-b324-6d853b13182a",
@@ -13730,7 +12946,9 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-08-23",
-   "pdr:recordLastModified": "2025-12-05"
+   "pdr:recordLastModified": "2025-12-05",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:245b79f5-c01c-5221-8754-c8e3a5e20db4",
@@ -13760,7 +12978,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-10-09",
-   "pdr:recordLastModified": "2025-07-11"
+   "pdr:recordLastModified": "2025-07-11",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:7828d9bc-d932-5126-b37e-8825bf953f73",
@@ -13790,7 +13009,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-10-27",
-   "pdr:recordLastModified": "2024-11-08"
+   "pdr:recordLastModified": "2024-11-08",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f9e26c60-cbf5-5d13-a956-6c7a8b50ca2e",
@@ -13820,7 +13040,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-05-08",
-   "pdr:recordLastModified": "2025-05-13"
+   "pdr:recordLastModified": "2025-05-13",
+   "pdr:dependencyRole": "Calibration"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c2fcbdcf-394e-5757-b4ee-33e8f717be31",
@@ -13850,7 +13071,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-06-15",
-   "pdr:recordLastModified": "2024-04-11"
+   "pdr:recordLastModified": "2024-04-11",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:deb9f0cb-2d1e-56a3-af15-79336aa3ae88",
@@ -13880,7 +13102,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-10-29",
-   "pdr:recordLastModified": "2025-08-17"
+   "pdr:recordLastModified": "2025-08-17",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:66306abf-5d8f-5247-90cb-83ea66b70392",
@@ -13910,7 +13133,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-04-05",
-   "pdr:recordLastModified": "2026-07-01"
+   "pdr:recordLastModified": "2026-07-01",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3200000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f74885dd-e4eb-5e71-8879-1bd3fd35218c",
@@ -13940,7 +13165,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2022-12-28",
-   "pdr:recordLastModified": "2023-06-10"
+   "pdr:recordLastModified": "2023-06-10",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:8f77c5c9-62a4-58d2-bff4-bff5d3c8c7b3",
@@ -13970,7 +13196,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-08-17",
-   "pdr:recordLastModified": "2025-03-14"
+   "pdr:recordLastModified": "2025-03-14",
+   "pdr:dependencyRole": "QC Lead"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:33e09c80-4674-58f7-9497-05a2b9baf108",
@@ -14000,7 +13227,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-12-18",
-   "pdr:recordLastModified": "2024-10-26"
+   "pdr:recordLastModified": "2024-10-26",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:e975a287-b340-5232-a5cd-39c6c3b559ae",
@@ -14030,7 +13258,9 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2022-12-27",
-   "pdr:recordLastModified": "2024-07-04"
+   "pdr:recordLastModified": "2024-07-04",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 1800000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:74c9ace5-8fe0-5042-b55c-5df4e901d18c",
@@ -14060,7 +13290,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-08-16",
-   "pdr:recordLastModified": "2024-11-14"
+   "pdr:recordLastModified": "2024-11-14",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c391a0ea-e9c5-5a9a-9152-6072d64166d6",
@@ -14090,7 +13321,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-06-14",
-   "pdr:recordLastModified": "2025-12-04"
+   "pdr:recordLastModified": "2025-12-04",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:bc32cd05-b196-53fa-ab34-1e2f44a1571a",
@@ -14120,7 +13352,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2022-11-29",
-   "pdr:recordLastModified": "2024-02-02"
+   "pdr:recordLastModified": "2024-02-02",
+   "pdr:dependencyRole": "QC Lead"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:87f4182f-ac26-5d4a-901a-0df7aa2a24ad",
@@ -14150,7 +13383,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-02-23",
-   "pdr:recordLastModified": "2025-11-13"
+   "pdr:recordLastModified": "2025-11-13",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:0dc49df9-b27a-538e-98bf-a143e4175a0a",
@@ -14180,7 +13414,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-06-02",
-   "pdr:recordLastModified": "2025-02-02"
+   "pdr:recordLastModified": "2025-02-02",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 1100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:89182a45-5833-55a3-95c3-7dfbdb6e0290",
@@ -14210,7 +13446,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-12-22",
-   "pdr:recordLastModified": "2024-01-17"
+   "pdr:recordLastModified": "2024-01-17",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:796bff51-a91c-5260-b965-3fe7affd9082",
@@ -14240,7 +13477,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-08-09",
-   "pdr:recordLastModified": "2025-05-25"
+   "pdr:recordLastModified": "2025-05-25",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f4e3d898-52dd-58dd-9f4e-15c1bc95cc4a",
@@ -14270,7 +13508,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-06-25",
-   "pdr:recordLastModified": "2025-05-19"
+   "pdr:recordLastModified": "2025-05-19",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:d92c79af-f628-5540-8b3a-1472355746e9",
@@ -14300,7 +13539,9 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-10-11",
-   "pdr:recordLastModified": "2026-02-27"
+   "pdr:recordLastModified": "2026-02-27",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3300000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f204e189-03ad-5a7d-87a4-ee362d643aa6",
@@ -14330,7 +13571,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-08-30",
-   "pdr:recordLastModified": "2024-03-21"
+   "pdr:recordLastModified": "2024-03-21",
+   "pdr:dependencyRole": "Validation"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:9c9322cb-a765-5dd0-af2a-95dd73393ed1",
@@ -14360,7 +13602,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-02-02",
-   "pdr:recordLastModified": "2022-12-10"
+   "pdr:recordLastModified": "2022-12-10",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:a8df6cd9-26bd-550c-8310-abb439720b52",
@@ -14390,7 +13633,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-05-30",
-   "pdr:recordLastModified": "2023-07-25"
+   "pdr:recordLastModified": "2023-07-25",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5ec4231e-9f8a-5190-b96f-7a7ccbb72787",
@@ -14420,7 +13664,9 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-09-14",
-   "pdr:recordLastModified": "2025-10-23"
+   "pdr:recordLastModified": "2025-10-23",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 4000000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:5dd5caaf-db7a-5a01-9256-e9a72f29a7b1",
@@ -14450,7 +13696,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-02-01",
-   "pdr:recordLastModified": "2023-04-29"
+   "pdr:recordLastModified": "2023-04-29",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:428e81ce-8b2f-5f6b-9fd3-49b45ba09a16",
@@ -14480,7 +13727,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-06-23",
-   "pdr:recordLastModified": "2026-03-14"
+   "pdr:recordLastModified": "2026-03-14",
+   "pdr:dependencyRole": "Calibration"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:0b506b0f-492d-5257-975b-77250d558f59",
@@ -14510,7 +13758,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-01-24",
-   "pdr:recordLastModified": "2023-07-04"
+   "pdr:recordLastModified": "2023-07-04",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:4bdca278-1481-59b6-9ed8-4c0a494e5f3e",
@@ -14540,7 +13789,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-10-16",
-   "pdr:recordLastModified": "2024-08-13"
+   "pdr:recordLastModified": "2024-08-13",
+   "pdr:dependencyRole": "Data Manager"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:a0060266-5a02-587c-975c-70c4d87c53a1",
@@ -14570,7 +13820,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-03-18",
-   "pdr:recordLastModified": "2026-01-19"
+   "pdr:recordLastModified": "2026-01-19",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:de87d4af-b60c-5eff-8fd0-ab9594429739",
@@ -14600,7 +13851,9 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-07-28",
-   "pdr:recordLastModified": "2024-10-11"
+   "pdr:recordLastModified": "2024-10-11",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3600000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:6849f1ed-e394-53e5-8235-86d9e14cc679",
@@ -14630,7 +13883,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-05-21",
-   "pdr:recordLastModified": "2023-04-28"
+   "pdr:recordLastModified": "2023-04-28",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:a36bd35d-5826-5568-8913-7702e78aa5c3",
@@ -14660,7 +13914,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-04-11",
-   "pdr:recordLastModified": "2026-06-15"
+   "pdr:recordLastModified": "2026-06-15",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c0a262f9-2fec-5f83-9ebf-d4ab9871d8e3",
@@ -14690,7 +13945,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-03-24",
-   "pdr:recordLastModified": "2023-01-05"
+   "pdr:recordLastModified": "2023-01-05",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 400000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:64dcb663-6c66-5d86-8229-6239aef6ffa1",
@@ -14720,7 +13977,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-03-30",
-   "pdr:recordLastModified": "2026-04-05"
+   "pdr:recordLastModified": "2026-04-05",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:3566e543-c936-5374-8bd6-f26082c85d93",
@@ -14750,7 +14008,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-09-16",
-   "pdr:recordLastModified": "2023-05-23"
+   "pdr:recordLastModified": "2023-05-23",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:cc1e8e5f-a773-5578-ab46-17901f7259ae",
@@ -14780,7 +14039,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-05-15",
-   "pdr:recordLastModified": "2025-01-05"
+   "pdr:recordLastModified": "2025-01-05",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:694b991f-1ccf-55c7-af4b-fc2126481e01",
@@ -14810,7 +14070,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-06-11",
-   "pdr:recordLastModified": "2024-05-28"
+   "pdr:recordLastModified": "2024-05-28",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f6ed13f5-596d-5fe8-bfed-5e47fd2171bd",
@@ -14840,7 +14101,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-04-05",
-   "pdr:recordLastModified": "2024-02-14"
+   "pdr:recordLastModified": "2024-02-14",
+   "pdr:dependencyRole": "Data Manager"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c6134f2a-e615-5814-9979-0c7324e939e0",
@@ -14870,7 +14132,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2026-05-31",
-   "pdr:recordLastModified": "2025-06-18"
+   "pdr:recordLastModified": "2025-06-18",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:8b528536-dcf2-5564-bce1-d5f267faeca4",
@@ -14900,7 +14163,9 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-12-21",
-   "pdr:recordLastModified": "2023-02-28"
+   "pdr:recordLastModified": "2023-02-28",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3800000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:75afe403-864e-5763-b3c5-eb5c22861c9b",
@@ -14930,7 +14195,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-09-20",
-   "pdr:recordLastModified": "2025-07-08"
+   "pdr:recordLastModified": "2025-07-08",
+   "pdr:dependencyRole": "Calibration"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:35089a69-072a-5580-8214-0def2ce55924",
@@ -14960,7 +14226,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-11-09",
-   "pdr:recordLastModified": "2024-05-27"
+   "pdr:recordLastModified": "2024-05-27",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:bc9c7bb2-19ad-597b-a667-b8ffcde46a17",
@@ -14990,7 +14257,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-01-16",
-   "pdr:recordLastModified": "2025-03-27"
+   "pdr:recordLastModified": "2025-03-27",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:ef224c51-5935-5430-9069-9c4b3cb95707",
@@ -15020,7 +14288,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2026-10-29",
-   "pdr:recordLastModified": "2024-02-26"
+   "pdr:recordLastModified": "2024-02-26",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c66b82b1-7b0b-5233-b894-17958804ae58",
@@ -15050,7 +14319,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-05-27",
-   "pdr:recordLastModified": "2024-09-13"
+   "pdr:recordLastModified": "2024-09-13",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 2200000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:433a2e5d-51d8-5c66-9faa-956024b4f477",
@@ -15080,7 +14351,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2025-02-18",
-   "pdr:recordLastModified": "2026-06-10"
+   "pdr:recordLastModified": "2026-06-10",
+   "pdr:dependencyRole": "Validation"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:b88105de-ba3e-5e44-9655-e5a3fae6bfbd",
@@ -15110,7 +14382,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-11-07",
-   "pdr:recordLastModified": "2024-10-19"
+   "pdr:recordLastModified": "2024-10-19",
+   "pdr:dependencyRole": "Validation"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:abfb69e1-d452-59d4-bb2e-388a7a42949d",
@@ -15140,7 +14413,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2025-05-07",
-   "pdr:recordLastModified": "2025-10-30"
+   "pdr:recordLastModified": "2025-10-30",
+   "pdr:dependencyRole": "Storage"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:cb5bfa6c-6100-5a58-969e-0de4cfec2a28",
@@ -15170,7 +14444,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-05-01",
-   "pdr:recordLastModified": "2026-04-02"
+   "pdr:recordLastModified": "2026-04-02",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 2200000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:7f140789-81d4-52f4-896a-fcd25b34e8e3",
@@ -15200,7 +14476,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-09-24",
-   "pdr:recordLastModified": "2025-01-16"
+   "pdr:recordLastModified": "2025-01-16",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:f7309c14-14f0-5b84-9abb-f62a3c40435d",
@@ -15230,7 +14507,8 @@
    "pdr:verificationFrequency": "Weekly",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2024-04-17",
-   "pdr:recordLastModified": "2023-11-25"
+   "pdr:recordLastModified": "2023-11-25",
+   "pdr:dependencyRole": "Source"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:4ee46638-6a62-555f-944e-ad3a809ca67d",
@@ -15260,7 +14538,8 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": true,
    "pdr:recordCreated": "2023-11-29",
-   "pdr:recordLastModified": "2025-07-13"
+   "pdr:recordLastModified": "2025-07-13",
+   "pdr:dependencyRole": "PI"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:ff75a005-92c3-535d-b474-751ebe2f63f6",
@@ -15290,7 +14569,8 @@
    "pdr:verificationFrequency": "Monthly",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2022-12-29",
-   "pdr:recordLastModified": "2025-01-18"
+   "pdr:recordLastModified": "2025-01-18",
+   "pdr:dependencyRole": "Processing"
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:c407faaf-c648-5cc1-90cb-41f2617dd7d8",
@@ -15320,7 +14600,9 @@
    "pdr:verificationFrequency": "Daily",
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2023-06-13",
-   "pdr:recordLastModified": "2025-08-26"
+   "pdr:recordLastModified": "2025-08-26",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 2100000
   },
   {
    "@id": "urn:org:agu:precip-dataset-risk:dependency:17f6fad8-a4fa-5dd2-9a28-f4baa33245ae",
@@ -15741,6 +15023,222 @@
    "pdr:alertOnFailure": false,
    "pdr:recordCreated": "2024-02-24",
    "pdr:recordLastModified": "2022-12-01"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:f4a290d3-8ace-5b19-af90-a239b0e68082",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:54f99890-894c-5a1d-bd99-ae17ece8dd59"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:360812b3-144d-59c6-b1be-af7dd311bcbd",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:ff239e0c-b517-5173-a3d9-d7a538994628",
+   "@type": "pdr:Dependency",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 300000,
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-001",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:d4999afb-5382-5869-91c0-ddfd23b01a90"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:3ac58c46-d89f-5b13-83b4-21793cc53271",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:54f99890-894c-5a1d-bd99-ae17ece8dd59"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:a3865ccf-0191-5e82-8180-063130185ca4",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:3df02723-9124-56ae-96af-579463e955df",
+   "@type": "pdr:Dependency",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 1100000,
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-002",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ce9acfd3-f196-5a74-b630-fad4c8a0e012"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:3703e485-4b7d-53b2-aae4-ccfea09f9cbd",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-003",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:5f62ec40-5606-546e-80d0-924bee3e6ebc"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:4ccf2612-30dc-50bd-b37a-3420091d9491",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Co-I",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:7e7973c4-f1aa-59bd-8e3a-fcb1266f1061"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:c31660bd-45c5-5e0d-b4c5-2ad7b63594c8",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Helpful",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:c03170a1-705f-59cf-9a46-a951c7a5ee34"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:ad30a7ed-7ce7-5011-af5d-225dd406ac6a",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:a0aa32cf-b6bb-5c33-9c18-ffa5203134d7"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:36b913ee-4bdc-59d3-a2f8-b887232d25de",
+   "@type": "pdr:Dependency",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 2600000,
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-004",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:d4999afb-5382-5869-91c0-ddfd23b01a90"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:9f42a9ed-9646-552e-ac1d-9f9903d9f845",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Archive",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-006",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:33e5a30f-66b7-5930-a9b5-e62699b9a894",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "QC Lead",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:109ceeac-9a5a-51f8-840d-18c8f72c963b"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:3ecca925-8cd4-57fb-a334-83c99e7a1e2e",
+   "@type": "pdr:Dependency",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 2200000,
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-007",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ffc61d02-6439-5dc0-aff2-ac46ab7b32c8"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:0d5d6383-9884-5c58-bfdc-8b0a565146ed",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-008",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:5f28be6f-5275-556c-adc8-55a554b05249"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:ccd8aca3-92b9-5ce4-9b8c-a1d8146231d5",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Processing",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-009",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:2d3112bd-0a90-58b3-82e4-0b87a2a79909"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:86f2762d-1f65-5e1a-a217-d4e4dea68a26",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Archive Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:1e406fc5-7023-5506-a8cb-0bef65a3940a"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:4507864f-026f-5b2b-aa61-24bb13edf041",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Archive",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:35a37445-0dea-5380-a963-931ab1a1fb22"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:6f278025-ed33-54bf-808e-8c69705b77bd",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-011",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:d8287305-c461-56cb-a535-79dc827b51d2",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:67d09d33-6810-5641-812d-e51479d9409c"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:9861edc3-9c93-52c6-b1dd-d27c6d56509a",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Storage",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:770c27fe-e589-5497-9ace-a3185ce22a76"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:ecb7fbfe-cf6c-52c6-a457-a6513896e129",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-012",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:99b1f44a-d90a-5c0a-b5b6-81d543bf589b",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "PI",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:e1697985-9bbe-5fd9-82af-39f40317d67e"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:06321612-a277-5d26-b0e0-2c85fab37de4",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Data Manager",
+   "pdr:criticality": "Helpful",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:person:3cdf484f-736a-50a4-841a-68a9139361ea"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:7178f0db-76b1-5a46-8138-701aefb3f3e5",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:3c48bdcb-273c-5d70-9f87-4c9d82ad6048",
+   "@type": "pdr:Dependency",
+   "pdr:fundingPurpose": "Operations",
+   "pdr:annualFundingAmount": 3300000,
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-013",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:funding-source:ce9acfd3-f196-5a74-b630-fad4c8a0e012"
+  },
+  {
+   "@id": "urn:org:agu:precip-dataset-risk:dependency:c897f197-9d20-5bd6-a631-81bf9cf071af",
+   "@type": "pdr:Dependency",
+   "pdr:dependencyRole": "Distribution",
+   "pdr:criticality": "Important",
+   "pdr:dependencySource": "https://doi.org/10.5555/syn-precip-014",
+   "pdr:dependencyTarget": "urn:org:agu:precip-dataset-risk:system:169e4fab-fa0d-5a9e-aa69-2cd2344025fb"
   }
  ]
 }

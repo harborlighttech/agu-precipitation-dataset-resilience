@@ -269,7 +269,7 @@
     "ds-global-monthly",
     "ds-reanalysis"
    ],
-   "directDependents": 2,
+   "directDependents": 3,
    "chanceOfFailure": 0.35,
    "riskWeighted": 1.4
   },
@@ -280,13 +280,19 @@
    "shortName": "Archive Manager (P-03)",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 1,
+   "datasetsDownstream": 7,
    "downstreamDatasetIds": [
-    "ds-reanalysis"
+    "ds-drought",
+    "ds-gauge-daily",
+    "ds-gauge-monthly",
+    "ds-global-daily",
+    "ds-global-monthly",
+    "ds-reanalysis",
+    "ds-sat-merged"
    ],
-   "directDependents": 1,
+   "directDependents": 2,
    "chanceOfFailure": 0.7,
-   "riskWeighted": 0.7
+   "riskWeighted": 4.9
   },
   {
    "id": "p-04",
@@ -295,13 +301,16 @@
    "shortName": "Cloud and Portal Engineer (P-04)",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 1,
+   "datasetsDownstream": 4,
    "downstreamDatasetIds": [
+    "ds-drought",
+    "ds-global-daily",
+    "ds-global-monthly",
     "ds-reanalysis"
    ],
    "directDependents": 2,
    "chanceOfFailure": 0.35,
-   "riskWeighted": 0.3
+   "riskWeighted": 1.4
   },
   {
    "id": "p-05",
@@ -320,7 +329,7 @@
     "ds-sat-pmw-l2",
     "ds-sat-radar-l1"
    ],
-   "directDependents": 1,
+   "directDependents": 2,
    "chanceOfFailure": 0.7,
    "riskWeighted": 4.9
   },
@@ -361,7 +370,7 @@
     "ds-sat-pmw-l2",
     "ds-sat-radar-l1"
    ],
-   "directDependents": 1,
+   "directDependents": 3,
    "chanceOfFailure": 0.15,
    "riskWeighted": 1.2
   },
@@ -372,18 +381,20 @@
    "shortName": "Distribution Service Manager (P-08)",
    "rStar": null,
    "community": 1,
-   "datasetsDownstream": 6,
+   "datasetsDownstream": 8,
    "downstreamDatasetIds": [
     "ds-drought",
     "ds-geo-ir",
     "ds-global-daily",
     "ds-global-monthly",
     "ds-reanalysis",
-    "ds-sat-merged"
+    "ds-sat-merged",
+    "ds-sat-pmw-l2",
+    "ds-sat-radar-l1"
    ],
-   "directDependents": 1,
+   "directDependents": 2,
    "chanceOfFailure": 0.35,
-   "riskWeighted": 2.1
+   "riskWeighted": 2.8
   },
   {
    "id": "p-09",
@@ -449,7 +460,7 @@
     "ds-sat-merged",
     "ds-site-dsd"
    ],
-   "directDependents": 3,
+   "directDependents": 4,
    "chanceOfFailure": 0.4,
    "riskWeighted": 4.4
   },
@@ -502,7 +513,7 @@
     "ds-radar-qpe",
     "ds-site-dsd"
    ],
-   "directDependents": 2,
+   "directDependents": 3,
    "chanceOfFailure": 0.35,
    "riskWeighted": 1.0
   },
@@ -556,11 +567,13 @@
    "shortName": "Reanalysis Evaluation Scientist (P-18)",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 0,
-   "downstreamDatasetIds": [],
-   "directDependents": 0,
+   "datasetsDownstream": 1,
+   "downstreamDatasetIds": [
+    "ds-reanalysis"
+   ],
+   "directDependents": 1,
    "chanceOfFailure": 0.35,
-   "riskWeighted": 0.0
+   "riskWeighted": 0.3
   },
   {
    "id": "org-armf",
@@ -673,13 +686,19 @@
    "shortName": "DATL",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 1,
+   "datasetsDownstream": 7,
    "downstreamDatasetIds": [
-    "ds-reanalysis"
+    "ds-drought",
+    "ds-gauge-daily",
+    "ds-gauge-monthly",
+    "ds-global-daily",
+    "ds-global-monthly",
+    "ds-reanalysis",
+    "ds-sat-merged"
    ],
-   "directDependents": 1,
+   "directDependents": 3,
    "chanceOfFailure": 0.4,
-   "riskWeighted": 0.4
+   "riskWeighted": 2.8
   },
   {
    "id": "sys-cdr",
@@ -706,13 +725,16 @@
    "shortName": "COS",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 1,
+   "datasetsDownstream": 4,
    "downstreamDatasetIds": [
+    "ds-drought",
+    "ds-global-daily",
+    "ds-global-monthly",
     "ds-reanalysis"
    ],
-   "directDependents": 2,
+   "directDependents": 3,
    "chanceOfFailure": 0.9,
-   "riskWeighted": 0.9
+   "riskWeighted": 3.6
   },
   {
    "id": "sys-gaugeqc",
@@ -735,7 +757,7 @@
     "ds-sat-merged",
     "ds-site-dsd"
    ],
-   "directDependents": 5,
+   "directDependents": 6,
    "chanceOfFailure": 0.7,
    "riskWeighted": 7.7
   },
@@ -763,11 +785,16 @@
    "shortName": "CDP",
    "rStar": null,
    "community": 2,
-   "datasetsDownstream": 0,
-   "downstreamDatasetIds": [],
-   "directDependents": 0,
+   "datasetsDownstream": 4,
+   "downstreamDatasetIds": [
+    "ds-drought",
+    "ds-global-daily",
+    "ds-global-monthly",
+    "ds-reanalysis"
+   ],
+   "directDependents": 4,
    "chanceOfFailure": 0.9,
-   "riskWeighted": 0.0
+   "riskWeighted": 3.6
   },
   {
    "id": "sys-satdist",
@@ -776,18 +803,20 @@
    "shortName": "SDDS",
    "rStar": null,
    "community": 1,
-   "datasetsDownstream": 6,
+   "datasetsDownstream": 8,
    "downstreamDatasetIds": [
     "ds-drought",
     "ds-geo-ir",
     "ds-global-daily",
     "ds-global-monthly",
     "ds-reanalysis",
-    "ds-sat-merged"
+    "ds-sat-merged",
+    "ds-sat-pmw-l2",
+    "ds-sat-radar-l1"
    ],
-   "directDependents": 2,
+   "directDependents": 5,
    "chanceOfFailure": 0.15,
-   "riskWeighted": 0.9
+   "riskWeighted": 1.2
   },
   {
    "id": "sys-satproc",
@@ -1113,27 +1142,34 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "p-07",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "p-07",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "p-07",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "p-07",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-07",
      "to": "ds-sat-radar-l1",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-sat-radar-l1",
+     "to": "p-07",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1144,22 +1180,22 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "p-05",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "p-05",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-05",
      "to": "ds-sat-radar-l1",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "p-05",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-001",
      "criticality": "Critical"
     }
@@ -1177,44 +1213,7 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "org-saoc",
-     "label": "operator"
-    },
-    {
-     "from": "ds-sat-radar-l1",
-     "to": "org-saoc",
      "label": "primary archive"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-radar-l1",
-   "target": "ins-dfr",
-   "relations": [
-    {
-     "from": "ds-sat-radar-l1",
-     "to": "ins-dfr",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-dfr",
-     "to": "ds-sat-radar-l1",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-radar-l1",
-   "target": "pf-core",
-   "relations": [
-    {
-     "from": "ds-sat-radar-l1",
-     "to": "pf-core",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-sat-radar-l1",
-     "to": "pf-core",
-     "label": "platforms"
     }
    ]
   },
@@ -1225,7 +1224,7 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -1236,12 +1235,12 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "sys-satproc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "sys-satproc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-002",
      "criticality": "Critical"
     }
@@ -1254,7 +1253,14 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "sys-satdist",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-sat-radar-l1",
+     "to": "sys-satdist",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1265,12 +1271,12 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "fund-mission",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-mission",
      "to": "ds-sat-radar-l1",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-mission",
@@ -1288,12 +1294,18 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "fund-intl",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-intl",
      "to": "ds-sat-radar-l1",
-     "label": "datasets"
+     "label": "funds dataset"
+    },
+    {
+     "from": "ds-sat-radar-l1",
+     "to": "fund-intl",
+     "label": "depends on",
+     "dependency": "nested"
     }
    ]
   },
@@ -1304,7 +1316,23 @@
     {
      "from": "ds-sat-radar-l1",
      "to": "org-ipmo",
-     "label": "international partners"
+     "label": "international partner"
+    }
+   ]
+  },
+  {
+   "source": "ds-sat-radar-l1",
+   "target": "ins-dfr",
+   "relations": [
+    {
+     "from": "ds-sat-radar-l1",
+     "to": "ins-dfr",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-dfr",
+     "to": "ds-sat-radar-l1",
+     "label": "produces dataset"
     }
    ]
   },
@@ -1320,27 +1348,34 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-07",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-07",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-07",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-07",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-07",
      "to": "ds-sat-pmw-l2",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "p-07",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1351,22 +1386,22 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-09",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-09",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-09",
      "to": "ds-sat-pmw-l2",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "p-09",
-     "label": "requires",
+     "label": "requires as calibration specialist",
      "dependency": "dep-005",
      "criticality": "Critical"
     }
@@ -1384,92 +1419,7 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "org-saoc",
-     "label": "operator"
-    },
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "org-saoc",
      "label": "primary archive"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-pmw-l2",
-   "target": "ins-mwi",
-   "relations": [
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "ins-mwi",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-mwi",
-     "to": "ds-sat-pmw-l2",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-pmw-l2",
-   "target": "pf-core",
-   "relations": [
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "pf-core",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "pf-core",
-     "label": "platforms"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-pmw-l2",
-   "target": "ins-mws",
-   "relations": [
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "ins-mws",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-mws",
-     "to": "ds-sat-pmw-l2",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-pmw-l2",
-   "target": "pf-polar",
-   "relations": [
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "pf-polar",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "pf-polar",
-     "label": "platforms"
-    }
-   ]
-  },
-  {
-   "source": "ds-sat-pmw-l2",
-   "target": "org-ipmo",
-   "relations": [
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "org-ipmo",
-     "label": "operator"
-    },
-    {
-     "from": "ds-sat-pmw-l2",
-     "to": "org-ipmo",
-     "label": "international partners"
     }
    ]
   },
@@ -1480,7 +1430,7 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -1491,12 +1441,12 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "ds-sat-radar-l1",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-sat-radar-l1",
      "to": "ds-sat-pmw-l2",
-     "label": "calibrates",
+     "label": "calibrates as calibration",
      "dependency": "dep-004",
      "criticality": "Critical"
     }
@@ -1509,12 +1459,12 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "sys-satproc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-sat-pmw-l2",
      "to": "sys-satproc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-006",
      "criticality": "Critical"
     }
@@ -1527,7 +1477,14 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "sys-satdist",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "sys-satdist",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1538,12 +1495,12 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "fund-mission",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-mission",
      "to": "ds-sat-pmw-l2",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-mission",
@@ -1561,12 +1518,61 @@
     {
      "from": "ds-sat-pmw-l2",
      "to": "fund-univ",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-univ",
      "to": "ds-sat-pmw-l2",
-     "label": "datasets"
+     "label": "funds dataset"
+    },
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "fund-univ",
+     "label": "depends on",
+     "dependency": "nested"
+    }
+   ]
+  },
+  {
+   "source": "ds-sat-pmw-l2",
+   "target": "org-ipmo",
+   "relations": [
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "org-ipmo",
+     "label": "international partner"
+    }
+   ]
+  },
+  {
+   "source": "ds-sat-pmw-l2",
+   "target": "ins-mwi",
+   "relations": [
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "ins-mwi",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-mwi",
+     "to": "ds-sat-pmw-l2",
+     "label": "produces dataset"
+    }
+   ]
+  },
+  {
+   "source": "ds-sat-pmw-l2",
+   "target": "ins-mws",
+   "relations": [
+    {
+     "from": "ds-sat-pmw-l2",
+     "to": "ins-mws",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-mws",
+     "to": "ds-sat-pmw-l2",
+     "label": "produces dataset"
     }
    ]
   },
@@ -1582,32 +1588,39 @@
     {
      "from": "ds-geo-ir",
      "to": "p-08",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-geo-ir",
      "to": "p-08",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-geo-ir",
      "to": "p-08",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-geo-ir",
      "to": "p-08",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-geo-ir",
      "to": "p-08",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-08",
      "to": "ds-geo-ir",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-geo-ir",
+     "to": "p-08",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1623,44 +1636,7 @@
     {
      "from": "ds-geo-ir",
      "to": "org-saoc",
-     "label": "operator"
-    },
-    {
-     "from": "ds-geo-ir",
-     "to": "org-saoc",
      "label": "primary archive"
-    }
-   ]
-  },
-  {
-   "source": "ds-geo-ir",
-   "target": "ins-iri",
-   "relations": [
-    {
-     "from": "ds-geo-ir",
-     "to": "ins-iri",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-iri",
-     "to": "ds-geo-ir",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-geo-ir",
-   "target": "pf-geo",
-   "relations": [
-    {
-     "from": "ds-geo-ir",
-     "to": "pf-geo",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-geo-ir",
-     "to": "pf-geo",
-     "label": "platforms"
     }
    ]
   },
@@ -1671,7 +1647,7 @@
     {
      "from": "ds-geo-ir",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -1682,12 +1658,12 @@
     {
      "from": "ds-geo-ir",
      "to": "sys-satdist",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-geo-ir",
      "to": "sys-satdist",
-     "label": "requires",
+     "label": "requires as distribution",
      "dependency": "dep-008",
      "criticality": "Critical"
     }
@@ -1700,12 +1676,12 @@
     {
      "from": "ds-geo-ir",
      "to": "fund-mission",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-mission",
      "to": "ds-geo-ir",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-mission",
@@ -1723,7 +1699,23 @@
     {
      "from": "ds-geo-ir",
      "to": "org-ipmo",
-     "label": "international partners"
+     "label": "international partner"
+    }
+   ]
+  },
+  {
+   "source": "ds-geo-ir",
+   "target": "ins-iri",
+   "relations": [
+    {
+     "from": "ds-geo-ir",
+     "to": "ins-iri",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-iri",
+     "to": "ds-geo-ir",
+     "label": "produces dataset"
     }
    ]
   },
@@ -1739,27 +1731,34 @@
     {
      "from": "ds-sat-merged",
      "to": "p-17",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-sat-merged",
      "to": "p-17",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-sat-merged",
      "to": "p-17",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-sat-merged",
      "to": "p-17",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-17",
      "to": "ds-sat-merged",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-sat-merged",
+     "to": "p-17",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Helpful"
     }
    ]
   },
@@ -1770,22 +1769,22 @@
     {
      "from": "ds-sat-merged",
      "to": "p-06",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-sat-merged",
      "to": "p-06",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-06",
      "to": "ds-sat-merged",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-sat-merged",
      "to": "p-06",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-013",
      "criticality": "Critical"
     }
@@ -1814,7 +1813,7 @@
     {
      "from": "ds-sat-merged",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -1825,17 +1824,17 @@
     {
      "from": "ds-sat-merged",
      "to": "ds-sat-pmw-l2",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-sat-merged",
      "to": "ds-sat-pmw-l2",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-sat-merged",
      "to": "ds-sat-pmw-l2",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-010",
      "criticality": "Critical"
     }
@@ -1848,17 +1847,17 @@
     {
      "from": "ds-sat-merged",
      "to": "ds-geo-ir",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-sat-merged",
      "to": "ds-geo-ir",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-sat-merged",
      "to": "ds-geo-ir",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-011",
      "criticality": "Critical"
     }
@@ -1871,12 +1870,12 @@
     {
      "from": "ds-sat-merged",
      "to": "ds-gauge-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "ds-sat-merged",
-     "label": "calibrates",
+     "label": "calibrates as calibration",
      "dependency": "dep-012",
      "criticality": "High"
     }
@@ -1889,12 +1888,19 @@
     {
      "from": "ds-sat-merged",
      "to": "p-05",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-05",
      "to": "ds-sat-merged",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-sat-merged",
+     "to": "p-05",
+     "label": "depends on as co-i",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1905,12 +1911,12 @@
     {
      "from": "ds-sat-merged",
      "to": "sys-satproc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-sat-merged",
      "to": "sys-satproc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-014",
      "criticality": "Critical"
     }
@@ -1923,7 +1929,14 @@
     {
      "from": "ds-sat-merged",
      "to": "sys-satdist",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-sat-merged",
+     "to": "sys-satdist",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -1934,12 +1947,12 @@
     {
      "from": "ds-sat-merged",
      "to": "fund-mission",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-mission",
      "to": "ds-sat-merged",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-mission",
@@ -1957,12 +1970,18 @@
     {
      "from": "ds-sat-merged",
      "to": "fund-intl",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-intl",
      "to": "ds-sat-merged",
-     "label": "datasets"
+     "label": "funds dataset"
+    },
+    {
+     "from": "ds-sat-merged",
+     "to": "fund-intl",
+     "label": "depends on",
+     "dependency": "nested"
     }
    ]
   },
@@ -1973,7 +1992,7 @@
     {
      "from": "ds-sat-merged",
      "to": "org-ipmo",
-     "label": "international partners"
+     "label": "international partner"
     }
    ]
   },
@@ -1989,32 +2008,32 @@
     {
      "from": "ds-gauge-hourly",
      "to": "p-11",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-11",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-11",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-11",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-11",
      "to": "ds-gauge-hourly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-11",
-     "label": "requires",
+     "label": "requires as qc lead",
      "dependency": "dep-017",
      "criticality": "Critical"
     }
@@ -2027,22 +2046,22 @@
     {
      "from": "ds-gauge-hourly",
      "to": "p-10",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-10",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-10",
      "to": "ds-gauge-hourly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "p-10",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-016",
      "criticality": "Critical"
     }
@@ -2056,43 +2075,6 @@
      "from": "ds-gauge-hourly",
      "to": "org-nwrc",
      "label": "responsible organization"
-    },
-    {
-     "from": "ds-gauge-hourly",
-     "to": "org-nwrc",
-     "label": "operator"
-    }
-   ]
-  },
-  {
-   "source": "ds-gauge-hourly",
-   "target": "ins-tbg",
-   "relations": [
-    {
-     "from": "ds-gauge-hourly",
-     "to": "ins-tbg",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-tbg",
-     "to": "ds-gauge-hourly",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-gauge-hourly",
-   "target": "pf-gauge",
-   "relations": [
-    {
-     "from": "ds-gauge-hourly",
-     "to": "pf-gauge",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-gauge-hourly",
-     "to": "pf-gauge",
-     "label": "platforms"
     }
    ]
   },
@@ -2114,12 +2096,12 @@
     {
      "from": "ds-gauge-hourly",
      "to": "sys-gaugeqc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "sys-gaugeqc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-018",
      "criticality": "Critical"
     }
@@ -2132,12 +2114,12 @@
     {
      "from": "ds-gauge-hourly",
      "to": "fund-coop",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-coop",
      "to": "ds-gauge-hourly",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-coop",
@@ -2145,6 +2127,22 @@
      "label": "funds",
      "dependency": "dep-019",
      "criticality": "Critical"
+    }
+   ]
+  },
+  {
+   "source": "ds-gauge-hourly",
+   "target": "ins-tbg",
+   "relations": [
+    {
+     "from": "ds-gauge-hourly",
+     "to": "ins-tbg",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-tbg",
+     "to": "ds-gauge-hourly",
+     "label": "produces dataset"
     }
    ]
   },
@@ -2160,32 +2158,32 @@
     {
      "from": "ds-gauge-daily",
      "to": "p-11",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-11",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-11",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-11",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-11",
      "to": "ds-gauge-daily",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-11",
-     "label": "requires",
+     "label": "requires as qc lead",
      "dependency": "dep-022",
      "criticality": "Critical"
     }
@@ -2198,22 +2196,22 @@
     {
      "from": "ds-gauge-daily",
      "to": "p-10",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-10",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-10",
      "to": "ds-gauge-daily",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-gauge-daily",
      "to": "p-10",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-021",
      "criticality": "Critical"
     }
@@ -2227,59 +2225,6 @@
      "from": "ds-gauge-daily",
      "to": "org-nwrc",
      "label": "responsible organization"
-    },
-    {
-     "from": "ds-gauge-daily",
-     "to": "org-nwrc",
-     "label": "operator"
-    }
-   ]
-  },
-  {
-   "source": "ds-gauge-daily",
-   "target": "ins-tbg",
-   "relations": [
-    {
-     "from": "ds-gauge-daily",
-     "to": "ins-tbg",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-tbg",
-     "to": "ds-gauge-daily",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-gauge-daily",
-   "target": "pf-gauge",
-   "relations": [
-    {
-     "from": "ds-gauge-daily",
-     "to": "pf-gauge",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-gauge-daily",
-     "to": "pf-gauge",
-     "label": "platforms"
-    }
-   ]
-  },
-  {
-   "source": "ds-gauge-daily",
-   "target": "ins-wgg",
-   "relations": [
-    {
-     "from": "ds-gauge-daily",
-     "to": "ins-wgg",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-wgg",
-     "to": "ds-gauge-daily",
-     "label": "produced datasets"
     }
    ]
   },
@@ -2301,17 +2246,17 @@
     {
      "from": "ds-gauge-daily",
      "to": "ds-gauge-hourly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-gauge-daily",
      "to": "ds-gauge-hourly",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-gauge-daily",
      "to": "ds-gauge-hourly",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-020",
      "criticality": "High"
     }
@@ -2324,12 +2269,12 @@
     {
      "from": "ds-gauge-daily",
      "to": "sys-gaugeqc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-gauge-daily",
      "to": "sys-gaugeqc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-023",
      "criticality": "Critical"
     }
@@ -2342,7 +2287,14 @@
     {
      "from": "ds-gauge-daily",
      "to": "sys-archive",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-gauge-daily",
+     "to": "sys-archive",
+     "label": "depends on as archive",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -2353,12 +2305,12 @@
     {
      "from": "ds-gauge-daily",
      "to": "fund-coop",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-coop",
      "to": "ds-gauge-daily",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-coop",
@@ -2366,6 +2318,38 @@
      "label": "funds",
      "dependency": "dep-024",
      "criticality": "Critical"
+    }
+   ]
+  },
+  {
+   "source": "ds-gauge-daily",
+   "target": "ins-tbg",
+   "relations": [
+    {
+     "from": "ds-gauge-daily",
+     "to": "ins-tbg",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-tbg",
+     "to": "ds-gauge-daily",
+     "label": "produces dataset"
+    }
+   ]
+  },
+  {
+   "source": "ds-gauge-daily",
+   "target": "ins-wgg",
+   "relations": [
+    {
+     "from": "ds-gauge-daily",
+     "to": "ins-wgg",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-wgg",
+     "to": "ds-gauge-daily",
+     "label": "produces dataset"
     }
    ]
   },
@@ -2381,27 +2365,34 @@
     {
      "from": "ds-gauge-monthly",
      "to": "p-11",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "p-11",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "p-11",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "p-11",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-11",
      "to": "ds-gauge-monthly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-gauge-monthly",
+     "to": "p-11",
+     "label": "depends on as qc lead",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -2412,22 +2403,22 @@
     {
      "from": "ds-gauge-monthly",
      "to": "p-12",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "p-12",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-12",
      "to": "ds-gauge-monthly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "p-12",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-026",
      "criticality": "Critical"
     }
@@ -2462,17 +2453,17 @@
     {
      "from": "ds-gauge-monthly",
      "to": "ds-gauge-daily",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "ds-gauge-daily",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "ds-gauge-daily",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-025",
      "criticality": "Critical"
     }
@@ -2485,12 +2476,12 @@
     {
      "from": "ds-gauge-monthly",
      "to": "sys-gaugeqc",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-gauge-monthly",
      "to": "sys-gaugeqc",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-027",
      "criticality": "Critical"
     }
@@ -2503,12 +2494,12 @@
     {
      "from": "ds-gauge-monthly",
      "to": "fund-coop",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-coop",
      "to": "ds-gauge-monthly",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-coop",
@@ -2526,12 +2517,18 @@
     {
      "from": "ds-gauge-monthly",
      "to": "fund-cdr",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-cdr",
      "to": "ds-gauge-monthly",
-     "label": "datasets"
+     "label": "funds dataset"
+    },
+    {
+     "from": "ds-gauge-monthly",
+     "to": "fund-cdr",
+     "label": "depends on",
+     "dependency": "nested"
     }
    ]
   },
@@ -2547,27 +2544,34 @@
     {
      "from": "ds-radar-qpe",
      "to": "p-14",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-radar-qpe",
      "to": "p-14",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-radar-qpe",
      "to": "p-14",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-radar-qpe",
      "to": "p-14",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-14",
      "to": "ds-radar-qpe",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-radar-qpe",
+     "to": "p-14",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -2578,22 +2582,22 @@
     {
      "from": "ds-radar-qpe",
      "to": "p-13",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-radar-qpe",
      "to": "p-13",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-13",
      "to": "ds-radar-qpe",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-radar-qpe",
      "to": "p-13",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-030",
      "criticality": "Critical"
     }
@@ -2611,44 +2615,7 @@
     {
      "from": "ds-radar-qpe",
      "to": "org-hmrl",
-     "label": "operator"
-    },
-    {
-     "from": "ds-radar-qpe",
-     "to": "org-hmrl",
      "label": "primary archive"
-    }
-   ]
-  },
-  {
-   "source": "ds-radar-qpe",
-   "target": "ins-sbr",
-   "relations": [
-    {
-     "from": "ds-radar-qpe",
-     "to": "ins-sbr",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-sbr",
-     "to": "ds-radar-qpe",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-radar-qpe",
-   "target": "pf-radar",
-   "relations": [
-    {
-     "from": "ds-radar-qpe",
-     "to": "pf-radar",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-radar-qpe",
-     "to": "pf-radar",
-     "label": "platforms"
     }
    ]
   },
@@ -2659,12 +2626,12 @@
     {
      "from": "ds-radar-qpe",
      "to": "ds-site-dsd",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-site-dsd",
      "to": "ds-radar-qpe",
-     "label": "validates",
+     "label": "validates as validation",
      "dependency": "dep-029",
      "criticality": "Low"
     }
@@ -2677,12 +2644,12 @@
     {
      "from": "ds-radar-qpe",
      "to": "sys-mosaic",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-radar-qpe",
      "to": "sys-mosaic",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-031",
      "criticality": "Critical"
     }
@@ -2695,12 +2662,12 @@
     {
      "from": "ds-radar-qpe",
      "to": "fund-radar",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-radar",
      "to": "ds-radar-qpe",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-radar",
@@ -2708,6 +2675,22 @@
      "label": "funds",
      "dependency": "dep-032",
      "criticality": "Critical"
+    }
+   ]
+  },
+  {
+   "source": "ds-radar-qpe",
+   "target": "ins-sbr",
+   "relations": [
+    {
+     "from": "ds-radar-qpe",
+     "to": "ins-sbr",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-sbr",
+     "to": "ds-radar-qpe",
+     "label": "produces dataset"
     }
    ]
   },
@@ -2723,32 +2706,32 @@
     {
      "from": "ds-radar-gauge",
      "to": "p-14",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-14",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-14",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-14",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-14",
      "to": "ds-radar-gauge",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-14",
-     "label": "requires",
+     "label": "requires as data manager",
      "dependency": "dep-036",
      "criticality": "Critical"
     }
@@ -2761,22 +2744,22 @@
     {
      "from": "ds-radar-gauge",
      "to": "p-13",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-13",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-13",
      "to": "ds-radar-gauge",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-radar-gauge",
      "to": "p-13",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-035",
      "criticality": "Critical"
     }
@@ -2805,17 +2788,17 @@
     {
      "from": "ds-radar-gauge",
      "to": "ds-radar-qpe",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-radar-gauge",
      "to": "ds-radar-qpe",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-radar-gauge",
      "to": "ds-radar-qpe",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-033",
      "criticality": "Critical"
     }
@@ -2828,12 +2811,12 @@
     {
      "from": "ds-radar-gauge",
      "to": "ds-gauge-hourly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-gauge-hourly",
      "to": "ds-radar-gauge",
-     "label": "calibrates",
+     "label": "calibrates as calibration",
      "dependency": "dep-034",
      "criticality": "Critical"
     }
@@ -2846,12 +2829,12 @@
     {
      "from": "ds-radar-gauge",
      "to": "sys-mosaic",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-radar-gauge",
      "to": "sys-mosaic",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-037",
      "criticality": "Critical"
     }
@@ -2864,7 +2847,14 @@
     {
      "from": "ds-radar-gauge",
      "to": "sys-gaugeqc",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-radar-gauge",
+     "to": "sys-gaugeqc",
+     "label": "depends on as processing",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -2875,12 +2865,12 @@
     {
      "from": "ds-radar-gauge",
      "to": "fund-radar",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-radar",
      "to": "ds-radar-gauge",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-radar",
@@ -2903,37 +2893,37 @@
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-15",
      "to": "ds-site-dsd",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-site-dsd",
      "to": "p-15",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-039",
      "criticality": "Critical"
     }
@@ -2951,44 +2941,7 @@
     {
      "from": "ds-site-dsd",
      "to": "org-armf",
-     "label": "operator"
-    },
-    {
-     "from": "ds-site-dsd",
-     "to": "org-armf",
      "label": "primary archive"
-    }
-   ]
-  },
-  {
-   "source": "ds-site-dsd",
-   "target": "ins-dsd",
-   "relations": [
-    {
-     "from": "ds-site-dsd",
-     "to": "ins-dsd",
-     "label": "instruments"
-    },
-    {
-     "from": "ins-dsd",
-     "to": "ds-site-dsd",
-     "label": "produced datasets"
-    }
-   ]
-  },
-  {
-   "source": "ds-site-dsd",
-   "target": "pf-site",
-   "relations": [
-    {
-     "from": "ds-site-dsd",
-     "to": "pf-site",
-     "label": "instruments"
-    },
-    {
-     "from": "ds-site-dsd",
-     "to": "pf-site",
-     "label": "platforms"
     }
    ]
   },
@@ -2999,12 +2952,12 @@
     {
      "from": "ds-site-dsd",
      "to": "sys-mosaic",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-site-dsd",
      "to": "sys-mosaic",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-040",
      "criticality": "Critical"
     }
@@ -3017,12 +2970,12 @@
     {
      "from": "ds-site-dsd",
      "to": "fund-radar",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-radar",
      "to": "ds-site-dsd",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-radar",
@@ -3030,6 +2983,22 @@
      "label": "funds",
      "dependency": "dep-041",
      "criticality": "Critical"
+    }
+   ]
+  },
+  {
+   "source": "ds-site-dsd",
+   "target": "ins-dsd",
+   "relations": [
+    {
+     "from": "ds-site-dsd",
+     "to": "ins-dsd",
+     "label": "measurement technique"
+    },
+    {
+     "from": "ins-dsd",
+     "to": "ds-site-dsd",
+     "label": "produces dataset"
     }
    ]
   },
@@ -3045,27 +3014,34 @@
     {
      "from": "ds-global-monthly",
      "to": "p-03",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-03",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-03",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-03",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-03",
      "to": "ds-global-monthly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-global-monthly",
+     "to": "p-03",
+     "label": "depends on as archive manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3076,22 +3052,22 @@
     {
      "from": "ds-global-monthly",
      "to": "p-01",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-01",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-01",
      "to": "ds-global-monthly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-01",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-045",
      "criticality": "Critical"
     }
@@ -3120,7 +3096,7 @@
     {
      "from": "ds-global-monthly",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -3131,17 +3107,17 @@
     {
      "from": "ds-global-monthly",
      "to": "ds-sat-merged",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-sat-merged",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-sat-merged",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-042",
      "criticality": "Critical"
     }
@@ -3154,17 +3130,17 @@
     {
      "from": "ds-global-monthly",
      "to": "ds-gauge-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-gauge-monthly",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-gauge-monthly",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-043",
      "criticality": "Critical"
     }
@@ -3177,17 +3153,17 @@
     {
      "from": "ds-global-monthly",
      "to": "ds-geo-ir",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-geo-ir",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-geo-ir",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-044",
      "criticality": "High"
     }
@@ -3200,17 +3176,17 @@
     {
      "from": "ds-global-monthly",
      "to": "p-02",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-02",
      "to": "ds-global-monthly",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-global-monthly",
      "to": "p-02",
-     "label": "requires",
+     "label": "requires as data manager",
      "dependency": "dep-046",
      "criticality": "Critical"
     }
@@ -3223,12 +3199,12 @@
     {
      "from": "ds-global-monthly",
      "to": "sys-cdr",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-global-monthly",
      "to": "sys-cdr",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-047",
      "criticality": "Critical"
     }
@@ -3241,7 +3217,14 @@
     {
      "from": "ds-global-monthly",
      "to": "sys-archive",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-global-monthly",
+     "to": "sys-archive",
+     "label": "depends on as archive",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3252,7 +3235,14 @@
     {
      "from": "ds-global-monthly",
      "to": "sys-portal",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-global-monthly",
+     "to": "sys-portal",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3263,12 +3253,12 @@
     {
      "from": "ds-global-monthly",
      "to": "fund-cdr",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-cdr",
      "to": "ds-global-monthly",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-cdr",
@@ -3291,27 +3281,34 @@
     {
      "from": "ds-global-daily",
      "to": "p-02",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-global-daily",
      "to": "p-02",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-global-daily",
      "to": "p-02",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-global-daily",
      "to": "p-02",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-02",
      "to": "ds-global-daily",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-global-daily",
+     "to": "p-02",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3322,22 +3319,22 @@
     {
      "from": "ds-global-daily",
      "to": "p-01",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-global-daily",
      "to": "p-01",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-01",
      "to": "ds-global-daily",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-global-daily",
      "to": "p-01",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-051",
      "criticality": "Critical"
     }
@@ -3366,7 +3363,7 @@
     {
      "from": "ds-global-daily",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -3377,12 +3374,12 @@
     {
      "from": "ds-global-daily",
      "to": "ds-global-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-global-daily",
-     "label": "calibrates",
+     "label": "calibrates as calibration",
      "dependency": "dep-049",
      "criticality": "Critical"
     }
@@ -3395,17 +3392,17 @@
     {
      "from": "ds-global-daily",
      "to": "ds-geo-ir",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-daily",
      "to": "ds-geo-ir",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-global-daily",
      "to": "ds-geo-ir",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-050",
      "criticality": "Critical"
     }
@@ -3418,12 +3415,12 @@
     {
      "from": "ds-global-daily",
      "to": "sys-cdr",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-global-daily",
      "to": "sys-cdr",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-052",
      "criticality": "Critical"
     }
@@ -3436,7 +3433,14 @@
     {
      "from": "ds-global-daily",
      "to": "sys-cloud",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-global-daily",
+     "to": "sys-cloud",
+     "label": "depends on as storage",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3447,7 +3451,14 @@
     {
      "from": "ds-global-daily",
      "to": "sys-portal",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-global-daily",
+     "to": "sys-portal",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3458,12 +3469,12 @@
     {
      "from": "ds-global-daily",
      "to": "fund-cdr",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-cdr",
      "to": "ds-global-daily",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-cdr",
@@ -3486,27 +3497,34 @@
     {
      "from": "ds-reanalysis",
      "to": "p-04",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-reanalysis",
      "to": "p-04",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-reanalysis",
      "to": "p-04",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-reanalysis",
      "to": "p-04",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-04",
      "to": "ds-reanalysis",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-reanalysis",
+     "to": "p-04",
+     "label": "depends on as data manager",
+     "dependency": "nested",
+     "criticality": "Helpful"
     }
    ]
   },
@@ -3517,17 +3535,24 @@
     {
      "from": "ds-reanalysis",
      "to": "p-18",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-reanalysis",
      "to": "p-18",
-     "label": "required people"
+     "label": "requires person"
     },
     {
      "from": "p-18",
      "to": "ds-reanalysis",
-     "label": "critical datasets"
+     "label": "critical to dataset"
+    },
+    {
+     "from": "ds-reanalysis",
+     "to": "p-18",
+     "label": "depends on as pi",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3554,7 +3579,7 @@
     {
      "from": "ds-reanalysis",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -3565,12 +3590,12 @@
     {
      "from": "ds-reanalysis",
      "to": "ds-global-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-global-monthly",
      "to": "ds-reanalysis",
-     "label": "validates",
+     "label": "validates as validation",
      "dependency": "dep-054",
      "criticality": "High"
     }
@@ -3583,12 +3608,12 @@
     {
      "from": "ds-reanalysis",
      "to": "ds-gauge-daily",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-gauge-daily",
      "to": "ds-reanalysis",
-     "label": "validates",
+     "label": "validates as validation",
      "dependency": "dep-055",
      "criticality": "Low"
     }
@@ -3601,12 +3626,12 @@
     {
      "from": "ds-reanalysis",
      "to": "sys-cloud",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-reanalysis",
      "to": "sys-cloud",
-     "label": "requires",
+     "label": "requires as storage",
      "dependency": "dep-056",
      "criticality": "Critical"
     }
@@ -3619,7 +3644,14 @@
     {
      "from": "ds-reanalysis",
      "to": "sys-portal",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-reanalysis",
+     "to": "sys-portal",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3630,12 +3662,12 @@
     {
      "from": "ds-reanalysis",
      "to": "fund-cdr",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-cdr",
      "to": "ds-reanalysis",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-cdr",
@@ -3653,12 +3685,18 @@
     {
      "from": "ds-reanalysis",
      "to": "fund-univ",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-univ",
      "to": "ds-reanalysis",
-     "label": "datasets"
+     "label": "funds dataset"
+    },
+    {
+     "from": "ds-reanalysis",
+     "to": "fund-univ",
+     "label": "depends on",
+     "dependency": "nested"
     }
    ]
   },
@@ -3674,37 +3712,37 @@
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "data producer"
+     "label": "creator"
     },
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "assessed by"
+     "label": "requires person"
     },
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "required people"
+     "label": "record created by"
     },
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "created by"
+     "label": "record modified by"
     },
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "modified by"
+     "label": "author"
     },
     {
      "from": "p-16",
      "to": "ds-drought",
-     "label": "critical datasets"
+     "label": "critical to dataset"
     },
     {
      "from": "ds-drought",
      "to": "p-16",
-     "label": "requires",
+     "label": "requires as pi",
      "dependency": "dep-060",
      "criticality": "Critical"
     }
@@ -3733,7 +3771,7 @@
     {
      "from": "ds-drought",
      "to": "org-ccp",
-     "label": "secondary archives"
+     "label": "secondary archive"
     }
    ]
   },
@@ -3744,17 +3782,17 @@
     {
      "from": "ds-drought",
      "to": "ds-global-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-drought",
      "to": "ds-global-monthly",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-drought",
      "to": "ds-global-monthly",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-058",
      "criticality": "Critical"
     }
@@ -3767,17 +3805,17 @@
     {
      "from": "ds-drought",
      "to": "ds-gauge-monthly",
-     "label": "input datasets"
+     "label": "is based on"
     },
     {
      "from": "ds-drought",
      "to": "ds-gauge-monthly",
-     "label": "derived from"
+     "label": "was derived from"
     },
     {
      "from": "ds-drought",
      "to": "ds-gauge-monthly",
-     "label": "requires",
+     "label": "requires as source",
      "dependency": "dep-059",
      "criticality": "High"
     }
@@ -3790,12 +3828,12 @@
     {
      "from": "ds-drought",
      "to": "sys-cdr",
-     "label": "required systems"
+     "label": "requires system"
     },
     {
      "from": "ds-drought",
      "to": "sys-cdr",
-     "label": "requires",
+     "label": "requires as processing",
      "dependency": "dep-061",
      "criticality": "Critical"
     }
@@ -3808,7 +3846,14 @@
     {
      "from": "ds-drought",
      "to": "sys-portal",
-     "label": "required systems"
+     "label": "requires system"
+    },
+    {
+     "from": "ds-drought",
+     "to": "sys-portal",
+     "label": "depends on as distribution",
+     "dependency": "nested",
+     "criticality": "Important"
     }
    ]
   },
@@ -3819,12 +3864,12 @@
     {
      "from": "ds-drought",
      "to": "fund-cdr",
-     "label": "required funding"
+     "label": "requires funding"
     },
     {
      "from": "fund-cdr",
      "to": "ds-drought",
-     "label": "datasets"
+     "label": "funds dataset"
     },
     {
      "from": "fund-cdr",
@@ -3842,7 +3887,7 @@
     {
      "from": "p-01",
      "to": "org-cdac",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -3853,7 +3898,7 @@
     {
      "from": "p-02",
      "to": "org-cdac",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -3864,12 +3909,12 @@
     {
      "from": "p-02",
      "to": "sys-cdr",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-cdr",
      "to": "p-02",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-cdr",
@@ -3887,7 +3932,7 @@
     {
      "from": "p-03",
      "to": "org-cdac",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -3914,12 +3959,12 @@
     {
      "from": "p-03",
      "to": "sys-archive",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-archive",
      "to": "p-03",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-archive",
@@ -3937,7 +3982,7 @@
     {
      "from": "p-04",
      "to": "org-cdac",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -3948,12 +3993,12 @@
     {
      "from": "p-04",
      "to": "sys-cloud",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-cloud",
      "to": "p-04",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-cloud",
@@ -3971,12 +4016,12 @@
     {
      "from": "p-04",
      "to": "sys-portal",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-portal",
      "to": "p-04",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-portal",
@@ -3994,7 +4039,7 @@
     {
      "from": "p-05",
      "to": "org-saoc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4021,7 +4066,7 @@
     {
      "from": "p-06",
      "to": "org-saoc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4032,7 +4077,7 @@
     {
      "from": "p-07",
      "to": "org-saoc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4059,12 +4104,12 @@
     {
      "from": "p-07",
      "to": "sys-satproc",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-satproc",
      "to": "p-07",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-satproc",
@@ -4082,7 +4127,7 @@
     {
      "from": "p-08",
      "to": "org-saoc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4093,12 +4138,12 @@
     {
      "from": "p-08",
      "to": "sys-satdist",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-satdist",
      "to": "p-08",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-satdist",
@@ -4116,7 +4161,7 @@
     {
      "from": "p-09",
      "to": "org-usri",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4127,7 +4172,7 @@
     {
      "from": "p-10",
      "to": "org-nwrc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4138,7 +4183,7 @@
     {
      "from": "p-11",
      "to": "org-nwrc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4165,12 +4210,12 @@
     {
      "from": "p-11",
      "to": "sys-gaugeqc",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-gaugeqc",
      "to": "p-11",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-gaugeqc",
@@ -4188,7 +4233,7 @@
     {
      "from": "p-12",
      "to": "org-nwrc",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4199,7 +4244,7 @@
     {
      "from": "p-13",
      "to": "org-hmrl",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4226,7 +4271,7 @@
     {
      "from": "p-14",
      "to": "org-hmrl",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4237,12 +4282,12 @@
     {
      "from": "p-14",
      "to": "sys-mosaic",
-     "label": "critical systems"
+     "label": "critical to system"
     },
     {
      "from": "sys-mosaic",
      "to": "p-14",
-     "label": "maintainer person"
+     "label": "maintainer"
     },
     {
      "from": "sys-mosaic",
@@ -4260,7 +4305,7 @@
     {
      "from": "p-15",
      "to": "org-armf",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4271,7 +4316,7 @@
     {
      "from": "p-16",
      "to": "org-cdac",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4282,7 +4327,7 @@
     {
      "from": "p-17",
      "to": "org-ipmo",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4293,7 +4338,7 @@
     {
      "from": "p-18",
      "to": "org-usri",
-     "label": "primary employer"
+     "label": "works for"
     }
    ]
   },
@@ -4304,7 +4349,7 @@
     {
      "from": "org-saoc",
      "to": "fund-mission",
-     "label": "primary funding source"
+     "label": "funder"
     },
     {
      "from": "fund-mission",
@@ -4319,7 +4364,7 @@
     {
      "from": "fund-mission",
      "to": "org-saoc",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -4330,22 +4375,22 @@
     {
      "from": "org-saoc",
      "to": "org-usri",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-saoc",
      "to": "org-usri",
-     "label": "mous"
+     "label": "agreement partner"
     },
     {
      "from": "org-usri",
      "to": "org-saoc",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-usri",
      "to": "org-saoc",
-     "label": "mous"
+     "label": "agreement partner"
     }
    ]
   },
@@ -4356,22 +4401,22 @@
     {
      "from": "org-saoc",
      "to": "org-ipmo",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-saoc",
      "to": "org-ipmo",
-     "label": "international partners"
+     "label": "international partner"
     },
     {
      "from": "org-ipmo",
      "to": "org-saoc",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-ipmo",
      "to": "org-saoc",
-     "label": "mous"
+     "label": "agreement partner"
     }
    ]
   },
@@ -4382,7 +4427,7 @@
     {
      "from": "org-usri",
      "to": "fund-univ",
-     "label": "primary funding source"
+     "label": "funder"
     },
     {
      "from": "fund-univ",
@@ -4392,7 +4437,7 @@
     {
      "from": "fund-univ",
      "to": "org-usri",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -4403,17 +4448,17 @@
     {
      "from": "org-usri",
      "to": "org-ipmo",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-usri",
      "to": "org-ipmo",
-     "label": "international partners"
+     "label": "international partner"
     },
     {
      "from": "org-ipmo",
      "to": "org-usri",
-     "label": "domestic partners"
+     "label": "domestic partner"
     }
    ]
   },
@@ -4424,7 +4469,7 @@
     {
      "from": "org-ipmo",
      "to": "fund-univ",
-     "label": "primary funding source"
+     "label": "funder"
     }
    ]
   },
@@ -4435,7 +4480,7 @@
     {
      "from": "org-nwrc",
      "to": "fund-coop",
-     "label": "primary funding source"
+     "label": "funder"
     },
     {
      "from": "fund-coop",
@@ -4450,7 +4495,7 @@
     {
      "from": "fund-coop",
      "to": "org-nwrc",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -4461,7 +4506,7 @@
     {
      "from": "org-cdac",
      "to": "fund-cdr",
-     "label": "primary funding source"
+     "label": "funder"
     },
     {
      "from": "fund-cdr",
@@ -4476,7 +4521,7 @@
     {
      "from": "fund-cdr",
      "to": "org-cdac",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -4487,22 +4532,22 @@
     {
      "from": "org-cdac",
      "to": "org-ccp",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-cdac",
      "to": "org-ccp",
-     "label": "mous"
+     "label": "agreement partner"
     },
     {
      "from": "org-ccp",
      "to": "org-cdac",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-ccp",
      "to": "org-cdac",
-     "label": "mous"
+     "label": "agreement partner"
     }
    ]
   },
@@ -4513,7 +4558,7 @@
     {
      "from": "org-hmrl",
      "to": "fund-radar",
-     "label": "primary funding source"
+     "label": "funder"
     },
     {
      "from": "fund-radar",
@@ -4528,7 +4573,7 @@
     {
      "from": "fund-radar",
      "to": "org-hmrl",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -4539,22 +4584,22 @@
     {
      "from": "org-hmrl",
      "to": "org-armf",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-hmrl",
      "to": "org-armf",
-     "label": "mous"
+     "label": "agreement partner"
     },
     {
      "from": "org-armf",
      "to": "org-hmrl",
-     "label": "domestic partners"
+     "label": "domestic partner"
     },
     {
      "from": "org-armf",
      "to": "org-hmrl",
-     "label": "mous"
+     "label": "agreement partner"
     }
    ]
   },
@@ -4565,7 +4610,7 @@
     {
      "from": "org-armf",
      "to": "fund-radar",
-     "label": "primary funding source"
+     "label": "funder"
     }
    ]
   },
@@ -4576,7 +4621,7 @@
     {
      "from": "org-ccp",
      "to": "fund-cdr",
-     "label": "primary funding source"
+     "label": "funder"
     }
    ]
   },
@@ -4587,12 +4632,12 @@
     {
      "from": "sys-satproc",
      "to": "org-saoc",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-satproc",
      "to": "org-saoc",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4603,12 +4648,12 @@
     {
      "from": "sys-satproc",
      "to": "fund-mission",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-mission",
      "to": "sys-satproc",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4619,12 +4664,12 @@
     {
      "from": "sys-satproc",
      "to": "sys-satdist",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-satdist",
      "to": "sys-satproc",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-satdist",
@@ -4642,12 +4687,12 @@
     {
      "from": "sys-satdist",
      "to": "org-saoc",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-satdist",
      "to": "org-saoc",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4658,12 +4703,12 @@
     {
      "from": "sys-satdist",
      "to": "fund-mission",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-mission",
      "to": "sys-satdist",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4674,12 +4719,12 @@
     {
      "from": "sys-satdist",
      "to": "sys-cdr",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-cdr",
      "to": "sys-satdist",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-cdr",
@@ -4697,12 +4742,12 @@
     {
      "from": "sys-gaugeqc",
      "to": "org-nwrc",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-gaugeqc",
      "to": "org-nwrc",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4713,12 +4758,12 @@
     {
      "from": "sys-gaugeqc",
      "to": "fund-coop",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-coop",
      "to": "sys-gaugeqc",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4729,12 +4774,12 @@
     {
      "from": "sys-gaugeqc",
      "to": "sys-mosaic",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-mosaic",
      "to": "sys-gaugeqc",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-mosaic",
@@ -4752,12 +4797,12 @@
     {
      "from": "sys-gaugeqc",
      "to": "sys-cdr",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-cdr",
      "to": "sys-gaugeqc",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-cdr",
@@ -4775,12 +4820,12 @@
     {
      "from": "sys-mosaic",
      "to": "org-hmrl",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-mosaic",
      "to": "org-hmrl",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4791,12 +4836,12 @@
     {
      "from": "sys-mosaic",
      "to": "fund-radar",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-radar",
      "to": "sys-mosaic",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4807,12 +4852,12 @@
     {
      "from": "sys-cdr",
      "to": "org-cdac",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-cdr",
      "to": "org-cdac",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4823,12 +4868,12 @@
     {
      "from": "sys-cdr",
      "to": "fund-cdr",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-cdr",
      "to": "sys-cdr",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4839,12 +4884,12 @@
     {
      "from": "sys-archive",
      "to": "org-cdac",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-archive",
      "to": "org-cdac",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4855,12 +4900,12 @@
     {
      "from": "sys-archive",
      "to": "fund-cdr",
-     "label": "funding source"
+     "label": "funder"
     },
     {
      "from": "fund-cdr",
      "to": "sys-archive",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -4871,12 +4916,12 @@
     {
      "from": "sys-archive",
      "to": "sys-cloud",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-cloud",
      "to": "sys-archive",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-cloud",
@@ -4894,12 +4939,12 @@
     {
      "from": "sys-cloud",
      "to": "org-ccp",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-cloud",
      "to": "org-ccp",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4910,7 +4955,7 @@
     {
      "from": "sys-cloud",
      "to": "fund-cdr",
-     "label": "funding source"
+     "label": "funder"
     }
    ]
   },
@@ -4921,12 +4966,12 @@
     {
      "from": "sys-cloud",
      "to": "sys-portal",
-     "label": "downstream systems"
+     "label": "downstream system"
     },
     {
      "from": "sys-portal",
      "to": "sys-cloud",
-     "label": "upstream systems"
+     "label": "upstream system"
     },
     {
      "from": "sys-portal",
@@ -4944,12 +4989,12 @@
     {
      "from": "sys-portal",
      "to": "org-cdac",
-     "label": "owner organization"
+     "label": "publisher"
     },
     {
      "from": "sys-portal",
      "to": "org-cdac",
-     "label": "operator organization"
+     "label": "provider"
     }
    ]
   },
@@ -4960,7 +5005,7 @@
     {
      "from": "sys-portal",
      "to": "fund-cdr",
-     "label": "funding source"
+     "label": "funder"
     }
    ]
   },
@@ -4971,12 +5016,12 @@
     {
      "from": "ins-dfr",
      "to": "pf-core",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-core",
      "to": "ins-dfr",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -4998,7 +5043,7 @@
     {
      "from": "ins-dfr",
      "to": "p-09",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5009,12 +5054,12 @@
     {
      "from": "ins-mwi",
      "to": "pf-core",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-core",
      "to": "ins-mwi",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5036,7 +5081,7 @@
     {
      "from": "ins-mwi",
      "to": "p-05",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5047,12 +5092,12 @@
     {
      "from": "ins-mws",
      "to": "pf-polar",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-polar",
      "to": "ins-mws",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5074,7 +5119,7 @@
     {
      "from": "ins-mws",
      "to": "p-17",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5085,12 +5130,12 @@
     {
      "from": "ins-iri",
      "to": "pf-geo",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-geo",
      "to": "ins-iri",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5112,7 +5157,7 @@
     {
      "from": "ins-iri",
      "to": "p-08",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5123,12 +5168,12 @@
     {
      "from": "ins-tbg",
      "to": "pf-gauge",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-gauge",
      "to": "ins-tbg",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5150,7 +5195,7 @@
     {
      "from": "ins-tbg",
      "to": "p-10",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5161,12 +5206,12 @@
     {
      "from": "ins-wgg",
      "to": "pf-gauge",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-gauge",
      "to": "ins-wgg",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5188,7 +5233,7 @@
     {
      "from": "ins-wgg",
      "to": "p-10",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5199,12 +5244,12 @@
     {
      "from": "ins-sbr",
      "to": "pf-radar",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-radar",
      "to": "ins-sbr",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5226,7 +5271,7 @@
     {
      "from": "ins-sbr",
      "to": "p-15",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5237,12 +5282,12 @@
     {
      "from": "ins-dsd",
      "to": "pf-site",
-     "label": "deployment"
+     "label": "mounted on platform"
     },
     {
      "from": "pf-site",
      "to": "ins-dsd",
-     "label": "instruments"
+     "label": "carries instrument"
     }
    ]
   },
@@ -5264,7 +5309,7 @@
     {
      "from": "ins-dsd",
      "to": "p-13",
-     "label": "responsible"
+     "label": "maintenance responsible"
     }
    ]
   },
@@ -5275,12 +5320,12 @@
     {
      "from": "pf-core",
      "to": "org-saoc",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-core",
      "to": "org-saoc",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5291,12 +5336,12 @@
     {
      "from": "pf-polar",
      "to": "org-ipmo",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-polar",
      "to": "org-ipmo",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5307,12 +5352,12 @@
     {
      "from": "pf-geo",
      "to": "org-saoc",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-geo",
      "to": "org-saoc",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5323,12 +5368,12 @@
     {
      "from": "pf-gauge",
      "to": "org-nwrc",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-gauge",
      "to": "org-nwrc",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5339,12 +5384,12 @@
     {
      "from": "pf-radar",
      "to": "org-hmrl",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-radar",
      "to": "org-hmrl",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5355,12 +5400,12 @@
     {
      "from": "pf-site",
      "to": "org-armf",
-     "label": "owner"
+     "label": "owner organization"
     },
     {
      "from": "pf-site",
      "to": "org-armf",
-     "label": "operator"
+     "label": "operator organization"
     }
    ]
   },
@@ -5371,7 +5416,7 @@
     {
      "from": "fund-mission",
      "to": "p-05",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5382,7 +5427,7 @@
     {
      "from": "fund-mission",
      "to": "p-06",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5393,7 +5438,7 @@
     {
      "from": "fund-mission",
      "to": "p-07",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5404,12 +5449,12 @@
     {
      "from": "fund-mission",
      "to": "fund-intl",
-     "label": "alternative funding sources"
+     "label": "alternative funding source"
     },
     {
      "from": "fund-intl",
      "to": "fund-mission",
-     "label": "alternative funding sources"
+     "label": "alternative funding source"
     }
    ]
   },
@@ -5436,7 +5481,7 @@
     {
      "from": "fund-intl",
      "to": "org-saoc",
-     "label": "amount allocations"
+     "label": "allocation recipient"
     }
    ]
   },
@@ -5447,7 +5492,7 @@
     {
      "from": "fund-intl",
      "to": "sys-satproc",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -5458,7 +5503,7 @@
     {
      "from": "fund-intl",
      "to": "sys-satdist",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -5469,7 +5514,7 @@
     {
      "from": "fund-intl",
      "to": "p-05",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5480,7 +5525,7 @@
     {
      "from": "fund-intl",
      "to": "p-06",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5491,7 +5536,7 @@
     {
      "from": "fund-intl",
      "to": "p-07",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5513,7 +5558,7 @@
     {
      "from": "fund-univ",
      "to": "sys-satproc",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -5524,7 +5569,7 @@
     {
      "from": "fund-univ",
      "to": "sys-satdist",
-     "label": "systems"
+     "label": "funds system"
     }
    ]
   },
@@ -5535,7 +5580,7 @@
     {
      "from": "fund-univ",
      "to": "p-05",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5546,7 +5591,7 @@
     {
      "from": "fund-univ",
      "to": "p-06",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5557,7 +5602,7 @@
     {
      "from": "fund-univ",
      "to": "p-07",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5568,7 +5613,7 @@
     {
      "from": "fund-univ",
      "to": "fund-mission",
-     "label": "alternative funding sources"
+     "label": "alternative funding source"
     }
    ]
   },
@@ -5579,7 +5624,7 @@
     {
      "from": "fund-coop",
      "to": "p-10",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5590,7 +5635,7 @@
     {
      "from": "fund-coop",
      "to": "p-11",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5601,7 +5646,7 @@
     {
      "from": "fund-coop",
      "to": "p-12",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5612,7 +5657,7 @@
     {
      "from": "fund-radar",
      "to": "p-13",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5623,7 +5668,7 @@
     {
      "from": "fund-radar",
      "to": "p-14",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5634,7 +5679,7 @@
     {
      "from": "fund-radar",
      "to": "p-15",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5645,7 +5690,7 @@
     {
      "from": "fund-cdr",
      "to": "p-01",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5656,7 +5701,7 @@
     {
      "from": "fund-cdr",
      "to": "p-02",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   },
@@ -5667,7 +5712,7 @@
     {
      "from": "fund-cdr",
      "to": "p-03",
-     "label": "people"
+     "label": "funds person"
     }
    ]
   }

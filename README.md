@@ -12,10 +12,12 @@ relationship was invented to test the viewer.
 | Path | What it is |
 |---|---|
 | `index.html` | The web app (one file; libraries and fonts are in `lib/`) |
-| `data/kg.json` | The knowledge graph the app loads by default |
+| `data/kg.json` | The knowledge graph as plain JSON (schema 4.0.0), written from the spreadsheet |
 | `data/kg-workbook.xlsx` | The same data as a workbook, one tab per content type |
 | `tools/sheet_to_json.py` | Converts the Google Spreadsheet (or an .xlsx export) to JSON |
-| `data/kg.jsonld` | The same data as JSON-LD: schema.org plus the project vocabulary |
+| `data/kg.jsonld` | The same data as JSON-LD (schema.org plus the project vocabulary); the app loads this by default |
+| `crosswalk/` | Where each field of the JSON is in the JSON-LD (`index.html`, `crosswalk.csv`) |
+| `tools/build_crosswalk.py` | Rewrites `crosswalk/` from the mapping tables |
 | `ontology/` | The project vocabulary (`precip-dataset-risk.ttl`, `.jsonld`), the JSON-LD context and a readable term list |
 | `tools/json_to_jsonld.py` | Converts `data/kg.json` to `data/kg.jsonld` |
 | `tools/ontology/` | `terms.txt` (every own class and property, with its definition and the fields it covers), `schema_map.txt` (fields kept as schema.org), and `build_ontology.py` |
@@ -28,11 +30,11 @@ relationship was invented to test the viewer.
 2. In the repository: Settings > Pages > "Deploy from a branch", branch `main`, folder `/ (root)`.
 3. Open `https://<user>.github.io/<repo>/`.
 
-## Point the app at a JSON file
+## Point the app at a JSON-LD file
 
 - Default: edit `DEFAULT_DATA_URL` near the top of the script in `index.html`.
 - Per link: add `?data=<url>` to the page address, e.g.
-  `https://<user>.github.io/<repo>/?data=https://raw.githubusercontent.com/<user>/<repo>/main/data/kg.json`
+  `https://<user>.github.io/<repo>/?data=https://raw.githubusercontent.com/<user>/<repo>/main/data/kg.jsonld`
 - In the page: paste a URL in the "Data URL" box and press Load.
 
 The host of the JSON must allow cross-origin requests. GitHub Pages and
@@ -126,8 +128,10 @@ be opened in a browser; `ontology/index.html` lists every term with its definiti
   `bestRating` and `worstRating` say which end is good: 0 is best for R*, D, P and DIRS; 100 is
   best for RRS.
 - Nested dependency lists (a dataset's required people, systems, funding and input datasets; a
-  system's upstream and downstream systems) become `pdr:Dependency` nodes, next to the records
-  from the `dependencies` tab.
+  system's upstream and downstream systems) become `pdr:Dependency` nodes. There is one node per
+  pair of records: where a row of the `dependencies` tab describes the same pair, the nested entry
+  is merged into it, the row's relationship and criticality are kept, and the nested entry only
+  fills gaps (its role goes to `pdr:dependencyRole`).
 - People's persistent identifiers (ORCID and the like) are left out on purpose.
 
 To change a mapping or a definition, edit `tools/ontology/terms.txt` or `schema_map.txt`, then run:
@@ -135,11 +139,16 @@ To change a mapping or a definition, edit `tools/ontology/terms.txt` or `schema_
 ```
 python tools/ontology/build_ontology.py     # rewrites ontology/
 python tools/json_to_jsonld.py              # rewrites data/kg.jsonld
+python tools/build_crosswalk.py             # rewrites crosswalk/
 python tools/ontology/mapping.py            # lists template fields that have no mapping
 ```
 
 `tools/sheet_to_json.py` rewrites `data/kg.jsonld` every time it writes `data/kg.json`. The viewer
-still reads `data/kg.json`.
+reads `data/kg.jsonld`; a plain JSON file is refused with a message. `tools/build_llm_files.py` takes its
+links and dependencies from the same JSON-LD, so the page and the assistant files agree.
+
+`crosswalk/index.html` lists all 815 JSON fields with the JSON-LD property that holds each one, the node
+it is on, and what changed on the way. Run `python tools/build_crosswalk.py` after changing a mapping.
 
 ## Letting an AI assistant answer questions about the data
 

@@ -154,7 +154,8 @@ thead th{{background:#E4F2FA;position:sticky;top:0}} tbody th{{font-weight:600;w
 <p>{e(ABOUT)}</p>
 <p>Namespace: <code>{e(M.VOCAB)}</code> (prefix <code>pdr</code>). Version {VERSION}, generated {today}.
 Download: <a href="precip-dataset-risk.ttl">Turtle</a>, <a href="precip-dataset-risk.jsonld">JSON-LD</a>,
-<a href="context.jsonld">JSON-LD context for the data</a>. The data that use it: <a href="../data/kg.jsonld">data/kg.jsonld</a>.</p>
+<a href="context.jsonld">JSON-LD context for the data</a>. The data that use it: <a href="../data/kg.jsonld">data/kg.jsonld</a>.
+Coming from the earlier JSON? <a href="../crosswalk/">The crosswalk</a> shows where each field went.</p>
 <p>The namespace is a URN, so a term's address cannot be opened in a browser; this page and the files above are where the terms are defined.</p>
 <h2>Classes ({len(classes)})</h2>
 <div class="wrap"><table><thead><tr><th>Class</th><th>Definition</th><th>Parent class</th></tr></thead><tbody>

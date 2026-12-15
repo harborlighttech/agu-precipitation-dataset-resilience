@@ -11,7 +11,7 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
 Links (4):
-- Dataset RQPE (`ds-radar-qpe`): other → instruments; this → produced datasets
+- Dataset RQPE (`ds-radar-qpe`): other → measurement technique; this → produces dataset
 - Organization HMRL (`org-hmrl`): this → calibration facility
-- Person Supersite Instrument Mentor (P-15) (`p-15`): this → responsible
-- Platform Weather Radar Network (`pf-radar`): this → deployment; other → instruments
+- Person Supersite Instrument Mentor (P-15) (`p-15`): this → maintenance responsible
+- Platform Weather Radar Network (`pf-radar`): this → mounted on platform; other → carries instrument

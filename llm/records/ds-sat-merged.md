@@ -35,17 +35,17 @@ Single points of failure recorded: Person: Merged Product Algorithm Lead holds u
 Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 1 direct dependent(s); chance of failure 0.36 (from R* score 36.5); risk-weighted 1.5.
 
 Links (14):
-- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset GMGA (`ds-gauge-monthly`): this → input datasets; other → calibrates [high dependency]
-- Dataset GEO-IR (`ds-geo-ir`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Funding source International Mission Partnership Agreement (`fund-intl`): this → required funding; other → datasets
-- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
-- Organization CCP (`org-ccp`): this → secondary archives
-- Organization IPMO (`org-ipmo`): this → international partners
+- Dataset GMP-CDR (`ds-global-monthly`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): this → is based on; other → calibrates as calibration [high dependency]
+- Dataset GEO-IR (`ds-geo-ir`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): this → requires funding; other → funds dataset; this → depends on [unstated dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archive
+- Organization IPMO (`org-ipmo`): this → international partner
 - Organization SAOC (`org-saoc`): this → responsible organization; this → primary archive
-- Person Mission Project Scientist (P-05) (`p-05`): this → required people; other → critical datasets
-- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person International Data Liaison (P-17) (`p-17`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- System SDDS (`sys-satdist`): this → required systems
-- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+- Person Mission Project Scientist (P-05) (`p-05`): this → requires person; other → critical to dataset; this → depends on as co-i [important dependency]
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person International Data Liaison (P-17) (`p-17`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [helpful dependency]
+- System SDDS (`sys-satdist`): this → requires system; this → depends on as distribution [important dependency]
+- System SPPS (`sys-satproc`): this → requires system; this → requires as processing [critical dependency]

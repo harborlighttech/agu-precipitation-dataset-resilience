@@ -15,11 +15,11 @@ Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0
 
 Links (9):
 - Dataset RGMH (`ds-radar-gauge`): other → responsible organization; other → primary archive
-- Dataset RQPE (`ds-radar-qpe`): other → responsible organization; other → operator; other → primary archive
-- Funding source Radar Operations and Research Line (`fund-radar`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Dataset RQPE (`ds-radar-qpe`): other → responsible organization; other → primary archive
+- Funding source Radar Operations and Research Line (`fund-radar`): this → funder; other → funding agency; other → primary recipient; other → allocation recipient
 - Instrument SBR (`ins-sbr`): other → calibration facility
-- Organization ARMF (`org-armf`): this → domestic partners; this → mous; other → domestic partners; other → mous
-- Person Radar QPE Scientist (P-13) (`p-13`): other → primary employer
-- Person Mosaic System Developer (P-14) (`p-14`): other → primary employer
-- Platform Weather Radar Network (`pf-radar`): other → owner; other → operator
-- System RMQS (`sys-mosaic`): other → owner organization; other → operator organization
+- Organization ARMF (`org-armf`): this → domestic partner; this → agreement partner; other → domestic partner; other → agreement partner
+- Person Radar QPE Scientist (P-13) (`p-13`): other → works for
+- Person Mosaic System Developer (P-14) (`p-14`): other → works for
+- Platform Weather Radar Network (`pf-radar`): other → owner organization; other → operator organization
+- System RMQS (`sys-mosaic`): other → publisher; other → provider

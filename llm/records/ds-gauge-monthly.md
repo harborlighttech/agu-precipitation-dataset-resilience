@@ -35,14 +35,14 @@ Single points of failure recorded: Person: Gridded Analysis Scientist holds undo
 Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.65 (from R* score 65.0); risk-weighted 3.2.
 
 Links (11):
-- Dataset SPDI (`ds-drought`): other → input datasets; other → derived from; other → requires [high dependency]
-- Dataset DSPR (`ds-gauge-daily`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset MSMP (`ds-sat-merged`): other → input datasets; this → calibrates [high dependency]
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets
-- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
+- Dataset SPDI (`ds-drought`): other → is based on; other → was derived from; other → requires as source [high dependency]
+- Dataset DSPR (`ds-gauge-daily`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset MSMP (`ds-sat-merged`): other → is based on; this → calibrates as calibration [high dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → requires funding; other → funds dataset; this → depends on [unstated dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → requires funding; other → funds dataset; other → funds [critical dependency]
 - Organization CDAC (`org-cdac`): this → primary archive
 - Organization NWRC (`org-nwrc`): this → responsible organization
-- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Person Gridded Analysis Scientist (P-12) (`p-12`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as qc lead [important dependency]
+- Person Gridded Analysis Scientist (P-12) (`p-12`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- System GIQC (`sys-gaugeqc`): this → requires system; this → requires as processing [critical dependency]

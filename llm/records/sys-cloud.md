@@ -13,13 +13,13 @@
 - disaster recovery plan: No
 - replacement identified: No
 
-Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 2 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 0.9.
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 3 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 3.6.
 
 Links (7):
-- Dataset GDP-CDR (`ds-global-daily`): other → required systems
-- Dataset RRPF (`ds-reanalysis`): other → required systems; other → requires [critical dependency]
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source
-- Organization CCP (`org-ccp`): this → owner organization; this → operator organization
-- Person Cloud and Portal Engineer (P-04) (`p-04`): other → critical systems; this → maintainer person; this → requires [critical dependency]
-- System DATL (`sys-archive`): other → downstream systems; this → upstream systems; this → requires [high dependency]
-- System CDP (`sys-portal`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+- Dataset GDP-CDR (`ds-global-daily`): other → requires system; other → depends on as storage [important dependency]
+- Dataset RRPF (`ds-reanalysis`): other → requires system; other → requires as storage [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funder
+- Organization CCP (`org-ccp`): this → publisher; this → provider
+- Person Cloud and Portal Engineer (P-04) (`p-04`): other → critical to system; this → maintainer; this → requires [critical dependency]
+- System DATL (`sys-archive`): other → downstream system; this → upstream system; this → requires [high dependency]
+- System CDP (`sys-portal`): this → downstream system; other → upstream system; other → requires [high dependency]

@@ -35,11 +35,11 @@ Single points of failure recorded: Person: Drought Products Analyst holds undocu
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.31 (from R* score 31.0); risk-weighted 0.0.
 
 Links (8):
-- Dataset GMGA (`ds-gauge-monthly`): this → input datasets; this → derived from; this → requires [high dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
-- Organization CCP (`org-ccp`): this → secondary archives
+- Dataset GMGA (`ds-gauge-monthly`): this → is based on; this → was derived from; this → requires as source [high dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archive
 - Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
-- Person Drought Products Analyst (P-16) (`p-16`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
-- System CRPP (`sys-cdr`): this → required systems; this → requires [critical dependency]
-- System CDP (`sys-portal`): this → required systems
+- Person Drought Products Analyst (P-16) (`p-16`): this → data steward; this → creator; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → requires as pi [critical dependency]
+- System CRPP (`sys-cdr`): this → requires system; this → requires as processing [critical dependency]
+- System CDP (`sys-portal`): this → requires system; this → depends on as distribution [important dependency]

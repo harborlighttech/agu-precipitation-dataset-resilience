@@ -9,7 +9,6 @@
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
-Links (3):
-- Dataset SDSD (`ds-site-dsd`): other → instruments; other → platforms
-- Instrument DSD (`ins-dsd`): other → deployment; this → instruments
-- Organization ARMF (`org-armf`): this → owner; this → operator
+Links (2):
+- Instrument DSD (`ins-dsd`): other → mounted on platform; this → carries instrument
+- Organization ARMF (`org-armf`): this → owner organization; this → operator organization

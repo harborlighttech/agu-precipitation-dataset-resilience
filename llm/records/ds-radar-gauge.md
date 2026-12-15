@@ -35,11 +35,11 @@ Single points of failure recorded: Person: Mosaic System Developer holds undocum
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.28 (from R* score 28.5); risk-weighted 0.0.
 
 Links (8):
-- Dataset HSPO (`ds-gauge-hourly`): this → input datasets; other → calibrates [critical dependency]
-- Dataset RQPE (`ds-radar-qpe`): this → input datasets; this → derived from; this → requires [critical dependency]
-- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
+- Dataset HSPO (`ds-gauge-hourly`): this → is based on; other → calibrates as calibration [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): this → is based on; this → was derived from; this → requires as source [critical dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → requires funding; other → funds dataset; other → funds [critical dependency]
 - Organization HMRL (`org-hmrl`): this → responsible organization; this → primary archive
-- Person Radar QPE Scientist (P-13) (`p-13`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
-- System GIQC (`sys-gaugeqc`): this → required systems
-- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+- Person Radar QPE Scientist (P-13) (`p-13`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → requires as data manager [critical dependency]
+- System GIQC (`sys-gaugeqc`): this → requires system; this → depends on as processing [important dependency]
+- System RMQS (`sys-mosaic`): this → requires system; this → requires as processing [critical dependency]

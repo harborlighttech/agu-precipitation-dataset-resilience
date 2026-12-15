@@ -14,14 +14,14 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 0.0.
 
 Links (11):
-- Dataset DSPR (`ds-gauge-daily`): other → responsible organization; other → operator
-- Dataset HSPO (`ds-gauge-hourly`): other → responsible organization; other → operator
+- Dataset DSPR (`ds-gauge-daily`): other → responsible organization
+- Dataset HSPO (`ds-gauge-hourly`): other → responsible organization
 - Dataset GMGA (`ds-gauge-monthly`): other → responsible organization
-- Funding source Cooperative Observer Network Program (`fund-coop`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → funder; other → funding agency; other → primary recipient; other → allocation recipient
 - Instrument TBG (`ins-tbg`): other → calibration facility
 - Instrument WGG (`ins-wgg`): other → calibration facility
-- Person Gauge Network Coordinator (P-10) (`p-10`): other → primary employer
-- Person Gauge QC Lead (P-11) (`p-11`): other → primary employer
-- Person Gridded Analysis Scientist (P-12) (`p-12`): other → primary employer
-- Platform Cooperative Gauge Network (`pf-gauge`): other → owner; other → operator
-- System GIQC (`sys-gaugeqc`): other → owner organization; other → operator organization
+- Person Gauge Network Coordinator (P-10) (`p-10`): other → works for
+- Person Gauge QC Lead (P-11) (`p-11`): other → works for
+- Person Gridded Analysis Scientist (P-12) (`p-12`): other → works for
+- Platform Cooperative Gauge Network (`pf-gauge`): other → owner organization; other → operator organization
+- System GIQC (`sys-gaugeqc`): other → publisher; other → provider

@@ -764,6 +764,26 @@
    }
   },
   {
+   "@id": "pdr:dependencyRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Dependency role",
+   "rdfs:comment": "The part the thing depended on plays for the record that depends on it, for example principal investigator, data manager, processing, distribution or source data.",
+   "rdfs:seeAlso": {
+    "@id": "schema:roleName"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
    "@id": "pdr:dependencyKind",
    "@type": "rdf:Property",
    "rdfs:label": "Dependency kind",
@@ -1194,6 +1214,23 @@
    "schema:domainIncludes": [
     {
      "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:pidProvider",
+   "@type": "rdf:Property",
+   "rdfs:label": "Pid provider",
+   "rdfs:comment": "The agency that registered the persistent identifier, for example DataCite, EZID or Crossref.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:PropertyValue"
     }
    ],
    "schema:rangeIncludes": {

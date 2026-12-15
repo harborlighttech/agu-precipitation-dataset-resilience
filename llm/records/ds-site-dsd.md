@@ -34,11 +34,10 @@ Single points of failure recorded: Person: Supersite Instrument Mentor holds und
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.59 (from R* score 59.5); risk-weighted 0.0.
 
-Links (7):
-- Dataset RQPE (`ds-radar-qpe`): other → input datasets; this → validates [low dependency]
-- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument DSD (`ins-dsd`): this → instruments; other → produced datasets
-- Organization ARMF (`org-armf`): this → responsible organization; this → operator; this → primary archive
-- Person Supersite Instrument Mentor (P-15) (`p-15`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
-- Platform Southern Plains Supersite (`pf-site`): this → instruments; this → platforms
-- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+Links (6):
+- Dataset RQPE (`ds-radar-qpe`): other → is based on; this → validates as validation [low dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument DSD (`ins-dsd`): this → measurement technique; other → produces dataset
+- Organization ARMF (`org-armf`): this → responsible organization; this → primary archive
+- Person Supersite Instrument Mentor (P-15) (`p-15`): this → data steward; this → creator; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → requires as pi [critical dependency]
+- System RMQS (`sys-mosaic`): this → requires system; this → requires as processing [critical dependency]

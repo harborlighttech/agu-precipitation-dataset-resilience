@@ -11,7 +11,7 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
 Links (4):
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; this → produced datasets
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → measurement technique; this → produces dataset
 - Organization USRI (`org-usri`): this → calibration facility
-- Person International Data Liaison (P-17) (`p-17`): this → responsible
-- Platform Polar Orbiter B (`pf-polar`): this → deployment; other → instruments
+- Person International Data Liaison (P-17) (`p-17`): this → maintenance responsible
+- Platform Polar Orbiter B (`pf-polar`): this → mounted on platform; other → carries instrument

@@ -205,6 +205,7 @@
       <li><a href="llm/interpret.md">llm/interpret.md</a>: what the scores, dependencies and groups mean</li>
       <li><a href="llms-full.txt">llms-full.txt</a>: every record and all analysis in one file</li>
       <li><a href="llm/graph.json">llm/graph.json</a> and <a href="data/kg.json">data/kg.json</a>: the data as JSON</li>
+      <li><a href="data/kg.jsonld">data/kg.jsonld</a>: the data as linked data, which this page reads; <a href="ontology/">the vocabulary</a> and <a href="crosswalk/">the crosswalk from the JSON fields</a></li>
     </ul>
   </div>
 </noscript>
@@ -464,7 +465,8 @@
         <tr><td><a data-file="llm/communities.md">llm/communities.md</a></td><td>The groups found with the Louvain method, for all links and for dependencies only, and the links that cross between groups.</td></tr>
         <tr><td><a data-file="llms-full.txt">llms-full.txt</a></td><td>Everything above in one file, for assistants that work better from a single document.</td></tr>
         <tr><td><a data-file="llm/graph.json">llm/graph.json</a></td><td>A compact machine-readable version: each record with its scores, each link with its relationship labels. Useful when the assistant can run code.</td></tr>
-        <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td>The same records as linked data (JSON-LD), using schema.org and the project vocabulary. For RDF tools and SPARQL queries.</td></tr>
+        <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td>The same records as linked data (JSON-LD), using schema.org and the project vocabulary. This is the file the map reads. For RDF tools and SPARQL queries.</td></tr>
+        <tr><td><a data-file="crosswalk/">crosswalk/</a></td><td>Where each field of the earlier JSON is in the linked data: 815 fields, searchable, with a CSV download.</td></tr>
         <tr><td><a data-file="ontology/">ontology/</a></td><td>The project vocabulary: definitions of the classes and properties that schema.org does not have, as a table, Turtle and JSON-LD.</td></tr>
         <tr><td><a data-file="data/kg.json">data/kg.json</a></td><td>The full source data, every field of every record. Large; an assistant should need it only for a detail the files above leave out.</td></tr>
       </table>
@@ -516,9 +518,9 @@
     <section id="a-maintain">
       <h3>Keeping it current (for the site maintainer)</h3>
       <ul>
-        <li>The text files are generated from <code>data/kg.json</code> by <code>tools/build_llm_files.py</code>.</li>
+        <li>The map reads <code>data/kg.jsonld</code>. The text files are generated from the same data by <code>tools/build_llm_files.py</code>.</li>
         <li><code>tools/sheet_to_json.py</code> runs that step automatically each time the spreadsheet is converted, so one command updates the map and the assistant files together.</li>
-        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with <code>data/kg.json</code>.</li>
+        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with <code>data/kg.json</code> and <code>data/kg.jsonld</code>.</li>
         <li>If the site moves to a new address, rebuild with <code>--base-url</code> so the links inside <code>llms.txt</code> point to the right place.</li>
         <li>The build also writes <code>sitemap.xml</code>. Submitting it to search engines helps assistants find the site by searching, which is another way they are allowed to open it.</li>
       </ul>
@@ -530,11 +532,11 @@
 <script src="lib/graphology-library.min.js"></script>
 <script>
 /* ------------------------------------------------------------------ *
- * Configuration: point DEFAULT_DATA_URL at your JSON file, or pass    *
+ * Configuration: point DEFAULT_DATA_URL at your JSON-LD file, or pass *
  * ?data=<url> in the page address. The URL must allow cross-origin    *
  * requests (GitHub Pages and raw.githubusercontent.com both do).      *
  * ------------------------------------------------------------------ */
-const DEFAULT_DATA_URL = "data/kg.json";
+const DEFAULT_DATA_URL = "data/kg.jsonld";
 
 /* Icons: Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com
  * License: https://fontawesome.com/license/free (icons CC BY 4.0). Paths are embedded unchanged. */
@@ -553,37 +555,50 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const humanize = k => k.replace(/\[\]$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ").toLowerCase();
 
-let state = { nodes: [], links: [], byId: new Map(), selected: null, hidden: new Set(), sim: null, data: null, communities: [] };
+let state = { nodes: [], links: [], byId: new Map(), byIri: new Map(), index: new Map(), deps: [], meta: {}, selected: null, hidden: new Set(), sim: null, data: null, communities: [] };
 
 /* ---------- data -> graph ---------- */
-function nameOf(e) {
-  const b = e.basicInformation || {};
-  return b.name || b.title || (e.eventDetails && e.eventDetails.title) || e.id;
-}
-function shortOf(e) {
-  const b = e.basicInformation || {};
-  const n = b.shortName || nameOf(e);
-  return n.length > 26 ? n.slice(0, 24).trimEnd() + "…" : n;
-}
-function flatten(obj, prefix, out) {
+/* The page reads the JSON-LD file (schema.org plus the project vocabulary, prefix pdr).
+ * Record nodes are the ones that carry a "Record id" identifier and one of these types. */
+const LD_TYPES = { "Dataset": "datasets", "Person": "people", "Organization": "organizations", "FundingAgency": "fundingSources",
+                   "pdr:System": "systems", "pdr:Instrument": "instruments", "pdr:Platform": "platforms" };
+const KIND = { datasets: "pdr:datasetKind", organizations: "pdr:organizationKind", systems: "pdr:systemKind", instruments: "pdr:instrumentKind",
+               platforms: "pdr:platformKind", fundingSources: "pdr:fundingSourceKind" };
+const arr = v => v === undefined || v === null ? [] : Array.isArray(v) ? v : [v];
+const val = v => { const x = arr(v)[0]; return x && typeof x === "object" && "@value" in x ? x["@value"] : x; };   // first plain value
+const local = k => k.replace(/^[a-z]+:/, "");
+const recordId = node => { const i = arr(node.identifier).find(x => x && x.name === "Record id"); return i ? i.value : null; };
+function flatten(obj, prefix, out, depth) {
   for (const [k, v] of Object.entries(obj || {})) {
-    const p = prefix ? prefix + "." + k : k;
-    if (v === null || v === "" || (Array.isArray(v) && !v.length)) continue;
-    if (Array.isArray(v)) {
-      if (typeof v[0] === "object") v.forEach((it, i) => flatten(it, `${p}[${i + 1}]`, out));
-      else out.push([p, v.join("; ")]);
-    } else if (typeof v === "object") flatten(v, p, out);
-    else out.push([p, v]);
+    if (k === "@id" || (k === "@type" && !prefix) || (k === "identifier" && !prefix)) continue;
+    const p = prefix ? prefix + "." + local(k) : local(k);
+    const items = arr(v), many = items.length > 1, plain = [];
+    items.forEach((it, i) => {
+      const iri = typeof it === "string" ? it : it && typeof it === "object" && Object.keys(it).length === 1 ? it["@id"] : null;
+      if (iri && state.byIri.has(iri)) plain.push({ go: state.byIri.get(iri) });
+      else if (it && typeof it === "object" && "@value" in it) plain.push(it["@value"]);
+      else if (it && typeof it === "object") {
+        const node = Object.keys(it).length === 1 && it["@id"] ? state.index.get(it["@id"]) : it;
+        if (node && (depth || 0) < 4) flatten(node, many ? `${p}[${i + 1}]` : p, out, (depth || 0) + 1);
+      } else if (it !== "" && it !== null) plain.push(it);
+    });
+    if (plain.length) out.push([p, plain]);
   }
   return out;
 }
-function buildGraph(data) {
-  const nodes = [], byId = new Map();
-  for (const type of TYPE_KEYS) for (const e of data[type] || []) {
-    if (!e || !e.id || byId.has(e.id)) continue;
-    const n = { id: e.id, type, name: nameOf(e), short: shortOf(e), entity: e, links: [] };
-    nodes.push(n); byId.set(e.id, n);
+function fromJsonLd(doc) {
+  if (!doc || !Array.isArray(doc["@graph"])) throw new Error("this file is not the JSON-LD knowledge graph (no @graph). The page reads data/kg.jsonld; tools/json_to_jsonld.py makes it from the JSON");
+  const index = new Map(), byIri = new Map(), nodes = [], byId = new Map();
+  const collect = v => { if (Array.isArray(v)) v.forEach(collect); else if (v && typeof v === "object") { if (v["@id"] && Object.keys(v).length > 1) index.set(v["@id"], v); Object.values(v).forEach(collect); } };
+  collect(doc["@graph"]);
+  for (const node of doc["@graph"]) {
+    const type = LD_TYPES[arr(node["@type"])[0]], id = recordId(node);
+    if (!type || !id || byId.has(id)) continue;
+    const name = val(node.name) || id, sh = val(node["pdr:shortName"]) || name;
+    const n = { id, iri: node["@id"], type, name, short: sh.length > 26 ? sh.slice(0, 24).trimEnd() + "…" : sh, subtype: val(node[KIND[type]]), desc: val(node.description), node, links: [] };
+    nodes.push(n); byId.set(id, n); byIri.set(n.iri, id);
   }
+  const isDep = x => arr(x["@type"])[0] === "pdr:Dependency";
   const pairs = new Map();
   const add = (a, b, label, extra) => {
     if (a === b || !byId.has(a) || !byId.has(b)) return;
@@ -592,25 +607,41 @@ function buildGraph(data) {
     const rels = pairs.get(key).rels;
     if (!rels.some(r => r.from === a && r.label === label)) rels.push({ from: a, to: b, label, ...extra });
   };
-  // 1. every field of an entity whose value is another entity's id is a link
-  const GENERIC = /^(dataset|person|system|organization|org|funding|platform|instrument|partner|recipient)$/i;
-  const relLabel = (key, parent) => { const k = key.replace(/Id$/, ""); return humanize(GENERIC.test(k) && parent ? parent : k); };
-  const scan = (owner, v, key, parent) => {
-    if (typeof v === "string") { if (byId.has(v)) add(owner, v, relLabel(key, parent)); }
-    else if (Array.isArray(v)) v.forEach(x => scan(owner, x, key, parent));
-    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) scan(owner, x, k, key);
+  // 1. any property of a record that points at another record, directly or through a nested node, is a link
+  const scan = (owner, v, key, seen) => {
+    if (Array.isArray(v)) return v.forEach(x => scan(owner, x, key, seen));
+    const iri = typeof v === "string" ? v : v && typeof v === "object" ? v["@id"] : null;
+    if (iri && byIri.has(iri)) return add(owner, byIri.get(iri), humanize(local(key)));
+    let node = null;
+    if (v && typeof v === "object") node = Object.keys(v).length === 1 && iri ? index.get(iri) : v;
+    else if (typeof v === "string") node = index.get(v);
+    if (!node || isDep(node) || seen.has(node)) return;
+    seen.add(node);
+    for (const [k, x] of Object.entries(node)) if (k[0] !== "@") scan(owner, x, k, seen);
   };
-  for (const n of nodes) for (const [k, v] of Object.entries(n.entity)) if (k !== "id") scan(n.id, v, k, "");
-  // 2. explicit dependency records are links that carry criticality
-  for (const d of data.dependencies || []) {
-    const dd = d.dependencyDetails || {};
-    add(dd.sourceId, dd.targetId, (dd.relationshipType || "depends on").toLowerCase(),
-        { dependency: d.id, criticality: (d.criticalityAssessment || {}).criticality });
+  for (const n of nodes) for (const [k, x] of Object.entries(n.node)) if (k[0] !== "@") scan(n.id, x, k, new Set([n.node]));
+  // 2. dependencies are links that carry criticality
+  const deps = [];
+  for (const d of index.values()) {
+    if (!isDep(d)) continue;
+    const dep = { id: recordId(d) || "nested", source: byIri.get(d["pdr:dependencySource"]), target: byIri.get(d["pdr:dependencyTarget"]),
+                  rel: val(d["pdr:relationshipType"]) || "", role: val(d["pdr:dependencyRole"]) || "", criticality: val(d["pdr:criticality"]) || "" };
+    deps.push(dep);
+    add(dep.source, dep.target, (dep.rel || "depends on").toLowerCase() + (dep.role ? " as " + dep.role.toLowerCase() : ""), { dependency: dep.id, criticality: dep.criticality });
   }
   const links = [...pairs.values()];
   for (const l of links) { byId.get(l.source).links.push(l); byId.get(l.target).links.push(l); }
-  for (const n of nodes) n.degree = n.links.length;
-  return { nodes, links, byId };
+  for (const n of nodes) {
+    n.degree = n.links.length;
+    const review = index.get((arr(n.node.review)[0] || {})["@id"]);          // R* assessment, datasets only
+    const score = review ? val((arr(review.reviewRating)[0] || {}).ratingValue) : null;
+    n.rstar = typeof score === "number" ? score : null;
+    n.riskLevel = review ? val(review["pdr:overallRiskLevel"]) || "" : "";
+    n.components = review ? arr(review["pdr:componentRating"]).map(c => [val(c.reviewAspect), val(c.ratingValue)]) : [];
+  }
+  const about = doc["@graph"].find(x => arr(x["@type"])[0] === "Dataset" && !recordId(x) && x.schemaVersion) || {};
+  const meta = { title: val(about.name), schemaVersion: val(about.schemaVersion), updated: val(about.dateModified), synthetic: val(about["pdr:isSyntheticData"]) === true };
+  return { nodes, links, byId, byIri, index, deps, meta };
 }
 
 /* ---------- criticality: what is downstream of each node ---------- *
@@ -618,28 +649,28 @@ function buildGraph(data) {
  * (requires, depends on, uses ...) the source depends on the target. For the ones in
  * PROVIDES the source is the provider, so the target depends on the source.          */
 const PROVIDES = /^(funds|produces|calibrates|validates|provides|supports|feeds)/i;
-const CRIT_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
+const CRIT_RANK = { critical: 4, high: 3, important: 3, medium: 2, low: 1, helpful: 1, supplementary: 1 };
 const LEVEL = { critical: 0.9, high: 0.7, medium: 0.4, low: 0.15 };
 function likelihood(n) {                     // rough 0-1 chance of failure, from fields already in the record
-  const e = n.entity, lv = x => LEVEL[String(x || "").toLowerCase()];
+  const e = n.node, lv = x => LEVEL[String(x || "").toLowerCase()];
   if (n.type === "datasets") { const s = rstar(n); return s === null ? null : { p: s / 100, why: `R* score ${s}` }; }
   if (n.type === "people") {
-    const lvl = ((e.careerStatus || {}).separationRisk || {}).level, base = lv(lvl); if (base === undefined) return null;
-    const noSucc = String((e.successionPlanning || {}).successorIdentified || "").toLowerCase() !== "yes";
+    const lvl = val(e["pdr:separationRiskLevel"]), base = lv(lvl); if (base === undefined) return null;
+    const noSucc = val(e["pdr:successorIdentified"]) !== true;
     return { p: Math.min(1, base + (noSucc ? 0.2 : 0)), why: `separation risk ${String(lvl).toLowerCase()}${noSucc ? ", no successor identified" : ", successor identified"}` };
   }
-  if (n.type === "fundingSources") { const st = (e.stabilityAssessment || {}).fundingStability, p = { stable: 0.15, uncertain: 0.5, "at risk": 0.8 }[String(st || "").toLowerCase()]; return p === undefined ? null : { p, why: `funding ${String(st).toLowerCase()}` }; }
-  if (n.type === "systems") { const l = (e.riskAssessment || {}).overallRiskLevel, p = lv(l); return p === undefined ? null : { p, why: `system risk level ${String(l).toLowerCase()}` }; }
-  if (n.type === "organizations") { const l = (e.continuityAndRisk || {}).organizationalRiskLevel, p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
+  if (n.type === "fundingSources") { const st = val(e["pdr:fundingStability"]), p = { stable: 0.15, uncertain: 0.5, "at risk": 0.8 }[String(st || "").toLowerCase()]; return p === undefined ? null : { p, why: `funding ${String(st).toLowerCase()}` }; }
+  if (n.type === "systems") { const l = val(e["pdr:systemRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `system risk level ${String(l).toLowerCase()}` }; }
+  if (n.type === "organizations") { const l = val(e["pdr:organizationalRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
   return null;
 }
 function computeCriticality() {
   const min = +$("critMin").value, dependents = new Map();   // provider id -> ids that depend on it
   let used = 0;
-  for (const d of state.data.dependencies || []) {
-    const dd = d.dependencyDetails || {}, rank = CRIT_RANK[String((d.criticalityAssessment || {}).criticality || "").toLowerCase()] || 2;
-    if (!state.byId.has(dd.sourceId) || !state.byId.has(dd.targetId) || rank < min) continue;
-    const provider = PROVIDES.test(dd.relationshipType || "") ? dd.sourceId : dd.targetId, dependent = provider === dd.sourceId ? dd.targetId : dd.sourceId;
+  for (const d of state.deps) {
+    const rank = CRIT_RANK[d.criticality.toLowerCase()] || 2;
+    if (!state.byId.has(d.source) || !state.byId.has(d.target) || rank < min) continue;
+    const provider = PROVIDES.test(d.rel) ? d.source : d.target, dependent = provider === d.source ? d.target : d.source;
     if (!dependents.has(provider)) dependents.set(provider, new Set());
     dependents.get(provider).add(dependent); used++;
   }
@@ -660,7 +691,7 @@ function computeCriticality() {
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function detectCommunities() {
   const deps = $("basis").value === "deps";
-  const CRIT = { critical: 4, high: 3, medium: 2, low: 1 };
+  const CRIT = CRIT_RANK;
   const idOf = x => x.id || x;
   // weight of a link for the chosen basis; 0 means Louvain ignores it
   state.links.forEach(l => {
@@ -800,8 +831,8 @@ function legend() {
   $("stats").textContent = `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
 }
 function overview() {
-  const m = state.data.metadata || {};
-  let h = `<h2>${esc(m.templateName || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.lastUpdated || "?")}</div>`;
+  const m = state.meta;
+  let h = `<h2>${esc(m.title || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.updated || "?")}</div>`;
   h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Use with AI assistants</a> lets you ask questions in plain language. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
   h += "<h3>Communities</h3>";
   state.communities.forEach(c => {
@@ -819,23 +850,22 @@ function overview() {
   const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
   if (ds.length) {
     h += "<h3>Datasets by R* vulnerability (0–100, higher = more vulnerable)</h3>";
-    ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">${rstar(n)} · ${esc(n.entity.riskAssessment.overallRiskLevel || "")}</span></div>`; });
+    ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">${rstar(n)} · ${esc(n.riskLevel)}</span></div>`; });
   }
   $("panel").innerHTML = h; wireLinks();
   $("helpLink").onclick = openHelp; $("aiLink").onclick = openAI;
   $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => { state.critSort = th.dataset.sort; overview(); });
 }
-const rstar = n => { const s = ((n.entity.riskAssessment || {}).rStarCompositeScore || {}).score; return typeof s === "number" ? s : null; };
+const rstar = n => n.rstar;
+const COMPONENT = { D: "Data (D)", P: "People (P)", RRS: "Repository resilience (RRS)", DIRS: "Data integrity (DIRS)" };
 function detail(n) {
-  const e = n.entity;
-  let h = `<h2>${esc(n.name)}</h2><div class="sub"><span class="pill">${TYPES[n.type].label}</span>${e.subtype ? `<span class="pill">${esc(e.subtype)}</span>` : ""}<span class="pill"><span class="dot" style="background:${comColor(n.community)}"></span>${esc(state.communities[n.community].label)}</span><span class="muted">${esc(n.id)}</span></div>`;
-  const desc = (e.basicInformation || {}).description || (e.basicInformation || {}).biography;
-  if (desc) h += `<p>${esc(desc)}</p>`;
+  let h = `<h2>${esc(n.name)}</h2><div class="sub"><span class="pill">${TYPES[n.type].label}</span>${n.subtype ? `<span class="pill">${esc(n.subtype)}</span>` : ""}<span class="pill"><span class="dot" style="background:${comColor(n.community)}"></span>${esc(state.communities[n.community].label)}</span><span class="muted">${esc(n.id)}</span></div>`;
+  if (n.desc) h += `<p>${esc(n.desc)}</p>`;
   if (n.type === "datasets" && rstar(n) !== null) {
-    const ra = e.riskAssessment, c = ra.rStarComponents;
-    h += `<h3>R* vulnerability</h3><div class="score">${rstar(n)} <span class="muted" style="font-size:13px;font-weight:400">of 100 · ${esc(ra.overallRiskLevel || "")} risk</span></div><table style="margin-top:6px">`;
-    [["Data (D)", c.D_dataVulnerability], ["People (P)", c.P_peopleVulnerability], ["Repository resilience (RRS)", c.RRS_repositoryResilience], ["Data integrity (DIRS)", c.DIRS_dataIntegrityRisk]].forEach(([lab, comp]) => {
-      if (comp && typeof comp.score === "number") h += `<tr><td>${lab}</td><td>${comp.score}<div class="bar"><i style="width:${comp.score}%"></i></div></td></tr>`;
+    h += `<h3>R* vulnerability</h3><div class="score">${rstar(n)} <span class="muted" style="font-size:13px;font-weight:400">of 100 · ${esc(n.riskLevel)} risk</span></div><table style="margin-top:6px">`;
+    Object.keys(COMPONENT).forEach(key => {
+      const comp = n.components.find(c => c[0] === key);
+      if (comp && typeof comp[1] === "number") h += `<tr><td>${COMPONENT[key]}</td><td>${comp[1]}<div class="bar"><i style="width:${comp[1]}%"></i></div></td></tr>`;
     });
     h += "</table>";
   }
@@ -848,8 +878,9 @@ function detail(n) {
       h += `<div class="nb"><span class="muted">${TYPES[type].label}</span><a data-go="${esc(other.id)}">${esc(other.short)}</a><span class="rel">${rels.slice(0, 3).map(esc).join("<br>")}${rels.length > 3 ? `<br>+${rels.length - 3} more` : ""}</span></div>`;
     });
   });
-  const rows = flatten(e, "", []).filter(([k]) => k !== "id" && k !== "type");
-  h += `<details><summary>All ${rows.length} filled fields</summary><table>` + rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${state.byId.has(v) ? `<a data-go="${esc(v)}" style="cursor:pointer;text-decoration:underline">${esc(state.byId.get(v).short)}</a>` : esc(v)}</td></tr>`).join("") + "</table></details>";
+  const rows = flatten(n.node, "", []);
+  const cell = v => v && v.go ? `<a data-go="${esc(v.go)}" style="cursor:pointer;text-decoration:underline">${esc(state.byId.get(v.go).short)}</a>` : esc(v);
+  h += `<details><summary>All ${rows.length} filled fields</summary><p class="muted" style="font-size:11.5px;margin:6px 0">Names are the linked-data properties. <a href="crosswalk/" target="_blank" rel="noopener" style="text-decoration:underline">The crosswalk</a> shows which field of the earlier JSON each one came from; <a href="ontology/" target="_blank" rel="noopener" style="text-decoration:underline">the vocabulary</a> defines them.</p><table><tr><td>@id</td><td>${esc(n.iri)}</td></tr>` + rows.map(([k, vs]) => `<tr><td>${esc(k)}</td><td>${vs.map(cell).join("; ")}</td></tr>`).join("") + "</table></details>";
   $("panel").innerHTML = h; $("panel").scrollTop = 0; wireLinks();
 }
 function wireLinks() { $("panel").querySelectorAll("[data-go]").forEach(a => a.onclick = () => select(a.dataset.go)); }
@@ -862,10 +893,10 @@ function select(id) {
 /* ---------- loading ---------- */
 function render(data) {
   state.data = data; state.selected = null;
-  Object.assign(state, buildGraph(data));
-  if (!state.nodes.length) throw new Error("The JSON has no records in datasets, people, organizations, systems, instruments, platforms or fundingSources.");
-  const m = data.metadata || {};
-  $("notice").style.display = m.syntheticNotice ? "block" : "none"; $("notice").textContent = (m.syntheticNotice || "").replace(/^SYNTHETIC TEST DATA\.\s*/i, "Synthetic. ");
+  Object.assign(state, fromJsonLd(data));
+  if (!state.nodes.length) throw new Error("the file has no dataset, person, organization, system, instrument, platform or funding source records");
+  $("notice").style.display = state.meta.synthetic ? "block" : "none";
+  $("notice").textContent = "Synthetic. Every organization, dataset, person, score and relationship in this file is invented.";
   $("names").innerHTML = state.nodes.map(n => `<option value="${esc(n.name)}">`).join("");
   recompute(true);
 }

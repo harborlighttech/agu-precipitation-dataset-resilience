@@ -32,15 +32,14 @@
 
 Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.55 (from R* score 54.5); risk-weighted 2.7.
 
-Links (11):
-- Dataset GDP-CDR (`ds-global-daily`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [high dependency]
-- Dataset MSMP (`ds-sat-merged`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument IRI (`ins-iri`): this → instruments; other → produced datasets
-- Organization CCP (`org-ccp`): this → secondary archives
-- Organization IPMO (`org-ipmo`): this → international partners
-- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
-- Person Distribution Service Manager (P-08) (`p-08`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Platform Geostationary Imager East (`pf-geo`): this → instruments; this → platforms
-- System SDDS (`sys-satdist`): this → required systems; this → requires [critical dependency]
+Links (10):
+- Dataset GDP-CDR (`ds-global-daily`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → is based on; other → was derived from; other → requires as source [high dependency]
+- Dataset MSMP (`ds-sat-merged`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument IRI (`ins-iri`): this → measurement technique; other → produces dataset
+- Organization CCP (`org-ccp`): this → secondary archive
+- Organization IPMO (`org-ipmo`): this → international partner
+- Organization SAOC (`org-saoc`): this → responsible organization; this → primary archive
+- Person Distribution Service Manager (P-08) (`p-08`): this → data steward; this → creator; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [important dependency]
+- System SDDS (`sys-satdist`): this → requires system; this → requires as distribution [critical dependency]

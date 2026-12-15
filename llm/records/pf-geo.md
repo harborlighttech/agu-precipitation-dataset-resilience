@@ -9,7 +9,6 @@
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
-Links (3):
-- Dataset GEO-IR (`ds-geo-ir`): other → instruments; other → platforms
-- Instrument IRI (`ins-iri`): other → deployment; this → instruments
-- Organization SAOC (`org-saoc`): this → owner; this → operator
+Links (2):
+- Instrument IRI (`ins-iri`): other → mounted on platform; this → carries instrument
+- Organization SAOC (`org-saoc`): this → owner organization; this → operator organization

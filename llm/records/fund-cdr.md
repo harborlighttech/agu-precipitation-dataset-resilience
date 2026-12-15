@@ -13,17 +13,17 @@
 Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 4 direct dependent(s); chance of failure 0.50 (from funding uncertain); risk-weighted 2.0.
 
 Links (14):
-- Dataset SPDI (`ds-drought`): other → required funding; this → datasets; this → funds [critical dependency]
-- Dataset GMGA (`ds-gauge-monthly`): other → required funding; this → datasets
-- Dataset GDP-CDR (`ds-global-daily`): other → required funding; this → datasets; this → funds [critical dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): other → required funding; this → datasets; this → funds [critical dependency]
-- Dataset RRPF (`ds-reanalysis`): other → required funding; this → datasets; this → funds [critical dependency]
-- Organization CCP (`org-ccp`): other → primary funding source
-- Organization CDAC (`org-cdac`): other → primary funding source; this → funding agency; this → primary recipient; this → amount allocations
-- Person CDR Principal Investigator (P-01) (`p-01`): this → people
-- Person CDR Production Lead (P-02) (`p-02`): this → people
-- Person Archive Manager (P-03) (`p-03`): this → people
-- System DATL (`sys-archive`): other → funding source; this → systems
-- System CRPP (`sys-cdr`): other → funding source; this → systems
-- System COS (`sys-cloud`): other → funding source
-- System CDP (`sys-portal`): other → funding source
+- Dataset SPDI (`ds-drought`): other → requires funding; this → funds dataset; this → funds [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → requires funding; this → funds dataset; other → depends on [unstated dependency]
+- Dataset GDP-CDR (`ds-global-daily`): other → requires funding; this → funds dataset; this → funds [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → requires funding; this → funds dataset; this → funds [critical dependency]
+- Dataset RRPF (`ds-reanalysis`): other → requires funding; this → funds dataset; this → funds [critical dependency]
+- Organization CCP (`org-ccp`): other → funder
+- Organization CDAC (`org-cdac`): other → funder; this → funding agency; this → primary recipient; this → allocation recipient
+- Person CDR Principal Investigator (P-01) (`p-01`): this → funds person
+- Person CDR Production Lead (P-02) (`p-02`): this → funds person
+- Person Archive Manager (P-03) (`p-03`): this → funds person
+- System DATL (`sys-archive`): other → funder; this → funds system
+- System CRPP (`sys-cdr`): other → funder; this → funds system
+- System COS (`sys-cloud`): other → funder
+- System CDP (`sys-portal`): other → funder

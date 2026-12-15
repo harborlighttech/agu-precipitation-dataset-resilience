@@ -11,7 +11,7 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
 Links (4):
-- Dataset SRR-L1 (`ds-sat-radar-l1`): other → instruments; this → produced datasets
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → measurement technique; this → produces dataset
 - Organization USRI (`org-usri`): this → calibration facility
-- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → responsible
-- Platform Core Precipitation Observatory (`pf-core`): this → deployment; other → instruments
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → maintenance responsible
+- Platform Core Precipitation Observatory (`pf-core`): this → mounted on platform; other → carries instrument

@@ -33,13 +33,13 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.35 (from R* score 35.0); risk-weighted 0.0.
 
 Links (10):
-- Dataset DSPR (`ds-gauge-daily`): this → input datasets; other → validates [low dependency]
-- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; other → validates [high dependency]
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
-- Funding source Algorithm Development Research Grant (`fund-univ`): this → required funding; other → datasets
-- Organization CCP (`org-ccp`): this → secondary archives
+- Dataset DSPR (`ds-gauge-daily`): this → is based on; other → validates as validation [low dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → is based on; other → validates as validation [high dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → requires funding; other → funds dataset; this → depends on [unstated dependency]
+- Organization CCP (`org-ccp`): this → secondary archive
 - Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
-- Person Cloud and Portal Engineer (P-04) (`p-04`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): this → data producer; this → required people; other → critical datasets
-- System COS (`sys-cloud`): this → required systems; this → requires [critical dependency]
-- System CDP (`sys-portal`): this → required systems
+- Person Cloud and Portal Engineer (P-04) (`p-04`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [helpful dependency]
+- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): this → creator; this → requires person; other → critical to dataset; this → depends on as pi [important dependency]
+- System COS (`sys-cloud`): this → requires system; this → requires as storage [critical dependency]
+- System CDP (`sys-portal`): this → requires system; this → depends on as distribution [important dependency]

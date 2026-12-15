@@ -34,17 +34,16 @@ Single points of failure recorded: Person: Gauge Network Coordinator holds undoc
 
 Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.79 (from R* score 78.5); risk-weighted 4.7.
 
-Links (13):
-- Dataset HSPO (`ds-gauge-hourly`): this → input datasets; this → derived from; this → requires [high dependency]
-- Dataset GMGA (`ds-gauge-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset RRPF (`ds-reanalysis`): other → input datasets; this → validates [low dependency]
-- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
-- Instrument TBG (`ins-tbg`): this → instruments; other → produced datasets
-- Instrument WGG (`ins-wgg`): this → instruments; other → produced datasets
+Links (12):
+- Dataset HSPO (`ds-gauge-hourly`): this → is based on; this → was derived from; this → requires as source [high dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset RRPF (`ds-reanalysis`): other → is based on; this → validates as validation [low dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Instrument TBG (`ins-tbg`): this → measurement technique; other → produces dataset
+- Instrument WGG (`ins-wgg`): this → measurement technique; other → produces dataset
 - Organization CDAC (`org-cdac`): this → primary archive
-- Organization NWRC (`org-nwrc`): this → responsible organization; this → operator
-- Person Gauge Network Coordinator (P-10) (`p-10`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
-- Platform Cooperative Gauge Network (`pf-gauge`): this → instruments; this → platforms
-- System DATL (`sys-archive`): this → required systems
-- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+- Organization NWRC (`org-nwrc`): this → responsible organization
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → creator; this → requires person; other → critical to dataset; this → requires as pi [critical dependency]
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → requires as qc lead [critical dependency]
+- System DATL (`sys-archive`): this → requires system; this → depends on as archive [important dependency]
+- System GIQC (`sys-gaugeqc`): this → requires system; this → requires as processing [critical dependency]

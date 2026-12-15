@@ -13,14 +13,14 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 0.0.
 
 Links (11):
-- Dataset SPDI (`ds-drought`): other → secondary archives
-- Dataset GEO-IR (`ds-geo-ir`): other → secondary archives
-- Dataset GDP-CDR (`ds-global-daily`): other → secondary archives
-- Dataset GMP-CDR (`ds-global-monthly`): other → secondary archives
-- Dataset RRPF (`ds-reanalysis`): other → secondary archives
-- Dataset MSMP (`ds-sat-merged`): other → secondary archives
-- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → secondary archives
-- Dataset SRR-L1 (`ds-sat-radar-l1`): other → secondary archives
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → primary funding source
-- Organization CDAC (`org-cdac`): other → domestic partners; other → mous; this → domestic partners; this → mous
-- System COS (`sys-cloud`): other → owner organization; other → operator organization
+- Dataset SPDI (`ds-drought`): other → secondary archive
+- Dataset GEO-IR (`ds-geo-ir`): other → secondary archive
+- Dataset GDP-CDR (`ds-global-daily`): other → secondary archive
+- Dataset GMP-CDR (`ds-global-monthly`): other → secondary archive
+- Dataset RRPF (`ds-reanalysis`): other → secondary archive
+- Dataset MSMP (`ds-sat-merged`): other → secondary archive
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → secondary archive
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → secondary archive
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funder
+- Organization CDAC (`org-cdac`): other → domestic partner; other → agreement partner; this → domestic partner; this → agreement partner
+- System COS (`sys-cloud`): other → publisher; other → provider

@@ -13,12 +13,12 @@
 - disaster recovery plan: Yes
 - replacement identified: No
 
-Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 1 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 0.4.
+Criticality: 7 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 2.8.
 
 Links (6):
-- Dataset DSPR (`ds-gauge-daily`): other → required systems
-- Dataset GMP-CDR (`ds-global-monthly`): other → required systems
-- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source; other → systems
-- Organization CDAC (`org-cdac`): this → owner organization; this → operator organization
-- Person Archive Manager (P-03) (`p-03`): other → critical systems; this → maintainer person; this → requires [critical dependency]
-- System COS (`sys-cloud`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+- Dataset DSPR (`ds-gauge-daily`): other → requires system; other → depends on as archive [important dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → requires system; other → depends on as archive [important dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funder; other → funds system
+- Organization CDAC (`org-cdac`): this → publisher; this → provider
+- Person Archive Manager (P-03) (`p-03`): other → critical to system; this → maintainer; this → requires [critical dependency]
+- System COS (`sys-cloud`): this → downstream system; other → upstream system; other → requires [high dependency]

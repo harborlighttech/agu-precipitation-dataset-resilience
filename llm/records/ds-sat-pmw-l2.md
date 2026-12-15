@@ -34,19 +34,17 @@ Single points of failure recorded: Person: Radiometer Calibration Specialist hol
 
 Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.39 (from R* score 38.5); risk-weighted 1.9.
 
-Links (15):
-- Dataset MSMP (`ds-sat-merged`): other → input datasets; other → derived from; other → requires [critical dependency]
-- Dataset SRR-L1 (`ds-sat-radar-l1`): this → input datasets; other → calibrates [critical dependency]
-- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
-- Funding source Algorithm Development Research Grant (`fund-univ`): this → required funding; other → datasets
-- Instrument MWI (`ins-mwi`): this → instruments; other → produced datasets
-- Instrument MWS (`ins-mws`): this → instruments; other → produced datasets
-- Organization CCP (`org-ccp`): this → secondary archives
-- Organization IPMO (`org-ipmo`): this → operator; this → international partners
-- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
-- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
-- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
-- Platform Core Precipitation Observatory (`pf-core`): this → instruments; this → platforms
-- Platform Polar Orbiter B (`pf-polar`): this → instruments; this → platforms
-- System SDDS (`sys-satdist`): this → required systems
-- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+Links (13):
+- Dataset MSMP (`ds-sat-merged`): other → is based on; other → was derived from; other → requires as source [critical dependency]
+- Dataset SRR-L1 (`ds-sat-radar-l1`): this → is based on; other → calibrates as calibration [critical dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → requires funding; other → funds dataset; other → funds [critical dependency]
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → requires funding; other → funds dataset; this → depends on [unstated dependency]
+- Instrument MWI (`ins-mwi`): this → measurement technique; other → produces dataset
+- Instrument MWS (`ins-mws`): this → measurement technique; other → produces dataset
+- Organization CCP (`org-ccp`): this → secondary archive
+- Organization IPMO (`org-ipmo`): this → international partner
+- Organization SAOC (`org-saoc`): this → responsible organization; this → primary archive
+- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → requires person; this → record created by; this → record modified by; this → author; other → critical to dataset; this → depends on as data manager [important dependency]
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → creator; this → requires person; other → critical to dataset; this → requires as calibration specialist [critical dependency]
+- System SDDS (`sys-satdist`): this → requires system; this → depends on as distribution [important dependency]
+- System SPPS (`sys-satproc`): this → requires system; this → requires as processing [critical dependency]

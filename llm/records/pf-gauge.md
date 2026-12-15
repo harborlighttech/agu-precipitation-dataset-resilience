@@ -9,9 +9,7 @@
 
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
-Links (5):
-- Dataset DSPR (`ds-gauge-daily`): other → instruments; other → platforms
-- Dataset HSPO (`ds-gauge-hourly`): other → instruments; other → platforms
-- Instrument TBG (`ins-tbg`): other → deployment; this → instruments
-- Instrument WGG (`ins-wgg`): other → deployment; this → instruments
-- Organization NWRC (`org-nwrc`): this → owner; this → operator
+Links (3):
+- Instrument TBG (`ins-tbg`): other → mounted on platform; this → carries instrument
+- Instrument WGG (`ins-wgg`): other → mounted on platform; this → carries instrument
+- Organization NWRC (`org-nwrc`): this → owner organization; this → operator organization

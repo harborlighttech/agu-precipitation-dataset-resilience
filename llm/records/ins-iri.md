@@ -11,7 +11,7 @@
 Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
 
 Links (4):
-- Dataset GEO-IR (`ds-geo-ir`): other → instruments; this → produced datasets
+- Dataset GEO-IR (`ds-geo-ir`): other → measurement technique; this → produces dataset
 - Organization USRI (`org-usri`): this → calibration facility
-- Person Distribution Service Manager (P-08) (`p-08`): this → responsible
-- Platform Geostationary Imager East (`pf-geo`): this → deployment; other → instruments
+- Person Distribution Service Manager (P-08) (`p-08`): this → maintenance responsible
+- Platform Geostationary Imager East (`pf-geo`): this → mounted on platform; other → carries instrument

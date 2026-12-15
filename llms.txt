@@ -45,4 +45,5 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 - [Linked data (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): the same records as RDF, using schema.org and the project vocabulary; large
 - [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties
 - [Vocabulary (web page)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/): the same definitions as a table
+- [Crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/): where each field of the JSON is in the JSON-LD
 - [Interactive viewer](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/): for people; requires JavaScript

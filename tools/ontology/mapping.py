@@ -67,7 +67,7 @@ SPECIAL = {
                  "preservationAndArchiving.secondaryArchives[].archiveName",
                  "riskAssessment.rStarCompositeScore.", "riskAssessment.rStarComponents.",
                  "riskAssessment.contingencyPlan.url", "riskAssessment.contingencyPlan.lastUpdated",
-                 "citationAndProvenance.datasetDOI", "dependencies.inputDatasets[].datasetId", "citationAndProvenance.keyPublications[].doi",
+                 "citationAndProvenance.datasetDOI", "citationAndProvenance.keyPublications[]",
                  "userCommunity.downloadStatistics.averageMonthlyDownloads", "userCommunity.userSupport.email",
                  "metadata.metadataURL", "metadata.metadataLastUpdated"],
     "people": ["id", "type", "persistentIdentifiers."],
@@ -83,6 +83,7 @@ SPECIAL = {
 # Domain of the properties that have no JSON path of their own (linking and R* terms).
 MANUAL_DOMAIN = {
     "dataManagementPlan": ["schema:Dataset"], "contingencyPlan": ["schema:Dataset"], "metadataRecord": ["schema:Dataset"],
+    "pidProvider": ["schema:PropertyValue"],
     "hasDataGap": ["schema:Dataset"], "hasStorageLocation": ["schema:Dataset"], "storageRole": ["pdr:StorageLocation"],
     "hasFormatMigration": ["schema:Dataset"], "hasSinglePointOfFailure": ["schema:Dataset"],
     "hasExternalDependency": ["schema:Dataset", "pdr:System"], "hasReprocessingEvent": ["schema:Dataset"],

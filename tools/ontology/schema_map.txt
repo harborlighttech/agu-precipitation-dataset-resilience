@@ -7,6 +7,7 @@ url|ds:persistentIdentifiers.landingPage;org:basicInformation.website;sys:basicI
 version|ds:technicalCharacteristics.currentVersion;doc:versioning.version
 citation|ds:citationAndProvenance.recommendedCitation;ds:scientificCitations.keyPapers[]
 programmingLanguage|ds:processingPipeline.codeLanguage[];sys:technicalDetails.programmingLanguages[]
+isBasedOn|ds:dependencies.inputDatasets[].datasetId
 creator|ds:dataGovernance.dataProducerId
 prov:wasDerivedFrom|ds:provenance.derivedFrom[]
 jobTitle|pe:primaryEmployer.jobTitle

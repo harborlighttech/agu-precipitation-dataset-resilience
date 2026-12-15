@@ -1,0 +1,816 @@
+﻿Record type,JSON field,JSON-LD property,Vocabulary,Where it is in the JSON-LD,Value,Notes
+Datasets,id,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Datasets,type,@type,schema.org,Dataset,,"The type comes from the tab the record is on, not from this field."
+Datasets,subtype,pdr:datasetKind,Project vocabulary,Dataset,Text,
+Datasets,basicInformation.name,schema:name,schema.org,Dataset,As in the JSON,
+Datasets,basicInformation.shortName,pdr:shortName,Project vocabulary,Dataset,Text,
+Datasets,basicInformation.description,schema:description,schema.org,Dataset,As in the JSON,
+Datasets,basicInformation.alternativeNames[],schema:alternateName,schema.org,Dataset,As in the JSON,
+Datasets,basicInformation.keywords[],schema:keywords,schema.org,Dataset,As in the JSON,
+Datasets,basicInformation.discipline,pdr:discipline,Project vocabulary,Dataset,Text,
+Datasets,basicInformation.essentialClimateVariable,pdr:essentialClimateVariable,Project vocabulary,Dataset,Text,
+Datasets,federalContext.primaryAgency,pdr:primaryAgency,Project vocabulary,Dataset,Text,
+Datasets,federalContext.primaryAgencyDivision,pdr:primaryAgencyDivision,Project vocabulary,Dataset,Text,
+Datasets,federalContext.contributingAgencies[],schema:contributor,schema.org,Dataset → schema:Organization (schema:name),,Each agency name becomes a small Organization node.
+Datasets,federalContext.agencyAccessionNumber.noaa,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named ""NOAA accession number"", ""NASA accession number"" and so on; the number is the value."
+Datasets,federalContext.agencyAccessionNumber.nasa,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named ""NOAA accession number"", ""NASA accession number"" and so on; the number is the value."
+Datasets,federalContext.agencyAccessionNumber.doe,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named ""NOAA accession number"", ""NASA accession number"" and so on; the number is the value."
+Datasets,federalContext.agencyAccessionNumber.other,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named ""NOAA accession number"", ""NASA accession number"" and so on; the number is the value."
+Datasets,federalContext.federalMandateAuthority,pdr:mandateAuthority,Project vocabulary,Dataset,Text,
+Datasets,federalContext.interagencyAgreements[],pdr:interagencyAgreement,Project vocabulary,Dataset,Text,
+Datasets,persistentIdentifiers.doi,"@id, and schema:identifier → schema:PropertyValue",schema.org,Dataset,,"The DOI address is the dataset's @id. The identifier follows Science-on-Schema.org: propertyID is the identifiers.org DOI registry, value is ""doi:10…"", url is the DOI address."
+Datasets,persistentIdentifiers.landingPage,schema:url,schema.org,Dataset,As in the JSON,
+Datasets,persistentIdentifiers.otherPIDs.ark,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named by its scheme (ark, handle, earthdata_uuid)."
+Datasets,persistentIdentifiers.otherPIDs.handle,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named by its scheme (ark, handle, earthdata_uuid)."
+Datasets,persistentIdentifiers.otherPIDs.earthdata_uuid,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"Named by its scheme (ark, handle, earthdata_uuid)."
+Datasets,persistentIdentifiers.pidStatus,pdr:pidStatus,Project vocabulary,Dataset,Text,
+Datasets,persistentIdentifiers.pidProvider,pdr:pidProvider,Project vocabulary,The DOI's schema:PropertyValue,,Written only when the dataset has a DOI.
+Datasets,dataGovernance.dataStewardId,pdr:dataSteward,Project vocabulary,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,dataGovernance.dataProducerId,schema:creator,schema.org,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,dataGovernance.responsibleOrganizationId,pdr:responsibleOrganization,Project vocabulary,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,dataGovernance.governanceBoard,pdr:governanceBoard,Project vocabulary,Dataset,Text,
+Datasets,dataGovernance.dataManagementPlan.exists,pdr:hasDataManagementPlan,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,dataGovernance.dataManagementPlan.url,schema:url,schema.org,Dataset → pdr:dataManagementPlan → schema:DigitalDocument,,If the value is not a web address it is kept as schema:description.
+Datasets,dataGovernance.dataManagementPlan.lastUpdated,schema:dateModified,schema.org,Dataset → pdr:dataManagementPlan → schema:DigitalDocument,,
+Datasets,accessAndLicensing.accessLevel,pdr:accessLevel,Project vocabulary,Dataset,Text,
+Datasets,accessAndLicensing.license,schema:license,schema.org,Dataset,,Used only when licenseURL is empty; Science-on-Schema.org prefers the address.
+Datasets,accessAndLicensing.licenseURL,schema:license,schema.org,Dataset,,
+Datasets,accessAndLicensing.accessRestrictions,pdr:accessRestriction,Project vocabulary,Dataset,Text,
+Datasets,accessAndLicensing.accessMethods.primary,pdr:accessProtocol,Project vocabulary,Dataset,Text,
+Datasets,accessAndLicensing.accessMethods.endpoints[],schema:contentUrl,schema.org,Dataset → schema:distribution → schema:DataDownload,,One DataDownload per endpoint.
+Datasets,accessAndLicensing.accessMethods.authentication,pdr:authenticationMethod,Project vocabulary,Dataset,Text,
+Datasets,accessAndLicensing.usageRestrictions,pdr:usageRestriction,Project vocabulary,Dataset,Text,
+Datasets,accessAndLicensing.embargoUntil,pdr:embargoUntil,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,technicalCharacteristics.dataFormat.primary,schema:encodingFormat,schema.org,"Dataset, and each schema:DataDownload",,
+Datasets,technicalCharacteristics.dataFormat.versions[],schema:encodingFormat,schema.org,"Dataset, and each schema:DataDownload",,
+Datasets,technicalCharacteristics.dataFormat.compression,pdr:compression,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.dataFormat.conventions[],pdr:conformsToConvention,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.dataVolume.size,schema:contentSize,schema.org,Dataset → schema:distribution → schema:DataDownload,,"Size and units are joined, for example ""33 GB""."
+Datasets,technicalCharacteristics.dataVolume.units,schema:contentSize,schema.org,Dataset → schema:distribution → schema:DataDownload,,Joined with size.
+Datasets,technicalCharacteristics.dataVolume.growthRate,pdr:volumeGrowthRate,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.dataVolume.projectedSize5Year,pdr:projectedVolume5Year,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.updateFrequency,pdr:updateFrequency,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.latency,pdr:latency,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.processingLevel,pdr:processingLevel,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.versioningScheme,pdr:versioningScheme,Project vocabulary,Dataset,Text,
+Datasets,technicalCharacteristics.currentVersion,schema:version,schema.org,Dataset,As in the JSON,
+Datasets,temporalCoverage.startDate,schema:temporalCoverage,schema.org,Dataset,,"Start and end are joined as ""start/end""; an open end (""ongoing"") is written ""start/..""."
+Datasets,temporalCoverage.endDate,schema:temporalCoverage,schema.org,Dataset,,Joined with startDate.
+Datasets,temporalCoverage.isActive,pdr:isActive,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,temporalCoverage.temporalResolution,pdr:temporalResolution,Project vocabulary,Dataset,Text,
+Datasets,temporalCoverage.plannedEndDate,pdr:plannedEndDate,Project vocabulary,Dataset,Text,
+Datasets,temporalCoverage.dataGaps[].startDate,schema:startDate,schema.org,Dataset → pdr:hasDataGap → pdr:DataGap,As in the JSON,
+Datasets,temporalCoverage.dataGaps[].endDate,schema:endDate,schema.org,Dataset → pdr:hasDataGap → pdr:DataGap,As in the JSON,
+Datasets,temporalCoverage.dataGaps[].reason,pdr:gapReason,Project vocabulary,Dataset → pdr:hasDataGap → pdr:DataGap,Text,
+Datasets,spatialCoverage.type,,Left out,,,"Always ""GeoShape""; the shape's own @type says so."
+Datasets,spatialCoverage.description,schema:name,schema.org,Dataset → schema:spatialCoverage → schema:Place,,
+Datasets,spatialCoverage.latitude.min,schema:box,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,"The four limits are joined as ""south west north east"". Written only when all four are numbers."
+Datasets,spatialCoverage.latitude.max,schema:box,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,"The four limits are joined as ""south west north east"". Written only when all four are numbers."
+Datasets,spatialCoverage.longitude.min,schema:box,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,Joined with the latitude limits.
+Datasets,spatialCoverage.longitude.max,schema:box,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,Joined with the latitude limits.
+Datasets,spatialCoverage.altitude.min,schema:elevation,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,Written only when it is a number.
+Datasets,spatialCoverage.altitude.max,schema:elevation,schema.org,Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape,,Written only when it is a number.
+Datasets,spatialCoverage.altitude.verticalResolution,pdr:verticalResolution,Project vocabulary,Dataset,Text,
+Datasets,spatialCoverage.spatialResolution,pdr:spatialResolution,Project vocabulary,Dataset,Text,
+Datasets,spatialCoverage.coordinateSystem,pdr:coordinateSystem,Project vocabulary,Dataset,Text,
+Datasets,instrumentsAndPlatforms.instruments[].instrumentId,schema:measurementTechnique,schema.org,Dataset,,A link to the Instrument record.
+Datasets,instrumentsAndPlatforms.instruments[].instrumentName,schema:measurementTechnique,schema.org,Dataset,,Used as text only when there is no instrumentId; otherwise the name is on the Instrument record.
+Datasets,instrumentsAndPlatforms.instruments[].instrumentType,,Left out,,,Read it from the Instrument record (pdr:instrumentType).
+Datasets,instrumentsAndPlatforms.instruments[].platformId,,Left out,,,Read it from the Instrument record (pdr:mountedOnPlatform).
+Datasets,instrumentsAndPlatforms.platforms[].platformId,,Left out,,,Read the platform from the Instrument record (pdr:mountedOnPlatform) and its details from the Platform record.
+Datasets,instrumentsAndPlatforms.platforms[].platformName,,Left out,,,Read the platform from the Instrument record (pdr:mountedOnPlatform) and its details from the Platform record.
+Datasets,instrumentsAndPlatforms.platforms[].platformType,,Left out,,,Read the platform from the Instrument record (pdr:mountedOnPlatform) and its details from the Platform record.
+Datasets,instrumentsAndPlatforms.platforms[].operator,,Left out,,,Read the platform from the Instrument record (pdr:mountedOnPlatform) and its details from the Platform record.
+Datasets,instrumentsAndPlatforms.platforms[].status,,Left out,,,Read the platform from the Instrument record (pdr:mountedOnPlatform) and its details from the Platform record.
+Datasets,instrumentsAndPlatforms.observingNetwork,pdr:observingNetwork,Project vocabulary,Dataset,Text,
+Datasets,scientificValue.essentialClimateVariable,pdr:essentialClimateVariable,Project vocabulary,Dataset,Text,
+Datasets,scientificValue.climateDataRecord,pdr:isClimateDataRecord,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,scientificValue.cdrMaturityLevel,pdr:cdrMaturityLevel,Project vocabulary,Dataset,Text,
+Datasets,scientificValue.uniqueness,pdr:uniqueness,Project vocabulary,Dataset,Text,
+Datasets,scientificValue.irreplaceable,pdr:irreplaceable,Project vocabulary,Dataset,Text,
+Datasets,scientificValue.scientificCitations.keyPapers[],schema:citation,schema.org,Dataset,As in the JSON,
+Datasets,scientificValue.scientificCitations.estimatedCitationCount,pdr:estimatedCitationCount,Project vocabulary,Dataset,Whole number,
+Datasets,scientificValue.scientificCitations.h-index,pdr:hIndex,Project vocabulary,Dataset,Whole number,
+Datasets,scientificValue.downstreamApplications[],pdr:downstreamApplication,Project vocabulary,Dataset,Text,
+Datasets,preservationAndArchiving.preservationStatus,pdr:preservationStatus,Project vocabulary,Dataset,Text,
+Datasets,preservationAndArchiving.primaryArchive.organizationId,pdr:primaryArchive,Project vocabulary,Dataset → pdr:primaryArchive → schema:Role → pdr:primaryArchive,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+Datasets,preservationAndArchiving.primaryArchive.archiveName,schema:name,schema.org,Dataset → pdr:primaryArchive → schema:Role → schema:Organization,,Used only when there is no organizationId; otherwise the name is on the Organization record.
+Datasets,preservationAndArchiving.primaryArchive.archiveURL,schema:url,schema.org,Dataset → pdr:primaryArchive → schema:Role → schema:Organization,,Used only when there is no organizationId.
+Datasets,preservationAndArchiving.primaryArchive.archiveLevel,pdr:archiveLevel,Project vocabulary,Dataset → pdr:primaryArchive → schema:Role,Text,
+Datasets,preservationAndArchiving.secondaryArchives[].organizationId,pdr:secondaryArchive,Project vocabulary,Dataset → pdr:secondaryArchive → schema:Role → pdr:secondaryArchive,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+Datasets,preservationAndArchiving.secondaryArchives[].archiveName,schema:name,schema.org,Dataset → pdr:secondaryArchive → schema:Role → schema:Organization,,Used only when there is no organizationId.
+Datasets,preservationAndArchiving.secondaryArchives[].mirrorType,pdr:mirrorType,Project vocabulary,Dataset → pdr:secondaryArchive → schema:Role,Text,
+Datasets,preservationAndArchiving.secondaryArchives[].lastVerified,pdr:mirrorLastVerified,Project vocabulary,Dataset → pdr:secondaryArchive → schema:Role,Date (other text kept as text),
+Datasets,preservationAndArchiving.storageLocations.primary.type,pdr:storageType,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.primary.provider,pdr:storageProvider,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.primary.region,pdr:storageRegion,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.primary.redundancy,pdr:storageRedundancy,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.backup.type,pdr:storageType,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.backup.provider,pdr:storageProvider,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.backup.geographicSeparation,pdr:geographicSeparation,Project vocabulary,Dataset → pdr:hasStorageLocation → pdr:StorageLocation,Text,
+Datasets,preservationAndArchiving.storageLocations.geographicReplication,pdr:numberOfReplicationSites,Project vocabulary,Dataset,Whole number,
+Datasets,preservationAndArchiving.checksumVerification.algorithm,pdr:checksumAlgorithm,Project vocabulary,Dataset,Text,
+Datasets,preservationAndArchiving.checksumVerification.lastVerified,pdr:checksumLastVerified,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,preservationAndArchiving.checksumVerification.verificationFrequency,pdr:checksumVerificationFrequency,Project vocabulary,Dataset,Text,
+Datasets,preservationAndArchiving.formatMigration.lastMigration,pdr:migrationDate,Project vocabulary,Dataset → pdr:hasFormatMigration → pdr:FormatMigration,Date (other text kept as text),
+Datasets,preservationAndArchiving.formatMigration.fromFormat,pdr:fromFormat,Project vocabulary,Dataset → pdr:hasFormatMigration → pdr:FormatMigration,Text,
+Datasets,preservationAndArchiving.formatMigration.toFormat,pdr:toFormat,Project vocabulary,Dataset → pdr:hasFormatMigration → pdr:FormatMigration,Text,
+Datasets,preservationAndArchiving.formatMigration.nextPlannedMigration,pdr:nextPlannedMigration,Project vocabulary,Dataset → pdr:hasFormatMigration → pdr:FormatMigration,Text,
+Datasets,riskAssessment.overallRiskLevel,pdr:overallRiskLevel,Project vocabulary,"schema:Review, reached from the dataset by schema:review",,
+Datasets,riskAssessment.rStarCompositeScore.score,schema:ratingValue,schema.org,"schema:Review, reached from the dataset by schema:review → schema:reviewRating → schema:Rating",,bestRating is 0 and worstRating is 100: a higher R* means a more vulnerable dataset.
+Datasets,riskAssessment.rStarCompositeScore.formula,,Left out,,,"Held once, on the framework (pdr:formula), which the Review points at with pdr:usesFramework."
+Datasets,riskAssessment.rStarCompositeScore.assessmentDate,schema:dateCreated,schema.org,"schema:Review, reached from the dataset by schema:review",,
+Datasets,riskAssessment.rStarCompositeScore.assessedBy,schema:author,schema.org,"schema:Review, reached from the dataset by schema:review",,A link to the Person record.
+Datasets,riskAssessment.rStarCompositeScore.confidenceLevel,pdr:confidenceLevel,Project vocabulary,"schema:Review, reached from the dataset by schema:review",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.score,schema:ratingValue,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,"The Rating's schema:reviewAspect is D, P, RRS or DIRS, and pdr:ratedVariable links to the variable. bestRating is 0 for D, P and DIRS and 100 for RRS."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.weight,pdr:variableWeight,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.weightedContribution,pdr:weightedContribution,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.note,,Left out,,,The same instruction text on every dataset; the framework describes the method once.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.irreplaceableRecord.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.irreplaceableRecord.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.irreplaceableRecord.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.irreplaceableRecord.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.irreplaceableRecord.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.criticalDownstreamDependencies.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.criticalDownstreamDependencies.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.criticalDownstreamDependencies.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.criticalDownstreamDependencies.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.criticalDownstreamDependencies.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.soleAuthoritativeSource.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.soleAuthoritativeSource.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.soleAuthoritativeSource.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.soleAuthoritativeSource.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.soleAuthoritativeSource.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.longDurationContinuity.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.longDurationContinuity.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.longDurationContinuity.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.longDurationContinuity.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.longDurationContinuity.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.essentialClimateVariable.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.essentialClimateVariable.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.essentialClimateVariable.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.essentialClimateVariable.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.factors.essentialClimateVariable.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.totalScore,,Left out,,,"Equal to the component's score, which is kept."
+Datasets,riskAssessment.rStarComponents.D_dataVulnerability.justification,schema:ratingExplanation,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.score,schema:ratingValue,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,"The Rating's schema:reviewAspect is D, P, RRS or DIRS, and pdr:ratedVariable links to the variable. bestRating is 0 for D, P and DIRS and 100 for RRS."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.weight,pdr:variableWeight,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.weightedContribution,pdr:weightedContribution,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.note,,Left out,,,The same instruction text on every dataset; the framework describes the method once.
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.noSuccessionPlan.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.noSuccessionPlan.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.noSuccessionPlan.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.noSuccessionPlan.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.noSuccessionPlan.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.retirementEligible.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.retirementEligible.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.retirementEligible.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.retirementEligible.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.retirementEligible.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.undocumentedKnowledge.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.undocumentedKnowledge.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.undocumentedKnowledge.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.undocumentedKnowledge.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.undocumentedKnowledge.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.singlePointOfFailure.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.singlePointOfFailure.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.singlePointOfFailure.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.singlePointOfFailure.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.factors.singlePointOfFailure.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.totalScore,,Left out,,,"Equal to the component's score, which is kept."
+Datasets,riskAssessment.rStarComponents.P_peopleVulnerability.justification,schema:ratingExplanation,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.score,schema:ratingValue,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,"The Rating's schema:reviewAspect is D, P, RRS or DIRS, and pdr:ratedVariable links to the variable. bestRating is 0 for D, P and DIRS and 100 for RRS."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.weight,pdr:variableWeight,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.invertedForFormula,pdr:invertedScore,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.weightedContribution,pdr:weightedContribution,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.scoringMethod,pdr:scoringMethod,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.used,pdr:formalScorecardUsed,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.rcsScore,pdr:rcsScore,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.rcsAssessmentDate,pdr:rcsAssessmentDate,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.rcsAssessedBy,pdr:rcsAssessedBy,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.rcsDocumentURL,pdr:rcsDocument,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier1_formalRCS.rcsCrisisScenarioTested,pdr:rcsCrisisScenarioTested,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.used,pdr:rapidAssessmentUsed,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.note,,Left out,,,The same instruction text on every dataset; the framework describes the method once.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.geographicRedundancy.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.geographicRedundancy.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.geographicRedundancy.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.geographicRedundancy.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.geographicRedundancy.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.backupVerification.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.backupVerification.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.backupVerification.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.backupVerification.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.backupVerification.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.disasterRecoveryTesting.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.disasterRecoveryTesting.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.disasterRecoveryTesting.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.disasterRecoveryTesting.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.disasterRecoveryTesting.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.institutionalFundingStability.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.institutionalFundingStability.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.institutionalFundingStability.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.institutionalFundingStability.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.institutionalFundingStability.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.formatMigrationProgram.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.formatMigrationProgram.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.formatMigrationProgram.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.formatMigrationProgram.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.factors.formatMigrationProgram.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.tier2_rapidAssessment.rapidAssessmentTotal,pdr:rapidAssessmentTotal,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.RRS_repositoryResilience.justification,schema:ratingExplanation,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.score,schema:ratingValue,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,"The Rating's schema:reviewAspect is D, P, RRS or DIRS, and pdr:ratedVariable links to the variable. bestRating is 0 for D, P and DIRS and 100 for RRS."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.weight,pdr:variableWeight,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.weightedContribution,pdr:weightedContribution,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.scoringMethod,pdr:scoringMethod,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.used,pdr:formalScorecardUsed,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.rcsScore,pdr:rcsScore,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.rcsAssessmentDate,pdr:rcsAssessmentDate,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.rcsAssessedBy,pdr:rcsAssessedBy,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.rcsDocumentURL,pdr:rcsDocument,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier1_formalRCS.rcsScopeNotes,pdr:rcsScopeNotes,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.used,pdr:rapidAssessmentUsed,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.note,,Left out,,,The same instruction text on every dataset; the framework describes the method once.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.formatObsolescence.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.formatObsolescence.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.formatObsolescence.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.formatObsolescence.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.formatObsolescence.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noArchivalPlan.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noArchivalPlan.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noArchivalPlan.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noArchivalPlan.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noArchivalPlan.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.poorDocumentation.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.poorDocumentation.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.poorDocumentation.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.poorDocumentation.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.poorDocumentation.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noPersistentIdentifier.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noPersistentIdentifier.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noPersistentIdentifier.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noPersistentIdentifier.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.noPersistentIdentifier.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.bitRotEvidence.condition,schema:description,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,The Rating's schema:name is the condition's key (for example irreplaceableRecord).
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.bitRotEvidence.points,schema:worstRating (schema:bestRating for RRS),schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,"The points the condition can earn. For D, P and DIRS earning them is bad, so they are the worstRating; for RRS they are the bestRating."
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.bitRotEvidence.present,pdr:factorPresent,Project vocabulary,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,A condition with no answer is not written.
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.bitRotEvidence.earnedPoints,schema:ratingValue,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.factors.bitRotEvidence.notes,schema:ratingExplanation,schema.org,"schema:Rating for the checklist condition, reached from the variable's Rating by pdr:factorRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.tier2_rapidAssessment.rapidAssessmentTotal,pdr:rapidAssessmentTotal,Project vocabulary,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.rStarComponents.DIRS_dataIntegrityRisk.justification,schema:ratingExplanation,schema.org,"schema:Rating for the variable, reached from the Review by pdr:componentRating",,
+Datasets,riskAssessment.singlePointsOfFailure[].type,pdr:dependencyKind,Project vocabulary,Dataset → pdr:hasSinglePointOfFailure → pdr:SinglePointOfFailure,Text,
+Datasets,riskAssessment.singlePointsOfFailure[].description,schema:description,schema.org,Dataset → pdr:hasSinglePointOfFailure → pdr:SinglePointOfFailure,As in the JSON,
+Datasets,riskAssessment.singlePointsOfFailure[].mitigation,pdr:mitigationStrategy,Project vocabulary,Dataset → pdr:hasSinglePointOfFailure → pdr:SinglePointOfFailure,Text,
+Datasets,riskAssessment.redundancyScore,pdr:redundancyScore,Project vocabulary,Dataset,Number,
+Datasets,riskAssessment.recoveryTimeObjective,pdr:recoveryTimeObjective,Project vocabulary,Dataset,Text,
+Datasets,riskAssessment.recoveryPointObjective,pdr:recoveryPointObjective,Project vocabulary,Dataset,Text,
+Datasets,riskAssessment.lastContingencyTestDate,pdr:lastContingencyTestDate,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,riskAssessment.lastDisasterRecoveryDrill,pdr:lastDisasterRecoveryDrill,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,riskAssessment.contingencyPlan.exists,pdr:hasContingencyPlan,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,riskAssessment.contingencyPlan.url,schema:url,schema.org,Dataset → pdr:contingencyPlan → schema:DigitalDocument,,If the value is not a web address it is kept as schema:description.
+Datasets,riskAssessment.contingencyPlan.lastUpdated,schema:dateModified,schema.org,Dataset → pdr:contingencyPlan → schema:DigitalDocument,,
+Datasets,criticalityAssessment.preservationPriority,pdr:preservationPriority,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.dataValue,pdr:dataValue,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.justification,pdr:criticalityJustification,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.impactIfLost.scientific,pdr:scientificImpactIfLost,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.impactIfLost.operational,pdr:operationalImpactIfLost,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.impactIfLost.economic,pdr:economicImpactIfLost,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.impactIfLost.policy,pdr:policyImpactIfLost,Project vocabulary,Dataset,Text,
+Datasets,criticalityAssessment.stakeholderDependencies[],pdr:stakeholder,Project vocabulary,Dataset,Text,
+Datasets,dependencies.inputDatasets[].datasetId,schema:isBasedOn,schema.org,"Dataset (direct link), and pdr:Dependency → pdr:dependencyTarget; this record is the pdr:dependencySource",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Datasets,dependencies.inputDatasets[].relationship,pdr:dependencyRole,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.inputDatasets[].criticality,pdr:criticality,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredPeople[].personId,pdr:requiresPerson,Project vocabulary,"Dataset (direct link), and pdr:Dependency → pdr:dependencyTarget; this record is the pdr:dependencySource",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Datasets,dependencies.requiredPeople[].role,pdr:dependencyRole,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredPeople[].criticalityLevel,pdr:criticality,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredSystems[].systemId,pdr:requiresSystem,Project vocabulary,"Dataset (direct link), and pdr:Dependency → pdr:dependencyTarget; this record is the pdr:dependencySource",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Datasets,dependencies.requiredSystems[].role,pdr:dependencyRole,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredSystems[].criticalityLevel,pdr:criticality,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredFunding[].fundingId,pdr:requiresFunding,Project vocabulary,"Dataset (direct link), and pdr:Dependency → pdr:dependencyTarget; this record is the pdr:dependencySource",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Datasets,dependencies.requiredFunding[].purpose,pdr:fundingPurpose,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.requiredFunding[].annualAmount,pdr:annualFundingAmount,Project vocabulary,pdr:Dependency,Number,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Datasets,dependencies.externalDependencies[].type,pdr:dependencyKind,Project vocabulary,Dataset → pdr:hasExternalDependency → pdr:ExternalDependency,Text,
+Datasets,dependencies.externalDependencies[].description,schema:description,schema.org,Dataset → pdr:hasExternalDependency → pdr:ExternalDependency,As in the JSON,
+Datasets,dependencies.externalDependencies[].risk,pdr:externalDependencyRisk,Project vocabulary,Dataset → pdr:hasExternalDependency → pdr:ExternalDependency,Text,
+Datasets,processingAndQuality.processingPipeline.codeRepository,pdr:processingCode,Project vocabulary,Dataset,Web address,
+Datasets,processingAndQuality.processingPipeline.repositoryType,pdr:repositoryType,Project vocabulary,Dataset,Text,
+Datasets,processingAndQuality.processingPipeline.codeLanguage[],schema:programmingLanguage,schema.org,Dataset,As in the JSON,
+Datasets,processingAndQuality.processingPipeline.documentationURL,pdr:processingDocumentation,Project vocabulary,Dataset,Web address,
+Datasets,processingAndQuality.processingPipeline.containerized,pdr:isContainerized,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,processingAndQuality.processingPipeline.containerRegistry,pdr:containerRegistry,Project vocabulary,Dataset,Text,
+Datasets,processingAndQuality.qualityControl.qcProcedures,pdr:qcProcedure,Project vocabulary,Dataset,Text,
+Datasets,processingAndQuality.qualityControl.qcDocumentationURL,pdr:qcDocumentation,Project vocabulary,Dataset,Web address,
+Datasets,processingAndQuality.qualityControl.uncertaintyQuantified,pdr:uncertaintyQuantified,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,processingAndQuality.qualityControl.validationStatus,pdr:validationStatus,Project vocabulary,Dataset,Text,
+Datasets,processingAndQuality.qualityControl.lastValidationDate,pdr:lastValidationDate,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,processingAndQuality.reprocessingHistory[].version,pdr:reprocessedVersion,Project vocabulary,Dataset → pdr:hasReprocessingEvent → pdr:ReprocessingEvent,Text,
+Datasets,processingAndQuality.reprocessingHistory[].date,pdr:reprocessingDate,Project vocabulary,Dataset → pdr:hasReprocessingEvent → pdr:ReprocessingEvent,Date (other text kept as text),
+Datasets,processingAndQuality.reprocessingHistory[].changes,pdr:reprocessingChanges,Project vocabulary,Dataset → pdr:hasReprocessingEvent → pdr:ReprocessingEvent,Text,
+Datasets,processingAndQuality.reprocessingHistory[].reasonForReprocessing,pdr:reprocessingReason,Project vocabulary,Dataset → pdr:hasReprocessingEvent → pdr:ReprocessingEvent,Text,
+Datasets,citationAndProvenance.recommendedCitation,schema:citation,schema.org,Dataset,As in the JSON,
+Datasets,citationAndProvenance.datasetDOI,"@id, and schema:identifier → schema:PropertyValue",schema.org,Dataset,,Used only when persistentIdentifiers.doi is empty; handled the same way.
+Datasets,citationAndProvenance.keyPublications[].doi,@id,schema.org,Dataset → schema:citation → schema:ScholarlyArticle,,The DOI address is the article's @id.
+Datasets,citationAndProvenance.keyPublications[].title,schema:name,schema.org,Dataset → schema:citation → schema:ScholarlyArticle,,
+Datasets,citationAndProvenance.keyPublications[].type,pdr:publicationType,Project vocabulary,Dataset → schema:citation → schema:ScholarlyArticle,,
+Datasets,citationAndProvenance.provenance.derivedFrom[],prov:wasDerivedFrom,PROV,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,citationAndProvenance.provenance.provenanceDocumentation,pdr:provenanceDocumentation,Project vocabulary,Dataset,Web address,
+Datasets,citationAndProvenance.provenance.provenanceStandard,pdr:provenanceStandard,Project vocabulary,Dataset,Text,
+Datasets,internationalContext.internationalPartners[].organizationId,pdr:internationalPartner,Project vocabulary,Dataset → pdr:internationalPartner → schema:Role → pdr:internationalPartner,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+Datasets,internationalContext.internationalPartners[].role,schema:roleName,schema.org,Dataset → pdr:internationalPartner → schema:Role,As in the JSON,
+Datasets,internationalContext.internationalPartners[].agreement,pdr:agreementType,Project vocabulary,Dataset → pdr:internationalPartner → schema:Role,Text,
+Datasets,internationalContext.geos,pdr:registeredWithGEO,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,internationalContext.wmo,pdr:registeredWithWMO,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,internationalContext.ceos,pdr:registeredWithCEOS,Project vocabulary,Dataset,true / false (other text kept as text),
+Datasets,internationalContext.exportControl,pdr:accessRestriction,Project vocabulary,Dataset,Text,
+Datasets,userCommunity.primaryUsers[],pdr:primaryUserGroup,Project vocabulary,Dataset,Text,
+Datasets,userCommunity.estimatedUserCount,pdr:estimatedUserCount,Project vocabulary,Dataset,Whole number,
+Datasets,userCommunity.downloadStatistics.averageMonthlyDownloads,schema:userInteractionCount,schema.org,Dataset → schema:interactionStatistic → schema:InteractionCounter,,The counter's interactionType is schema:DownloadAction.
+Datasets,userCommunity.downloadStatistics.uniqueUsersPerMonth,pdr:uniqueUsersPerMonth,Project vocabulary,Dataset,Whole number,
+Datasets,userCommunity.downloadStatistics.statisticsURL,pdr:usageStatistics,Project vocabulary,Dataset,Web address,
+Datasets,userCommunity.userSupport.email,schema:email,schema.org,Dataset → schema:contactPoint → schema:ContactPoint,,"contactType is ""user support""."
+Datasets,userCommunity.userSupport.forum,pdr:supportForum,Project vocabulary,Dataset,Text,
+Datasets,userCommunity.userSupport.responseTime,pdr:supportResponseTime,Project vocabulary,Dataset,Text,
+Datasets,metadata.metadataStandard[],pdr:metadataStandard,Project vocabulary,Dataset,Text,
+Datasets,metadata.metadataURL,schema:url,schema.org,Dataset → pdr:metadataRecord → schema:DigitalDocument,,If the value is not a web address it is kept as schema:description.
+Datasets,metadata.metadataLastUpdated,schema:dateModified,schema.org,Dataset → pdr:metadataRecord → schema:DigitalDocument,,
+Datasets,metadata.metadataCompleteness,pdr:metadataCompleteness,Project vocabulary,Dataset,Text,
+Datasets,additionalNotes,pdr:additionalNotes,Project vocabulary,Dataset,Text,
+Datasets,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,recordHistory.createdBy,pdr:recordCreatedBy,Project vocabulary,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,recordHistory.lastModified,pdr:recordLastModified,Project vocabulary,Dataset,Date (other text kept as text),
+Datasets,recordHistory.modifiedBy,pdr:recordModifiedBy,Project vocabulary,Dataset,Link to a record (text kept if it is not a known id),
+Datasets,recordHistory.reviewSchedule,pdr:reviewSchedule,Project vocabulary,Dataset,Text,
+Datasets,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Dataset,Date (other text kept as text),
+People,id,schema:identifier → schema:PropertyValue,schema.org,Person,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+People,type,@type,schema.org,Person,,"The type comes from the tab the record is on, not from this field."
+People,basicInformation.name,schema:name,schema.org,Person,As in the JSON,
+People,basicInformation.nameVariants[],schema:alternateName,schema.org,Person,As in the JSON,
+People,basicInformation.biography,schema:description,schema.org,Person,As in the JSON,
+People,persistentIdentifiers.orcid,,Left out,,,"People are pseudonymized, so ORCID and other personal identifiers are not published."
+People,persistentIdentifiers.researcherId,,Left out,,,"People are pseudonymized, so ORCID and other personal identifiers are not published."
+People,persistentIdentifiers.scopusId,,Left out,,,"People are pseudonymized, so ORCID and other personal identifiers are not published."
+People,persistentIdentifiers.googleScholarId,,Left out,,,"People are pseudonymized, so ORCID and other personal identifiers are not published."
+People,persistentIdentifiers.otherIds[],,Left out,,,"People are pseudonymized, so ORCID and other personal identifiers are not published."
+People,professionalAffiliation.primaryEmployer.organizationId,schema:worksFor,schema.org,Person,Link to a record (text kept if it is not a known id),
+People,professionalAffiliation.primaryEmployer.jobTitle,schema:jobTitle,schema.org,Person,As in the JSON,
+People,professionalAffiliation.primaryEmployer.department,pdr:department,Project vocabulary,Person,Text,
+People,professionalAffiliation.primaryEmployer.employmentType,pdr:employmentType,Project vocabulary,Person,Text,
+People,professionalAffiliation.primaryEmployer.federalGrade,pdr:federalGrade,Project vocabulary,Person,Text,
+People,professionalAffiliation.secondaryAffiliations[].organizationId,schema:affiliation,schema.org,Person → schema:affiliation → schema:Role → schema:affiliation,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+People,professionalAffiliation.secondaryAffiliations[].role,schema:roleName,schema.org,Person → schema:affiliation → schema:Role,As in the JSON,
+People,professionalAffiliation.secondaryAffiliations[].percentage,pdr:percentageOfTime,Project vocabulary,Person → schema:affiliation → schema:Role,Text,
+People,expertise.primaryDiscipline,pdr:primaryDiscipline,Project vocabulary,Person,Text,
+People,expertise.expertiseAreas[],schema:knowsAbout,schema.org,Person,As in the JSON,
+People,expertise.dataRoles[],pdr:dataRole,Project vocabulary,Person,Text,
+People,expertise.technicalSkills[],pdr:technicalSkill,Project vocabulary,Person,Text,
+People,expertise.yearsOfExperience,pdr:yearsOfExperience,Project vocabulary,Person,Number,
+People,expertise.institutionalKnowledgeLevel,pdr:institutionalKnowledgeLevel,Project vocabulary,Person,Text,
+People,expertise.institutionalKnowledgeDescription,pdr:institutionalKnowledgeDescription,Project vocabulary,Person,Text,
+People,responsibilitiesAndRoles.criticalDatasets[].datasetId,pdr:criticalToDataset,Project vocabulary,Person → pdr:criticalToDataset → schema:Role → pdr:criticalToDataset,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+People,responsibilitiesAndRoles.criticalDatasets[].role,schema:roleName,schema.org,Person → pdr:criticalToDataset → schema:Role,As in the JSON,
+People,responsibilitiesAndRoles.criticalDatasets[].percentageOfTime,pdr:percentageOfTime,Project vocabulary,Person → pdr:criticalToDataset → schema:Role,Text,
+People,responsibilitiesAndRoles.criticalDatasets[].canBeReplacedBy[],pdr:canBeReplacedBy,Project vocabulary,Person → pdr:criticalToDataset → schema:Role,Link to a record (text kept if it is not a known id),
+People,responsibilitiesAndRoles.criticalDatasets[].knowledgeTransferStatus,pdr:knowledgeTransferStatus,Project vocabulary,Person → pdr:criticalToDataset → schema:Role,Text,
+People,responsibilitiesAndRoles.criticalSystems[].systemId,pdr:criticalToSystem,Project vocabulary,Person → pdr:criticalToSystem → schema:Role → pdr:criticalToSystem,Link to a record (text kept if it is not a known id),"A link to the other record, wrapped in a schema:Role so the fields beside it can describe the link."
+People,responsibilitiesAndRoles.criticalSystems[].role,schema:roleName,schema.org,Person → pdr:criticalToSystem → schema:Role,As in the JSON,
+People,responsibilitiesAndRoles.criticalSystems[].percentageOfTime,pdr:percentageOfTime,Project vocabulary,Person → pdr:criticalToSystem → schema:Role,Text,
+People,responsibilitiesAndRoles.criticalSystems[].canBeReplacedBy[],pdr:canBeReplacedBy,Project vocabulary,Person → pdr:criticalToSystem → schema:Role,Link to a record (text kept if it is not a known id),
+People,responsibilitiesAndRoles.governance[].role,pdr:governanceRole,Project vocabulary,Person → pdr:governanceAppointment → schema:Role,Text,
+People,responsibilitiesAndRoles.governance[].committee,pdr:governanceCommittee,Project vocabulary,Person → pdr:governanceAppointment → schema:Role,Text,
+People,responsibilitiesAndRoles.governance[].term,pdr:governanceTerm,Project vocabulary,Person → pdr:governanceAppointment → schema:Role,Text,
+People,careerStatus.yearsOfService.currentOrganization,pdr:yearsAtOrganization,Project vocabulary,Person,Number,
+People,careerStatus.yearsOfService.totalInField,pdr:yearsInField,Project vocabulary,Person,Number,
+People,careerStatus.currentStatus,pdr:careerStatus,Project vocabulary,Person,Text,
+People,careerStatus.retirementEligibility.eligible,pdr:retirementEligible,Project vocabulary,Person,true / false (other text kept as text),
+People,careerStatus.retirementEligibility.eligibilityDate,pdr:retirementEligibilityDate,Project vocabulary,Person,Date (other text kept as text),
+People,careerStatus.separationRisk.level,pdr:separationRiskLevel,Project vocabulary,Person,Text,
+People,careerStatus.separationRisk.factors[],pdr:separationRiskFactor,Project vocabulary,Person,Text,
+People,careerStatus.separationRisk.probabilityNextYear,pdr:separationProbabilityNextYear,Project vocabulary,Person,Text,
+People,careerStatus.separationRisk.probabilityNext5Years,pdr:separationProbabilityNext5Years,Project vocabulary,Person,Text,
+People,successionPlanning.successionPlanExists,pdr:successionPlanStatus,Project vocabulary,Person,Text,
+People,successionPlanning.successorIdentified,pdr:successorIdentified,Project vocabulary,Person,true / false (other text kept as text),
+People,successionPlanning.successorId,pdr:successor,Project vocabulary,Person,Link to a record (text kept if it is not a known id),
+People,successionPlanning.trainingPlanExists,pdr:hasTrainingPlan,Project vocabulary,Person,true / false (other text kept as text),
+People,successionPlanning.knowledgeTransferMechanism[],pdr:knowledgeTransferMechanism,Project vocabulary,Person,Text,
+People,successionPlanning.estimatedTransferTime,pdr:estimatedTransferTime,Project vocabulary,Person,Text,
+People,successionPlanning.criticalityIfLost,pdr:criticalityIfLost,Project vocabulary,Person,Text,
+People,successionPlanning.mitigationStrategy,pdr:mitigationStrategy,Project vocabulary,Person,Text,
+People,productivityMetrics.publicationsLast5Years,pdr:publicationsLast5Years,Project vocabulary,Person,Whole number,
+People,productivityMetrics.citationCount,pdr:citationCount,Project vocabulary,Person,Whole number,
+People,productivityMetrics.h-index,pdr:hIndex,Project vocabulary,Person,Whole number,
+People,productivityMetrics.datasetsProduced,pdr:datasetsProduced,Project vocabulary,Person,Whole number,
+People,productivityMetrics.softwarePackages,pdr:softwarePackages,Project vocabulary,Person,Whole number,
+People,contactInformation.email,schema:email,schema.org,Person,As in the JSON,
+People,contactInformation.alternateEmail,schema:email,schema.org,Person,As in the JSON,
+People,contactInformation.telephone,schema:telephone,schema.org,Person,As in the JSON,
+People,contactInformation.officeLocation,schema:workLocation,schema.org,Person,As in the JSON,
+People,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Person,Date (other text kept as text),
+People,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,Person,Date (other text kept as text),
+People,recordHistory.reviewFrequency,pdr:reviewSchedule,Project vocabulary,Person,Text,
+People,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Person,Date (other text kept as text),
+Organizations,id,schema:identifier → schema:PropertyValue,schema.org,Organization,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Organizations,type,@type,schema.org,Organization,,"The type comes from the tab the record is on, not from this field."
+Organizations,subtype,pdr:organizationKind,Project vocabulary,Organization,Text,
+Organizations,basicInformation.name,schema:name,schema.org,Organization,As in the JSON,
+Organizations,basicInformation.shortName,pdr:shortName,Project vocabulary,Organization,Text,
+Organizations,basicInformation.alternativeNames[],schema:alternateName,schema.org,Organization,As in the JSON,
+Organizations,basicInformation.description,schema:description,schema.org,Organization,As in the JSON,
+Organizations,basicInformation.website,schema:url,schema.org,Organization,As in the JSON,
+Organizations,persistentIdentifiers.ror,"@id, and schema:identifier → schema:PropertyValue",schema.org,Organization,,"The ROR address is the organization's @id; the identifier has value ""ror:…""."
+Organizations,persistentIdentifiers.grid,schema:identifier → schema:PropertyValue,schema.org,Organization,,
+Organizations,persistentIdentifiers.wikidata,schema:sameAs,schema.org,Organization,,A bare Q-number is written as the Wikidata entity address.
+Organizations,persistentIdentifiers.lei,schema:leiCode,schema.org,Organization,As in the JSON,
+Organizations,persistentIdentifiers.otherIds[],schema:identifier,schema.org,Organization,,
+Organizations,federalContext.isFederalAgency,pdr:isFederalAgency,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,federalContext.parentAgency,schema:parentOrganization,schema.org,Organization,,A link when the value is an organization id; otherwise a small Organization node with that name.
+Organizations,federalContext.agencyCode,pdr:ombAgencyCode,Project vocabulary,Organization,Text,
+Organizations,federalContext.bureauCode,pdr:ombBureauCode,Project vocabulary,Organization,Text,
+Organizations,federalContext.governmentLevel,pdr:governmentLevel,Project vocabulary,Organization,Text,
+Organizations,address.street,schema:streetAddress,schema.org,Organization → schema:address → schema:PostalAddress,,
+Organizations,address.city,schema:addressLocality,schema.org,Organization → schema:address → schema:PostalAddress,,
+Organizations,address.stateProvince,schema:addressRegion,schema.org,Organization → schema:address → schema:PostalAddress,,
+Organizations,address.postalCode,schema:postalCode,schema.org,Organization → schema:address → schema:PostalAddress,,
+Organizations,address.country,schema:addressCountry,schema.org,Organization → schema:address → schema:PostalAddress,,
+Organizations,address.geolocation.latitude,schema:latitude,schema.org,Organization → schema:geo → schema:GeoCoordinates,,Written only when both are numbers.
+Organizations,address.geolocation.longitude,schema:longitude,schema.org,Organization → schema:geo → schema:GeoCoordinates,,Written only when both are numbers.
+Organizations,organizationalCapacity.staffCount,schema:value,schema.org,Organization → schema:numberOfEmployees → schema:QuantitativeValue,,
+Organizations,organizationalCapacity.relevantExpertiseCount,pdr:relevantExpertiseCount,Project vocabulary,Organization,Whole number,
+Organizations,organizationalCapacity.dataStorageCapacity,pdr:dataStorageCapacity,Project vocabulary,Organization,Text,
+Organizations,organizationalCapacity.computingCapacity,pdr:computingCapacity,Project vocabulary,Organization,Text,
+Organizations,organizationalCapacity.annualBudget,pdr:annualBudget,Project vocabulary,Organization,Number,
+Organizations,roles.dataProducer,pdr:isDataProducer,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,roles.dataArchive,pdr:isDataArchive,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,roles.dataDistributor,pdr:isDataDistributor,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,roles.researchInstitution,pdr:isResearchInstitution,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,roles.fundingAgency,pdr:isFundingAgency,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,roles.policyMaker,pdr:isPolicyMaker,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,fundingAndStability.primaryFundingSource,schema:funder,schema.org,Organization,Link to a record (text kept if it is not a known id),
+Organizations,fundingAndStability.fundingMechanism,pdr:fundingMechanism,Project vocabulary,Organization,Text,
+Organizations,fundingAndStability.budgetCycle,pdr:budgetCycle,Project vocabulary,Organization,Text,
+Organizations,fundingAndStability.lastFundingReviewDate,pdr:lastFundingReviewDate,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,fundingAndStability.nextFundingReviewDate,pdr:nextFundingReviewDate,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,fundingAndStability.fundingStability,pdr:fundingStability,Project vocabulary,Organization,Text,
+Organizations,fundingAndStability.politicalSensitivity,pdr:politicalSensitivity,Project vocabulary,Organization,Text,
+Organizations,fundingAndStability.politicalRiskFactors[],pdr:politicalRiskFactor,Project vocabulary,Organization,Text,
+Organizations,governanceAndPolicy.governingBoard,pdr:governanceBoard,Project vocabulary,Organization,Text,
+Organizations,governanceAndPolicy.dataPolicy.url,pdr:dataPolicy,Project vocabulary,Organization,Web address,
+Organizations,governanceAndPolicy.dataPolicy.summary,pdr:dataPolicySummary,Project vocabulary,Organization,Text,
+Organizations,governanceAndPolicy.dataPolicy.lastUpdated,pdr:dataPolicyLastUpdated,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,governanceAndPolicy.openDataCompliance,pdr:openDataCompliance,Project vocabulary,Organization,Text,
+Organizations,governanceAndPolicy.fairCompliance,pdr:fairCompliance,Project vocabulary,Organization,Text,
+Organizations,partnerships.domesticPartners[],pdr:domesticPartner,Project vocabulary,Organization,Link to a record (text kept if it is not a known id),
+Organizations,partnerships.internationalPartners[],pdr:internationalPartner,Project vocabulary,Organization,Link to a record (text kept if it is not a known id),
+Organizations,partnerships.mous[].partnerId,pdr:agreementPartner,Project vocabulary,Organization → pdr:hasMemorandumOfUnderstanding → pdr:MemorandumOfUnderstanding,Link to a record (text kept if it is not a known id),
+Organizations,partnerships.mous[].purpose,pdr:purpose,Project vocabulary,Organization → pdr:hasMemorandumOfUnderstanding → pdr:MemorandumOfUnderstanding,Text,
+Organizations,partnerships.mous[].startDate,pdr:agreementStartDate,Project vocabulary,Organization → pdr:hasMemorandumOfUnderstanding → pdr:MemorandumOfUnderstanding,Date (other text kept as text),
+Organizations,partnerships.mous[].endDate,pdr:agreementEndDate,Project vocabulary,Organization → pdr:hasMemorandumOfUnderstanding → pdr:MemorandumOfUnderstanding,Date (other text kept as text),
+Organizations,certifications.iso9001,pdr:hasISO9001Certification,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,certifications.iso27001,pdr:hasISO27001Certification,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,certifications.worldDataSystem,pdr:isWorldDataSystemMember,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,certifications.coreTrustSeal,pdr:hasCoreTrustSeal,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,certifications.otherCertifications[],pdr:otherCertification,Project vocabulary,Organization,Text,
+Organizations,continuityAndRisk.businessContinuityPlan,pdr:hasBusinessContinuityPlan,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,continuityAndRisk.disasterRecoveryPlan,pdr:hasDisasterRecoveryPlan,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,continuityAndRisk.lastContinuityTest,pdr:lastContinuityTestDate,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,continuityAndRisk.organizationalRiskLevel,pdr:organizationalRiskLevel,Project vocabulary,Organization,Text,
+Organizations,continuityAndRisk.successionPlanForLeadership,pdr:hasLeadershipSuccessionPlan,Project vocabulary,Organization,true / false (other text kept as text),
+Organizations,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,Organization,Date (other text kept as text),
+Organizations,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Organization,Date (other text kept as text),
+Systems,id,schema:identifier → schema:PropertyValue,schema.org,pdr:System,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Systems,type,@type,schema.org,pdr:System,,"The type comes from the tab the record is on, not from this field."
+Systems,subtype,pdr:systemKind,Project vocabulary,pdr:System,Text,
+Systems,basicInformation.name,schema:name,schema.org,pdr:System,As in the JSON,
+Systems,basicInformation.shortName,pdr:shortName,Project vocabulary,pdr:System,Text,
+Systems,basicInformation.description,schema:description,schema.org,pdr:System,As in the JSON,
+Systems,basicInformation.purpose,pdr:purpose,Project vocabulary,pdr:System,Text,
+Systems,basicInformation.website,schema:url,schema.org,pdr:System,As in the JSON,
+Systems,ownership.ownerOrganizationId,schema:publisher,schema.org,pdr:System,Link to a record (text kept if it is not a known id),
+Systems,ownership.operatorOrganizationId,schema:provider,schema.org,pdr:System,Link to a record (text kept if it is not a known id),
+Systems,ownership.maintainerPersonId,schema:maintainer,schema.org,pdr:System,Link to a record (text kept if it is not a known id),
+Systems,ownership.fundingSourceId,schema:funder,schema.org,pdr:System,Link to a record (text kept if it is not a known id),
+Systems,technicalDetails.softwareType,pdr:softwareType,Project vocabulary,pdr:System,Text,
+Systems,technicalDetails.programmingLanguages[],schema:programmingLanguage,schema.org,pdr:System,As in the JSON,
+Systems,technicalDetails.operatingSystem,schema:operatingSystem,schema.org,pdr:System,As in the JSON,
+Systems,technicalDetails.hardwarePlatform,pdr:hardwarePlatform,Project vocabulary,pdr:System,Text,
+Systems,technicalDetails.computeRequirements,pdr:computeRequirements,Project vocabulary,pdr:System,Text,
+Systems,technicalDetails.storageRequirements,schema:storageRequirements,schema.org,pdr:System,As in the JSON,
+Systems,technicalDetails.networkRequirements,pdr:networkRequirements,Project vocabulary,pdr:System,Text,
+Systems,deployment.location,pdr:deploymentLocation,Project vocabulary,pdr:System,Text,
+Systems,deployment.cloudProvider,pdr:cloudProvider,Project vocabulary,pdr:System,Text,
+Systems,deployment.dataCenter,pdr:dataCenter,Project vocabulary,pdr:System,Text,
+Systems,deployment.geographicRedundancy,pdr:geographicRedundancy,Project vocabulary,pdr:System,Text,
+Systems,versioning.currentVersion,pdr:systemVersion,Project vocabulary,pdr:System,Text,
+Systems,versioning.versioningScheme,pdr:versioningScheme,Project vocabulary,pdr:System,Text,
+Systems,versioning.releaseSchedule,pdr:releaseSchedule,Project vocabulary,pdr:System,Text,
+Systems,versioning.backwardCompatibility,pdr:isBackwardCompatible,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,codeAndDocumentation.sourceCodeRepository,schema:codeRepository,schema.org,pdr:System,As in the JSON,
+Systems,codeAndDocumentation.repositoryType,pdr:repositoryType,Project vocabulary,pdr:System,Text,
+Systems,codeAndDocumentation.openSource,pdr:isOpenSource,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,codeAndDocumentation.license,schema:license,schema.org,pdr:System,As in the JSON,
+Systems,codeAndDocumentation.documentation.userGuide,pdr:userGuide,Project vocabulary,pdr:System,Web address,
+Systems,codeAndDocumentation.documentation.apiDocumentation,pdr:apiDocumentation,Project vocabulary,pdr:System,Web address,
+Systems,codeAndDocumentation.documentation.developerGuide,pdr:developerGuide,Project vocabulary,pdr:System,Web address,
+Systems,codeAndDocumentation.documentation.documentationQuality,pdr:documentationQuality,Project vocabulary,pdr:System,Text,
+Systems,dependencies.upstreamSystems[].systemId,pdr:upstreamSystem,Project vocabulary,"pdr:System (direct link), and pdr:Dependency → pdr:dependencyTarget; this record is the pdr:dependencySource",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Systems,dependencies.upstreamSystems[].relationship,pdr:relationshipType,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Systems,dependencies.upstreamSystems[].criticalityLevel,pdr:criticality,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Systems,dependencies.downstreamSystems[].systemId,pdr:downstreamSystem,Project vocabulary,"pdr:System (direct link), and pdr:Dependency → pdr:dependencySource; this record is the pdr:dependencyTarget",Link to a record (text kept if it is not a known id),"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap. Where the relationship says the other record provides something (for example ""Provides data""), source and target are swapped so the direction rule in the vocabulary holds."
+Systems,dependencies.downstreamSystems[].relationship,pdr:relationshipType,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Systems,dependencies.downstreamSystems[].criticalityLevel,pdr:criticality,Project vocabulary,pdr:Dependency,Text,"One Dependency per pair of records. If a row of the dependencies tab describes the same pair, this entry is merged into it: the row's values are kept and this field only fills a gap."
+Systems,dependencies.externalDependencies[].name,schema:name,schema.org,pdr:System → pdr:hasExternalDependency → pdr:ExternalDependency,As in the JSON,
+Systems,dependencies.externalDependencies[].type,pdr:dependencyKind,Project vocabulary,pdr:System → pdr:hasExternalDependency → pdr:ExternalDependency,Text,
+Systems,dependencies.externalDependencies[].version,pdr:dependencyVersion,Project vocabulary,pdr:System → pdr:hasExternalDependency → pdr:ExternalDependency,Text,
+Systems,dependencies.externalDependencies[].criticality,pdr:criticality,Project vocabulary,pdr:System → pdr:hasExternalDependency → pdr:ExternalDependency,Text,
+Systems,operationalStatus.status,pdr:operationalStatus,Project vocabulary,pdr:System,Text,
+Systems,operationalStatus.operationalSince,pdr:operationalSince,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,operationalStatus.availability,pdr:availabilityLevel,Project vocabulary,pdr:System,Text,
+Systems,operationalStatus.uptimeLastYear,pdr:uptimeLastYear,Project vocabulary,pdr:System,Number,
+Systems,operationalStatus.plannedDowntime,pdr:plannedDowntime,Project vocabulary,pdr:System,Text,
+Systems,operationalStatus.unplannedDowntime,pdr:unplannedDowntime,Project vocabulary,pdr:System,Text,
+Systems,operationalStatus.serviceLevel.slaExists,pdr:hasServiceLevelAgreement,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,operationalStatus.serviceLevel.uptimeTarget,pdr:uptimeTarget,Project vocabulary,pdr:System,Number,
+Systems,operationalStatus.serviceLevel.responseTimeTarget,pdr:responseTimeTarget,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.backupStrategy.backupFrequency,pdr:backupFrequency,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.backupStrategy.backupType,pdr:backupType,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.backupStrategy.backupLocation,pdr:backupLocation,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.backupStrategy.backupTested,pdr:backupTested,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,resilienceAndRecovery.backupStrategy.lastBackupTest,pdr:lastBackupTestDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,resilienceAndRecovery.geographicReplication,pdr:hasGeographicReplication,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.disasterRecoveryPlan,pdr:hasDisasterRecoveryPlan,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,resilienceAndRecovery.recoveryTimeObjective,pdr:recoveryTimeObjective,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.recoveryPointObjective,pdr:recoveryPointObjective,Project vocabulary,pdr:System,Text,
+Systems,resilienceAndRecovery.lastDisasterRecoveryDrill,pdr:lastDisasterRecoveryDrill,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,resilienceAndRecovery.failoverCapability,pdr:failoverCapability,Project vocabulary,pdr:System,Text,
+Systems,security.securityClassification,pdr:securityClassification,Project vocabulary,pdr:System,Text,
+Systems,security.cybersecurityFramework,pdr:cybersecurityFramework,Project vocabulary,pdr:System,Text,
+Systems,security.cybersecurityCertification,pdr:cybersecurityCertification,Project vocabulary,pdr:System,Text,
+Systems,security.lastSecurityAudit,pdr:lastSecurityAuditDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,security.encryptionAtRest,pdr:encryptedAtRest,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,security.encryptionInTransit,pdr:encryptedInTransit,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,security.accessControl,pdr:accessControlMethod,Project vocabulary,pdr:System,Text,
+Systems,security.multiFactorAuth,pdr:hasMultiFactorAuthentication,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,security.intrusionDetection,pdr:hasIntrusionDetection,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,security.penetrationTesting,pdr:penetrationTestingStatus,Project vocabulary,pdr:System,Text,
+Systems,performanceAndScalability.processingCapacity,pdr:processingCapacity,Project vocabulary,pdr:System,Text,
+Systems,performanceAndScalability.currentLoad,pdr:currentLoad,Project vocabulary,pdr:System,Text,
+Systems,performanceAndScalability.scalability,pdr:scalability,Project vocabulary,pdr:System,Text,
+Systems,performanceAndScalability.performanceBottlenecks[],pdr:performanceBottleneck,Project vocabulary,pdr:System,Text,
+Systems,performanceAndScalability.loadBalancing,pdr:hasLoadBalancing,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,lifecycle.developmentStart,pdr:developmentStartDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,lifecycle.productionStart,pdr:productionStartDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,lifecycle.expectedLifespan,pdr:expectedLifespan,Project vocabulary,pdr:System,Text,
+Systems,lifecycle.endOfLifePlanned,pdr:plannedEndOfLifeDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,lifecycle.endOfLifeReason,pdr:endOfLifeReason,Project vocabulary,pdr:System,Text,
+Systems,lifecycle.replacementSystem.identified,pdr:replacementIdentified,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,lifecycle.replacementSystem.systemId,pdr:replacementSystem,Project vocabulary,pdr:System,Link to a record (text kept if it is not a known id),
+Systems,lifecycle.replacementSystem.migrationPlanExists,pdr:hasMigrationPlan,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,lifecycle.replacementSystem.migrationPlanURL,pdr:migrationPlan,Project vocabulary,pdr:System,Web address,
+Systems,lifecycle.replacementSystem.estimatedMigrationTime,pdr:estimatedMigrationTime,Project vocabulary,pdr:System,Text,
+Systems,maintenanceAndSupport.maintenanceSchedule,pdr:maintenanceSchedule,Project vocabulary,pdr:System,Text,
+Systems,maintenanceAndSupport.lastMaintenance,pdr:lastMaintenanceDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,maintenanceAndSupport.nextScheduledMaintenance,pdr:nextMaintenanceDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,maintenanceAndSupport.supportAvailability,pdr:supportAvailability,Project vocabulary,pdr:System,Text,
+Systems,maintenanceAndSupport.supportContact,pdr:supportContact,Project vocabulary,pdr:System,Text,
+Systems,maintenanceAndSupport.vendorSupport,pdr:hasVendorSupport,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,maintenanceAndSupport.vendorSupportExpiration,pdr:vendorSupportExpirationDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,maintenanceAndSupport.communitySupport,pdr:hasCommunitySupport,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,monitoring.monitoringTools[],pdr:monitoringTool,Project vocabulary,pdr:System,Text,
+Systems,monitoring.loggingEnabled,pdr:loggingEnabled,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,monitoring.logRetention,pdr:logRetention,Project vocabulary,pdr:System,Text,
+Systems,monitoring.alertingConfigured,pdr:alertingConfigured,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,monitoring.alertingContacts[],pdr:alertingContact,Project vocabulary,pdr:System,Text,
+Systems,usageMetrics.activeUsers,pdr:activeUserCount,Project vocabulary,pdr:System,Whole number,
+Systems,usageMetrics.transactionsPerDay,pdr:transactionsPerDay,Project vocabulary,pdr:System,Number,
+Systems,usageMetrics.dataProcessedPerMonth,pdr:dataProcessedPerMonth,Project vocabulary,pdr:System,Text,
+Systems,usageMetrics.usageStatisticsURL,pdr:usageStatistics,Project vocabulary,pdr:System,Web address,
+Systems,riskAssessment.overallRiskLevel,pdr:systemRiskLevel,Project vocabulary,pdr:System,Text,
+Systems,riskAssessment.singlePointOfFailure,pdr:isSinglePointOfFailure,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,riskAssessment.riskFactors[].factor,pdr:riskFactorDescription,Project vocabulary,pdr:System → pdr:hasRiskFactor → pdr:RiskFactor,Text,
+Systems,riskAssessment.riskFactors[].severity,pdr:severity,Project vocabulary,pdr:System → pdr:hasRiskFactor → pdr:RiskFactor,Text,
+Systems,riskAssessment.riskFactors[].mitigation,pdr:mitigationStrategy,Project vocabulary,pdr:System → pdr:hasRiskFactor → pdr:RiskFactor,Text,
+Systems,riskAssessment.techDebtLevel,pdr:technicalDebtLevel,Project vocabulary,pdr:System,Text,
+Systems,riskAssessment.modernizationNeeded,pdr:modernizationNeeded,Project vocabulary,pdr:System,true / false (other text kept as text),
+Systems,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:System,Date (other text kept as text),
+Systems,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,pdr:System,Date (other text kept as text),
+Instruments,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Instrument,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Instruments,type,@type,schema.org,pdr:Instrument,,"The type comes from the tab the record is on, not from this field."
+Instruments,subtype,pdr:instrumentKind,Project vocabulary,pdr:Instrument,Text,
+Instruments,basicInformation.name,schema:name,schema.org,pdr:Instrument,As in the JSON,
+Instruments,basicInformation.shortName,pdr:shortName,Project vocabulary,pdr:Instrument,Text,
+Instruments,basicInformation.description,schema:description,schema.org,pdr:Instrument,As in the JSON,
+Instruments,basicInformation.instrumentType,pdr:instrumentType,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.manufacturer,schema:manufacturer,schema.org,pdr:Instrument,As in the JSON,
+Instruments,technicalSpecifications.model,schema:model,schema.org,pdr:Instrument,As in the JSON,
+Instruments,technicalSpecifications.serialNumber,schema:serialNumber,schema.org,pdr:Instrument,As in the JSON,
+Instruments,technicalSpecifications.wavelengthRange,pdr:wavelengthRange,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.spectralChannels,pdr:spectralChannels,Project vocabulary,pdr:Instrument,Whole number,
+Instruments,technicalSpecifications.spatialResolution,pdr:spatialResolution,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.temporalResolution,pdr:temporalResolution,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.accuracy,pdr:accuracy,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.precision,pdr:precision,Project vocabulary,pdr:Instrument,Text,
+Instruments,technicalSpecifications.calibrationFrequency,pdr:calibrationFrequency,Project vocabulary,pdr:Instrument,Text,
+Instruments,deployment.platformId,pdr:mountedOnPlatform,Project vocabulary,pdr:Instrument,Link to a record (text kept if it is not a known id),
+Instruments,deployment.deploymentDate,pdr:deploymentDate,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,deployment.decommissionDate,pdr:decommissionDate,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,deployment.operationalStatus,pdr:operationalStatus,Project vocabulary,pdr:Instrument,Text,
+Instruments,deployment.location,pdr:deploymentLocation,Project vocabulary,pdr:Instrument,Text,
+Instruments,dataProduction.producedDatasets[],pdr:producesDataset,Project vocabulary,pdr:Instrument,Link to a record (text kept if it is not a known id),
+Instruments,dataProduction.dataFormat,pdr:dataFormat,Project vocabulary,pdr:Instrument,Text,
+Instruments,dataProduction.dataVolume,pdr:dataVolume,Project vocabulary,pdr:Instrument,Text,
+Instruments,calibration.calibrationFacility,pdr:calibrationFacility,Project vocabulary,pdr:Instrument,Link to a record (text kept if it is not a known id),
+Instruments,calibration.lastCalibration,pdr:lastCalibrationDate,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,calibration.nextCalibration,pdr:nextCalibrationDate,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,calibration.calibrationCoefficients.url,pdr:calibrationCoefficients,Project vocabulary,pdr:Instrument,Web address,
+Instruments,calibration.calibrationCoefficients.version,pdr:calibrationCoefficientsVersion,Project vocabulary,pdr:Instrument,Text,
+Instruments,maintenance.responsible,pdr:maintenanceResponsible,Project vocabulary,pdr:Instrument,Link to a record (text kept if it is not a known id),
+Instruments,maintenance.maintenanceSchedule,pdr:maintenanceSchedule,Project vocabulary,pdr:Instrument,Text,
+Instruments,maintenance.lastMaintenance,pdr:lastMaintenanceDate,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,maintenance.sparePartsAvailable,pdr:sparePartsAvailable,Project vocabulary,pdr:Instrument,true / false (other text kept as text),
+Instruments,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Instruments,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Instrument,Date (other text kept as text),
+Platforms,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Platform,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Platforms,type,@type,schema.org,pdr:Platform,,"The type comes from the tab the record is on, not from this field."
+Platforms,subtype,pdr:platformKind,Project vocabulary,pdr:Platform,Text,
+Platforms,basicInformation.name,schema:name,schema.org,pdr:Platform,As in the JSON,
+Platforms,basicInformation.alternativeNames[],schema:alternateName,schema.org,pdr:Platform,As in the JSON,
+Platforms,basicInformation.description,schema:description,schema.org,pdr:Platform,As in the JSON,
+Platforms,basicInformation.platformType,pdr:platformType,Project vocabulary,pdr:Platform,Text,
+Platforms,ownership.owner,pdr:ownerOrganization,Project vocabulary,pdr:Platform,Link to a record (text kept if it is not a known id),
+Platforms,ownership.operator,pdr:operatorOrganization,Project vocabulary,pdr:Platform,Link to a record (text kept if it is not a known id),
+Platforms,deployment.launchDate,pdr:launchDate,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Platforms,deployment.deploymentLocation,pdr:deploymentLocation,Project vocabulary,pdr:Platform,Text,
+Platforms,deployment.operationalPeriod.start,pdr:operationalStart,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Platforms,deployment.operationalPeriod.end,pdr:operationalEnd,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Platforms,deployment.operationalPeriod.plannedEnd,pdr:plannedOperationalEnd,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Platforms,deployment.operationalStatus,pdr:operationalStatus,Project vocabulary,pdr:Platform,Text,
+Platforms,orbit.orbitType,pdr:orbitType,Project vocabulary,pdr:Platform,Text,
+Platforms,orbit.altitude,pdr:orbitAltitude,Project vocabulary,pdr:Platform,Text,
+Platforms,orbit.inclination,pdr:orbitInclination,Project vocabulary,pdr:Platform,Text,
+Platforms,orbit.period,pdr:orbitPeriod,Project vocabulary,pdr:Platform,Text,
+Platforms,instruments[],pdr:carriesInstrument,Project vocabulary,pdr:Platform,Link to a record (text kept if it is not a known id),
+Platforms,communication.downlinkFrequency,pdr:downlinkFrequency,Project vocabulary,pdr:Platform,Text,
+Platforms,communication.dataRate,pdr:dataRate,Project vocabulary,pdr:Platform,Text,
+Platforms,communication.groundStations[],pdr:groundStation,Project vocabulary,pdr:Platform,Text,
+Platforms,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Platforms,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Platform,Date (other text kept as text),
+Funding sources,id,schema:identifier → schema:PropertyValue,schema.org,FundingAgency,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Funding sources,type,@type,schema.org,FundingAgency,,"The type comes from the tab the record is on, not from this field."
+Funding sources,subtype,pdr:fundingSourceKind,Project vocabulary,FundingAgency,Text,
+Funding sources,basicInformation.name,schema:name,schema.org,FundingAgency,As in the JSON,
+Funding sources,basicInformation.description,schema:description,schema.org,FundingAgency,As in the JSON,
+Funding sources,basicInformation.programName,pdr:programName,Project vocabulary,FundingAgency,Text,
+Funding sources,persistentIdentifiers.ror,"@id, and schema:identifier → schema:PropertyValue",schema.org,FundingAgency,,
+Funding sources,persistentIdentifiers.doi,"@id, and schema:identifier → schema:PropertyValue",schema.org,FundingAgency,,
+Funding sources,persistentIdentifiers.grantNumber,pdr:grantNumber,Project vocabulary,FundingAgency,Text,
+Funding sources,persistentIdentifiers.otherIds[],schema:identifier,schema.org,FundingAgency,,
+Funding sources,fundingDetails.fundingAgencyId,pdr:fundingAgency,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,fundingDetails.fundingType,pdr:fundingType,Project vocabulary,FundingAgency,Text,
+Funding sources,fundingDetails.totalAmount,pdr:totalFundingAmount,Project vocabulary,FundingAgency,Number,
+Funding sources,fundingDetails.annualAmount,pdr:annualFundingAmount,Project vocabulary,FundingAgency,Number,
+Funding sources,fundingDetails.startDate,schema:startDate,schema.org,FundingAgency,As in the JSON,
+Funding sources,fundingDetails.endDate,schema:endDate,schema.org,FundingAgency,As in the JSON,
+Funding sources,fundingDetails.renewalPossible,pdr:renewalPossible,Project vocabulary,FundingAgency,true / false (other text kept as text),
+Funding sources,fundingDetails.competitiveRenewal,pdr:isCompetitiveRenewal,Project vocabulary,FundingAgency,true / false (other text kept as text),
+Funding sources,stabilityAssessment.fundingStability,pdr:fundingStability,Project vocabulary,FundingAgency,Text,
+Funding sources,stabilityAssessment.politicalSensitivity,pdr:politicalSensitivity,Project vocabulary,FundingAgency,Text,
+Funding sources,stabilityAssessment.politicalRiskFactors[],pdr:politicalRiskFactor,Project vocabulary,FundingAgency,Text,
+Funding sources,stabilityAssessment.continuingResolutionRisk,pdr:continuingResolutionRisk,Project vocabulary,FundingAgency,Text,
+Funding sources,stabilityAssessment.lastReviewDate,pdr:lastFundingReviewDate,Project vocabulary,FundingAgency,Date (other text kept as text),
+Funding sources,stabilityAssessment.nextReviewDate,pdr:nextFundingReviewDate,Project vocabulary,FundingAgency,Date (other text kept as text),
+Funding sources,recipients.primaryRecipient,pdr:primaryRecipient,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,recipients.secondaryRecipients[],pdr:secondaryRecipient,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,recipients.amountAllocations[].recipientId,pdr:allocationRecipient,Project vocabulary,FundingAgency → pdr:hasFundingAllocation → pdr:FundingAllocation,Link to a record (text kept if it is not a known id),
+Funding sources,recipients.amountAllocations[].amount,pdr:allocationAmount,Project vocabulary,FundingAgency → pdr:hasFundingAllocation → pdr:FundingAllocation,Number,
+Funding sources,recipients.amountAllocations[].purpose,pdr:allocationPurpose,Project vocabulary,FundingAgency → pdr:hasFundingAllocation → pdr:FundingAllocation,Text,
+Funding sources,supportedActivities.datasets[],pdr:fundsDataset,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,supportedActivities.systems[],pdr:fundsSystem,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,supportedActivities.people[],pdr:fundsPerson,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,contingency.contingencyPlanIfLost,pdr:contingencyPlanIfLost,Project vocabulary,FundingAgency,Text,
+Funding sources,contingency.alternativeFundingSources[],pdr:alternativeFundingSource,Project vocabulary,FundingAgency,Link to a record (text kept if it is not a known id),
+Funding sources,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,FundingAgency,Date (other text kept as text),
+Funding sources,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,FundingAgency,Date (other text kept as text),
+Funding sources,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,FundingAgency,Date (other text kept as text),
+Dependencies,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Dependency,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Dependencies,type,@type,schema.org,pdr:Dependency,,"The type comes from the tab the record is on, not from this field."
+Dependencies,subtype,pdr:dependencyKind,Project vocabulary,pdr:Dependency,Text,
+Dependencies,dependencyDetails.description,schema:description,schema.org,pdr:Dependency,As in the JSON,
+Dependencies,dependencyDetails.sourceId,pdr:dependencySource,Project vocabulary,pdr:Dependency,Link to a record (text kept if it is not a known id),
+Dependencies,dependencyDetails.sourceType,,Left out,,,The linked record states its own type.
+Dependencies,dependencyDetails.targetId,pdr:dependencyTarget,Project vocabulary,pdr:Dependency,Link to a record (text kept if it is not a known id),
+Dependencies,dependencyDetails.targetType,,Left out,,,The linked record states its own type.
+Dependencies,dependencyDetails.relationshipType,pdr:relationshipType,Project vocabulary,pdr:Dependency,Text,
+Dependencies,criticalityAssessment.criticality,pdr:criticality,Project vocabulary,pdr:Dependency,Text,
+Dependencies,criticalityAssessment.impactIfBroken,pdr:impactIfBroken,Project vocabulary,pdr:Dependency,Text,
+Dependencies,criticalityAssessment.canBeWorkedAround,pdr:canBeWorkedAround,Project vocabulary,pdr:Dependency,true / false (other text kept as text),
+Dependencies,criticalityAssessment.workaroundDescription,pdr:workaroundDescription,Project vocabulary,pdr:Dependency,Text,
+Dependencies,criticalityAssessment.workaroundCost,pdr:workaroundCost,Project vocabulary,pdr:Dependency,Text,
+Dependencies,mitigation.mitigationPlanExists,pdr:hasMitigationPlan,Project vocabulary,pdr:Dependency,true / false (other text kept as text),
+Dependencies,mitigation.mitigationStrategy,pdr:mitigationStrategy,Project vocabulary,pdr:Dependency,Text,
+Dependencies,mitigation.alternativeOptions[],pdr:alternativeOption,Project vocabulary,pdr:Dependency,Text,
+Dependencies,mitigation.timeToImplementMitigation,pdr:timeToImplementMitigation,Project vocabulary,pdr:Dependency,Text,
+Dependencies,monitoring.monitoringInPlace,pdr:monitoringInPlace,Project vocabulary,pdr:Dependency,true / false (other text kept as text),
+Dependencies,monitoring.lastVerified,pdr:lastVerifiedDate,Project vocabulary,pdr:Dependency,Date (other text kept as text),
+Dependencies,monitoring.verificationFrequency,pdr:verificationFrequency,Project vocabulary,pdr:Dependency,Text,
+Dependencies,monitoring.alertOnFailure,pdr:alertOnFailure,Project vocabulary,pdr:Dependency,true / false (other text kept as text),
+Dependencies,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Dependency,Date (other text kept as text),
+Dependencies,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Dependency,Date (other text kept as text),
+Documentation,id,schema:identifier → schema:PropertyValue,schema.org,DigitalDocument,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Documentation,type,@type,schema.org,DigitalDocument,,"The type comes from the tab the record is on, not from this field."
+Documentation,subtype,pdr:documentKind,Project vocabulary,DigitalDocument,Text,
+Documentation,basicInformation.title,schema:name,schema.org,DigitalDocument,As in the JSON,
+Documentation,basicInformation.description,schema:description,schema.org,DigitalDocument,As in the JSON,
+Documentation,basicInformation.purpose,pdr:purpose,Project vocabulary,DigitalDocument,Text,
+Documentation,access.url,schema:url,schema.org,DigitalDocument,As in the JSON,
+Documentation,access.doi,"@id, and schema:identifier → schema:PropertyValue",schema.org,DigitalDocument,,The DOI address is the document's @id.
+Documentation,access.accessLevel,pdr:accessLevel,Project vocabulary,DigitalDocument,Text,
+Documentation,access.format,schema:encodingFormat,schema.org,DigitalDocument,As in the JSON,
+Documentation,versioning.version,schema:version,schema.org,DigitalDocument,As in the JSON,
+Documentation,versioning.maturity,pdr:documentMaturity,Project vocabulary,DigitalDocument,Text,
+Documentation,versioning.dateCreated,schema:dateCreated,schema.org,DigitalDocument,As in the JSON,
+Documentation,versioning.lastModified,schema:dateModified,schema.org,DigitalDocument,As in the JSON,
+Documentation,versioning.authors[],schema:author,schema.org,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,versioning.reviewers[],pdr:reviewer,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,relatedEntities.documentsDataset[],pdr:documentsDataset,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,relatedEntities.documentsSystem[],pdr:documentsSystem,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,relatedEntities.documentsPerson[],pdr:documentsPerson,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,relatedEntities.supersedes[],pdr:supersedes,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,relatedEntities.supersededBy[],pdr:supersededBy,Project vocabulary,DigitalDocument,Link to a record (text kept if it is not a known id),
+Documentation,preservation.archivedLocation,pdr:archivedLocation,Project vocabulary,DigitalDocument,Text,
+Documentation,preservation.archiveURL,pdr:archiveUrl,Project vocabulary,DigitalDocument,Web address,
+Documentation,preservation.preservationStatus,pdr:preservationStatus,Project vocabulary,DigitalDocument,Text,
+Documentation,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,DigitalDocument,Date (other text kept as text),
+Documentation,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,DigitalDocument,Date (other text kept as text),
+Events,id,schema:identifier → schema:PropertyValue,schema.org,Event,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Events,type,@type,schema.org,Event,,"The type comes from the tab the record is on, not from this field."
+Events,subtype,pdr:eventKind,Project vocabulary,Event,Text,
+Events,eventDetails.title,schema:name,schema.org,Event,As in the JSON,
+Events,eventDetails.description,schema:description,schema.org,Event,As in the JSON,
+Events,eventDetails.eventDate,schema:startDate,schema.org,Event,As in the JSON,
+Events,eventDetails.duration,schema:duration,schema.org,Event,As in the JSON,
+Events,eventDetails.severity,pdr:severity,Project vocabulary,Event,Text,
+Events,affectedEntities.datasets[],pdr:affectsDataset,Project vocabulary,Event,Link to a record (text kept if it is not a known id),
+Events,affectedEntities.systems[],pdr:affectsSystem,Project vocabulary,Event,Link to a record (text kept if it is not a known id),
+Events,affectedEntities.organizations[],pdr:affectsOrganization,Project vocabulary,Event,Link to a record (text kept if it is not a known id),
+Events,affectedEntities.people[],pdr:affectsPerson,Project vocabulary,Event,Link to a record (text kept if it is not a known id),
+Events,outcome.resolution,pdr:resolution,Project vocabulary,Event,Text,
+Events,outcome.lessonsLearned[],pdr:lessonLearned,Project vocabulary,Event,Text,
+Events,outcome.actionItems[].action,pdr:actionDescription,Project vocabulary,Event → pdr:hasActionItem → pdr:ActionItem,Text,
+Events,outcome.actionItems[].responsible,pdr:actionResponsible,Project vocabulary,Event → pdr:hasActionItem → pdr:ActionItem,Link to a record (text kept if it is not a known id),
+Events,outcome.actionItems[].dueDate,pdr:actionDueDate,Project vocabulary,Event → pdr:hasActionItem → pdr:ActionItem,Date (other text kept as text),
+Events,outcome.actionItems[].status,pdr:actionItemStatus,Project vocabulary,Event → pdr:hasActionItem → pdr:ActionItem,Text,
+Events,documentation.reportURL,schema:url,schema.org,Event,As in the JSON,
+Events,documentation.incidentTicket,pdr:incidentTicket,Project vocabulary,Event,Text,
+Events,documentation.communicationsSent[],pdr:communicationSent,Project vocabulary,Event,Text,
+Events,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Event,Date (other text kept as text),
+Events,recordHistory.createdBy,pdr:recordCreatedBy,Project vocabulary,Event,Link to a record (text kept if it is not a known id),
+File metadata,version,schema:version,schema.org,The schema:Dataset that describes the whole file,,
+File metadata,templateName,schema:name,schema.org,The schema:Dataset that describes the whole file,,
+File metadata,purpose,"pdr:purpose, and schema:description",Project vocabulary,The schema:Dataset that describes the whole file,,The description also starts with the synthetic-data notice when there is one.
+File metadata,scope,pdr:scope,Project vocabulary,The schema:Dataset that describes the whole file,,
+File metadata,lastUpdated,schema:dateModified,schema.org,The schema:Dataset that describes the whole file,,
+File metadata,maintainedBy,schema:maintainer,schema.org,The schema:Dataset that describes the whole file → schema:Organization (schema:name),,
+File metadata,license,schema:license,schema.org,The schema:Dataset that describes the whole file,,
+File metadata,schemaVersion,schema:schemaVersion,schema.org,The schema:Dataset that describes the whole file,,
+File metadata,vulnerabilityFramework.name,schema:name,schema.org,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.version,schema:version,schema.org,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.authors[],schema:author,schema.org,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework → schema:Person (schema:name)",,
+File metadata,vulnerabilityFramework.description,schema:description,schema.org,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.formula,pdr:formula,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.scoreRange,pdr:scoreRange,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.variables.D.name,schema:name,schema.org,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,"The variable's key (D, P, RRS, DIRS) is its schema:termCode."
+File metadata,vulnerabilityFramework.variables.D.weight,pdr:variableWeight,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.D.range,pdr:variableRange,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.D.rationale,pdr:rationale,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.P.name,schema:name,schema.org,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,"The variable's key (D, P, RRS, DIRS) is its schema:termCode."
+File metadata,vulnerabilityFramework.variables.P.weight,pdr:variableWeight,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.P.range,pdr:variableRange,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.P.rationale,pdr:rationale,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.name,schema:name,schema.org,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,"The variable's key (D, P, RRS, DIRS) is its schema:termCode."
+File metadata,vulnerabilityFramework.variables.RRS.weight,pdr:variableWeight,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.range,pdr:variableRange,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.rationale,pdr:rationale,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.note,pdr:variableNote,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier1_preferred.instrument,pdr:preferredScoringInstrument,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier1_preferred.reference,pdr:preferredScoringReference,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier1_preferred.basedOn,pdr:preferredScoringBasis,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier1_preferred.contact,pdr:preferredScoringContact,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier2_fallback.instrument,pdr:fallbackScoringInstrument,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.RRS.scoringSources.tier2_fallback.useWhen,pdr:fallbackScoringCondition,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.name,schema:name,schema.org,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,"The variable's key (D, P, RRS, DIRS) is its schema:termCode."
+File metadata,vulnerabilityFramework.variables.DIRS.weight,pdr:variableWeight,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.range,pdr:variableRange,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.rationale,pdr:rationale,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier1_preferred.instrument,pdr:preferredScoringInstrument,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier1_preferred.reference,pdr:preferredScoringReference,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier1_preferred.basedOn,pdr:preferredScoringBasis,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier1_preferred.contact,pdr:preferredScoringContact,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier2_fallback.instrument,pdr:fallbackScoringInstrument,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.variables.DIRS.scoringSources.tier2_fallback.useWhen,pdr:fallbackScoringCondition,Project vocabulary,"pdr:FrameworkVariable, reached from the framework by pdr:frameworkVariable",,
+File metadata,vulnerabilityFramework.methodologicalNotes.assessmentType,pdr:assessmentType,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.methodologicalNotes.empiricalBasis,pdr:empiricalBasis,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.methodologicalNotes.precision,pdr:scorePrecision,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,vulnerabilityFramework.methodologicalNotes.updateFrequency,pdr:frameworkUpdateFrequency,Project vocabulary,"pdr:VulnerabilityFramework, linked from each Review by pdr:usesFramework",,
+File metadata,synthetic,pdr:isSyntheticData,Project vocabulary,The schema:Dataset that describes the whole file,,
+File metadata,syntheticNotice,schema:description,schema.org,The schema:Dataset that describes the whole file,,Placed at the start of the description.

@@ -284,6 +284,14 @@ pdr:relationshipType a rdf:Property ;
     schema:rangeIncludes xsd:string ;
     rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
 
+pdr:dependencyRole a rdf:Property ;
+    rdfs:label "Dependency role" ;
+    rdfs:comment "The part the thing depended on plays for the record that depends on it, for example principal investigator, data manager, processing, distribution or source data." ;
+    rdfs:seeAlso schema:roleName ;
+    schema:domainIncludes pdr:Dependency ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
 pdr:dependencyKind a rdf:Property ;
     rdfs:label "Dependency kind" ;
     rdfs:comment "The broad category of a dependency, for example person, system, location, funding, library or commercial service." ;
@@ -441,6 +449,13 @@ pdr:interagencyAgreement a rdf:Property ;
     rdfs:label "Interagency agreement" ;
     rdfs:comment "An agreement between agencies that covers the dataset." ;
     schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:pidProvider a rdf:Property ;
+    rdfs:label "Pid provider" ;
+    rdfs:comment "The agency that registered the persistent identifier, for example DataCite, EZID or Crossref." ;
+    schema:domainIncludes schema:PropertyValue ;
     schema:rangeIncludes xsd:string ;
     rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
 
