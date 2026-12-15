@@ -5,6 +5,27 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Climate data knowledge graph</title>
+<meta name="description" content="Interactive knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with an R* vulnerability score per dataset. AI assistants: this page needs JavaScript; read llms.txt for the same data as text.">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Index of text files for AI assistants">
+<link rel="alternate" type="text/plain" href="llms-full.txt" title="All records and analysis as one text file">
+<link rel="alternate" type="application/json" href="data/kg.json" title="Full knowledge graph data">
+<link rel="alternate" type="application/json" href="llm/graph.json" title="Compact nodes and links">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Climate data knowledge graph: dataset resilience",
+  "description": "Knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding sources they depend on, with an R* vulnerability score for each dataset. The file may hold synthetic test data; llms.txt states whether it does.",
+  "keywords": ["climate data", "precipitation", "data preservation", "data risk", "knowledge graph"],
+  "isAccessibleForFree": true,
+  "distribution": [
+    {"@type": "DataDownload", "name": "Full knowledge graph", "encodingFormat": "application/json", "contentUrl": "data/kg.json"},
+    {"@type": "DataDownload", "name": "Compact nodes and links", "encodingFormat": "application/json", "contentUrl": "llm/graph.json"},
+    {"@type": "DataDownload", "name": "All records and analysis as text", "encodingFormat": "text/markdown", "contentUrl": "llms-full.txt"}
+  ],
+  "subjectOf": {"@type": "DigitalDocument", "name": "Index for AI assistants", "encodingFormat": "text/markdown", "url": "llms.txt"}
+}
+</script>
 <style>
   @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("lib/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); }
   @font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("lib/fonts/lora-latin-wght-normal.woff2") format("woff2"); }
@@ -42,6 +63,8 @@
   button.primary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
   button.primary:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
   #search { width: 230px; }
+  .ailink { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary); text-underline-offset: 3px; }
+  .ailink:hover { color: var(--primary); }
   #url { flex: 1; min-width: 160px; font-size: 12px; }
   input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--secondary); width: 130px; height: 30px; }
   #resv { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0; min-width: 22px; }
@@ -145,6 +168,7 @@
     <div class="titles"><div class="eyebrow">Dataset risk · knowledge graph</div><h1>Climate data knowledge graph</h1></div>
     <input id="search" list="names" placeholder="Find a record by name or id" autocomplete="off" aria-label="Find a record"><datalist id="names"></datalist>
     <button id="helpBtn" class="primary" type="button">How to use this tool</button>
+    <a class="ailink" href="llms.txt" title="The same data as plain text files, for AI assistants such as Claude or ChatGPT">Data for AI assistants</a>
   </div>
   <div class="toolbar">
     <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option></select></label>
@@ -156,6 +180,19 @@
   </div>
 </header>
 <div id="notice"></div>
+<noscript>
+  <div style="padding:20px;max-width:760px">
+    <h2>This page needs JavaScript to draw the graph</h2>
+    <p>The same information is available as plain text and JSON:</p>
+    <ul>
+      <li><a href="llms.txt">llms.txt</a>: index of the text files, and which one answers which question</li>
+      <li><a href="llm/overview.md">llm/overview.md</a>: record counts, datasets ranked by R* vulnerability, most critical records</li>
+      <li><a href="llm/interpret.md">llm/interpret.md</a>: what the scores, dependencies and groups mean</li>
+      <li><a href="llms-full.txt">llms-full.txt</a>: every record and all analysis in one file</li>
+      <li><a href="llm/graph.json">llm/graph.json</a> and <a href="data/kg.json">data/kg.json</a>: the data as JSON</li>
+    </ul>
+  </div>
+</noscript>
 <main>
   <div id="stage">
     <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>

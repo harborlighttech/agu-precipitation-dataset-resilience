@@ -31,6 +31,8 @@ contributions and the composite R* score.
 """
 import argparse, copy, datetime, io, json, os, re, sys, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 COLLECTIONS = ["datasets", "people", "organizations", "systems", "instruments",
                "platforms", "fundingSources", "dependencies", "documentation", "events"]
@@ -331,6 +333,8 @@ def main():
     ap.add_argument("--template", default=os.path.join(HERE, "template.json"))
     ap.add_argument("--make-workbook", metavar="XLSX", help="write a workbook with the tab layout instead")
     ap.add_argument("--from-json", help="with --make-workbook: fill the workbook from this JSON file")
+    ap.add_argument("--base-url", help="public address of the site, for the links in llms.txt")
+    ap.add_argument("--no-llm", action="store_true", help="do not rebuild llms.txt and the llm/ folder")
     a = ap.parse_args()
     template = json.load(open(a.template, encoding="utf-8"))
     if a.make_workbook:
@@ -350,6 +354,14 @@ def main():
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
     print(f"wrote {a.out}")
+    if not a.no_llm:                       # refresh llms.txt and llm/ so assistants see the new data
+        try:
+            import build_llm_files
+            site = os.path.dirname(os.path.dirname(os.path.abspath(a.out)))
+            build_llm_files.build(result, a.base_url or build_llm_files.DEFAULT_BASE, site)
+            print(f"wrote llms.txt, llms-full.txt and llm/ in {site}")
+        except Exception as e:             # never lose the JSON because of the extras
+            print(f"could not rebuild the assistant files ({e}); run tools/build_llm_files.py", file=sys.stderr)
 
 
 if __name__ == "__main__":

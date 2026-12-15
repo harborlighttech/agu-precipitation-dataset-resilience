@@ -1,0 +1,2218 @@
+# US Federal Climate Data Knowledge Graph Template
+
+> A knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with a vulnerability score (R*) for each dataset. Use the files below to answer questions about it; the web page itself needs JavaScript and contains no data in its HTML.
+
+SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented. Say so when you answer from it.
+
+Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such as `ds-...` (dataset), `p-...` (person), `sys-...`, `org-...`, `fund-...`.
+
+# Overview: US Federal Climate Data Knowledge Graph Template
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+Schema 4.0.0, data last updated 2026-12-15.
+
+Records: 14 datasets, 18 people, 8 organizations, 8 systems, 8 instruments, 6 platforms, 6 funding sources; 76 dependency records; 258 links in total.
+
+## Datasets by R* vulnerability (0–100, higher = more vulnerable)
+
+| Dataset | id | R* | Risk level | D | P | RRS | DIRS | Datasets downstream |
+|---|---|---|---|---|---|---|---|---|
+| Hourly Station Precipitation Observations | `ds-gauge-hourly` | 79.5 | Critical | 100 | 50 | 0 | 45 | 8 |
+| Daily Station Precipitation Record | `ds-gauge-daily` | 78.5 | Critical | 100 | 50 | 0 | 35 | 6 |
+| Gridded Monthly Gauge Analysis | `ds-gauge-monthly` | 65.0 | High | 70 | 50 | 0 | 20 | 5 |
+| Supersite Drop Size Distribution Record | `ds-site-dsd` | 59.5 | High | 60 | 75 | 60 | 50 | 0 |
+| Geostationary Infrared Brightness Temperatures | `ds-geo-ir` | 54.5 | High | 80 | 75 | 100 | 0 | 5 |
+| Global Monthly Precipitation Climate Data Record | `ds-global-monthly` | 54.0 | High | 70 | 60 | 60 | 0 | 3 |
+| Global Daily Precipitation Climate Data Record | `ds-global-daily` | 42.5 | Medium | 25 | 75 | 60 | 20 | 0 |
+| Spaceborne Radar Reflectivity Profiles, Level 1 | `ds-sat-radar-l1` | 41.5 | Medium | 40 | 65 | 80 | 20 | 6 |
+| Radar Quantitative Precipitation Estimates | `ds-radar-qpe` | 39.0 | Medium | 45 | 15 | 40 | 45 | 1 |
+| Passive Microwave Precipitation Retrievals, Level 2 | `ds-sat-pmw-l2` | 38.5 | Medium | 25 | 75 | 80 | 20 | 5 |
+| Multi-Satellite Merged Precipitation, Half-Hourly | `ds-sat-merged` | 36.5 | Medium | 25 | 75 | 80 | 0 | 4 |
+| Regional Reanalysis Precipitation Fields | `ds-reanalysis` | 35.0 | Medium | 25 | 50 | 60 | 20 | 0 |
+| Standardized Precipitation Drought Index | `ds-drought` | 31.0 | Medium | 25 | 50 | 80 | 20 | 0 |
+| Radar-Gauge Merged Hourly Precipitation | `ds-radar-gauge` | 28.5 | Low | 45 | 0 | 60 | 25 | 0 |
+
+## Most critical records (by datasets downstream)
+
+| Record | id | Type | Datasets downstream | Chance of failure | Risk-weighted |
+|---|---|---|---|---|---|
+| Gauge Ingest and Quality Control System | `sys-gaugeqc` | System | 11 | 0.70 | 7.7 |
+| Gauge QC Lead (P-11) | `p-11` | Person | 11 | 0.40 | 4.4 |
+| Gauge Network Coordinator (P-10) | `p-10` | Person | 9 | 0.90 | 8.1 |
+| Cooperative Observer Network Program | `fund-coop` | Funding source | 9 | 0.80 | 7.2 |
+| Satellite Precipitation Processing System | `sys-satproc` | System | 8 | 0.90 | 7.2 |
+| Hourly Station Precipitation Observations | `ds-gauge-hourly` | Dataset | 8 | 0.80 | 6.4 |
+| Precipitation Mission Operations Appropriation | `fund-mission` | Funding source | 8 | 0.15 | 1.2 |
+| Processing System Engineer (P-07) | `p-07` | Person | 8 | 0.15 | 1.2 |
+| Mission Project Scientist (P-05) | `p-05` | Person | 7 | 0.70 | 4.9 |
+| Radiometer Calibration Specialist (P-09) | `p-09` | Person | 6 | 0.90 | 5.4 |
+| Daily Station Precipitation Record | `ds-gauge-daily` | Dataset | 6 | 0.79 | 4.7 |
+| Gridded Analysis Scientist (P-12) | `p-12` | Person | 6 | 0.60 | 3.6 |
+| Spaceborne Radar Reflectivity Profiles, Level 1 | `ds-sat-radar-l1` | Dataset | 6 | 0.41 | 2.5 |
+| Distribution Service Manager (P-08) | `p-08` | Person | 6 | 0.35 | 2.1 |
+| Satellite Data Distribution Service | `sys-satdist` | System | 6 | 0.15 | 0.9 |
+
+
+---
+
+# How to interpret this knowledge graph
+
+## What it is
+A graph of what it takes to keep a set of climate datasets alive. Records are datasets, people,
+organizations, systems, instruments, platforms and funding sources. A link exists when one record
+names another's id in any field, or when a record in `dependencies` joins them.
+
+## R* score (datasets only)
+R* = 0.40·D + 0.30·P + 0.20·(100 − RRS) + 0.10·DIRS, on a 0–100 scale. Higher = more vulnerable.
+- D, data vulnerability (higher is worse): irreplaceable record, critical downstream uses, sole source, long continuous record, essential climate variable.
+- P, people vulnerability (higher is worse): no succession plan, key staff retirement-eligible, undocumented knowledge, single person as point of failure.
+- RRS, repository resilience (higher is BETTER; it lowers R*): geographic redundancy, verified backups, tested disaster recovery, stable funding, format migration.
+- DIRS, data integrity risk (higher is worse): at-risk format, no archival plan, poor documentation, no persistent identifier, signs of bit rot.
+Each component is a checklist; a factor marked present earns its points. R* is for ranking datasets assessed the same way. It is not a probability of loss.
+The risk level label (critical/high/medium/low) is entered by the assessor, not computed.
+
+## Dependencies and direction
+A dependency record reads "source relationship target". With `Requires` the source depends on the target.
+With Funds, Produces, Calibrates, Validates, Provides, Supports or Feeds, the target depends on the source.
+In `dependencies.md` every record is already rewritten as "X depends on Y".
+
+## Criticality
+- Datasets downstream: how many datasets would be affected if a record failed, following dependency records of high or critical criticality through any number of steps.
+- Direct dependents: records that depend on it in one step.
+- Chance of failure: a rough 0–1 figure from fields already recorded. Datasets: R*/100. People: separation risk high 0.7 / medium 0.4 / low 0.15, plus 0.2 when no successor is identified. Funding: at risk 0.8 / uncertain 0.5 / stable 0.15. Systems and organizations: risk level critical 0.9 / high 0.7 / medium 0.4 / low 0.15. These scales are a convention of this tool.
+- Risk-weighted: datasets downstream × chance of failure. High means much rests on the record and it is fragile.
+
+## Communities
+Groups of records more connected to each other than to the rest, found with the Louvain method. Read a
+community as records that share a fate. A community shows what is connected, not what is at risk: a
+healthy dataset can share a community with a vulnerable one. When that happens, check whether they rely
+on the same people, systems or funding.
+
+## Limits
+- Only recorded facts are present. Zero downstream datasets, or no links, means nothing has been entered, not that nothing depends on the record.
+- Criticality uses only the `dependencies` records, not links that exist only as fields.
+- Community membership can change with small edits to the data.
+- Scores are a snapshot as of the metadata `lastUpdated` date.
+
+
+---
+
+# Datasets (14)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Standardized Precipitation Drought Index
+
+- id: `ds-drought`
+- type: Dataset (Derived)
+- short name: SPDI
+- description: Synthetic dataset for testing: Standardized Precipitation Drought Index.
+- primary agency: NOAA
+- division: Climate Data Archive Center
+- DOI: https://doi.org/10.5555/syn-precip-014
+- landing page: https://example.org/ds-drought
+- essential climate variable: Precipitation
+- temporal coverage start: 1950-01-01
+- temporal coverage end: ongoing
+- processing level: Derived
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: At-risk
+- primary archive: Climate Data Archive Center
+- preservation priority: Medium
+
+**R\* vulnerability: 31.0 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2025-06-19, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 25 | 0.4 | 10.0 | long duration continuity, essential climate variable |
+| People (P), higher is worse | 50 | 0.3 | 15.0 | no succession plan, single point of failure |
+| Repository resilience (RRS), higher is better | 80 | 0.2 | 4.0 | geographic redundancy, backup verification, disaster recovery testing, format migration program |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Single points of failure recorded: Person: Drought Products Analyst holds undocumented processing knowledge.
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.31 (from R* score 31.0); risk-weighted 0.0.
+
+Links (8):
+- Dataset GMGA (`ds-gauge-monthly`): this → input datasets; this → derived from; this → requires [high dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
+- Person Drought Products Analyst (P-16) (`p-16`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
+- System CRPP (`sys-cdr`): this → required systems; this → requires [critical dependency]
+- System CDP (`sys-portal`): this → required systems
+
+## Daily Station Precipitation Record
+
+- id: `ds-gauge-daily`
+- type: Dataset (Observation)
+- short name: DSPR
+- description: Synthetic dataset for testing: Daily Station Precipitation Record.
+- primary agency: USGS
+- division: National Water Resources Center
+- DOI: https://doi.org/10.5555/syn-precip-006
+- landing page: https://example.org/ds-gauge-daily
+- essential climate variable: Precipitation
+- temporal coverage start: 1895-01-01
+- temporal coverage end: ongoing
+- processing level: QC
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Not preserved
+- primary archive: Climate Data Archive Center
+- preservation priority: Critical
+
+**R\* vulnerability: 78.5 of 100** (higher = more vulnerable); assessor's risk level: Critical; assessed 2025-08-11, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 100 | 0.4 | 40.0 | irreplaceable record, critical downstream dependencies, sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 50 | 0.3 | 15.0 | retirement eligible, undocumented knowledge |
+| Repository resilience (RRS), higher is better | 0 | 0.2 | 20.0 | none |
+| Data integrity risk (DIRS), higher is worse | 35 | 0.1 | 3.5 | poor documentation, bit rot evidence |
+
+Single points of failure recorded: Person: Gauge Network Coordinator holds undocumented processing knowledge.
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.79 (from R* score 78.5); risk-weighted 4.7.
+
+Links (13):
+- Dataset HSPO (`ds-gauge-hourly`): this → input datasets; this → derived from; this → requires [high dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset RRPF (`ds-reanalysis`): other → input datasets; this → validates [low dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument TBG (`ins-tbg`): this → instruments; other → produced datasets
+- Instrument WGG (`ins-wgg`): this → instruments; other → produced datasets
+- Organization CDAC (`org-cdac`): this → primary archive
+- Organization NWRC (`org-nwrc`): this → responsible organization; this → operator
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
+- Platform Cooperative Gauge Network (`pf-gauge`): this → instruments; this → platforms
+- System DATL (`sys-archive`): this → required systems
+- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+
+## Hourly Station Precipitation Observations
+
+- id: `ds-gauge-hourly`
+- type: Dataset (Observation)
+- short name: HSPO
+- description: Synthetic dataset for testing: Hourly Station Precipitation Observations.
+- primary agency: USGS
+- division: National Water Resources Center
+- DOI: https://doi.org/10.5555/syn-precip-005
+- landing page: https://example.org/ds-gauge-hourly
+- essential climate variable: Precipitation
+- temporal coverage start: 1948-01-01
+- temporal coverage end: ongoing
+- processing level: QC
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Not preserved
+- primary archive: Climate Data Archive Center
+- preservation priority: Critical
+
+**R\* vulnerability: 79.5 of 100** (higher = more vulnerable); assessor's risk level: Critical; assessed 2026-07-25, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 100 | 0.4 | 40.0 | irreplaceable record, critical downstream dependencies, sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 50 | 0.3 | 15.0 | retirement eligible, undocumented knowledge |
+| Repository resilience (RRS), higher is better | 0 | 0.2 | 20.0 | none |
+| Data integrity risk (DIRS), higher is worse | 45 | 0.1 | 4.5 | format obsolescence, poor documentation |
+
+Single points of failure recorded: Person: Gauge Network Coordinator holds undocumented processing knowledge.
+
+Criticality: 8 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 2 direct dependent(s); chance of failure 0.80 (from R* score 79.5); risk-weighted 6.4.
+
+Links (10):
+- Dataset DSPR (`ds-gauge-daily`): other → input datasets; other → derived from; other → requires [high dependency]
+- Dataset RGMH (`ds-radar-gauge`): other → input datasets; this → calibrates [critical dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument TBG (`ins-tbg`): this → instruments; other → produced datasets
+- Organization CDAC (`org-cdac`): this → primary archive
+- Organization NWRC (`org-nwrc`): this → responsible organization; this → operator
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
+- Platform Cooperative Gauge Network (`pf-gauge`): this → instruments; this → platforms
+- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+
+## Gridded Monthly Gauge Analysis
+
+- id: `ds-gauge-monthly`
+- type: Dataset (Derived)
+- short name: GMGA
+- description: Synthetic dataset for testing: Gridded Monthly Gauge Analysis.
+- primary agency: USGS
+- division: National Water Resources Center
+- DOI: https://doi.org/10.5555/syn-precip-007
+- landing page: https://example.org/ds-gauge-monthly
+- essential climate variable: Precipitation
+- temporal coverage start: 1901-01-01
+- temporal coverage end: ongoing
+- processing level: Gridded
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Not preserved
+- primary archive: Climate Data Archive Center
+- preservation priority: Critical
+
+**R\* vulnerability: 65.0 of 100** (higher = more vulnerable); assessor's risk level: High; assessed 2023-10-07, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 70 | 0.4 | 28.0 | critical downstream dependencies, sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 50 | 0.3 | 15.0 | no succession plan, single point of failure |
+| Repository resilience (RRS), higher is better | 0 | 0.2 | 20.0 | none |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Single points of failure recorded: Person: Gridded Analysis Scientist holds undocumented processing knowledge.
+
+Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.65 (from R* score 65.0); risk-weighted 3.2.
+
+Links (11):
+- Dataset SPDI (`ds-drought`): other → input datasets; other → derived from; other → requires [high dependency]
+- Dataset DSPR (`ds-gauge-daily`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset MSMP (`ds-sat-merged`): other → input datasets; this → calibrates [high dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization CDAC (`org-cdac`): this → primary archive
+- Organization NWRC (`org-nwrc`): this → responsible organization
+- Person Gauge QC Lead (P-11) (`p-11`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Person Gridded Analysis Scientist (P-12) (`p-12`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- System GIQC (`sys-gaugeqc`): this → required systems; this → requires [critical dependency]
+
+## Geostationary Infrared Brightness Temperatures
+
+- id: `ds-geo-ir`
+- type: Dataset (Observation)
+- short name: GEO-IR
+- description: Synthetic dataset for testing: Geostationary Infrared Brightness Temperatures.
+- primary agency: NASA
+- division: Satellite Applications and Observation Center
+- DOI: https://doi.org/10.5555/syn-precip-003
+- landing page: https://example.org/ds-geo-ir
+- essential climate variable: Precipitation
+- temporal coverage start: 1983-01-01
+- temporal coverage end: ongoing
+- processing level: Level 1B
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Not preserved
+- primary archive: Satellite Applications and Observation Center
+- preservation priority: High
+
+**R\* vulnerability: 54.5 of 100** (higher = more vulnerable); assessor's risk level: High; assessed 2025-03-07, confidence Low.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 80 | 0.4 | 32.0 | irreplaceable record, critical downstream dependencies, long duration continuity, essential climate variable |
+| People (P), higher is worse | 75 | 0.3 | 22.5 | no succession plan, undocumented knowledge, single point of failure |
+| Repository resilience (RRS), higher is better | 100 | 0.2 | 0.0 | geographic redundancy, backup verification, disaster recovery testing, institutional funding stability, format migration program |
+| Data integrity risk (DIRS), higher is worse | 0 | 0.1 | 0.0 | none |
+
+Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.55 (from R* score 54.5); risk-weighted 2.7.
+
+Links (11):
+- Dataset GDP-CDR (`ds-global-daily`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [high dependency]
+- Dataset MSMP (`ds-sat-merged`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument IRI (`ins-iri`): this → instruments; other → produced datasets
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization IPMO (`org-ipmo`): this → international partners
+- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
+- Person Distribution Service Manager (P-08) (`p-08`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Platform Geostationary Imager East (`pf-geo`): this → instruments; this → platforms
+- System SDDS (`sys-satdist`): this → required systems; this → requires [critical dependency]
+
+## Global Daily Precipitation Climate Data Record
+
+- id: `ds-global-daily`
+- type: Dataset (Product)
+- short name: GDP-CDR
+- description: Synthetic dataset for testing: Global Daily Precipitation Climate Data Record.
+- primary agency: NOAA
+- division: Climate Data Archive Center
+- DOI: https://doi.org/10.5555/syn-precip-012
+- landing page: https://example.org/ds-global-daily
+- essential climate variable: Precipitation
+- temporal coverage start: 1996-01-01
+- temporal coverage end: ongoing
+- processing level: Level 3
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: At-risk
+- primary archive: Climate Data Archive Center
+- preservation priority: High
+
+**R\* vulnerability: 42.5 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2024-10-24, confidence Low.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 25 | 0.4 | 10.0 | long duration continuity, essential climate variable |
+| People (P), higher is worse | 75 | 0.3 | 22.5 | no succession plan, retirement eligible, single point of failure |
+| Repository resilience (RRS), higher is better | 60 | 0.2 | 8.0 | geographic redundancy, backup verification, format migration program |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Single points of failure recorded: Person: CDR Principal Investigator holds undocumented processing knowledge.
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.42 (from R* score 42.5); risk-weighted 0.0.
+
+Links (10):
+- Dataset GEO-IR (`ds-geo-ir`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; other → calibrates [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
+- Person CDR Principal Investigator (P-01) (`p-01`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person CDR Production Lead (P-02) (`p-02`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- System CRPP (`sys-cdr`): this → required systems; this → requires [critical dependency]
+- System COS (`sys-cloud`): this → required systems
+- System CDP (`sys-portal`): this → required systems
+
+## Global Monthly Precipitation Climate Data Record
+
+- id: `ds-global-monthly`
+- type: Dataset (Product)
+- short name: GMP-CDR
+- description: Synthetic dataset for testing: Global Monthly Precipitation Climate Data Record.
+- primary agency: NOAA
+- division: Climate Data Archive Center
+- DOI: https://doi.org/10.5555/syn-precip-011
+- landing page: https://example.org/ds-global-monthly
+- essential climate variable: Precipitation
+- temporal coverage start: 1979-01-01
+- temporal coverage end: ongoing
+- processing level: Level 3
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Active
+- primary archive: Climate Data Archive Center
+- preservation priority: High
+
+**R\* vulnerability: 54.0 of 100** (higher = more vulnerable); assessor's risk level: High; assessed 2025-05-05, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 70 | 0.4 | 28.0 | critical downstream dependencies, sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 60 | 0.3 | 18.0 | no succession plan, retirement eligible |
+| Repository resilience (RRS), higher is better | 60 | 0.2 | 8.0 | geographic redundancy, backup verification, format migration program |
+| Data integrity risk (DIRS), higher is worse | 0 | 0.1 | 0.0 | none |
+
+Single points of failure recorded: Person: CDR Principal Investigator holds undocumented processing knowledge; Person: CDR Production Lead holds undocumented processing knowledge.
+
+Criticality: 3 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), RRPF (`ds-reanalysis`)); 3 direct dependent(s); chance of failure 0.54 (from R* score 54.0); risk-weighted 1.6.
+
+Links (15):
+- Dataset SPDI (`ds-drought`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset GDP-CDR (`ds-global-daily`): other → input datasets; this → calibrates [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Dataset GEO-IR (`ds-geo-ir`): this → input datasets; this → derived from; this → requires [high dependency]
+- Dataset MSMP (`ds-sat-merged`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Dataset RRPF (`ds-reanalysis`): other → input datasets; this → validates [high dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
+- Person CDR Principal Investigator (P-01) (`p-01`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person CDR Production Lead (P-02) (`p-02`): this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Archive Manager (P-03) (`p-03`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- System DATL (`sys-archive`): this → required systems
+- System CRPP (`sys-cdr`): this → required systems; this → requires [critical dependency]
+- System CDP (`sys-portal`): this → required systems
+
+## Radar-Gauge Merged Hourly Precipitation
+
+- id: `ds-radar-gauge`
+- type: Dataset (Product)
+- short name: RGMH
+- description: Synthetic dataset for testing: Radar-Gauge Merged Hourly Precipitation.
+- primary agency: NOAA
+- division: Hydrometeorological Research Laboratory
+- DOI: https://doi.org/10.5555/syn-precip-009
+- landing page: https://example.org/ds-radar-gauge
+- essential climate variable: Precipitation
+- temporal coverage start: 2002-01-01
+- temporal coverage end: ongoing
+- processing level: Level 3
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Preserved
+- primary archive: Hydrometeorological Research Laboratory
+- preservation priority: Medium
+
+**R\* vulnerability: 28.5 of 100** (higher = more vulnerable); assessor's risk level: Low; assessed 2023-07-05, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 45 | 0.4 | 18.0 | sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 0 | 0.3 | 0.0 | none |
+| Repository resilience (RRS), higher is better | 60 | 0.2 | 8.0 | backup verification, disaster recovery testing, institutional funding stability |
+| Data integrity risk (DIRS), higher is worse | 25 | 0.1 | 2.5 | no archival plan |
+
+Single points of failure recorded: Person: Mosaic System Developer holds undocumented processing knowledge.
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.28 (from R* score 28.5); risk-weighted 0.0.
+
+Links (8):
+- Dataset HSPO (`ds-gauge-hourly`): this → input datasets; other → calibrates [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization HMRL (`org-hmrl`): this → responsible organization; this → primary archive
+- Person Radar QPE Scientist (P-13) (`p-13`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
+- System GIQC (`sys-gaugeqc`): this → required systems
+- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+
+## Radar Quantitative Precipitation Estimates
+
+- id: `ds-radar-qpe`
+- type: Dataset (Product)
+- short name: RQPE
+- description: Synthetic dataset for testing: Radar Quantitative Precipitation Estimates.
+- primary agency: NOAA
+- division: Hydrometeorological Research Laboratory
+- DOI: https://doi.org/10.5555/syn-precip-008
+- landing page: https://example.org/ds-radar-qpe
+- essential climate variable: Precipitation
+- temporal coverage start: 2001-01-01
+- temporal coverage end: ongoing
+- processing level: Level 2
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: At-risk
+- primary archive: Hydrometeorological Research Laboratory
+- preservation priority: Medium
+
+**R\* vulnerability: 39.0 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2023-04-09, confidence Low.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 45 | 0.4 | 18.0 | sole authoritative source, long duration continuity, essential climate variable |
+| People (P), higher is worse | 15 | 0.3 | 4.5 | single point of failure |
+| Repository resilience (RRS), higher is better | 40 | 0.2 | 12.0 | backup verification, institutional funding stability |
+| Data integrity risk (DIRS), higher is worse | 45 | 0.1 | 4.5 | no archival plan, poor documentation |
+
+Criticality: 1 dataset(s) downstream (RGMH (`ds-radar-gauge`)); 1 direct dependent(s); chance of failure 0.39 (from R* score 39.0); risk-weighted 0.4.
+
+Links (9):
+- Dataset RGMH (`ds-radar-gauge`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset SDSD (`ds-site-dsd`): this → input datasets; other → validates [low dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument SBR (`ins-sbr`): this → instruments; other → produced datasets
+- Organization HMRL (`org-hmrl`): this → responsible organization; this → operator; this → primary archive
+- Person Radar QPE Scientist (P-13) (`p-13`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Mosaic System Developer (P-14) (`p-14`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Platform Weather Radar Network (`pf-radar`): this → instruments; this → platforms
+- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+
+## Regional Reanalysis Precipitation Fields
+
+- id: `ds-reanalysis`
+- type: Dataset (Reanalysis)
+- short name: RRPF
+- description: Synthetic dataset for testing: Regional Reanalysis Precipitation Fields.
+- primary agency: NOAA
+- division: Climate Data Archive Center
+- DOI: https://doi.org/10.5555/syn-precip-013
+- landing page: https://example.org/ds-reanalysis
+- essential climate variable: Precipitation
+- temporal coverage start: 1980-01-01
+- temporal coverage end: ongoing
+- processing level: Level 4
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Preserved
+- primary archive: Climate Data Archive Center
+- preservation priority: Medium
+
+**R\* vulnerability: 35.0 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2024-07-14, confidence High.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 25 | 0.4 | 10.0 | long duration continuity, essential climate variable |
+| People (P), higher is worse | 50 | 0.3 | 15.0 | no succession plan, single point of failure |
+| Repository resilience (RRS), higher is better | 60 | 0.2 | 8.0 | geographic redundancy, backup verification, format migration program |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.35 (from R* score 35.0); risk-weighted 0.0.
+
+Links (10):
+- Dataset DSPR (`ds-gauge-daily`): this → input datasets; other → validates [low dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): this → input datasets; other → validates [high dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → required funding; other → datasets; other → funds [critical dependency]
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → required funding; other → datasets
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization CDAC (`org-cdac`): this → responsible organization; this → primary archive
+- Person Cloud and Portal Engineer (P-04) (`p-04`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): this → data producer; this → required people; other → critical datasets
+- System COS (`sys-cloud`): this → required systems; this → requires [critical dependency]
+- System CDP (`sys-portal`): this → required systems
+
+## Multi-Satellite Merged Precipitation, Half-Hourly
+
+- id: `ds-sat-merged`
+- type: Dataset (Product)
+- short name: MSMP
+- description: Synthetic dataset for testing: Multi-Satellite Merged Precipitation, Half-Hourly.
+- primary agency: NASA
+- division: Satellite Applications and Observation Center
+- DOI: https://doi.org/10.5555/syn-precip-004
+- landing page: https://example.org/ds-sat-merged
+- essential climate variable: Precipitation
+- temporal coverage start: 2000-01-01
+- temporal coverage end: ongoing
+- processing level: Level 3
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Preserved
+- primary archive: Satellite Applications and Observation Center
+- preservation priority: Medium
+
+**R\* vulnerability: 36.5 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2023-11-05, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 25 | 0.4 | 10.0 | long duration continuity, essential climate variable |
+| People (P), higher is worse | 75 | 0.3 | 22.5 | no succession plan, retirement eligible, single point of failure |
+| Repository resilience (RRS), higher is better | 80 | 0.2 | 4.0 | geographic redundancy, backup verification, disaster recovery testing, format migration program |
+| Data integrity risk (DIRS), higher is worse | 0 | 0.1 | 0.0 | none |
+
+Single points of failure recorded: Person: Merged Product Algorithm Lead holds undocumented processing knowledge.
+
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 1 direct dependent(s); chance of failure 0.36 (from R* score 36.5); risk-weighted 1.5.
+
+Links (14):
+- Dataset GMP-CDR (`ds-global-monthly`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): this → input datasets; other → calibrates [high dependency]
+- Dataset GEO-IR (`ds-geo-ir`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): this → input datasets; this → derived from; this → requires [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): this → required funding; other → datasets
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization IPMO (`org-ipmo`): this → international partners
+- Organization SAOC (`org-saoc`): this → responsible organization; this → primary archive
+- Person Mission Project Scientist (P-05) (`p-05`): this → required people; other → critical datasets
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person International Data Liaison (P-17) (`p-17`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- System SDDS (`sys-satdist`): this → required systems
+- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+
+## Passive Microwave Precipitation Retrievals, Level 2
+
+- id: `ds-sat-pmw-l2`
+- type: Dataset (Product)
+- short name: PMW-L2
+- description: Synthetic dataset for testing: Passive Microwave Precipitation Retrievals, Level 2.
+- primary agency: NASA
+- division: Satellite Applications and Observation Center
+- DOI: https://doi.org/10.5555/syn-precip-002
+- landing page: https://example.org/ds-sat-pmw-l2
+- essential climate variable: Precipitation
+- temporal coverage start: 1998-01-01
+- temporal coverage end: ongoing
+- processing level: Level 2
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Active
+- primary archive: Satellite Applications and Observation Center
+- preservation priority: Medium
+
+**R\* vulnerability: 38.5 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2026-05-02, confidence High.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 25 | 0.4 | 10.0 | long duration continuity, essential climate variable |
+| People (P), higher is worse | 75 | 0.3 | 22.5 | no succession plan, retirement eligible, single point of failure |
+| Repository resilience (RRS), higher is better | 80 | 0.2 | 4.0 | geographic redundancy, backup verification, disaster recovery testing, format migration program |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Single points of failure recorded: Person: Radiometer Calibration Specialist holds undocumented processing knowledge.
+
+Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.39 (from R* score 38.5); risk-weighted 1.9.
+
+Links (15):
+- Dataset MSMP (`ds-sat-merged`): other → input datasets; other → derived from; other → requires [critical dependency]
+- Dataset SRR-L1 (`ds-sat-radar-l1`): this → input datasets; other → calibrates [critical dependency]
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → required funding; other → datasets
+- Instrument MWI (`ins-mwi`): this → instruments; other → produced datasets
+- Instrument MWS (`ins-mws`): this → instruments; other → produced datasets
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization IPMO (`org-ipmo`): this → operator; this → international partners
+- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
+- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Platform Core Precipitation Observatory (`pf-core`): this → instruments; this → platforms
+- Platform Polar Orbiter B (`pf-polar`): this → instruments; this → platforms
+- System SDDS (`sys-satdist`): this → required systems
+- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+
+## Spaceborne Radar Reflectivity Profiles, Level 1
+
+- id: `ds-sat-radar-l1`
+- type: Dataset (Observation)
+- short name: SRR-L1
+- description: Synthetic dataset for testing: Spaceborne Radar Reflectivity Profiles, Level 1.
+- primary agency: NASA
+- division: Satellite Applications and Observation Center
+- DOI: https://doi.org/10.5555/syn-precip-001
+- landing page: https://example.org/ds-sat-radar-l1
+- essential climate variable: Precipitation
+- temporal coverage start: 2014-01-01
+- temporal coverage end: ongoing
+- processing level: Level 1B
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Active
+- primary archive: Satellite Applications and Observation Center
+- preservation priority: High
+
+**R\* vulnerability: 41.5 of 100** (higher = more vulnerable); assessor's risk level: Medium; assessed 2024-08-22, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 40 | 0.4 | 16.0 | irreplaceable record, essential climate variable |
+| People (P), higher is worse | 65 | 0.3 | 19.5 | retirement eligible, undocumented knowledge, single point of failure |
+| Repository resilience (RRS), higher is better | 80 | 0.2 | 4.0 | geographic redundancy, backup verification, disaster recovery testing, format migration program |
+| Data integrity risk (DIRS), higher is worse | 20 | 0.1 | 2.0 | poor documentation |
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`)); 1 direct dependent(s); chance of failure 0.41 (from R* score 41.5); risk-weighted 2.5.
+
+Links (12):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → input datasets; this → calibrates [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): this → required funding; other → datasets
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument DFR (`ins-dfr`): this → instruments; other → produced datasets
+- Organization CCP (`org-ccp`): this → secondary archives
+- Organization IPMO (`org-ipmo`): this → international partners
+- Organization SAOC (`org-saoc`): this → responsible organization; this → operator; this → primary archive
+- Person Mission Project Scientist (P-05) (`p-05`): this → data producer; this → required people; other → critical datasets; this → requires [critical dependency]
+- Person Processing System Engineer (P-07) (`p-07`): this → data steward; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets
+- Platform Core Precipitation Observatory (`pf-core`): this → instruments; this → platforms
+- System SDDS (`sys-satdist`): this → required systems
+- System SPPS (`sys-satproc`): this → required systems; this → requires [critical dependency]
+
+## Supersite Drop Size Distribution Record
+
+- id: `ds-site-dsd`
+- type: Dataset (Observation)
+- short name: SDSD
+- description: Synthetic dataset for testing: Supersite Drop Size Distribution Record.
+- primary agency: DOE
+- division: Atmospheric Measurement Facility
+- DOI: https://doi.org/10.5555/syn-precip-010
+- landing page: https://example.org/ds-site-dsd
+- essential climate variable: Precipitation
+- temporal coverage start: 2006-01-01
+- temporal coverage end: ongoing
+- processing level: Calibrated
+- format: NetCDF
+- access level: Public
+- license: CC0
+- preservation status: Active
+- primary archive: Atmospheric Measurement Facility
+- preservation priority: High
+
+**R\* vulnerability: 59.5 of 100** (higher = more vulnerable); assessor's risk level: High; assessed 2024-03-10, confidence Medium.
+
+| Component | Score | Weight | Contribution to R* | Checklist factors present |
+|---|---|---|---|---|
+| Data (D), higher is worse | 60 | 0.4 | 24.0 | irreplaceable record, sole authoritative source, essential climate variable |
+| People (P), higher is worse | 75 | 0.3 | 22.5 | no succession plan, retirement eligible, single point of failure |
+| Repository resilience (RRS), higher is better | 60 | 0.2 | 8.0 | backup verification, disaster recovery testing, institutional funding stability |
+| Data integrity risk (DIRS), higher is worse | 50 | 0.1 | 5.0 | format obsolescence, no archival plan |
+
+Single points of failure recorded: Person: Supersite Instrument Mentor holds undocumented processing knowledge.
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.59 (from R* score 59.5); risk-weighted 0.0.
+
+Links (7):
+- Dataset RQPE (`ds-radar-qpe`): other → input datasets; this → validates [low dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → required funding; other → datasets; other → funds [critical dependency]
+- Instrument DSD (`ins-dsd`): this → instruments; other → produced datasets
+- Organization ARMF (`org-armf`): this → responsible organization; this → operator; this → primary archive
+- Person Supersite Instrument Mentor (P-15) (`p-15`): this → data steward; this → data producer; this → assessed by; this → required people; this → created by; this → modified by; other → critical datasets; this → requires [critical dependency]
+- Platform Southern Plains Supersite (`pf-site`): this → instruments; this → platforms
+- System RMQS (`sys-mosaic`): this → required systems; this → requires [critical dependency]
+
+
+---
+
+# People (18)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## CDR Principal Investigator (P-01)
+
+- id: `p-01`
+- type: Person
+- job title: CDR Principal Investigator
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: Low
+
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 2 direct dependent(s); chance of failure 0.90 (from separation risk high, no successor identified); risk-weighted 3.6.
+
+Links (4):
+- Dataset GDP-CDR (`ds-global-daily`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): other → people
+- Organization CDAC (`org-cdac`): this → primary employer
+
+## CDR Production Lead (P-02)
+
+- id: `p-02`
+- type: Person
+- job title: CDR Production Lead
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: Medium
+
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 2 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 1.4.
+
+Links (5):
+- Dataset GDP-CDR (`ds-global-daily`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Dataset GMP-CDR (`ds-global-monthly`): other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): other → people
+- Organization CDAC (`org-cdac`): this → primary employer
+- System CRPP (`sys-cdr`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Archive Manager (P-03)
+
+- id: `p-03`
+- type: Person
+- job title: Archive Manager
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: Partial
+- successor identified: Yes
+- successor: p-04
+- institutional knowledge level: Medium
+- criticality if lost: Critical
+
+Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 1 direct dependent(s); chance of failure 0.70 (from separation risk high, successor identified); risk-weighted 0.7.
+
+Links (5):
+- Dataset GMP-CDR (`ds-global-monthly`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): other → people
+- Organization CDAC (`org-cdac`): this → primary employer
+- Person Cloud and Portal Engineer (P-04) (`p-04`): this → can be replaced by; this → successor
+- System DATL (`sys-archive`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Cloud and Portal Engineer (P-04)
+
+- id: `p-04`
+- type: Person
+- job title: Cloud and Portal Engineer
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: High
+- criticality if lost: Critical
+
+Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 2 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 0.3.
+
+Links (5):
+- Dataset RRPF (`ds-reanalysis`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Organization CDAC (`org-cdac`): this → primary employer
+- Person Archive Manager (P-03) (`p-03`): other → can be replaced by; other → successor
+- System COS (`sys-cloud`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+- System CDP (`sys-portal`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Mission Project Scientist (P-05)
+
+- id: `p-05`
+- type: Person
+- job title: Mission Project Scientist
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: Partial
+- successor identified: Yes
+- successor: p-06
+- institutional knowledge level: Medium
+- criticality if lost: Medium
+
+Criticality: 7 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`), SRR-L1 (`ds-sat-radar-l1`)); 1 direct dependent(s); chance of failure 0.70 (from separation risk high, successor identified); risk-weighted 4.9.
+
+Links (8):
+- Dataset MSMP (`ds-sat-merged`): other → required people; this → critical datasets
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → people
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): other → people
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → people
+- Instrument MWI (`ins-mwi`): other → responsible
+- Organization SAOC (`org-saoc`): this → primary employer
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → can be replaced by; this → successor
+
+## Merged Product Algorithm Lead (P-06)
+
+- id: `p-06`
+- type: Person
+- job title: Merged Product Algorithm Lead
+- career status: Active
+- retirement eligible: No
+- separation risk: Medium
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Critical
+- criticality if lost: Medium
+
+Criticality: 5 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.60 (from separation risk medium, no successor identified); risk-weighted 3.0.
+
+Links (6):
+- Dataset MSMP (`ds-sat-merged`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → people
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): other → people
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → people
+- Organization SAOC (`org-saoc`): this → primary employer
+- Person Mission Project Scientist (P-05) (`p-05`): other → can be replaced by; other → successor
+
+## Processing System Engineer (P-07)
+
+- id: `p-07`
+- type: Person
+- job title: Processing System Engineer
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: Partial
+- successor identified: Yes
+- successor: p-08
+- institutional knowledge level: High
+- criticality if lost: High
+
+Criticality: 8 dataset(s) downstream (SPDI (`ds-drought`), GEO-IR (`ds-geo-ir`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`), SRR-L1 (`ds-sat-radar-l1`)); 1 direct dependent(s); chance of failure 0.15 (from separation risk low, successor identified); risk-weighted 1.2.
+
+Links (8):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → people
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): other → people
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → people
+- Organization SAOC (`org-saoc`): this → primary employer
+- Person Distribution Service Manager (P-08) (`p-08`): this → can be replaced by; this → successor
+- System SPPS (`sys-satproc`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Distribution Service Manager (P-08)
+
+- id: `p-08`
+- type: Person
+- job title: Distribution Service Manager
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Low
+- criticality if lost: High
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GEO-IR (`ds-geo-ir`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 2.1.
+
+Links (5):
+- Dataset GEO-IR (`ds-geo-ir`): other → data steward; other → data producer; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Instrument IRI (`ins-iri`): other → responsible
+- Organization SAOC (`org-saoc`): this → primary employer
+- Person Processing System Engineer (P-07) (`p-07`): other → can be replaced by; other → successor
+- System SDDS (`sys-satdist`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Radiometer Calibration Specialist (P-09)
+
+- id: `p-09`
+- type: Person
+- job title: Radiometer Calibration Specialist
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Low
+- criticality if lost: Low
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`)); 1 direct dependent(s); chance of failure 0.90 (from separation risk high, no successor identified); risk-weighted 5.4.
+
+Links (3):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Instrument DFR (`ins-dfr`): other → responsible
+- Organization USRI (`org-usri`): this → primary employer
+
+## Gauge Network Coordinator (P-10)
+
+- id: `p-10`
+- type: Person
+- job title: Gauge Network Coordinator
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: Medium
+
+Criticality: 9 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), HSPO (`ds-gauge-hourly`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 2 direct dependent(s); chance of failure 0.90 (from separation risk high, no successor identified); risk-weighted 8.1.
+
+Links (6):
+- Dataset DSPR (`ds-gauge-daily`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Dataset HSPO (`ds-gauge-hourly`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): other → people
+- Instrument TBG (`ins-tbg`): other → responsible
+- Instrument WGG (`ins-wgg`): other → responsible
+- Organization NWRC (`org-nwrc`): this → primary employer
+
+## Gauge QC Lead (P-11)
+
+- id: `p-11`
+- type: Person
+- job title: Gauge QC Lead
+- career status: Active
+- retirement eligible: No
+- separation risk: Medium
+- succession plan exists: Partial
+- successor identified: Yes
+- successor: p-12
+- institutional knowledge level: Critical
+- criticality if lost: High
+
+Criticality: 11 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), HSPO (`ds-gauge-hourly`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), SDSD (`ds-site-dsd`)); 3 direct dependent(s); chance of failure 0.40 (from separation risk medium, successor identified); risk-weighted 4.4.
+
+Links (7):
+- Dataset DSPR (`ds-gauge-daily`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets; other → requires [critical dependency]
+- Dataset HSPO (`ds-gauge-hourly`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets; other → requires [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Funding source Cooperative Observer Network Program (`fund-coop`): other → people
+- Organization NWRC (`org-nwrc`): this → primary employer
+- Person Gridded Analysis Scientist (P-12) (`p-12`): this → can be replaced by; this → successor
+- System GIQC (`sys-gaugeqc`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Gridded Analysis Scientist (P-12)
+
+- id: `p-12`
+- type: Person
+- job title: Gridded Analysis Scientist
+- career status: Active
+- retirement eligible: No
+- separation risk: Medium
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: High
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 1 direct dependent(s); chance of failure 0.60 (from separation risk medium, no successor identified); risk-weighted 3.6.
+
+Links (4):
+- Dataset GMGA (`ds-gauge-monthly`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source Cooperative Observer Network Program (`fund-coop`): other → people
+- Organization NWRC (`org-nwrc`): this → primary employer
+- Person Gauge QC Lead (P-11) (`p-11`): other → can be replaced by; other → successor
+
+## Radar QPE Scientist (P-13)
+
+- id: `p-13`
+- type: Person
+- job title: Radar QPE Scientist
+- career status: Active
+- retirement eligible: No
+- separation risk: Medium
+- succession plan exists: Partial
+- successor identified: Yes
+- successor: p-14
+- institutional knowledge level: Low
+- criticality if lost: Medium
+
+Criticality: 2 dataset(s) downstream (RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`)); 2 direct dependent(s); chance of failure 0.40 (from separation risk medium, successor identified); risk-weighted 0.8.
+
+Links (6):
+- Dataset RGMH (`ds-radar-gauge`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): other → data producer; other → required people; this → critical datasets; other → requires [critical dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): other → people
+- Instrument DSD (`ins-dsd`): other → responsible
+- Organization HMRL (`org-hmrl`): this → primary employer
+- Person Mosaic System Developer (P-14) (`p-14`): this → can be replaced by; this → successor
+
+## Mosaic System Developer (P-14)
+
+- id: `p-14`
+- type: Person
+- job title: Mosaic System Developer
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: High
+- criticality if lost: Medium
+
+Criticality: 3 dataset(s) downstream (RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`), SDSD (`ds-site-dsd`)); 2 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 1.0.
+
+Links (6):
+- Dataset RGMH (`ds-radar-gauge`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets; other → requires [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Funding source Radar Operations and Research Line (`fund-radar`): other → people
+- Organization HMRL (`org-hmrl`): this → primary employer
+- Person Radar QPE Scientist (P-13) (`p-13`): other → can be replaced by; other → successor
+- System RMQS (`sys-mosaic`): this → critical systems; other → maintainer person; other → requires [critical dependency]
+
+## Supersite Instrument Mentor (P-15)
+
+- id: `p-15`
+- type: Person
+- job title: Supersite Instrument Mentor
+- career status: Planning retirement
+- retirement eligible: Yes
+- retirement eligibility date: 2027-06-30
+- separation risk: High
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: Medium
+
+Criticality: 1 dataset(s) downstream (SDSD (`ds-site-dsd`)); 1 direct dependent(s); chance of failure 0.90 (from separation risk high, no successor identified); risk-weighted 0.9.
+
+Links (4):
+- Dataset SDSD (`ds-site-dsd`): other → data steward; other → data producer; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets; other → requires [critical dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): other → people
+- Instrument SBR (`ins-sbr`): other → responsible
+- Organization ARMF (`org-armf`): this → primary employer
+
+## Drought Products Analyst (P-16)
+
+- id: `p-16`
+- type: Person
+- job title: Drought Products Analyst
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: Medium
+- criticality if lost: Critical
+
+Criticality: 1 dataset(s) downstream (SPDI (`ds-drought`)); 1 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 0.3.
+
+Links (2):
+- Dataset SPDI (`ds-drought`): other → data steward; other → data producer; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets; other → requires [critical dependency]
+- Organization CDAC (`org-cdac`): this → primary employer
+
+## International Data Liaison (P-17)
+
+- id: `p-17`
+- type: Person
+- job title: International Data Liaison
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: High
+- criticality if lost: High
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 0.0.
+
+Links (3):
+- Dataset MSMP (`ds-sat-merged`): other → data steward; other → assessed by; other → required people; other → created by; other → modified by; this → critical datasets
+- Instrument MWS (`ins-mws`): other → responsible
+- Organization IPMO (`org-ipmo`): this → primary employer
+
+## Reanalysis Evaluation Scientist (P-18)
+
+- id: `p-18`
+- type: Person
+- job title: Reanalysis Evaluation Scientist
+- career status: Active
+- retirement eligible: No
+- separation risk: Low
+- succession plan exists: No
+- successor identified: No
+- institutional knowledge level: High
+- criticality if lost: Low
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.35 (from separation risk low, no successor identified); risk-weighted 0.0.
+
+Links (2):
+- Dataset RRPF (`ds-reanalysis`): other → data producer; other → required people; this → critical datasets
+- Organization USRI (`org-usri`): this → primary employer
+
+
+---
+
+# Organizations (8)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Atmospheric Measurement Facility
+
+- id: `org-armf`
+- type: Organization (Federal Agency)
+- short name: ARMF
+- description: Synthetic organization: Atmospheric Measurement Facility.
+- parent agency: DOE
+- federal agency: Yes
+- funding stability: At risk
+- organizational risk level: Low
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.15 (from risk level low); risk-weighted 0.0.
+
+Links (6):
+- Dataset SDSD (`ds-site-dsd`): other → responsible organization; other → operator; other → primary archive
+- Funding source Radar Operations and Research Line (`fund-radar`): this → primary funding source
+- Instrument DSD (`ins-dsd`): other → calibration facility
+- Organization HMRL (`org-hmrl`): other → domestic partners; other → mous; this → domestic partners; this → mous
+- Person Supersite Instrument Mentor (P-15) (`p-15`): other → primary employer
+- Platform Southern Plains Supersite (`pf-site`): other → owner; other → operator
+
+## Commercial Cloud Provider
+
+- id: `org-ccp`
+- type: Organization (Private)
+- short name: CCP
+- description: Synthetic organization: Commercial Cloud Provider.
+- federal agency: No
+- funding stability: Stable
+- organizational risk level: High
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 0.0.
+
+Links (11):
+- Dataset SPDI (`ds-drought`): other → secondary archives
+- Dataset GEO-IR (`ds-geo-ir`): other → secondary archives
+- Dataset GDP-CDR (`ds-global-daily`): other → secondary archives
+- Dataset GMP-CDR (`ds-global-monthly`): other → secondary archives
+- Dataset RRPF (`ds-reanalysis`): other → secondary archives
+- Dataset MSMP (`ds-sat-merged`): other → secondary archives
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → secondary archives
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → secondary archives
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → primary funding source
+- Organization CDAC (`org-cdac`): other → domestic partners; other → mous; this → domestic partners; this → mous
+- System COS (`sys-cloud`): other → owner organization; other → operator organization
+
+## Climate Data Archive Center
+
+- id: `org-cdac`
+- type: Organization (Federal Agency)
+- short name: CDAC
+- description: Synthetic organization: Climate Data Archive Center.
+- parent agency: NOAA
+- federal agency: Yes
+- funding stability: At risk
+- organizational risk level: Medium
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 0.0.
+
+Links (17):
+- Dataset SPDI (`ds-drought`): other → responsible organization; other → primary archive
+- Dataset DSPR (`ds-gauge-daily`): other → primary archive
+- Dataset HSPO (`ds-gauge-hourly`): other → primary archive
+- Dataset GMGA (`ds-gauge-monthly`): other → primary archive
+- Dataset GDP-CDR (`ds-global-daily`): other → responsible organization; other → primary archive
+- Dataset GMP-CDR (`ds-global-monthly`): other → responsible organization; other → primary archive
+- Dataset RRPF (`ds-reanalysis`): other → responsible organization; other → primary archive
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Organization CCP (`org-ccp`): this → domestic partners; this → mous; other → domestic partners; other → mous
+- Person CDR Principal Investigator (P-01) (`p-01`): other → primary employer
+- Person CDR Production Lead (P-02) (`p-02`): other → primary employer
+- Person Archive Manager (P-03) (`p-03`): other → primary employer
+- Person Cloud and Portal Engineer (P-04) (`p-04`): other → primary employer
+- Person Drought Products Analyst (P-16) (`p-16`): other → primary employer
+- System DATL (`sys-archive`): other → owner organization; other → operator organization
+- System CRPP (`sys-cdr`): other → owner organization; other → operator organization
+- System CDP (`sys-portal`): other → owner organization; other → operator organization
+
+## Hydrometeorological Research Laboratory
+
+- id: `org-hmrl`
+- type: Organization (Federal Agency)
+- short name: HMRL
+- description: Synthetic organization: Hydrometeorological Research Laboratory.
+- parent agency: NOAA
+- federal agency: Yes
+- funding stability: Uncertain
+- organizational risk level: Low
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.15 (from risk level low); risk-weighted 0.0.
+
+Links (9):
+- Dataset RGMH (`ds-radar-gauge`): other → responsible organization; other → primary archive
+- Dataset RQPE (`ds-radar-qpe`): other → responsible organization; other → operator; other → primary archive
+- Funding source Radar Operations and Research Line (`fund-radar`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Instrument SBR (`ins-sbr`): other → calibration facility
+- Organization ARMF (`org-armf`): this → domestic partners; this → mous; other → domestic partners; other → mous
+- Person Radar QPE Scientist (P-13) (`p-13`): other → primary employer
+- Person Mosaic System Developer (P-14) (`p-14`): other → primary employer
+- Platform Weather Radar Network (`pf-radar`): other → owner; other → operator
+- System RMQS (`sys-mosaic`): other → owner organization; other → operator organization
+
+## International Precipitation Mission Office
+
+- id: `org-ipmo`
+- type: Organization (International)
+- short name: IPMO
+- description: Synthetic organization: International Precipitation Mission Office.
+- federal agency: No
+- funding stability: At risk
+- organizational risk level: Medium
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 0.0.
+
+Links (10):
+- Dataset GEO-IR (`ds-geo-ir`): other → international partners
+- Dataset MSMP (`ds-sat-merged`): other → international partners
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → operator; other → international partners
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → international partners
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → funding agency
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → primary funding source
+- Organization SAOC (`org-saoc`): other → domestic partners; other → international partners; this → domestic partners; this → mous
+- Organization USRI (`org-usri`): other → domestic partners; other → international partners; this → domestic partners
+- Person International Data Liaison (P-17) (`p-17`): other → primary employer
+- Platform Polar Orbiter B (`pf-polar`): other → owner; other → operator
+
+## National Water Resources Center
+
+- id: `org-nwrc`
+- type: Organization (Federal Agency)
+- short name: NWRC
+- description: Synthetic organization: National Water Resources Center.
+- parent agency: USGS
+- federal agency: Yes
+- funding stability: At risk
+- organizational risk level: High
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 0.0.
+
+Links (11):
+- Dataset DSPR (`ds-gauge-daily`): other → responsible organization; other → operator
+- Dataset HSPO (`ds-gauge-hourly`): other → responsible organization; other → operator
+- Dataset GMGA (`ds-gauge-monthly`): other → responsible organization
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Instrument TBG (`ins-tbg`): other → calibration facility
+- Instrument WGG (`ins-wgg`): other → calibration facility
+- Person Gauge Network Coordinator (P-10) (`p-10`): other → primary employer
+- Person Gauge QC Lead (P-11) (`p-11`): other → primary employer
+- Person Gridded Analysis Scientist (P-12) (`p-12`): other → primary employer
+- Platform Cooperative Gauge Network (`pf-gauge`): other → owner; other → operator
+- System GIQC (`sys-gaugeqc`): other → owner organization; other → operator organization
+
+## Satellite Applications and Observation Center
+
+- id: `org-saoc`
+- type: Organization (Federal Agency)
+- short name: SAOC
+- description: Synthetic organization: Satellite Applications and Observation Center.
+- parent agency: NASA
+- federal agency: Yes
+- funding stability: Stable
+- organizational risk level: High
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 0.0.
+
+Links (17):
+- Dataset GEO-IR (`ds-geo-ir`): other → responsible organization; other → operator; other → primary archive
+- Dataset MSMP (`ds-sat-merged`): other → responsible organization; other → primary archive
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → responsible organization; other → operator; other → primary archive
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → responsible organization; other → operator; other → primary archive
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → primary recipient; other → amount allocations
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → funding agency
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → primary funding source; other → funding agency; other → primary recipient; other → amount allocations
+- Organization IPMO (`org-ipmo`): this → domestic partners; this → international partners; other → domestic partners; other → mous
+- Organization USRI (`org-usri`): this → domestic partners; this → mous; other → domestic partners; other → mous
+- Person Mission Project Scientist (P-05) (`p-05`): other → primary employer
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): other → primary employer
+- Person Processing System Engineer (P-07) (`p-07`): other → primary employer
+- Person Distribution Service Manager (P-08) (`p-08`): other → primary employer
+- Platform Core Precipitation Observatory (`pf-core`): other → owner; other → operator
+- Platform Geostationary Imager East (`pf-geo`): other → owner; other → operator
+- System SDDS (`sys-satdist`): other → owner organization; other → operator organization
+- System SPPS (`sys-satproc`): other → owner organization; other → operator organization
+
+## University Space Research Institute
+
+- id: `org-usri`
+- type: Organization (University)
+- short name: USRI
+- description: Synthetic organization: University Space Research Institute.
+- federal agency: No
+- funding stability: At risk
+- organizational risk level: Low
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.15 (from risk level low); risk-weighted 0.0.
+
+Links (9):
+- Funding source Algorithm Development Research Grant (`fund-univ`): this → primary funding source; other → primary recipient; other → amount allocations
+- Instrument DFR (`ins-dfr`): other → calibration facility
+- Instrument IRI (`ins-iri`): other → calibration facility
+- Instrument MWI (`ins-mwi`): other → calibration facility
+- Instrument MWS (`ins-mws`): other → calibration facility
+- Organization SAOC (`org-saoc`): other → domestic partners; other → mous; this → domestic partners; this → mous
+- Organization IPMO (`org-ipmo`): this → domestic partners; this → international partners; other → domestic partners
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): other → primary employer
+- Person Reanalysis Evaluation Scientist (P-18) (`p-18`): other → primary employer
+
+
+---
+
+# Systems (8)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Deep Archive Tape Library
+
+- id: `sys-archive`
+- type: System (Archive)
+- short name: DATL
+- description: Synthetic system: Deep Archive Tape Library.
+- status: Operational
+- deployment: On-premises
+- overall risk level: Medium
+- single point of failure: Yes
+- disaster recovery plan: Yes
+- replacement identified: No
+
+Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 1 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 0.4.
+
+Links (6):
+- Dataset DSPR (`ds-gauge-daily`): other → required systems
+- Dataset GMP-CDR (`ds-global-monthly`): other → required systems
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source; other → systems
+- Organization CDAC (`org-cdac`): this → owner organization; this → operator organization
+- Person Archive Manager (P-03) (`p-03`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System COS (`sys-cloud`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+
+## Climate Record Production Pipeline
+
+- id: `sys-cdr`
+- type: System (Processing System)
+- short name: CRPP
+- description: Synthetic system: Climate Record Production Pipeline.
+- status: Decommissioned
+- deployment: Hybrid
+- overall risk level: Medium
+- single point of failure: Yes
+- disaster recovery plan: No
+- replacement identified: No
+
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 3 direct dependent(s); chance of failure 0.40 (from risk level medium); risk-weighted 1.6.
+
+Links (8):
+- Dataset SPDI (`ds-drought`): other → required systems; other → requires [critical dependency]
+- Dataset GDP-CDR (`ds-global-daily`): other → required systems; other → requires [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → required systems; other → requires [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source; other → systems
+- Organization CDAC (`org-cdac`): this → owner organization; this → operator organization
+- Person CDR Production Lead (P-02) (`p-02`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System GIQC (`sys-gaugeqc`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+- System SDDS (`sys-satdist`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+
+## Cloud Object Store
+
+- id: `sys-cloud`
+- type: System (Storage System)
+- short name: COS
+- description: Synthetic system: Cloud Object Store.
+- status: Development
+- deployment: Cloud
+- overall risk level: Critical
+- single point of failure: No
+- disaster recovery plan: No
+- replacement identified: No
+
+Criticality: 1 dataset(s) downstream (RRPF (`ds-reanalysis`)); 2 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 0.9.
+
+Links (7):
+- Dataset GDP-CDR (`ds-global-daily`): other → required systems
+- Dataset RRPF (`ds-reanalysis`): other → required systems; other → requires [critical dependency]
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source
+- Organization CCP (`org-ccp`): this → owner organization; this → operator organization
+- Person Cloud and Portal Engineer (P-04) (`p-04`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System DATL (`sys-archive`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+- System CDP (`sys-portal`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+
+## Gauge Ingest and Quality Control System
+
+- id: `sys-gaugeqc`
+- type: System (Processing System)
+- short name: GIQC
+- description: Synthetic system: Gauge Ingest and Quality Control System.
+- status: Testing
+- deployment: On-premises
+- overall risk level: High
+- single point of failure: Yes
+- disaster recovery plan: No
+- replacement identified: No
+
+Criticality: 11 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), HSPO (`ds-gauge-hourly`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), SDSD (`ds-site-dsd`)); 5 direct dependent(s); chance of failure 0.70 (from risk level high); risk-weighted 7.7.
+
+Links (9):
+- Dataset DSPR (`ds-gauge-daily`): other → required systems; other → requires [critical dependency]
+- Dataset HSPO (`ds-gauge-hourly`): other → required systems; other → requires [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → required systems; other → requires [critical dependency]
+- Dataset RGMH (`ds-radar-gauge`): other → required systems
+- Funding source Cooperative Observer Network Program (`fund-coop`): this → funding source; other → systems
+- Organization NWRC (`org-nwrc`): this → owner organization; this → operator organization
+- Person Gauge QC Lead (P-11) (`p-11`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System CRPP (`sys-cdr`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+- System RMQS (`sys-mosaic`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+
+## Radar Mosaic and QPE System
+
+- id: `sys-mosaic`
+- type: System (Processing System)
+- short name: RMQS
+- description: Synthetic system: Radar Mosaic and QPE System.
+- status: Operational
+- deployment: Cloud
+- overall risk level: Critical
+- single point of failure: Yes
+- disaster recovery plan: Yes
+- replacement identified: No
+
+Criticality: 3 dataset(s) downstream (RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`), SDSD (`ds-site-dsd`)); 3 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 2.7.
+
+Links (7):
+- Dataset RGMH (`ds-radar-gauge`): other → required systems; other → requires [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): other → required systems; other → requires [critical dependency]
+- Dataset SDSD (`ds-site-dsd`): other → required systems; other → requires [critical dependency]
+- Funding source Radar Operations and Research Line (`fund-radar`): this → funding source; other → systems
+- Organization HMRL (`org-hmrl`): this → owner organization; this → operator organization
+- Person Mosaic System Developer (P-14) (`p-14`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System GIQC (`sys-gaugeqc`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+
+## Climate Data Portal
+
+- id: `sys-portal`
+- type: System (Distribution System)
+- short name: CDP
+- description: Synthetic system: Climate Data Portal.
+- status: Development
+- deployment: Hybrid
+- overall risk level: Critical
+- single point of failure: Yes
+- disaster recovery plan: Yes
+- replacement identified: No
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 0.0.
+
+Links (8):
+- Dataset SPDI (`ds-drought`): other → required systems
+- Dataset GDP-CDR (`ds-global-daily`): other → required systems
+- Dataset GMP-CDR (`ds-global-monthly`): other → required systems
+- Dataset RRPF (`ds-reanalysis`): other → required systems
+- Funding source Climate Data Record Sustainment Program (`fund-cdr`): this → funding source
+- Organization CDAC (`org-cdac`): this → owner organization; this → operator organization
+- Person Cloud and Portal Engineer (P-04) (`p-04`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System COS (`sys-cloud`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+
+## Satellite Data Distribution Service
+
+- id: `sys-satdist`
+- type: System (Distribution System)
+- short name: SDDS
+- description: Synthetic system: Satellite Data Distribution Service.
+- status: Deprecated
+- deployment: Cloud
+- overall risk level: Low
+- single point of failure: No
+- disaster recovery plan: Yes
+- replacement identified: No
+
+Criticality: 6 dataset(s) downstream (SPDI (`ds-drought`), GEO-IR (`ds-geo-ir`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 2 direct dependent(s); chance of failure 0.15 (from risk level low); risk-weighted 0.9.
+
+Links (11):
+- Dataset GEO-IR (`ds-geo-ir`): other → required systems; other → requires [critical dependency]
+- Dataset MSMP (`ds-sat-merged`): other → required systems
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → required systems
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → required systems
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → systems
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → systems
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → funding source; other → systems
+- Organization SAOC (`org-saoc`): this → owner organization; this → operator organization
+- Person Distribution Service Manager (P-08) (`p-08`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System CRPP (`sys-cdr`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+- System SPPS (`sys-satproc`): other → downstream systems; this → upstream systems; this → requires [high dependency]
+
+## Satellite Precipitation Processing System
+
+- id: `sys-satproc`
+- type: System (Processing System)
+- short name: SPPS
+- description: Synthetic system: Satellite Precipitation Processing System.
+- status: Deprecated
+- deployment: Hybrid
+- overall risk level: Critical
+- single point of failure: No
+- disaster recovery plan: Yes
+- replacement identified: No
+
+Criticality: 8 dataset(s) downstream (SPDI (`ds-drought`), GEO-IR (`ds-geo-ir`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`), SRR-L1 (`ds-sat-radar-l1`)); 4 direct dependent(s); chance of failure 0.90 (from risk level critical); risk-weighted 7.2.
+
+Links (9):
+- Dataset MSMP (`ds-sat-merged`): other → required systems; other → requires [critical dependency]
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → required systems; other → requires [critical dependency]
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → required systems; other → requires [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): other → systems
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → systems
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → funding source; other → systems
+- Organization SAOC (`org-saoc`): this → owner organization; this → operator organization
+- Person Processing System Engineer (P-07) (`p-07`): other → critical systems; this → maintainer person; this → requires [critical dependency]
+- System SDDS (`sys-satdist`): this → downstream systems; other → upstream systems; other → requires [high dependency]
+
+
+---
+
+# Instruments (8)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Dual-Frequency Precipitation Radar
+
+- id: `ins-dfr`
+- type: Instrument (Satellite sensor)
+- short name: DFR
+- instrument type: Radar
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → instruments; this → produced datasets
+- Organization USRI (`org-usri`): this → calibration facility
+- Person Radiometer Calibration Specialist (P-09) (`p-09`): this → responsible
+- Platform Core Precipitation Observatory (`pf-core`): this → deployment; other → instruments
+
+## Laser Disdrometer
+
+- id: `ins-dsd`
+- type: Instrument (Ground sensor)
+- short name: DSD
+- instrument type: In-situ sensor
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset SDSD (`ds-site-dsd`): other → instruments; this → produced datasets
+- Organization ARMF (`org-armf`): this → calibration facility
+- Person Radar QPE Scientist (P-13) (`p-13`): this → responsible
+- Platform Southern Plains Supersite (`pf-site`): this → deployment; other → instruments
+
+## Infrared Imager
+
+- id: `ins-iri`
+- type: Instrument (Satellite sensor)
+- short name: IRI
+- instrument type: Radiometer
+- status: Testing
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset GEO-IR (`ds-geo-ir`): other → instruments; this → produced datasets
+- Organization USRI (`org-usri`): this → calibration facility
+- Person Distribution Service Manager (P-08) (`p-08`): this → responsible
+- Platform Geostationary Imager East (`pf-geo`): this → deployment; other → instruments
+
+## Microwave Imager
+
+- id: `ins-mwi`
+- type: Instrument (Satellite sensor)
+- short name: MWI
+- instrument type: Radiometer
+- status: Testing
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; this → produced datasets
+- Organization USRI (`org-usri`): this → calibration facility
+- Person Mission Project Scientist (P-05) (`p-05`): this → responsible
+- Platform Core Precipitation Observatory (`pf-core`): this → deployment; other → instruments
+
+## Microwave Sounder
+
+- id: `ins-mws`
+- type: Instrument (Satellite sensor)
+- short name: MWS
+- instrument type: Radiometer
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; this → produced datasets
+- Organization USRI (`org-usri`): this → calibration facility
+- Person International Data Liaison (P-17) (`p-17`): this → responsible
+- Platform Polar Orbiter B (`pf-polar`): this → deployment; other → instruments
+
+## S-band Doppler Radar
+
+- id: `ins-sbr`
+- type: Instrument (Ground sensor)
+- short name: SBR
+- instrument type: Radar
+- status: Testing
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset RQPE (`ds-radar-qpe`): other → instruments; this → produced datasets
+- Organization HMRL (`org-hmrl`): this → calibration facility
+- Person Supersite Instrument Mentor (P-15) (`p-15`): this → responsible
+- Platform Weather Radar Network (`pf-radar`): this → deployment; other → instruments
+
+## Tipping-Bucket Rain Gauge
+
+- id: `ins-tbg`
+- type: Instrument (Ground sensor)
+- short name: TBG
+- instrument type: In-situ sensor
+- status: Failed
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (5):
+- Dataset DSPR (`ds-gauge-daily`): other → instruments; this → produced datasets
+- Dataset HSPO (`ds-gauge-hourly`): other → instruments; this → produced datasets
+- Organization NWRC (`org-nwrc`): this → calibration facility
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → responsible
+- Platform Cooperative Gauge Network (`pf-gauge`): this → deployment; other → instruments
+
+## Weighing Precipitation Gauge
+
+- id: `ins-wgg`
+- type: Instrument (Ground sensor)
+- short name: WGG
+- instrument type: In-situ sensor
+- status: Testing
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (4):
+- Dataset DSPR (`ds-gauge-daily`): other → instruments; this → produced datasets
+- Organization NWRC (`org-nwrc`): this → calibration facility
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → responsible
+- Platform Cooperative Gauge Network (`pf-gauge`): this → deployment; other → instruments
+
+
+---
+
+# Platforms (6)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Core Precipitation Observatory
+
+- id: `pf-core`
+- type: Platform (Satellite)
+- platform type: Satellite
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (5):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; other → platforms
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → instruments; other → platforms
+- Instrument DFR (`ins-dfr`): other → deployment; this → instruments
+- Instrument MWI (`ins-mwi`): other → deployment; this → instruments
+- Organization SAOC (`org-saoc`): this → owner; this → operator
+
+## Cooperative Gauge Network
+
+- id: `pf-gauge`
+- type: Platform (Ground station)
+- platform type: Ground station
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (5):
+- Dataset DSPR (`ds-gauge-daily`): other → instruments; other → platforms
+- Dataset HSPO (`ds-gauge-hourly`): other → instruments; other → platforms
+- Instrument TBG (`ins-tbg`): other → deployment; this → instruments
+- Instrument WGG (`ins-wgg`): other → deployment; this → instruments
+- Organization NWRC (`org-nwrc`): this → owner; this → operator
+
+## Geostationary Imager East
+
+- id: `pf-geo`
+- type: Platform (Satellite)
+- platform type: Satellite
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (3):
+- Dataset GEO-IR (`ds-geo-ir`): other → instruments; other → platforms
+- Instrument IRI (`ins-iri`): other → deployment; this → instruments
+- Organization SAOC (`org-saoc`): this → owner; this → operator
+
+## Polar Orbiter B
+
+- id: `pf-polar`
+- type: Platform (Satellite)
+- platform type: Satellite
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (3):
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → instruments; other → platforms
+- Instrument MWS (`ins-mws`): other → deployment; this → instruments
+- Organization IPMO (`org-ipmo`): this → owner; this → operator
+
+## Weather Radar Network
+
+- id: `pf-radar`
+- type: Platform (Ground station)
+- platform type: Ground station
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (3):
+- Dataset RQPE (`ds-radar-qpe`): other → instruments; other → platforms
+- Instrument SBR (`ins-sbr`): other → deployment; this → instruments
+- Organization HMRL (`org-hmrl`): this → owner; this → operator
+
+## Southern Plains Supersite
+
+- id: `pf-site`
+- type: Platform (Tower)
+- platform type: Tower
+- status: Operational
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure not estimated (no field to base it on).
+
+Links (3):
+- Dataset SDSD (`ds-site-dsd`): other → instruments; other → platforms
+- Instrument DSD (`ins-dsd`): other → deployment; this → instruments
+- Organization ARMF (`org-armf`): this → owner; this → operator
+
+
+---
+
+# Funding sources (6)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+## Climate Data Record Sustainment Program
+
+- id: `fund-cdr`
+- type: Funding source (Federal appropriation)
+- description: Synthetic funding line: Climate Data Record Sustainment Program.
+- funding type: Contract
+- stability: Uncertain
+- political sensitivity: Low
+- end date: 2025-06-18
+
+Criticality: 4 dataset(s) downstream (SPDI (`ds-drought`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`)); 4 direct dependent(s); chance of failure 0.50 (from funding uncertain); risk-weighted 2.0.
+
+Links (14):
+- Dataset SPDI (`ds-drought`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → required funding; this → datasets
+- Dataset GDP-CDR (`ds-global-daily`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset GMP-CDR (`ds-global-monthly`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset RRPF (`ds-reanalysis`): other → required funding; this → datasets; this → funds [critical dependency]
+- Organization CCP (`org-ccp`): other → primary funding source
+- Organization CDAC (`org-cdac`): other → primary funding source; this → funding agency; this → primary recipient; this → amount allocations
+- Person CDR Principal Investigator (P-01) (`p-01`): this → people
+- Person CDR Production Lead (P-02) (`p-02`): this → people
+- Person Archive Manager (P-03) (`p-03`): this → people
+- System DATL (`sys-archive`): other → funding source; this → systems
+- System CRPP (`sys-cdr`): other → funding source; this → systems
+- System COS (`sys-cloud`): other → funding source
+- System CDP (`sys-portal`): other → funding source
+
+## Cooperative Observer Network Program
+
+- id: `fund-coop`
+- type: Funding source (Federal appropriation)
+- description: Synthetic funding line: Cooperative Observer Network Program.
+- funding type: Contract
+- stability: At risk
+- political sensitivity: Medium
+- end date: 2022-12-28
+
+Criticality: 9 dataset(s) downstream (SPDI (`ds-drought`), DSPR (`ds-gauge-daily`), HSPO (`ds-gauge-hourly`), GMGA (`ds-gauge-monthly`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RGMH (`ds-radar-gauge`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`)); 3 direct dependent(s); chance of failure 0.80 (from funding at risk); risk-weighted 7.2.
+
+Links (8):
+- Dataset DSPR (`ds-gauge-daily`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset HSPO (`ds-gauge-hourly`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset GMGA (`ds-gauge-monthly`): other → required funding; this → datasets; this → funds [critical dependency]
+- Organization NWRC (`org-nwrc`): other → primary funding source; this → funding agency; this → primary recipient; this → amount allocations
+- Person Gauge Network Coordinator (P-10) (`p-10`): this → people
+- Person Gauge QC Lead (P-11) (`p-11`): this → people
+- Person Gridded Analysis Scientist (P-12) (`p-12`): this → people
+- System GIQC (`sys-gaugeqc`): other → funding source; this → systems
+
+## International Mission Partnership Agreement
+
+- id: `fund-intl`
+- type: Funding source (International agreement)
+- description: Synthetic funding line: International Mission Partnership Agreement.
+- funding type: Contract
+- stability: Uncertain
+- political sensitivity: High
+- end date: 2026-07-21
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.50 (from funding uncertain); risk-weighted 0.0.
+
+Links (10):
+- Dataset MSMP (`ds-sat-merged`): other → required funding; this → datasets
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → required funding; this → datasets
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): other → alternative funding sources; this → alternative funding sources
+- Organization IPMO (`org-ipmo`): this → funding agency
+- Organization SAOC (`org-saoc`): this → primary recipient; this → amount allocations
+- Person Mission Project Scientist (P-05) (`p-05`): this → people
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → people
+- Person Processing System Engineer (P-07) (`p-07`): this → people
+- System SDDS (`sys-satdist`): this → systems
+- System SPPS (`sys-satproc`): this → systems
+
+## Precipitation Mission Operations Appropriation
+
+- id: `fund-mission`
+- type: Funding source (Federal appropriation)
+- description: Synthetic funding line: Precipitation Mission Operations Appropriation.
+- funding type: Cooperative agreement
+- stability: Stable
+- political sensitivity: Low
+- end date: 2026-01-02
+
+Criticality: 8 dataset(s) downstream (SPDI (`ds-drought`), GEO-IR (`ds-geo-ir`), GDP-CDR (`ds-global-daily`), GMP-CDR (`ds-global-monthly`), RRPF (`ds-reanalysis`), MSMP (`ds-sat-merged`), PMW-L2 (`ds-sat-pmw-l2`), SRR-L1 (`ds-sat-radar-l1`)); 4 direct dependent(s); chance of failure 0.15 (from funding stable); risk-weighted 1.2.
+
+Links (12):
+- Dataset GEO-IR (`ds-geo-ir`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset MSMP (`ds-sat-merged`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset SRR-L1 (`ds-sat-radar-l1`): other → required funding; this → datasets; this → funds [critical dependency]
+- Funding source International Mission Partnership Agreement (`fund-intl`): this → alternative funding sources; other → alternative funding sources
+- Funding source Algorithm Development Research Grant (`fund-univ`): other → alternative funding sources
+- Organization SAOC (`org-saoc`): other → primary funding source; this → funding agency; this → primary recipient; this → amount allocations
+- Person Mission Project Scientist (P-05) (`p-05`): this → people
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → people
+- Person Processing System Engineer (P-07) (`p-07`): this → people
+- System SDDS (`sys-satdist`): other → funding source; this → systems
+- System SPPS (`sys-satproc`): other → funding source; this → systems
+
+## Radar Operations and Research Line
+
+- id: `fund-radar`
+- type: Funding source (Federal appropriation)
+- description: Synthetic funding line: Radar Operations and Research Line.
+- funding type: Appropriation
+- stability: Stable
+- political sensitivity: Medium
+- end date: 2024-10-09
+
+Criticality: 3 dataset(s) downstream (RGMH (`ds-radar-gauge`), RQPE (`ds-radar-qpe`), SDSD (`ds-site-dsd`)); 3 direct dependent(s); chance of failure 0.15 (from funding stable); risk-weighted 0.4.
+
+Links (9):
+- Dataset RGMH (`ds-radar-gauge`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset RQPE (`ds-radar-qpe`): other → required funding; this → datasets; this → funds [critical dependency]
+- Dataset SDSD (`ds-site-dsd`): other → required funding; this → datasets; this → funds [critical dependency]
+- Organization ARMF (`org-armf`): other → primary funding source
+- Organization HMRL (`org-hmrl`): other → primary funding source; this → funding agency; this → primary recipient; this → amount allocations
+- Person Radar QPE Scientist (P-13) (`p-13`): this → people
+- Person Mosaic System Developer (P-14) (`p-14`): this → people
+- Person Supersite Instrument Mentor (P-15) (`p-15`): this → people
+- System RMQS (`sys-mosaic`): other → funding source; this → systems
+
+## Algorithm Development Research Grant
+
+- id: `fund-univ`
+- type: Funding source (Grant)
+- description: Synthetic funding line: Algorithm Development Research Grant.
+- funding type: Appropriation
+- stability: At risk
+- political sensitivity: High
+- end date: 2024-07-06
+
+Criticality: 0 dataset(s) downstream; 0 direct dependent(s); chance of failure 0.80 (from funding at risk); risk-weighted 0.0.
+
+Links (11):
+- Dataset RRPF (`ds-reanalysis`): other → required funding; this → datasets
+- Dataset PMW-L2 (`ds-sat-pmw-l2`): other → required funding; this → datasets
+- Funding source Precipitation Mission Operations Appropriation (`fund-mission`): this → alternative funding sources
+- Organization SAOC (`org-saoc`): this → funding agency
+- Organization IPMO (`org-ipmo`): other → primary funding source
+- Organization USRI (`org-usri`): other → primary funding source; this → primary recipient; this → amount allocations
+- Person Mission Project Scientist (P-05) (`p-05`): this → people
+- Person Merged Product Algorithm Lead (P-06) (`p-06`): this → people
+- Person Processing System Engineer (P-07) (`p-07`): this → people
+- System SDDS (`sys-satdist`): this → systems
+- System SPPS (`sys-satproc`): this → systems
+
+
+---
+
+# Dependencies
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+76 records. Each line is rewritten so the dependent comes first.
+
+| Record | Category | Dependent | depends on | Stated relationship | Criticality |
+|---|---|---|---|---|---|
+| `dep-001` | People | SRR-L1 (`ds-sat-radar-l1`) | Mission Project Scientist (P-05) (`p-05`) | Requires | critical |
+| `dep-002` | System | SRR-L1 (`ds-sat-radar-l1`) | SPPS (`sys-satproc`) | Requires | critical |
+| `dep-003` | Funding | SRR-L1 (`ds-sat-radar-l1`) | Precipitation Mission Operations Appropriation (`fund-mission`) | Funds | critical |
+| `dep-004` | Data | PMW-L2 (`ds-sat-pmw-l2`) | SRR-L1 (`ds-sat-radar-l1`) | Calibrates | critical |
+| `dep-005` | People | PMW-L2 (`ds-sat-pmw-l2`) | Radiometer Calibration Specialist (P-09) (`p-09`) | Requires | critical |
+| `dep-006` | System | PMW-L2 (`ds-sat-pmw-l2`) | SPPS (`sys-satproc`) | Requires | critical |
+| `dep-007` | Funding | PMW-L2 (`ds-sat-pmw-l2`) | Precipitation Mission Operations Appropriation (`fund-mission`) | Funds | critical |
+| `dep-008` | System | GEO-IR (`ds-geo-ir`) | SDDS (`sys-satdist`) | Requires | critical |
+| `dep-009` | Funding | GEO-IR (`ds-geo-ir`) | Precipitation Mission Operations Appropriation (`fund-mission`) | Funds | critical |
+| `dep-010` | Data | MSMP (`ds-sat-merged`) | PMW-L2 (`ds-sat-pmw-l2`) | Requires | critical |
+| `dep-011` | Data | MSMP (`ds-sat-merged`) | GEO-IR (`ds-geo-ir`) | Requires | critical |
+| `dep-012` | Data | MSMP (`ds-sat-merged`) | GMGA (`ds-gauge-monthly`) | Calibrates | high |
+| `dep-013` | People | MSMP (`ds-sat-merged`) | Merged Product Algorithm Lead (P-06) (`p-06`) | Requires | critical |
+| `dep-014` | System | MSMP (`ds-sat-merged`) | SPPS (`sys-satproc`) | Requires | critical |
+| `dep-015` | Funding | MSMP (`ds-sat-merged`) | Precipitation Mission Operations Appropriation (`fund-mission`) | Funds | critical |
+| `dep-016` | People | HSPO (`ds-gauge-hourly`) | Gauge Network Coordinator (P-10) (`p-10`) | Requires | critical |
+| `dep-017` | People | HSPO (`ds-gauge-hourly`) | Gauge QC Lead (P-11) (`p-11`) | Requires | critical |
+| `dep-018` | System | HSPO (`ds-gauge-hourly`) | GIQC (`sys-gaugeqc`) | Requires | critical |
+| `dep-019` | Funding | HSPO (`ds-gauge-hourly`) | Cooperative Observer Network Program (`fund-coop`) | Funds | critical |
+| `dep-020` | Data | DSPR (`ds-gauge-daily`) | HSPO (`ds-gauge-hourly`) | Requires | high |
+| `dep-021` | People | DSPR (`ds-gauge-daily`) | Gauge Network Coordinator (P-10) (`p-10`) | Requires | critical |
+| `dep-022` | People | DSPR (`ds-gauge-daily`) | Gauge QC Lead (P-11) (`p-11`) | Requires | critical |
+| `dep-023` | System | DSPR (`ds-gauge-daily`) | GIQC (`sys-gaugeqc`) | Requires | critical |
+| `dep-024` | Funding | DSPR (`ds-gauge-daily`) | Cooperative Observer Network Program (`fund-coop`) | Funds | critical |
+| `dep-025` | Data | GMGA (`ds-gauge-monthly`) | DSPR (`ds-gauge-daily`) | Requires | critical |
+| `dep-026` | People | GMGA (`ds-gauge-monthly`) | Gridded Analysis Scientist (P-12) (`p-12`) | Requires | critical |
+| `dep-027` | System | GMGA (`ds-gauge-monthly`) | GIQC (`sys-gaugeqc`) | Requires | critical |
+| `dep-028` | Funding | GMGA (`ds-gauge-monthly`) | Cooperative Observer Network Program (`fund-coop`) | Funds | critical |
+| `dep-029` | Data | RQPE (`ds-radar-qpe`) | SDSD (`ds-site-dsd`) | Validates | low |
+| `dep-030` | People | RQPE (`ds-radar-qpe`) | Radar QPE Scientist (P-13) (`p-13`) | Requires | critical |
+| `dep-031` | System | RQPE (`ds-radar-qpe`) | RMQS (`sys-mosaic`) | Requires | critical |
+| `dep-032` | Funding | RQPE (`ds-radar-qpe`) | Radar Operations and Research Line (`fund-radar`) | Funds | critical |
+| `dep-033` | Data | RGMH (`ds-radar-gauge`) | RQPE (`ds-radar-qpe`) | Requires | critical |
+| `dep-034` | Data | RGMH (`ds-radar-gauge`) | HSPO (`ds-gauge-hourly`) | Calibrates | critical |
+| `dep-035` | People | RGMH (`ds-radar-gauge`) | Radar QPE Scientist (P-13) (`p-13`) | Requires | critical |
+| `dep-036` | People | RGMH (`ds-radar-gauge`) | Mosaic System Developer (P-14) (`p-14`) | Requires | critical |
+| `dep-037` | System | RGMH (`ds-radar-gauge`) | RMQS (`sys-mosaic`) | Requires | critical |
+| `dep-038` | Funding | RGMH (`ds-radar-gauge`) | Radar Operations and Research Line (`fund-radar`) | Funds | critical |
+| `dep-039` | People | SDSD (`ds-site-dsd`) | Supersite Instrument Mentor (P-15) (`p-15`) | Requires | critical |
+| `dep-040` | System | SDSD (`ds-site-dsd`) | RMQS (`sys-mosaic`) | Requires | critical |
+| `dep-041` | Funding | SDSD (`ds-site-dsd`) | Radar Operations and Research Line (`fund-radar`) | Funds | critical |
+| `dep-042` | Data | GMP-CDR (`ds-global-monthly`) | MSMP (`ds-sat-merged`) | Requires | critical |
+| `dep-043` | Data | GMP-CDR (`ds-global-monthly`) | GMGA (`ds-gauge-monthly`) | Requires | critical |
+| `dep-044` | Data | GMP-CDR (`ds-global-monthly`) | GEO-IR (`ds-geo-ir`) | Requires | high |
+| `dep-045` | People | GMP-CDR (`ds-global-monthly`) | CDR Principal Investigator (P-01) (`p-01`) | Requires | critical |
+| `dep-046` | People | GMP-CDR (`ds-global-monthly`) | CDR Production Lead (P-02) (`p-02`) | Requires | critical |
+| `dep-047` | System | GMP-CDR (`ds-global-monthly`) | CRPP (`sys-cdr`) | Requires | critical |
+| `dep-048` | Funding | GMP-CDR (`ds-global-monthly`) | Climate Data Record Sustainment Program (`fund-cdr`) | Funds | critical |
+| `dep-049` | Data | GDP-CDR (`ds-global-daily`) | GMP-CDR (`ds-global-monthly`) | Calibrates | critical |
+| `dep-050` | Data | GDP-CDR (`ds-global-daily`) | GEO-IR (`ds-geo-ir`) | Requires | critical |
+| `dep-051` | People | GDP-CDR (`ds-global-daily`) | CDR Principal Investigator (P-01) (`p-01`) | Requires | critical |
+| `dep-052` | System | GDP-CDR (`ds-global-daily`) | CRPP (`sys-cdr`) | Requires | critical |
+| `dep-053` | Funding | GDP-CDR (`ds-global-daily`) | Climate Data Record Sustainment Program (`fund-cdr`) | Funds | critical |
+| `dep-054` | Data | RRPF (`ds-reanalysis`) | GMP-CDR (`ds-global-monthly`) | Validates | high |
+| `dep-055` | Data | RRPF (`ds-reanalysis`) | DSPR (`ds-gauge-daily`) | Validates | low |
+| `dep-056` | System | RRPF (`ds-reanalysis`) | COS (`sys-cloud`) | Requires | critical |
+| `dep-057` | Funding | RRPF (`ds-reanalysis`) | Climate Data Record Sustainment Program (`fund-cdr`) | Funds | critical |
+| `dep-058` | Data | SPDI (`ds-drought`) | GMP-CDR (`ds-global-monthly`) | Requires | critical |
+| `dep-059` | Data | SPDI (`ds-drought`) | GMGA (`ds-gauge-monthly`) | Requires | high |
+| `dep-060` | People | SPDI (`ds-drought`) | Drought Products Analyst (P-16) (`p-16`) | Requires | critical |
+| `dep-061` | System | SPDI (`ds-drought`) | CRPP (`sys-cdr`) | Requires | critical |
+| `dep-062` | Funding | SPDI (`ds-drought`) | Climate Data Record Sustainment Program (`fund-cdr`) | Funds | critical |
+| `dep-063` | People | SPPS (`sys-satproc`) | Processing System Engineer (P-07) (`p-07`) | Requires | critical |
+| `dep-064` | Infrastructure | SDDS (`sys-satdist`) | SPPS (`sys-satproc`) | Requires | high |
+| `dep-065` | People | SDDS (`sys-satdist`) | Distribution Service Manager (P-08) (`p-08`) | Requires | critical |
+| `dep-066` | People | GIQC (`sys-gaugeqc`) | Gauge QC Lead (P-11) (`p-11`) | Requires | critical |
+| `dep-067` | Infrastructure | RMQS (`sys-mosaic`) | GIQC (`sys-gaugeqc`) | Requires | high |
+| `dep-068` | People | RMQS (`sys-mosaic`) | Mosaic System Developer (P-14) (`p-14`) | Requires | critical |
+| `dep-069` | Infrastructure | CRPP (`sys-cdr`) | SDDS (`sys-satdist`) | Requires | high |
+| `dep-070` | Infrastructure | CRPP (`sys-cdr`) | GIQC (`sys-gaugeqc`) | Requires | high |
+| `dep-071` | People | CRPP (`sys-cdr`) | CDR Production Lead (P-02) (`p-02`) | Requires | critical |
+| `dep-072` | People | DATL (`sys-archive`) | Archive Manager (P-03) (`p-03`) | Requires | critical |
+| `dep-073` | Infrastructure | COS (`sys-cloud`) | DATL (`sys-archive`) | Requires | high |
+| `dep-074` | People | COS (`sys-cloud`) | Cloud and Portal Engineer (P-04) (`p-04`) | Requires | critical |
+| `dep-075` | Infrastructure | CDP (`sys-portal`) | COS (`sys-cloud`) | Requires | high |
+| `dep-076` | People | CDP (`sys-portal`) | Cloud and Portal Engineer (P-04) (`p-04`) | Requires | critical |
+
+
+---
+
+# Criticality of every record
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+Traced through dependency records of high or critical criticality. See interpret.md for definitions.
+
+| Record | id | Type | Datasets downstream | Direct dependents | Chance of failure | Basis | Risk-weighted | Downstream dataset ids |
+|---|---|---|---|---|---|---|---|---|
+| Gauge Ingest and Quality Control System | `sys-gaugeqc` | System | 11 | 5 | 0.70 | risk level high | 7.7 | ds-drought, ds-gauge-daily, ds-gauge-hourly, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-radar-gauge, ds-radar-qpe, ds-reanalysis, ds-sat-merged, ds-site-dsd |
+| Gauge QC Lead (P-11) | `p-11` | Person | 11 | 3 | 0.40 | separation risk medium, successor identified | 4.4 | ds-drought, ds-gauge-daily, ds-gauge-hourly, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-radar-gauge, ds-radar-qpe, ds-reanalysis, ds-sat-merged, ds-site-dsd |
+| Gauge Network Coordinator (P-10) | `p-10` | Person | 9 | 2 | 0.90 | separation risk high, no successor identified | 8.1 | ds-drought, ds-gauge-daily, ds-gauge-hourly, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-radar-gauge, ds-reanalysis, ds-sat-merged |
+| Cooperative Observer Network Program | `fund-coop` | Funding source | 9 | 3 | 0.80 | funding at risk | 7.2 | ds-drought, ds-gauge-daily, ds-gauge-hourly, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-radar-gauge, ds-reanalysis, ds-sat-merged |
+| Satellite Precipitation Processing System | `sys-satproc` | System | 8 | 4 | 0.90 | risk level critical | 7.2 | ds-drought, ds-geo-ir, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2, ds-sat-radar-l1 |
+| Hourly Station Precipitation Observations | `ds-gauge-hourly` | Dataset | 8 | 2 | 0.80 | R* score 79.5 | 6.4 | ds-drought, ds-gauge-daily, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-radar-gauge, ds-reanalysis, ds-sat-merged |
+| Precipitation Mission Operations Appropriation | `fund-mission` | Funding source | 8 | 4 | 0.15 | funding stable | 1.2 | ds-drought, ds-geo-ir, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2, ds-sat-radar-l1 |
+| Processing System Engineer (P-07) | `p-07` | Person | 8 | 1 | 0.15 | separation risk low, successor identified | 1.2 | ds-drought, ds-geo-ir, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2, ds-sat-radar-l1 |
+| Mission Project Scientist (P-05) | `p-05` | Person | 7 | 1 | 0.70 | separation risk high, successor identified | 4.9 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2, ds-sat-radar-l1 |
+| Radiometer Calibration Specialist (P-09) | `p-09` | Person | 6 | 1 | 0.90 | separation risk high, no successor identified | 5.4 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2 |
+| Daily Station Precipitation Record | `ds-gauge-daily` | Dataset | 6 | 1 | 0.79 | R* score 78.5 | 4.7 | ds-drought, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Gridded Analysis Scientist (P-12) | `p-12` | Person | 6 | 1 | 0.60 | separation risk medium, no successor identified | 3.6 | ds-drought, ds-gauge-monthly, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Spaceborne Radar Reflectivity Profiles, Level 1 | `ds-sat-radar-l1` | Dataset | 6 | 1 | 0.41 | R* score 41.5 | 2.5 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged, ds-sat-pmw-l2 |
+| Distribution Service Manager (P-08) | `p-08` | Person | 6 | 1 | 0.35 | separation risk low, no successor identified | 2.1 | ds-drought, ds-geo-ir, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Satellite Data Distribution Service | `sys-satdist` | System | 6 | 2 | 0.15 | risk level low | 0.9 | ds-drought, ds-geo-ir, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Gridded Monthly Gauge Analysis | `ds-gauge-monthly` | Dataset | 5 | 3 | 0.65 | R* score 65.0 | 3.2 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Merged Product Algorithm Lead (P-06) | `p-06` | Person | 5 | 1 | 0.60 | separation risk medium, no successor identified | 3.0 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Geostationary Infrared Brightness Temperatures | `ds-geo-ir` | Dataset | 5 | 3 | 0.55 | R* score 54.5 | 2.7 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| Passive Microwave Precipitation Retrievals, Level 2 | `ds-sat-pmw-l2` | Dataset | 5 | 1 | 0.39 | R* score 38.5 | 1.9 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis, ds-sat-merged |
+| CDR Principal Investigator (P-01) | `p-01` | Person | 4 | 2 | 0.90 | separation risk high, no successor identified | 3.6 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis |
+| Climate Data Record Sustainment Program | `fund-cdr` | Funding source | 4 | 4 | 0.50 | funding uncertain | 2.0 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis |
+| Climate Record Production Pipeline | `sys-cdr` | System | 4 | 3 | 0.40 | risk level medium | 1.6 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis |
+| Multi-Satellite Merged Precipitation, Half-Hourly | `ds-sat-merged` | Dataset | 4 | 1 | 0.36 | R* score 36.5 | 1.5 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis |
+| CDR Production Lead (P-02) | `p-02` | Person | 4 | 2 | 0.35 | separation risk low, no successor identified | 1.4 | ds-drought, ds-global-daily, ds-global-monthly, ds-reanalysis |
+| Radar Mosaic and QPE System | `sys-mosaic` | System | 3 | 3 | 0.90 | risk level critical | 2.7 | ds-radar-gauge, ds-radar-qpe, ds-site-dsd |
+| Global Monthly Precipitation Climate Data Record | `ds-global-monthly` | Dataset | 3 | 3 | 0.54 | R* score 54.0 | 1.6 | ds-drought, ds-global-daily, ds-reanalysis |
+| Mosaic System Developer (P-14) | `p-14` | Person | 3 | 2 | 0.35 | separation risk low, no successor identified | 1.0 | ds-radar-gauge, ds-radar-qpe, ds-site-dsd |
+| Radar Operations and Research Line | `fund-radar` | Funding source | 3 | 3 | 0.15 | funding stable | 0.4 | ds-radar-gauge, ds-radar-qpe, ds-site-dsd |
+| Radar QPE Scientist (P-13) | `p-13` | Person | 2 | 2 | 0.40 | separation risk medium, successor identified | 0.8 | ds-radar-gauge, ds-radar-qpe |
+| Supersite Instrument Mentor (P-15) | `p-15` | Person | 1 | 1 | 0.90 | separation risk high, no successor identified | 0.9 | ds-site-dsd |
+| Cloud Object Store | `sys-cloud` | System | 1 | 2 | 0.90 | risk level critical | 0.9 | ds-reanalysis |
+| Archive Manager (P-03) | `p-03` | Person | 1 | 1 | 0.70 | separation risk high, successor identified | 0.7 | ds-reanalysis |
+| Radar Quantitative Precipitation Estimates | `ds-radar-qpe` | Dataset | 1 | 1 | 0.39 | R* score 39.0 | 0.4 | ds-radar-gauge |
+| Deep Archive Tape Library | `sys-archive` | System | 1 | 1 | 0.40 | risk level medium | 0.4 | ds-reanalysis |
+| Cloud and Portal Engineer (P-04) | `p-04` | Person | 1 | 2 | 0.35 | separation risk low, no successor identified | 0.3 | ds-reanalysis |
+| Drought Products Analyst (P-16) | `p-16` | Person | 1 | 1 | 0.35 | separation risk low, no successor identified | 0.3 | ds-drought |
+| Standardized Precipitation Drought Index | `ds-drought` | Dataset | 0 | 0 | 0.31 | R* score 31.0 | 0.0 |  |
+| Global Daily Precipitation Climate Data Record | `ds-global-daily` | Dataset | 0 | 0 | 0.42 | R* score 42.5 | 0.0 |  |
+| Radar-Gauge Merged Hourly Precipitation | `ds-radar-gauge` | Dataset | 0 | 0 | 0.28 | R* score 28.5 | 0.0 |  |
+| Regional Reanalysis Precipitation Fields | `ds-reanalysis` | Dataset | 0 | 0 | 0.35 | R* score 35.0 | 0.0 |  |
+| Supersite Drop Size Distribution Record | `ds-site-dsd` | Dataset | 0 | 0 | 0.59 | R* score 59.5 | 0.0 |  |
+| International Mission Partnership Agreement | `fund-intl` | Funding source | 0 | 0 | 0.50 | funding uncertain | 0.0 |  |
+| Algorithm Development Research Grant | `fund-univ` | Funding source | 0 | 0 | 0.80 | funding at risk | 0.0 |  |
+| Dual-Frequency Precipitation Radar | `ins-dfr` | Instrument | 0 | 0 |  |  |  |  |
+| Laser Disdrometer | `ins-dsd` | Instrument | 0 | 0 |  |  |  |  |
+| Infrared Imager | `ins-iri` | Instrument | 0 | 0 |  |  |  |  |
+| Microwave Imager | `ins-mwi` | Instrument | 0 | 0 |  |  |  |  |
+| Microwave Sounder | `ins-mws` | Instrument | 0 | 0 |  |  |  |  |
+| S-band Doppler Radar | `ins-sbr` | Instrument | 0 | 0 |  |  |  |  |
+| Tipping-Bucket Rain Gauge | `ins-tbg` | Instrument | 0 | 0 |  |  |  |  |
+| Weighing Precipitation Gauge | `ins-wgg` | Instrument | 0 | 0 |  |  |  |  |
+| Atmospheric Measurement Facility | `org-armf` | Organization | 0 | 0 | 0.15 | risk level low | 0.0 |  |
+| Commercial Cloud Provider | `org-ccp` | Organization | 0 | 0 | 0.70 | risk level high | 0.0 |  |
+| Climate Data Archive Center | `org-cdac` | Organization | 0 | 0 | 0.40 | risk level medium | 0.0 |  |
+| Hydrometeorological Research Laboratory | `org-hmrl` | Organization | 0 | 0 | 0.15 | risk level low | 0.0 |  |
+| International Precipitation Mission Office | `org-ipmo` | Organization | 0 | 0 | 0.40 | risk level medium | 0.0 |  |
+| National Water Resources Center | `org-nwrc` | Organization | 0 | 0 | 0.70 | risk level high | 0.0 |  |
+| Satellite Applications and Observation Center | `org-saoc` | Organization | 0 | 0 | 0.70 | risk level high | 0.0 |  |
+| University Space Research Institute | `org-usri` | Organization | 0 | 0 | 0.15 | risk level low | 0.0 |  |
+| International Data Liaison (P-17) | `p-17` | Person | 0 | 0 | 0.35 | separation risk low, no successor identified | 0.0 |  |
+| Reanalysis Evaluation Scientist (P-18) | `p-18` | Person | 0 | 0 | 0.35 | separation risk low, no successor identified | 0.0 |  |
+| Core Precipitation Observatory | `pf-core` | Platform | 0 | 0 |  |  |  |  |
+| Cooperative Gauge Network | `pf-gauge` | Platform | 0 | 0 |  |  |  |  |
+| Geostationary Imager East | `pf-geo` | Platform | 0 | 0 |  |  |  |  |
+| Polar Orbiter B | `pf-polar` | Platform | 0 | 0 |  |  |  |  |
+| Weather Radar Network | `pf-radar` | Platform | 0 | 0 |  |  |  |  |
+| Southern Plains Supersite | `pf-site` | Platform | 0 | 0 |  |  |  |  |
+| Climate Data Portal | `sys-portal` | System | 0 | 0 | 0.90 | risk level critical | 0.0 |  |
+
+
+---
+
+# Communities (Louvain method, resolution 1)
+
+> **SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented.** Do not present any of it as fact about real datasets, organizations or people.
+
+
+## All links
+
+4 communities, modularity 0.65, 23 of 258 links cross between communities. Computed here with networkx; the web page uses a different implementation and can differ slightly.
+
+### Community 1 (25 records)
+
+Datasets (with R*): GEO-IR (`ds-geo-ir`) 54.5, SRR-L1 (`ds-sat-radar-l1`) 41.5, PMW-L2 (`ds-sat-pmw-l2`) 38.5, MSMP (`ds-sat-merged`) 36.5
+
+Other members: person Mission Project Scientist (P-05) (`p-05`), person Merged Product Algorithm Lead (P-06) (`p-06`), person Processing System Engineer (P-07) (`p-07`), person Distribution Service Manager (P-08) (`p-08`), person Radiometer Calibration Specialist (P-09) (`p-09`), person International Data Liaison (P-17) (`p-17`), organization IPMO (`org-ipmo`), organization SAOC (`org-saoc`), organization USRI (`org-usri`), system SDDS (`sys-satdist`), system SPPS (`sys-satproc`), instrument DFR (`ins-dfr`), instrument IRI (`ins-iri`), instrument MWI (`ins-mwi`), instrument MWS (`ins-mws`), platform Core Precipitation Observatory (`pf-core`), platform Geostationary Imager East (`pf-geo`), platform Polar Orbiter B (`pf-polar`), funding source International Mission Partnership Agreement (`fund-intl`), funding source Precipitation Mission Operations Appropriation (`fund-mission`), funding source Algorithm Development Research Grant (`fund-univ`)
+
+### Community 2 (17 records)
+
+Datasets (with R*): GMP-CDR (`ds-global-monthly`) 54.0, GDP-CDR (`ds-global-daily`) 42.5, RRPF (`ds-reanalysis`) 35.0, SPDI (`ds-drought`) 31.0
+
+Other members: person CDR Principal Investigator (P-01) (`p-01`), person CDR Production Lead (P-02) (`p-02`), person Archive Manager (P-03) (`p-03`), person Cloud and Portal Engineer (P-04) (`p-04`), person Drought Products Analyst (P-16) (`p-16`), person Reanalysis Evaluation Scientist (P-18) (`p-18`), organization CCP (`org-ccp`), organization CDAC (`org-cdac`), system DATL (`sys-archive`), system CRPP (`sys-cdr`), system COS (`sys-cloud`), system CDP (`sys-portal`), funding source Climate Data Record Sustainment Program (`fund-cdr`)
+
+### Community 3 (14 records)
+
+Datasets (with R*): SDSD (`ds-site-dsd`) 59.5, RQPE (`ds-radar-qpe`) 39.0, RGMH (`ds-radar-gauge`) 28.5
+
+Other members: person Radar QPE Scientist (P-13) (`p-13`), person Mosaic System Developer (P-14) (`p-14`), person Supersite Instrument Mentor (P-15) (`p-15`), organization ARMF (`org-armf`), organization HMRL (`org-hmrl`), system RMQS (`sys-mosaic`), instrument DSD (`ins-dsd`), instrument SBR (`ins-sbr`), platform Weather Radar Network (`pf-radar`), platform Southern Plains Supersite (`pf-site`), funding source Radar Operations and Research Line (`fund-radar`)
+
+### Community 4 (12 records)
+
+Datasets (with R*): HSPO (`ds-gauge-hourly`) 79.5, DSPR (`ds-gauge-daily`) 78.5, GMGA (`ds-gauge-monthly`) 65.0
+
+Other members: person Gauge Network Coordinator (P-10) (`p-10`), person Gauge QC Lead (P-11) (`p-11`), person Gridded Analysis Scientist (P-12) (`p-12`), organization NWRC (`org-nwrc`), system GIQC (`sys-gaugeqc`), instrument TBG (`ins-tbg`), instrument WGG (`ins-wgg`), platform Cooperative Gauge Network (`pf-gauge`), funding source Cooperative Observer Network Program (`fund-coop`)
+
+Links that cross between communities: DSPR (`ds-gauge-daily`) – RRPF (`ds-reanalysis`); DSPR (`ds-gauge-daily`) – DATL (`sys-archive`); HSPO (`ds-gauge-hourly`) – RGMH (`ds-radar-gauge`); HSPO (`ds-gauge-hourly`) – CDAC (`org-cdac`); GMGA (`ds-gauge-monthly`) – SPDI (`ds-drought`); GMGA (`ds-gauge-monthly`) – GMP-CDR (`ds-global-monthly`); GMGA (`ds-gauge-monthly`) – Climate Data Record Sustainment Program (`fund-cdr`); GMGA (`ds-gauge-monthly`) – CDAC (`org-cdac`); GEO-IR (`ds-geo-ir`) – GDP-CDR (`ds-global-daily`); GEO-IR (`ds-geo-ir`) – GMP-CDR (`ds-global-monthly`); MSMP (`ds-sat-merged`) – GMGA (`ds-gauge-monthly`); MSMP (`ds-sat-merged`) – GMP-CDR (`ds-global-monthly`); SRR-L1 (`ds-sat-radar-l1`) – CCP (`org-ccp`); Algorithm Development Research Grant (`fund-univ`) – RRPF (`ds-reanalysis`); CCP (`org-ccp`) – GEO-IR (`ds-geo-ir`); CCP (`org-ccp`) – MSMP (`ds-sat-merged`); CCP (`org-ccp`) – PMW-L2 (`ds-sat-pmw-l2`); CDAC (`org-cdac`) – DSPR (`ds-gauge-daily`); Reanalysis Evaluation Scientist (P-18) (`p-18`) – USRI (`org-usri`); GIQC (`sys-gaugeqc`) – RGMH (`ds-radar-gauge`); GIQC (`sys-gaugeqc`) – CRPP (`sys-cdr`); GIQC (`sys-gaugeqc`) – RMQS (`sys-mosaic`); SDDS (`sys-satdist`) – CRPP (`sys-cdr`)
+
+## Dependency records only, weighted by criticality
+
+5 communities, modularity 0.64, 12 of 76 links cross between communities. Computed here with networkx; the web page uses a different implementation and can differ slightly.
+
+### Community 1 (12 records)
+
+Datasets (with R*): GEO-IR (`ds-geo-ir`) 54.5, SRR-L1 (`ds-sat-radar-l1`) 41.5, PMW-L2 (`ds-sat-pmw-l2`) 38.5, MSMP (`ds-sat-merged`) 36.5
+
+Other members: person Mission Project Scientist (P-05) (`p-05`), person Merged Product Algorithm Lead (P-06) (`p-06`), person Processing System Engineer (P-07) (`p-07`), person Distribution Service Manager (P-08) (`p-08`), person Radiometer Calibration Specialist (P-09) (`p-09`), system SDDS (`sys-satdist`), system SPPS (`sys-satproc`), funding source Precipitation Mission Operations Appropriation (`fund-mission`)
+
+### Community 2 (9 records)
+
+Datasets (with R*): GMP-CDR (`ds-global-monthly`) 54.0, GDP-CDR (`ds-global-daily`) 42.5, RRPF (`ds-reanalysis`) 35.0, SPDI (`ds-drought`) 31.0
+
+Other members: person CDR Principal Investigator (P-01) (`p-01`), person CDR Production Lead (P-02) (`p-02`), person Drought Products Analyst (P-16) (`p-16`), system CRPP (`sys-cdr`), funding source Climate Data Record Sustainment Program (`fund-cdr`)
+
+### Community 3 (8 records)
+
+Datasets (with R*): HSPO (`ds-gauge-hourly`) 79.5, DSPR (`ds-gauge-daily`) 78.5, GMGA (`ds-gauge-monthly`) 65.0
+
+Other members: person Gauge Network Coordinator (P-10) (`p-10`), person Gauge QC Lead (P-11) (`p-11`), person Gridded Analysis Scientist (P-12) (`p-12`), system GIQC (`sys-gaugeqc`), funding source Cooperative Observer Network Program (`fund-coop`)
+
+### Community 4 (8 records)
+
+Datasets (with R*): SDSD (`ds-site-dsd`) 59.5, RQPE (`ds-radar-qpe`) 39.0, RGMH (`ds-radar-gauge`) 28.5
+
+Other members: person Radar QPE Scientist (P-13) (`p-13`), person Mosaic System Developer (P-14) (`p-14`), person Supersite Instrument Mentor (P-15) (`p-15`), system RMQS (`sys-mosaic`), funding source Radar Operations and Research Line (`fund-radar`)
+
+### Community 5 (5 records)
+
+Datasets (with R*): none
+
+Other members: person Archive Manager (P-03) (`p-03`), person Cloud and Portal Engineer (P-04) (`p-04`), system DATL (`sys-archive`), system COS (`sys-cloud`), system CDP (`sys-portal`)
+
+Records with no dependency record (26): `p-17`, `p-18`, `org-armf`, `org-ccp`, `org-cdac`, `org-hmrl`, `org-ipmo`, `org-nwrc`, `org-saoc`, `org-usri`, `ins-dfr`, `ins-dsd`, `ins-iri`, `ins-mwi`, `ins-mws`, `ins-sbr`, `ins-tbg`, `ins-wgg`, `pf-core`, `pf-gauge`, `pf-geo`, `pf-polar`, `pf-radar`, `pf-site`, `fund-intl`, `fund-univ`
+
+Links that cross between communities: DSPR (`ds-gauge-daily`) – RRPF (`ds-reanalysis`); HSPO (`ds-gauge-hourly`) – RGMH (`ds-radar-gauge`); GMGA (`ds-gauge-monthly`) – SPDI (`ds-drought`); GMGA (`ds-gauge-monthly`) – GMP-CDR (`ds-global-monthly`); GEO-IR (`ds-geo-ir`) – GDP-CDR (`ds-global-daily`); GEO-IR (`ds-geo-ir`) – GMP-CDR (`ds-global-monthly`); RRPF (`ds-reanalysis`) – COS (`sys-cloud`); MSMP (`ds-sat-merged`) – GMGA (`ds-gauge-monthly`); MSMP (`ds-sat-merged`) – GMP-CDR (`ds-global-monthly`); GIQC (`sys-gaugeqc`) – CRPP (`sys-cdr`); GIQC (`sys-gaugeqc`) – RMQS (`sys-mosaic`); SDDS (`sys-satdist`) – CRPP (`sys-cdr`)
+

@@ -102,3 +102,34 @@ Fonts and colors follow https://data.agu.org/impactful-datasets/ : Montserrat fo
 labels, Lora for running text, and that site's ink, rule and category colors. They are set as
 CSS variables at the top of `index.html`. The font files in `lib/fonts/` are under the SIL Open
 Font License (license texts alongside).
+
+## Letting an AI assistant answer questions about the data
+
+The page draws itself with JavaScript, so an assistant that fetches it sees no data. The same
+information is published as text:
+
+| File | Contents |
+|---|---|
+| `llms.txt` | Index for assistants: what this is, and which file answers which question |
+| `llms-full.txt` | Everything below in one file |
+| `llm/overview.md` | Counts, datasets ranked by R*, most critical records |
+| `llm/interpret.md` | The R* formula, dependency direction, criticality, communities, limits |
+| `llm/datasets.md`, `people.md`, ... | One section per record: key facts, criticality, every link |
+| `llm/dependencies.md` | Every dependency as "X depends on Y" |
+| `llm/criticality.md` | Downstream reach and risk-weighted rank for every record |
+| `llm/communities.md` | Louvain groups and the links that cross between them |
+| `llm/graph.json` | Compact nodes and links |
+
+To use it, give the assistant the address of `llms.txt` and ask your question, for example:
+"Read https://<user>.github.io/<repo>/llms.txt and tell me which datasets are affected if the
+gauge QC lead leaves."
+
+These files are generated from `data/kg.json`. `tools/sheet_to_json.py` rebuilds them every
+time it runs; to rebuild them alone, or after moving the site to another address:
+
+```
+python tools/build_llm_files.py --base-url https://<user>.github.io/<repo>/
+```
+
+Commit `llms.txt`, `llms-full.txt` and the `llm/` folder along with `data/kg.json`. Community
+detection in these files needs `pip install networkx`; without it that one file says so.

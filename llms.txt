@@ -1,0 +1,43 @@
+# US Federal Climate Data Knowledge Graph Template
+
+> A knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with a vulnerability score (R*) for each dataset. Use the files below to answer questions about it; the web page itself needs JavaScript and contains no data in its HTML.
+
+SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented. Say so when you answer from it.
+
+Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such as `ds-...` (dataset), `p-...` (person), `sys-...`, `org-...`, `fund-...`.
+
+## Start here
+
+- [Overview](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/overview.md): record counts, datasets ranked by R*, the most critical records
+- [How to interpret](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/interpret.md): the R* formula, dependency direction, criticality, communities, and the limits of the data. Read this before drawing conclusions.
+
+## Records
+
+- [Datasets](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md): 14 records, each with key facts, criticality and every link
+- [People](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/people.md): 18 records, each with key facts, criticality and every link
+- [Organizations](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/organizations.md): 8 records, each with key facts, criticality and every link
+- [Systems](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/systems.md): 8 records, each with key facts, criticality and every link
+- [Instruments](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/instruments.md): 8 records, each with key facts, criticality and every link
+- [Platforms](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/platforms.md): 6 records, each with key facts, criticality and every link
+- [Funding sources](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/funding.md): 6 records, each with key facts, criticality and every link
+
+## Relationships and analysis
+
+- [Dependencies](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/dependencies.md): every dependency as "X depends on Y" with its criticality
+- [Criticality](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/criticality.md): datasets downstream, chance of failure and risk-weighted rank for every record
+- [Communities](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/communities.md): groups found with the Louvain method, and the links that cross between them
+
+## Which file answers which question
+
+- Which datasets are most at risk, and why? overview.md, then the dataset's section in datasets.md for its four components and checklist factors.
+- If a person leaves, or a system or funding source fails, what is affected? criticality.md ("Downstream dataset ids"), or that record's section.
+- What does a dataset rely on? Its "Links" list in datasets.md, and dependencies.md.
+- Where would one fix protect the most data? criticality.md, sorted by risk-weighted.
+- Which records share a fate, and where could a failure spread? communities.md.
+
+## Optional
+
+- [Everything in one file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt)
+- [Compact graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json): nodes with scores, links with relationship labels
+- [Full source data (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json): every field of every record; large
+- [Interactive viewer](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/): for people; requires JavaScript
