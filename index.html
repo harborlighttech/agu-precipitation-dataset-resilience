@@ -100,6 +100,9 @@
   .node:hover .bg { stroke: var(--primary); }
   .node.sel .bg { stroke: var(--primary); stroke-width: 3.5; }
   .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+  .linkhit { stroke: transparent; stroke-width: 12; cursor: pointer; }
+  .linkhit:focus { outline: none; stroke: rgba(0,125,186,.18); }
+  .link.picked { stroke: var(--secondary); stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
   .link.casc { stroke: var(--c2); stroke-opacity: .95; stroke-width: 2.4; stroke-dasharray: none; }
   .node.hit1 .bg { stroke: var(--c2); stroke-width: 3; }
   .node .step { font: 800 14px var(--f-display); fill: var(--c2); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; text-anchor: middle; pointer-events: none; }
@@ -217,7 +220,7 @@
 </noscript>
 <main>
   <div id="stage">
-    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
+    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="linkhits"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
     <div id="tip"></div>
     <div id="legend"></div>
     <div id="stats"></div>
@@ -267,6 +270,7 @@
       <ul>
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
         <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map now highlights everything that would be affected if that record failed: the records that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. The panel lists the same records step by step. It follows the dependencies at the level set in "Dependencies traced", so try "All" to include the weaker ones. It shows what is recorded as depending on what; it does not say a failure is likely.</li>
+        <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
         <li><b>Scroll</b> to zoom, <b>drag the background</b> to move the map, <b>drag an icon</b> to pull it aside.</li>
@@ -669,9 +673,9 @@ function fromJsonLd(doc) {
   for (const d of index.values()) {
     if (!isDep(d)) continue;
     const dep = { id: recordId(d) || "nested", source: byIri.get(d["pdr:dependencySource"]), target: byIri.get(d["pdr:dependencyTarget"]),
-                  rel: val(d["pdr:relationshipType"]) || "", role: val(d["pdr:dependencyRole"]) || "", criticality: val(d["pdr:criticality"]) || "" };
+                  rel: val(d["pdr:relationshipType"]) || "", role: val(d["pdr:dependencyRole"]) || "", criticality: val(d["pdr:criticality"]) || "", node: d };
     deps.push(dep);
-    add(dep.source, dep.target, (dep.rel || "depends on").toLowerCase() + (dep.role ? " as " + dep.role.toLowerCase() : ""), { dependency: dep.id, criticality: dep.criticality });
+    add(dep.source, dep.target, (dep.rel || "depends on").toLowerCase() + (dep.role ? " as " + dep.role.toLowerCase() : ""), { dependency: dep.id, criticality: dep.criticality, dep });
   }
   const links = [...pairs.values()];
   for (const l of links) { byId.get(l.source).links.push(l); byId.get(l.target).links.push(l); }
@@ -847,12 +851,17 @@ function draw() {
       .call(d3.drag().on("start", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
         .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
         .on("end", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0); d.fx = d.fy = null; }));
-  link.on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}`)).on("mouseleave", hideTip);
+  // a wide invisible line over each link, so a thin line is easy to hover and click
+  d3.select("#linkhits").selectAll("line").data(state.links, d => d.source.id + "|" + d.target.id).join("line").attr("class", "linkhit").attr("tabindex", 0)
+    .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}<br><span style="opacity:.75">Click for details</span>`)).on("mouseleave", hideTip)
+    .on("click", (ev, d) => { ev.stopPropagation(); selectLink(d); })
+    .on("keydown", (ev, d) => { if (ev.key === "Enter") selectLink(d); });
   d3.select("#hulls").selectAll("path").data(state.communities, d => d.index).join("path").attr("class", "hull");
   d3.select("#hlabels").selectAll("text").data(state.communities, d => d.index).join("text").attr("class", "hull-label").text(d => d.label);
   applyStyles();
 }
 function tick() {
+  d3.select("#linkhits").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
   d3.select("#links").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
   d3.select("#nodes").selectAll("g.node").attr("transform", d => `translate(${d.x},${d.y})`);
   const byColor = $("colorBy").value === "community";
@@ -867,6 +876,19 @@ function tick() {
 }
 function applyStyles() {
   const sel = state.selected ? state.byId.get(state.selected) : null;
+  d3.select("#linkhits").selectAll("line").attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null);
+  if (state.pickedLink && !sel) {                       // a relationship line is selected: show the line and its two records
+    const L = state.pickedLink, ends = new Set([L.source.id, L.target.id]);
+    d3.select("#nodes").selectAll("g.node").attr("display", d => state.hidden.has(d.type) ? "none" : null)
+      .classed("sel", false).classed("hit1", false).classed("dim", d => !ends.has(d.id))
+      .select("text.lab").attr("display", d => ends.has(d.id) ? null : "none");
+    d3.select("#nodes").selectAll("g.node").select("text.step").text("");
+    d3.select("#nodes").selectAll("g.node").select(".bg").attr("fill", colorOf);
+    d3.select("#links").selectAll("line").attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
+      .classed("off", d => !d.active).classed("casc", false).classed("hi", false).classed("picked", d => d === L).classed("dim", d => d !== L);
+    d3.select("#hlabels").selectAll("text").classed("dim", true);
+    return;
+  }
   const casc = sel && $("mode").value === "cascade" ? cascade(sel) : null;        // null: highlight direct links
   const near = new Set(!sel ? [] : casc ? [sel.id, ...casc.depth.keys()] : [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)]);
   const inCascade = d => casc && casc.edges.has(d.source.id + "|" + d.target.id);
@@ -881,6 +903,7 @@ function applyStyles() {
   d3.select("#links").selectAll("line")
     .attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
     .classed("off", d => !d.active)
+    .classed("picked", false)
     .classed("casc", d => inCascade(d))
     .classed("hi", d => sel && !casc && (d.source.id === sel.id || d.target.id === sel.id))
     .classed("dim", d => sel && (casc ? !inCascade(d) : d.source.id !== sel.id && d.target.id !== sel.id));
@@ -963,7 +986,37 @@ function detail(n) {
   $("panel").innerHTML = h; $("panel").scrollTop = 0; wireLinks();
 }
 function wireLinks() { $("panel").querySelectorAll("[data-go]").forEach(a => a.onclick = () => select(a.dataset.go)); }
+function selectLink(l) {
+  state.selected = null; state.pickedLink = l;
+  linkDetail(l); applyStyles();
+}
+const SKIP_DEP = new Set(["dependencySource", "dependencyTarget", "relationshipType", "dependencyRole", "criticality"]);
+function linkDetail(l) {
+  const a = l.source, b = l.target, go = n => `<a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a>`;
+  const deps = l.rels.filter(r => r.dep), plain = l.rels.filter(r => !r.dep);
+  let h = `<h2>${esc(a.short)} – ${esc(b.short)}</h2><div class="sub"><span class="pill">Relationship</span><span class="muted">${l.rels.length} recorded between these two records</span></div>`;
+  h += `<table><tr><td>${TYPES[a.type].label}</td><td>${go(a)}<div class="muted" style="font-size:11.5px">${esc(a.name)}</div></td></tr><tr><td>${TYPES[b.type].label}</td><td>${go(b)}<div class="muted" style="font-size:11.5px">${esc(b.name)}</div></td></tr></table>`;
+  deps.forEach(r => {
+    const d = r.dep, src = state.byId.get(d.source), tgt = state.byId.get(d.target);
+    const provider = PROVIDES.test(d.rel) ? src : tgt, dependent = provider === src ? tgt : src;
+    h += `<h3>Dependency${d.id !== "nested" ? ` <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(d.id)}</span>` : ""}</h3>`;
+    h += `<p style="margin:4px 0 8px"><b>${go(dependent)} depends on ${go(provider)}.</b></p><table>`;
+    h += `<tr><td>Stated as</td><td>${esc(src.short)} → ${esc(d.rel || "depends on")} → ${esc(tgt.short)}</td></tr>`;
+    if (d.role) h += `<tr><td>Role</td><td>${esc(d.role)}</td></tr>`;
+    h += `<tr><td>Criticality</td><td>${d.criticality ? esc(d.criticality) : `<span class="muted">not stated</span>`}</td></tr>`;
+    flatten(d.node, "", []).filter(([k]) => !SKIP_DEP.has(k)).forEach(([k, vs]) => { h += `<tr><td>${esc(humanize(k))}</td><td>${vs.map(v => v && v.go ? go(state.byId.get(v.go)) : esc(v)).join("; ")}</td></tr>`; });
+    h += `</table>`;
+    if (d.id === "nested") h += `<p class="muted" style="font-size:11.5px;margin:6px 0 0">Recorded inside one of the two records, not as a row of the dependencies tab, so it has no id, mitigation or monitoring details.</p>`;
+  });
+  if (plain.length) {
+    h += `<h3>${deps.length ? "Other links" : "Links"} (${plain.length})</h3>`;
+    plain.forEach(r => { const f = state.byId.get(r.from), t = state.byId.get(r.to); h += `<div class="nb" style="display:block">${go(f)} <span class="muted">→ ${esc(r.label)} →</span> ${go(t)}</div>`; });
+    h += `<p class="muted" style="font-size:11.5px;margin:6px 0 0">These come from a field of the record on the left of each arrow that names the other record. They carry no criticality and are not used to trace what is downstream.</p>`;
+  }
+  $("panel").innerHTML = h; $("panel").scrollTop = 0; wireLinks();
+}
 function select(id) {
+  state.pickedLink = null;
   state.selected = id && state.byId.has(id) ? id : null;
   if (state.selected) { const n = state.byId.get(id); if (state.hidden.has(n.type)) { state.hidden.delete(n.type); legend(); } detail(n); } else overview();
   applyStyles();
