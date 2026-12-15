@@ -250,5 +250,5 @@ The files are split so that each stays small as the data grows: an assistant rea
 a table, and only the record files a question needs. Community
 detection in these files needs `pip install networkx`; without it that one file says so.
 
-The record-type icons and the wand on the "Ask AI" button are from Font Awesome Free (https://fontawesome.com), icons licensed
+The record-type icons and the wand on the "Ask AI" button and the download arrow on "Get the data" are from Font Awesome Free (https://fontawesome.com), icons licensed
 CC BY 4.0; the SVG paths are embedded in `index.html`.
