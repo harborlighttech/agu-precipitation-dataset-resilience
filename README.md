@@ -1,0 +1,104 @@
+# Climate data knowledge graph viewer
+
+A static site that draws the knowledge graph in `data/kg.json` as a node graph.
+Communities are found with the Louvain method and used to group and color the nodes.
+Click a node to see what it is and to highlight its links.
+
+**The data in `data/` is synthetic.** Every organization, dataset, person, score and
+relationship was invented to test the viewer.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The web app (one file; libraries and fonts are in `lib/`) |
+| `data/kg.json` | The knowledge graph the app loads by default |
+| `data/kg-workbook.xlsx` | The same data as a workbook, one tab per content type |
+| `tools/sheet_to_json.py` | Converts the Google Spreadsheet (or an .xlsx export) to JSON |
+| `tools/template.json` | The JSON template (schema 4.0.0) the converter follows |
+| `tools/generate_synthetic.py` | Regenerates the synthetic data |
+
+## Host on GitHub Pages
+
+1. Create a repository and commit everything in this folder to it.
+2. In the repository: Settings > Pages > "Deploy from a branch", branch `main`, folder `/ (root)`.
+3. Open `https://<user>.github.io/<repo>/`.
+
+## Point the app at a JSON file
+
+- Default: edit `DEFAULT_DATA_URL` near the top of the script in `index.html`.
+- Per link: add `?data=<url>` to the page address, e.g.
+  `https://<user>.github.io/<repo>/?data=https://raw.githubusercontent.com/<user>/<repo>/main/data/kg.json`
+- In the page: paste a URL in the "Data URL" box and press Load.
+
+The host of the JSON must allow cross-origin requests. GitHub Pages and
+`raw.githubusercontent.com` do.
+
+## Update the data from the Google Spreadsheet
+
+```
+pip install openpyxl
+python tools/sheet_to_json.py --sheet <spreadsheet id or URL> --out data/kg.json
+git commit -am "Update knowledge graph" && git push
+```
+
+`--sheet` downloads the spreadsheet as .xlsx, which works only while the sheet is shared
+as "Anyone with the link can view". Otherwise use File > Download > Microsoft Excel and
+run `python tools/sheet_to_json.py --xlsx <file> --out data/kg.json`.
+
+### Spreadsheet layout
+
+- One tab per content type: `datasets`, `people`, `organizations`, `systems`,
+  `instruments`, `platforms`, `fundingSources`, `dependencies`
+  (`documentation` and `events` tabs are converted too if you add them).
+- Row 1: field paths from the template (do not rename). Row 2: entry hints (ignored).
+  Data starts on row 3. A row with an empty `id` is skipped.
+- A header ending in `[]` holds several values in one cell, separated by `;`.
+- A list of records is one record per line in the cell: `key: value | key: value`.
+- Links between records are made by typing another record's `id`.
+- R* scores are computed, not typed: fill each factor's `present` (Yes/No) and `notes`;
+  the converter adds the factor text and points and computes component and composite scores.
+
+## How links are found
+
+The app links two records when any field of one holds the `id` of the other, and it
+adds every record in `dependencies` as a link between its source and target. Louvain
+runs on that undirected graph (a pair with several relationships gets a higher weight).
+
+"Communities from" in the page chooses what Louvain runs on:
+
+- **All links**: every link, as above.
+- **Dependencies only**: just the records in `dependencies`, weighted by criticality
+  (critical 4, high 3, medium 2, low 1; unstated 2). Other links are still drawn, faint and
+  dashed, and still show when you click a node. Records that no dependency mentions are
+  gray and belong to no community.
+
+## Most critical nodes
+
+The side panel ranks nodes by **datasets downstream**: how many datasets would be affected,
+directly or through a chain, if that node failed. It is traced through the `dependencies`
+records only, at the level chosen in "Dependencies traced" (default: high and critical).
+
+Direction: a dependency record reads "source *relationship* target". The source depends on
+the target (`Requires`), except when the relationship starts with funds, produces,
+calibrates, validates, provides, supports or feeds; then the target depends on the source.
+
+**Risk-weighted** multiplies datasets downstream by a rough chance of failure read from the
+record. The scales are a starting point, set in `likelihood()` in `index.html`:
+
+| Type | Field | Scale |
+|---|---|---|
+| Dataset | R* composite score | score / 100 |
+| Person | `careerStatus.separationRisk.level` | high 0.7, medium 0.4, low 0.15; plus 0.2 with no successor identified |
+| Funding source | `stabilityAssessment.fundingStability` | at risk 0.8, uncertain 0.5, stable 0.15 |
+| System | `riskAssessment.overallRiskLevel` | critical 0.9, high 0.7, medium 0.4, low 0.15 |
+| Organization | `continuityAndRisk.organizationalRiskLevel` | as for systems |
+
+"Size by: Downstream datasets" sizes the nodes by the same count.
+
+## Look and feel
+
+Fonts and colors follow https://data.agu.org/impactful-datasets/ : Montserrat for headings and
+labels, Lora for running text, and that site's ink, rule and category colors. They are set as
+CSS variables at the top of `index.html`. The font files in `lib/fonts/` are under the SIL Open
+Font License (license texts alongside).

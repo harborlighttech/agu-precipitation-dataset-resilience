@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate data knowledge graph</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("lib/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("lib/fonts/lora-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("lib/fonts/lora-latin-wght-italic.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    /* palette and type taken from data.agu.org/impactful-datasets */
+    --primary: #244C5A; --secondary: #007DBA; --mark-bg: #E4F2FA;
+    --page: #F5F7F8; --surface: #FFFFFF; --ink: #244C5A; --ink2: #587380; --ink3: #5E7682; --line: #E8EEF0; --axis: #D5DFE3;
+    --c1: #007DBA; --c2: #A24B2E; --c3: #2F7D5C; --c4: #6B4C93; --c5: #8C6410; --c6: #00778A; --c7: #244C5A; --c8: #6B5B4B;
+    --other: #A9B7BD; --edge: #9FB3BC; --hi: #244C5A;
+    --f-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "Lora", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 400 14px/1.45 var(--f-display); color: var(--ink); background: var(--page); display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---- header ---- */
+  header { background: var(--surface); border-bottom: 1px solid var(--axis); border-top: 4px solid var(--secondary); }
+  .brandbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 20px 10px; }
+  .brandbar .titles { margin-right: auto; }
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+  header h1 { font-size: 24px; line-height: 1.15; margin: 2px 0 0; font-weight: 800; letter-spacing: -.028em; color: var(--primary); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; padding: 10px 20px 12px; background: var(--page); border-top: 1px solid var(--line); }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
+  .field.grow { flex: 1 1 260px; }
+  .field .row { display: flex; gap: 6px; align-items: center; }
+  input, select, button { font: 500 13px/1.2 var(--f-display); color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; padding: 7px 9px; }
+  input:focus, select:focus, button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; border-color: var(--secondary); }
+  select { padding-right: 6px; cursor: pointer; }
+  button { cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); background: var(--page); padding: 8px 12px; }
+  button:hover { border-color: var(--ink3); color: var(--ink); }
+  button.primary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+  button.primary:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+  #search { width: 230px; }
+  #url { flex: 1; min-width: 160px; font-size: 12px; }
+  input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--secondary); width: 130px; height: 30px; }
+  #resv { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0; min-width: 22px; }
+  #notice { display: none; background: #FFF6DD; color: #5A4300; border-bottom: 1px solid #EBD9A2; padding: 6px 20px; font-size: 12.5px; font-weight: 500; }
+  #notice::before { content: "Test data"; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #8C6410; color: #fff; border-radius: 3px; padding: 2px 6px; margin-right: 8px; }
+
+  /* ---- map ---- */
+  main { flex: 1; display: flex; min-height: 0; }
+  #stage { flex: 1; position: relative; min-width: 0; background: var(--surface); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px; }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; }
+  svg:active { cursor: grabbing; }
+  .hull { fill-opacity: .08; stroke-opacity: .45; stroke-width: 1.5; stroke-linejoin: round; }
+  .hull-label { font: 700 14px var(--f-display); letter-spacing: .06em; text-transform: uppercase; fill: var(--ink2); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .link { stroke: var(--edge); stroke-width: 1; stroke-opacity: .45; }
+  .link.off { stroke-opacity: .16; stroke-dasharray: 2 3; }
+  .link.hi { stroke: var(--hi); stroke-opacity: .9; stroke-width: 1.8; }
+  .node path { stroke: var(--surface); stroke-width: 2; cursor: pointer; transition: opacity .15s; }
+  .node:hover path { stroke: var(--primary); }
+  .node.sel path { stroke: var(--primary); stroke-width: 3.5; }
+  .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+  .dim { opacity: .13; }
+  .link.dim { stroke-opacity: .06; opacity: 1; }
+  .hit { fill: transparent; stroke: none !important; }
+  #tip { position: absolute; pointer-events: none; background: var(--primary); color: #fff; padding: 7px 10px; border-radius: 4px; font-size: 12px; line-height: 1.4; display: none; max-width: 290px; z-index: 5; }
+  #tip b { font-weight: 700; }
+  #legend { position: absolute; left: 14px; bottom: 14px; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 10px 12px; font-size: 12px; max-width: 280px; }
+  #legend h3 { margin: 0 0 5px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--ink3); }
+  #legend .row { display: flex; align-items: center; gap: 7px; padding: 2px 0; cursor: pointer; user-select: none; font-weight: 500; }
+  #legend .row:hover { color: var(--secondary); }
+  #legend .row.off { opacity: .35; }
+  #legend svg { width: 16px; height: 16px; flex: none; cursor: inherit; }
+  #legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; margin: 0 2px; }
+  #stats { position: absolute; right: 14px; bottom: 14px; font-size: 11px; font-weight: 500; color: var(--ink2); background: var(--surface); border: 1px solid var(--axis); padding: 4px 9px; border-radius: 999px; }
+  #err { padding: 24px; color: #A24B2E; font-weight: 600; display: none; }
+
+  /* ---- side panel ---- */
+  aside { width: 380px; max-width: 46vw; background: var(--surface); border-left: 1px solid var(--axis); overflow: auto; padding: 18px 20px 28px; }
+  aside h2 { font-size: 20px; line-height: 1.2; margin: 0 0 6px; font-weight: 800; letter-spacing: -.024em; color: var(--primary); }
+  aside .sub { color: var(--ink2); font-size: 12px; margin-bottom: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  aside h3 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .11em; color: var(--ink3); margin: 22px 0 8px; font-weight: 600; padding-bottom: 6px; border-bottom: 2px solid var(--primary); }
+  aside p { font: 400 14.5px/1.55 var(--f-body); color: var(--ink2); margin: 8px 0; }
+  aside p.muted { font-size: 13.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--axis); background: var(--page); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; color: var(--ink); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  td { padding: 6px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  td:first-child { color: var(--ink2); padding-right: 10px; width: 44%; word-break: break-word; }
+  td:last-child { word-break: break-word; }
+  th { text-align: right; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); font-weight: 600; padding: 4px 0 6px 8px; border-bottom: 1px solid var(--axis); cursor: pointer; white-space: nowrap; }
+  th:hover { color: var(--secondary); }
+  th:first-child { text-align: left; padding-left: 0; }
+  td.num { text-align: right; width: auto; color: var(--ink); font-weight: 600; padding-left: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.who { width: auto; color: var(--ink); font-weight: 500; }
+  .nb { display: flex; gap: 7px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .nb a, aside td a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 2px; cursor: pointer; }
+  .nb a:hover, aside td a:hover { color: var(--secondary); text-decoration-color: var(--secondary); }
+  .nb .rel { color: var(--ink2); font-size: 11.5px; margin-left: auto; text-align: right; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; background: var(--secondary); border-radius: 3px; }
+  .score span { letter-spacing: 0; }
+  table.rank { table-layout: fixed; } table.rank th { white-space: normal; vertical-align: bottom; } table.rank th:first-child, table.rank td.who { width: 52%; }
+  .score { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--primary); }
+  details summary { cursor: pointer; color: var(--ink2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-top: 20px; padding: 8px 0; border-top: 1px solid var(--axis); }
+  details summary:hover { color: var(--secondary); }
+  .muted { color: var(--ink2); }
+  #helpLink { color: var(--secondary); font-weight: 600; }
+
+  /* ---- guide ---- */
+  dialog { border: 1px solid var(--axis); border-radius: 6px; padding: 0; width: min(900px, 95vw); max-height: 90vh; overflow: auto; color: var(--ink); background: var(--surface); }
+  dialog::backdrop { background: rgba(36, 76, 90, .55); }
+  #help .head { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 16px 26px 12px; border-bottom: 1px solid var(--axis); border-top: 4px solid var(--secondary); }
+  #help .top { display: flex; justify-content: space-between; align-items: center; }
+  #help .head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.028em; color: var(--primary); }
+  #helpNav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  #helpNav a { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--axis); background: var(--page); border-radius: 4px; padding: 4px 9px; cursor: pointer; color: var(--ink2); }
+  #helpNav a:hover { border-color: var(--secondary); color: var(--secondary); background: var(--mark-bg); }
+  #help .body { padding: 8px 26px 28px; font: 400 16px/1.62 var(--f-body); color: var(--ink2); }
+  #help .body b { color: var(--ink); font-weight: 600; }
+  #help .body a[data-to] { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  #help section { padding-top: 6px; border-top: 1px solid var(--line); margin-top: 24px; }
+  #help section:first-child { border-top: 0; margin-top: 4px; }
+  #help h3 { font: 800 19px/1.25 var(--f-display); letter-spacing: -.02em; color: var(--primary); margin: 18px 0 8px; }
+  #help p { margin: 8px 0; }
+  #help ul { margin: 8px 0; padding-left: 22px; }
+  #help li { margin: 5px 0; }
+  #help li::marker { color: var(--secondary); }
+  #help table { font: 400 13.5px/1.5 var(--f-display); margin: 10px 0 14px; }
+  #help td { padding: 8px 12px 8px 0; color: var(--ink2); }
+  #help td:first-child { color: var(--ink); font-weight: 700; width: 28%; }
+  #help .note { border-left: 4px solid var(--secondary); padding: 10px 14px; margin: 12px 0; background: var(--mark-bg); color: var(--ink); border-radius: 0 4px 4px 0; }
+  #help table.grid td, #help table.grid th { border: 1px solid var(--axis); padding: 10px 12px; text-align: left; cursor: default; font-size: 13.5px; white-space: normal; text-transform: none; letter-spacing: 0; }
+  #help table.grid th { background: var(--page); color: var(--ink); font-weight: 700; }
+  #help table.grid td:first-child { width: 22%; background: var(--page); }
+
+  @media (max-width: 760px) { main { flex-direction: column; } aside { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--axis); max-height: 45vh; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandbar">
+    <div class="titles"><div class="eyebrow">Dataset risk · knowledge graph</div><h1>Climate data knowledge graph</h1></div>
+    <input id="search" list="names" placeholder="Find a record by name or id" autocomplete="off" aria-label="Find a record"><datalist id="names"></datalist>
+    <button id="helpBtn" class="primary" type="button">How to use this tool</button>
+  </div>
+  <div class="toolbar">
+    <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option></select></label>
+    <label class="field" title="Which links the Louvain method uses. Dependencies only: just the records in the dependencies collection, weighted by criticality (critical 4, high 3, medium 2, low 1).">Communities from <select id="basis"><option value="all">All links</option><option value="deps">Dependencies only</option></select></label>
+    <label class="field" title="Higher values split the graph into more, smaller communities">Resolution <span class="row"><input id="res" type="range" min="0.4" max="2" step="0.1" value="1"><span id="resv">1.0</span></span></label>
+    <label class="field" title="What node size shows. Downstream datasets: how many datasets would be affected if this node failed, following the dependency records.">Size by <select id="sizeBy"><option value="links">Number of links</option><option value="reach">Downstream datasets</option></select></label>
+    <label class="field" title="Which dependency records count when tracing what is downstream of a node">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
+    <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
+  </div>
+</header>
+<div id="notice"></div>
+<main>
+  <div id="stage">
+    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
+    <div id="tip"></div>
+    <div id="legend"></div>
+    <div id="stats"></div>
+    <div id="err"></div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="head">
+    <div class="top"><h2 id="helpTitle">How to use this tool</h2><button id="helpClose" type="button">Close</button></div>
+    <nav id="helpNav" aria-label="Sections of this guide">
+      <a data-to="h-gist">In brief</a><a data-to="h-map">Reading the map</a><a data-to="h-explore">Exploring</a><a data-to="h-groups">Groups</a><a data-to="h-settings">Grouping settings</a><a data-to="h-rstar">R* score</a><a data-to="h-critical">What matters most</a><a data-to="h-questions">Common questions</a><a data-to="h-care">Limits</a><a data-to="h-terms">Terms</a>
+    </nav>
+  </div>
+  <div class="body">
+
+    <section id="h-gist">
+      <h3>In brief</h3>
+      <p>This is a map of what it takes to keep a set of climate datasets alive: the datasets themselves, and the people, organizations, systems, instruments, platforms and funding behind them. Its purpose is to show what depends on what, so you can see where losing one person, system or budget line would put data at risk.</p>
+      <ul>
+        <li><b>Shapes</b> are things. <b>Lines</b> are relationships between them.</li>
+        <li><b>Colors</b> mark groups of things that are closely tied together. A group shows what is <i>connected</i>, not what is <i>in danger</i>.</li>
+        <li><b>Click any shape</b> to see what it is and what it is linked to.</li>
+        <li>The <b>Most critical nodes</b> list tells you where a failure would affect the most datasets.</li>
+        <li>The map shows only what has been recorded. An empty or unlinked record means "not entered yet", not "safe".</li>
+      </ul>
+    </section>
+
+    <section id="h-map">
+      <h3>Reading the map</h3>
+      <table>
+        <tr><td>Shape</td><td>The kind of thing: circle for a dataset, triangle for a person, square for an organization, diamond for a system, three-pointed shape for an instrument, star for a platform (a satellite, station network or site), plus sign for a funding source. The legend at the bottom left lists them with counts.</td></tr>
+        <tr><td>Line</td><td>A relationship between two records, such as "is the steward of", "is produced by" or "is funded by". One line can stand for several relationships between the same pair; hover over it, or click either end, to see them.</td></tr>
+        <tr><td>Color</td><td>The group the record belongs to (see <a data-to="h-groups">Groups</a>). With "Color by: Entity type", color shows the kind of thing instead and the groups are shown only by the shaded outlines.</td></tr>
+        <tr><td>Shaded outline</td><td>Drawn around each group, with the group's name above it.</td></tr>
+        <tr><td>Size</td><td>By default, how many links the record has. With "Size by: Downstream datasets", how many datasets depend on it (see <a data-to="h-critical">What matters most</a>).</td></tr>
+        <tr><td>Position</td><td>Records are pulled toward the other members of their group, so closeness means "same group". Exact position, left or right, up or down, has no meaning.</td></tr>
+        <tr><td>Gray shape</td><td>Appears with "Communities from: Dependencies only". No dependency has been recorded for this record, so it belongs to no group.</td></tr>
+        <tr><td>Faint dashed line</td><td>Also with "Dependencies only": a relationship that is not a recorded dependency. It is shown for context but does not affect the grouping.</td></tr>
+        <tr><td>Names on the map</td><td>Datasets and organizations are always named. Other names appear when you hover, or when you click a record linked to them.</td></tr>
+      </table>
+    </section>
+
+    <section id="h-explore">
+      <h3>Exploring</h3>
+      <ul>
+        <li><b>Click a shape.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
+        <li><b>Click the background</b> to clear the selection and return to the overview.</li>
+        <li><b>Hover</b> over a shape or a line for a quick summary without selecting it.</li>
+        <li><b>Scroll</b> to zoom, <b>drag the background</b> to move the map, <b>drag a shape</b> to pull it aside.</li>
+        <li><b>Find</b> jumps to a record by name or id.</li>
+        <li><b>Legend:</b> click an entity type to hide or show it; click a group to jump to its central record.</li>
+        <li><b>Underlined names</b> in the panel are links: click one to move to that record.</li>
+      </ul>
+      <p><b>What the panel shows for a record</b></p>
+      <table>
+        <tr><td>Heading</td><td>Its name, the kind of thing it is, its group and its id.</td></tr>
+        <tr><td>R* vulnerability</td><td>Datasets only. See <a data-to="h-rstar">R* score</a>.</td></tr>
+        <tr><td>Criticality</td><td>How much depends on this record. See <a data-to="h-critical">What matters most</a>.</td></tr>
+        <tr><td>Links</td><td>Every record it is linked to, with the relationship. The arrow gives the direction: <b>→</b> means this record refers to the other (for example, this dataset names that person as its steward); <b>←</b> means the other record refers to this one.</td></tr>
+        <tr><td>All filled fields</td><td>Everything recorded about it, for checking the detail behind a score.</td></tr>
+      </table>
+    </section>
+
+    <section id="h-groups">
+      <h3>Groups (communities)</h3>
+      <p>The tool sorts the map into groups of records that are much more connected to each other than to the rest. Nobody assigns the groups by hand. They are found from the pattern of lines, using a standard technique called the Louvain method.</p>
+      <p><b>Read a group as things that share a fate.</b> A typical group is a family of datasets together with the people, systems and funding that produce them. If something in the group fails, the other members are the first place the effects would show.</p>
+
+      <p><b>A group shows what is connected, not what is at risk.</b> The grouping never looks at risk scores, retirement dates or funding stability. So one group can hold a very vulnerable dataset and a healthy one side by side, simply because they share people or systems. For example, a group might contain dataset A with an R* score of 80 and dataset B with a score of 30.</p>
+      <p>What the group does tell you is that A and B have things in common, and that is worth checking. Ask whether whatever makes A risky also applies to B:</p>
+      <ul>
+        <li><b>If the cause is shared, B is exposed too.</b> For example, both rely on the same person, who is about to retire with no successor. B's own score may not show this yet.</li>
+        <li><b>If the cause is specific to A, B is not affected.</b> For example, A is stored in an obsolete file format and B is not.</li>
+      </ul>
+      <p>To find out which, click each dataset and compare the people, systems and funding in its links. A name that appears for both is a shared dependency. So being in the same group as a high-risk dataset is a reason to look closer, not a conclusion either way.</p>
+
+      <p><b>Other things to read from the groups</b></p>
+      <ul>
+        <li><b>Several high-risk datasets in one group</b> often have one cause, such as the same understaffed team. That is one problem to fix, not several.</li>
+        <li><b>Lines that cross between groups</b> are the routes by which trouble can spread from one family of datasets to another. A record with several crossing lines is a bridge; if it is also fragile, it deserves early attention.</li>
+        <li><b>A group with few or no crossing lines</b> is self-contained: its problems stay local, and so do its fixes.</li>
+        <li><b>A group that mixes many kinds of record</b> (datasets, people, a system, funding) is a complete production line. A group of only systems or only people usually means shared infrastructure or a shared team.</li>
+      </ul>
+
+      <p><b>Group names, colors and the quality figure</b></p>
+      <ul>
+        <li>A group is named for its most connected dataset, for example "C2 · GMP-CDR". The name is a label, not a statement that this dataset is in charge.</li>
+        <li>Groups are numbered and colored by size, largest first. When you change a setting and the groups change, a color can move to a different group. Follow the names, not the colors.</li>
+        <li><b>Modularity</b>, at the bottom right, says how cleanly the map divides: near 0 means the groups are barely distinct, and values above about 0.3 mean clear groups. Compare it only between results at the same Resolution setting.</li>
+      </ul>
+    </section>
+
+    <section id="h-settings">
+      <h3>Settings that change the grouping</h3>
+      <table>
+        <tr><td>Communities from: All links</td><td>Groups by every kind of relationship, including who employs whom and where data is archived. Answers <b>"what belongs together?"</b> Every line counts about the same, whether it is a critical input or a backup copy.</td></tr>
+        <tr><td>Communities from: Dependencies only</td><td>Groups by recorded dependencies alone, with critical ones counting more than minor ones. Answers <b>"what fails together?"</b> This is usually the better setting for risk questions, but it is only as complete as the dependency records.</td></tr>
+        <tr><td>Resolution</td><td>A zoom for the grouping, not for the picture. <b>Left</b>: fewer, broader groups, closer to whole programs; useful for questions about where to direct funding. <b>Middle (1.0)</b>: the standard setting; groups are roughly production lines. <b>Right</b>: more, tighter groups, such as a processing chain separate from the archive that stores its output; useful for deciding which specific person or system to back up first.</td></tr>
+        <tr><td>Color by</td><td>Switches color between group and kind of thing. It does not change the grouping.</td></tr>
+      </table>
+      <p><b>Using Resolution to test a group.</b> Move the slider and watch what happens.</p>
+      <ul>
+        <li>A group that <b>stays the same</b> across much of the slider is tightly bound. Its members really do rely on each other, so plan for them together.</li>
+        <li>A group that <b>splits early</b> as you slide right has a weak tie inside it. The pieces can be protected separately.</li>
+        <li>Two groups that <b>merge</b> as you slide left are closer to each other than to the rest.</li>
+      </ul>
+      <p>There is no single correct setting. Pick the one that matches the scale of the decision you are making.</p>
+    </section>
+
+    <section id="h-rstar">
+      <h3>The R* score (datasets)</h3>
+      <p>R* is a vulnerability score from 0 to 100 for a dataset. <b>Higher means more vulnerable.</b> It is built from a checklist and combines four parts, shown as bars in the panel:</p>
+      <table>
+        <tr><td>Data (D)</td><td>How much would be lost: is the record irreplaceable, is it the only source, do many uses depend on it, is it a long continuous record. Higher is worse. Counts for 40% of R*.</td></tr>
+        <tr><td>People (P)</td><td>Exposure to losing key people: no succession plan, staff close to retirement, knowledge that is not written down, one person everything depends on. Higher is worse. Counts for 30%.</td></tr>
+        <tr><td>Repository resilience (RRS)</td><td>How well the hosting repository can absorb a shock: copies in separate places, verified backups, tested recovery, stable funding. <b>This bar runs the other way: higher is better</b>, and a high value lowers R*. Counts for 20%.</td></tr>
+        <tr><td>Data integrity (DIRS)</td><td>The condition of the data itself: obsolete formats, no archive plan, poor documentation, no persistent identifier, signs of decay. Higher is worse. Counts for 10%.</td></tr>
+      </table>
+      <ul>
+        <li><b>Use the bars to see why</b> a score is high. Two datasets with the same R* can need different fixes: one a succession plan, the other a second copy of the data.</li>
+        <li><b>R* is for comparing datasets</b> assessed the same way, to decide which to look at first. It is not a probability of loss.</li>
+        <li><b>The risk label</b> (critical, high, medium, low) beside the score is entered by the assessor; it is not calculated by this tool.</li>
+        <li><b>R* describes the dataset on its own.</b> It does not include how many other datasets depend on it. That is what the next section adds.</li>
+      </ul>
+    </section>
+
+    <section id="h-critical">
+      <h3>Finding what matters most</h3>
+      <p>Two different questions are easy to confuse: <b>how fragile</b> is something, and <b>how much rests on it</b>. The tool measures them separately and then combines them.</p>
+      <table>
+        <tr><td>Datasets downstream</td><td>How much rests on it: the number of datasets that would be affected if this record failed, including knock-on effects. If a gauge network feeds a monthly analysis that feeds a global record, all of those count for the gauge network. It applies to any record, so a person, a system or a funding source can score highly.</td></tr>
+        <tr><td>Direct dependents</td><td>How many records depend on it in one step. A large gap between this and "datasets downstream" means its importance comes from long chains.</td></tr>
+        <tr><td>Chance of failure (rough)</td><td>How fragile it is, as a number from 0 to 1 taken from what is already recorded: the R* score for a dataset, retirement and succession information for a person, stability for funding, the risk level for a system. The panel says which field it came from.</td></tr>
+        <tr><td>Risk-weighted</td><td>Datasets downstream multiplied by the chance of failure. High means a lot rests on it <i>and</i> it is fragile.</td></tr>
+      </table>
+      <p><b>Reading the two together</b></p>
+      <table class="grid">
+        <tr><th></th><th>Fragile</th><th>Sturdy</th></tr>
+        <tr><td>Much rests on it</td><td><b>Act first.</b> A failure is plausible and would spread widely.</td><td><b>Protect and watch.</b> Fine today, but a change here (a retirement, a budget cut) would matter a great deal.</td></tr>
+        <tr><td>Little rests on it</td><td><b>Contained risk.</b> The record itself may be lost, but little else goes with it. Weigh by its own value.</td><td><b>Low priority.</b></td></tr>
+      </table>
+      <ul>
+        <li>The <b>Most critical nodes</b> list in the overview ranks records by "Datasets downstream". Click the "Risk-weighted" heading to rank by that instead.</li>
+        <li><b>When the two rankings disagree, that is informative.</b> A person with the widest reach but a trained successor drops down the risk-weighted list; a person with a smaller reach, near retirement and with no successor, rises.</li>
+        <li><b>Size by: Downstream datasets</b> shows the same count on the map: the bigger the shape, the more depends on it.</li>
+        <li><b>Dependencies traced</b> sets which dependencies count. "High and critical" ignores minor ones; "Critical only" shows the hard requirements; "All" includes everything recorded.</li>
+        <li><b>A dash</b> in the risk-weighted column means nothing recorded for that record says how fragile it is.</li>
+      </ul>
+    </section>
+
+    <section id="h-questions">
+      <h3>Common questions and where to look</h3>
+      <table>
+        <tr><td>Which datasets are most at risk?</td><td>Overview, "Datasets by R* vulnerability". Click one and read its four bars to see why.</td></tr>
+        <tr><td>If this person leaves, what is affected?</td><td>Find and click the person. Read "Datasets downstream" under Criticality.</td></tr>
+        <tr><td>What does this dataset rely on?</td><td>Click the dataset and read its Links: the people, systems, funding and input datasets listed there.</td></tr>
+        <tr><td>Where would one fix protect the most data?</td><td>Overview, "Most critical nodes", sorted by "Risk-weighted". Start at the top.</td></tr>
+        <tr><td>Is risk concentrated in one place?</td><td>Look for a group holding several high-R* datasets, then click each and look for a person, system or funding source they share.</td></tr>
+        <tr><td>Could a problem spread to other datasets?</td><td>Set "Communities from: Dependencies only" and look at the lines that cross between groups, and at what sits at each end.</td></tr>
+        <tr><td>Is this healthy dataset exposed through its neighbors?</td><td>Click it, then click the high-risk datasets in its group, and compare their links for shared names.</td></tr>
+        <tr><td>What have we not recorded yet?</td><td>Set "Dependencies only" and look at the gray shapes; hide entity types in the legend to narrow it down.</td></tr>
+      </table>
+    </section>
+
+    <section id="h-care">
+      <h3>Limits to keep in mind</h3>
+      <div class="note">The map can only show what has been recorded. A record with few links, a gray shape, or a count of zero means "nothing has been entered", not "nothing depends on this".</div>
+      <ul>
+        <li><b>A group is not a risk rating.</b> It shows what is connected. See <a data-to="h-groups">Groups</a>.</li>
+        <li><b>The grouping ignores direction.</b> It knows two records are tied, not which relies on which. Use the arrows in the panel and "Datasets downstream" for direction.</li>
+        <li><b>The chance-of-failure figure is approximate.</b> It turns words such as "high" or "at risk" into numbers on a simple fixed scale. Use the ranking to decide where to look, then read the underlying record.</li>
+        <li><b>Direction of a dependency must be entered correctly.</b> "A requires B" and "B requires A" give opposite answers about what is downstream.</li>
+        <li><b>Small changes can move things.</b> In a small network, adding or correcting one dependency can shift a record into another group or reorder the ranking. Treat a single assignment as a prompt, not a fact.</li>
+        <li><b>Scores are a snapshot</b> as of the "updated" date in the overview. People retire, funding changes and systems are replaced.</li>
+        <li><b>A banner at the top</b>, if present, means the data on screen is test data and not a description of real datasets.</li>
+      </ul>
+    </section>
+
+    <section id="h-terms">
+      <h3>Terms used on this page</h3>
+      <table>
+        <tr><td>Node</td><td>One record on the map: a dataset, person, organization, system, instrument, platform or funding source.</td></tr>
+        <tr><td>Link</td><td>A relationship between two records.</td></tr>
+        <tr><td>Dependency</td><td>A relationship recorded specifically as "this needs that", with a criticality (critical, high, medium or low).</td></tr>
+        <tr><td>Community</td><td>A group of records more connected to each other than to the rest.</td></tr>
+        <tr><td>Louvain method</td><td>The standard technique used to find the communities.</td></tr>
+        <tr><td>Resolution</td><td>The setting that makes communities broader or tighter.</td></tr>
+        <tr><td>Modularity</td><td>A figure for how cleanly the map divides into communities.</td></tr>
+        <tr><td>Downstream</td><td>Everything that depends on a record, directly or through a chain.</td></tr>
+        <tr><td>R*</td><td>A dataset's vulnerability score, 0 to 100; higher is more vulnerable.</td></tr>
+        <tr><td>Criticality</td><td>How much rests on a record.</td></tr>
+      </table>
+    </section>
+  </div>
+</dialog>
+<script src="lib/d3.min.js"></script>
+<script src="lib/graphology.umd.min.js"></script>
+<script src="lib/graphology-library.min.js"></script>
+<script>
+/* ------------------------------------------------------------------ *
+ * Configuration: point DEFAULT_DATA_URL at your JSON file, or pass    *
+ * ?data=<url> in the page address. The URL must allow cross-origin    *
+ * requests (GitHub Pages and raw.githubusercontent.com both do).      *
+ * ------------------------------------------------------------------ */
+const DEFAULT_DATA_URL = "data/kg.json";
+
+const TYPES = {
+  datasets:       { label: "Dataset",        symbol: d3.symbolCircle },
+  people:         { label: "Person",         symbol: d3.symbolTriangle },
+  organizations:  { label: "Organization",   symbol: d3.symbolSquare },
+  systems:        { label: "System",         symbol: d3.symbolDiamond },
+  instruments:    { label: "Instrument",     symbol: d3.symbolWye },
+  platforms:      { label: "Platform",       symbol: d3.symbolStar },
+  fundingSources: { label: "Funding source", symbol: d3.symbolCross },
+};
+const TYPE_KEYS = Object.keys(TYPES);
+const SLOT = i => i < 8 ? `var(--c${i + 1})` : "var(--other)";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const humanize = k => k.replace(/\[\]$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ").toLowerCase();
+
+let state = { nodes: [], links: [], byId: new Map(), selected: null, hidden: new Set(), sim: null, data: null, communities: [] };
+
+/* ---------- data -> graph ---------- */
+function nameOf(e) {
+  const b = e.basicInformation || {};
+  return b.name || b.title || (e.eventDetails && e.eventDetails.title) || e.id;
+}
+function shortOf(e) {
+  const b = e.basicInformation || {};
+  const n = b.shortName || nameOf(e);
+  return n.length > 26 ? n.slice(0, 24).trimEnd() + "…" : n;
+}
+function flatten(obj, prefix, out) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    const p = prefix ? prefix + "." + k : k;
+    if (v === null || v === "" || (Array.isArray(v) && !v.length)) continue;
+    if (Array.isArray(v)) {
+      if (typeof v[0] === "object") v.forEach((it, i) => flatten(it, `${p}[${i + 1}]`, out));
+      else out.push([p, v.join("; ")]);
+    } else if (typeof v === "object") flatten(v, p, out);
+    else out.push([p, v]);
+  }
+  return out;
+}
+function buildGraph(data) {
+  const nodes = [], byId = new Map();
+  for (const type of TYPE_KEYS) for (const e of data[type] || []) {
+    if (!e || !e.id || byId.has(e.id)) continue;
+    const n = { id: e.id, type, name: nameOf(e), short: shortOf(e), entity: e, links: [] };
+    nodes.push(n); byId.set(e.id, n);
+  }
+  const pairs = new Map();
+  const add = (a, b, label, extra) => {
+    if (a === b || !byId.has(a) || !byId.has(b)) return;
+    const key = a < b ? a + "|" + b : b + "|" + a;
+    if (!pairs.has(key)) pairs.set(key, { source: a, target: b, rels: [] });
+    const rels = pairs.get(key).rels;
+    if (!rels.some(r => r.from === a && r.label === label)) rels.push({ from: a, to: b, label, ...extra });
+  };
+  // 1. every field of an entity whose value is another entity's id is a link
+  const GENERIC = /^(dataset|person|system|organization|org|funding|platform|instrument|partner|recipient)$/i;
+  const relLabel = (key, parent) => { const k = key.replace(/Id$/, ""); return humanize(GENERIC.test(k) && parent ? parent : k); };
+  const scan = (owner, v, key, parent) => {
+    if (typeof v === "string") { if (byId.has(v)) add(owner, v, relLabel(key, parent)); }
+    else if (Array.isArray(v)) v.forEach(x => scan(owner, x, key, parent));
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) scan(owner, x, k, key);
+  };
+  for (const n of nodes) for (const [k, v] of Object.entries(n.entity)) if (k !== "id") scan(n.id, v, k, "");
+  // 2. explicit dependency records are links that carry criticality
+  for (const d of data.dependencies || []) {
+    const dd = d.dependencyDetails || {};
+    add(dd.sourceId, dd.targetId, (dd.relationshipType || "depends on").toLowerCase(),
+        { dependency: d.id, criticality: (d.criticalityAssessment || {}).criticality });
+  }
+  const links = [...pairs.values()];
+  for (const l of links) { byId.get(l.source).links.push(l); byId.get(l.target).links.push(l); }
+  for (const n of nodes) n.degree = n.links.length;
+  return { nodes, links, byId };
+}
+
+/* ---------- criticality: what is downstream of each node ---------- *
+ * A dependency record reads "source <relationship> target". For most relationships
+ * (requires, depends on, uses ...) the source depends on the target. For the ones in
+ * PROVIDES the source is the provider, so the target depends on the source.          */
+const PROVIDES = /^(funds|produces|calibrates|validates|provides|supports|feeds)/i;
+const CRIT_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
+const LEVEL = { critical: 0.9, high: 0.7, medium: 0.4, low: 0.15 };
+function likelihood(n) {                     // rough 0-1 chance of failure, from fields already in the record
+  const e = n.entity, lv = x => LEVEL[String(x || "").toLowerCase()];
+  if (n.type === "datasets") { const s = rstar(n); return s === null ? null : { p: s / 100, why: `R* score ${s}` }; }
+  if (n.type === "people") {
+    const lvl = ((e.careerStatus || {}).separationRisk || {}).level, base = lv(lvl); if (base === undefined) return null;
+    const noSucc = String((e.successionPlanning || {}).successorIdentified || "").toLowerCase() !== "yes";
+    return { p: Math.min(1, base + (noSucc ? 0.2 : 0)), why: `separation risk ${String(lvl).toLowerCase()}${noSucc ? ", no successor identified" : ", successor identified"}` };
+  }
+  if (n.type === "fundingSources") { const st = (e.stabilityAssessment || {}).fundingStability, p = { stable: 0.15, uncertain: 0.5, "at risk": 0.8 }[String(st || "").toLowerCase()]; return p === undefined ? null : { p, why: `funding ${String(st).toLowerCase()}` }; }
+  if (n.type === "systems") { const l = (e.riskAssessment || {}).overallRiskLevel, p = lv(l); return p === undefined ? null : { p, why: `system risk level ${String(l).toLowerCase()}` }; }
+  if (n.type === "organizations") { const l = (e.continuityAndRisk || {}).organizationalRiskLevel, p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
+  return null;
+}
+function computeCriticality() {
+  const min = +$("critMin").value, dependents = new Map();   // provider id -> ids that depend on it
+  let used = 0;
+  for (const d of state.data.dependencies || []) {
+    const dd = d.dependencyDetails || {}, rank = CRIT_RANK[String((d.criticalityAssessment || {}).criticality || "").toLowerCase()] || 2;
+    if (!state.byId.has(dd.sourceId) || !state.byId.has(dd.targetId) || rank < min) continue;
+    const provider = PROVIDES.test(dd.relationshipType || "") ? dd.sourceId : dd.targetId, dependent = provider === dd.sourceId ? dd.targetId : dd.sourceId;
+    if (!dependents.has(provider)) dependents.set(provider, new Set());
+    dependents.get(provider).add(dependent); used++;
+  }
+  for (const n of state.nodes) {
+    const seen = new Set([n.id]), queue = [n.id];
+    while (queue.length) for (const next of dependents.get(queue.shift()) || []) if (!seen.has(next)) { seen.add(next); queue.push(next); }
+    seen.delete(n.id);
+    n.downstream = [...seen].map(id => state.byId.get(id)).filter(x => x.type === "datasets");
+    n.reach = n.downstream.length;
+    n.direct = (dependents.get(n.id) || new Set()).size;
+    n.like = likelihood(n);
+    n.priority = n.like ? n.reach * n.like.p : null;
+  }
+  state.depsTraced = used;
+}
+
+/* ---------- Louvain ---------- */
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function detectCommunities() {
+  const deps = $("basis").value === "deps";
+  const CRIT = { critical: 4, high: 3, medium: 2, low: 1 };
+  const idOf = x => x.id || x;
+  // weight of a link for the chosen basis; 0 means Louvain ignores it
+  state.links.forEach(l => {
+    l.w = deps ? d3.sum(l.rels.filter(r => r.dependency), r => CRIT[String(r.criticality || "").toLowerCase()] || 2) : l.rels.length;
+    l.active = l.w > 0;
+  });
+  const used = new Set(); state.links.forEach(l => { if (l.active) { used.add(idOf(l.source)); used.add(idOf(l.target)); } });
+  const G = new graphology.UndirectedGraph();
+  used.forEach(id => G.addNode(id));
+  state.links.forEach(l => { if (l.active) G.addEdge(idOf(l.source), idOf(l.target), { weight: l.w }); });
+  const res = G.size ? graphologyLibrary.communitiesLouvain.detailed(G, { resolution: +$("res").value, rng: mulberry32(42), getEdgeWeight: "weight" }) : { communities: {}, modularity: 0 };
+  // order communities by size so color slots stay stable, largest first
+  const sizes = new Map();
+  used.forEach(id => { const c = res.communities[id]; sizes.set(c, (sizes.get(c) || 0) + 1); });
+  const order = [...sizes.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(d => d[0]);
+  const rank = new Map(order.map((c, i) => [c, i]));
+  const loose = state.nodes.filter(n => !used.has(n.id));       // nodes the chosen links never touch
+  state.nodes.forEach(n => n.community = used.has(n.id) ? rank.get(res.communities[n.id]) : order.length);
+  state.communities = order.map((c, i) => {
+    const members = state.nodes.filter(n => n.community === i);
+    const hub = members.slice().sort((a, b) => (b.type === "datasets") - (a.type === "datasets") || b.degree - a.degree)[0];
+    return { index: i, size: members.length, hub, label: `C${i + 1} · ${hub.short}` };
+  });
+  if (loose.length) state.communities.push({ index: order.length, size: loose.length, hub: loose[0], none: true, label: deps ? "No dependency links" : "No links" });
+  state.assigned = order.length; state.activeLinks = state.links.filter(l => l.active).length;
+  state.modularity = res.modularity;
+}
+
+/* ---------- drawing ---------- */
+const svg = d3.select("#svg"), view = d3.select("#view");
+const zoom = d3.zoom().scaleExtent([0.2, 6]).on("zoom", ev => view.attr("transform", ev.transform));
+svg.call(zoom).on("click", () => select(null));
+const radius = n => $("sizeBy").value === "reach" ? 6 + Math.sqrt(n.reach || 0) * 6.5 : 7 + Math.sqrt(n.degree) * 2.6;
+const comColor = i => state.communities[i].none ? "var(--other)" : SLOT(i);
+const colorOf = n => $("colorBy").value === "type" ? SLOT(TYPE_KEYS.indexOf(n.type)) : comColor(n.community);
+const symbolPath = n => d3.symbol().type(TYPES[n.type].symbol).size(Math.PI * radius(n) ** 2)();
+
+function layout() {
+  const { width, height } = $("stage").getBoundingClientRect();
+  const k = state.communities.length, R = k > 1 ? 70 + 32 * Math.sqrt(state.nodes.length) : 0, squash = Math.max(0.55, Math.min(1, height / width));
+  const centers = state.communities.map((c, i) => ({ x: width / 2 + R * Math.cos(2 * Math.PI * i / k - Math.PI / 2), y: height / 2 + R * squash * Math.sin(2 * Math.PI * i / k - Math.PI / 2) }));
+  if (state.sim) state.sim.stop();
+  state.sim = d3.forceSimulation(state.nodes)
+    .force("link", d3.forceLink(state.links).id(d => d.id).distance(l => l.source.community === l.target.community ? 80 : 220).strength(l => !l.active ? 0 : l.source.community === l.target.community ? 0.5 : 0.04))
+    .force("charge", d3.forceManyBody().strength(-420))
+    .force("collide", d3.forceCollide().radius(d => radius(d) + 12))
+    .force("x", d3.forceX(d => centers[d.community].x).strength(0.16))
+    .force("y", d3.forceY(d => centers[d.community].y).strength(0.16))
+    .stop();
+  state.sim.tick(260);                       // settle before the first paint, then fit the view
+  state.sim.on("tick", tick);
+}
+function fit(animate) {
+  const { width, height } = $("stage").getBoundingClientRect(), pad = 60;
+  const xs = d3.extent(state.nodes, d => d.x), ys = d3.extent(state.nodes, d => d.y);
+  const w = Math.max(xs[1] - xs[0], 1), h = Math.max(ys[1] - ys[0], 1);
+  const s = Math.min(2, (width - 2 * pad) / w, (height - 2 * pad) / h);
+  const t = d3.zoomIdentity.translate(width / 2 - s * (xs[0] + xs[1]) / 2, height / 2 - s * (ys[0] + ys[1]) / 2).scale(s);
+  (animate ? svg.transition().duration(400) : svg).call(zoom.transform, t);
+}
+function draw() {
+  const link = d3.select("#links").selectAll("line").data(state.links, d => d.source.id + "|" + d.target.id).join("line").attr("class", "link");
+  const node = d3.select("#nodes").selectAll("g.node").data(state.nodes, d => d.id).join(enter => {
+    const g = enter.append("g").attr("class", "node").attr("tabindex", 0);
+    g.append("circle").attr("class", "hit");
+    g.append("path");
+    g.append("text").attr("dy", "0.32em");
+    return g;
+  });
+  node.select(".hit").attr("r", d => radius(d) + 6);
+  node.select("path").attr("d", symbolPath).attr("fill", colorOf);
+  node.select("text").attr("x", d => radius(d) + 4).text(d => d.short);
+  node.on("click", (ev, d) => { ev.stopPropagation(); select(d.id); })
+      .on("keydown", (ev, d) => { if (ev.key === "Enter") select(d.id); })
+      .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.name)}</b><br>${TYPES[d.type].label} · ${d.degree} link${d.degree === 1 ? "" : "s"} · ${d.reach} dataset${d.reach === 1 ? "" : "s"} downstream · ${esc(state.communities[d.community].label)}`))
+      .on("mouseleave", hideTip)
+      .call(d3.drag().on("start", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+        .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+        .on("end", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0); d.fx = d.fy = null; }));
+  link.on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}`)).on("mouseleave", hideTip);
+  d3.select("#hulls").selectAll("path").data(state.communities, d => d.index).join("path").attr("class", "hull");
+  d3.select("#hlabels").selectAll("text").data(state.communities, d => d.index).join("text").attr("class", "hull-label").text(d => d.label);
+  applyStyles();
+}
+function tick() {
+  d3.select("#links").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+  d3.select("#nodes").selectAll("g.node").attr("transform", d => `translate(${d.x},${d.y})`);
+  const byColor = $("colorBy").value === "community";
+  d3.select("#hulls").selectAll("path").each(function (c) {
+    const pts = [];
+    state.nodes.filter(n => n.community === c.index && !state.hidden.has(n.type)).forEach(n => { const r = radius(n) + 14; for (let a = 0; a < 8; a++) pts.push([n.x + r * Math.cos(a * Math.PI / 4), n.y + r * Math.sin(a * Math.PI / 4)]); });
+    const hull = pts.length > 2 && !c.none ? d3.polygonHull(pts) : null;
+    c.top = hull ? d3.min(hull, p => p[1]) : null; c.cx = hull ? d3.mean(hull, p => p[0]) : null;
+    d3.select(this).attr("d", hull ? "M" + hull.join("L") + "Z" : null).attr("fill", byColor ? comColor(c.index) : "var(--other)").attr("stroke", byColor ? comColor(c.index) : "var(--other)");
+  });
+  d3.select("#hlabels").selectAll("text").attr("x", c => c.cx).attr("y", c => c.top - 6).attr("display", c => c.top === null ? "none" : null);
+}
+function applyStyles() {
+  const sel = state.selected ? state.byId.get(state.selected) : null;
+  const near = new Set(sel ? [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)] : []);
+  d3.select("#nodes").selectAll("g.node")
+    .attr("display", d => state.hidden.has(d.type) ? "none" : null)
+    .classed("sel", d => sel && d.id === sel.id)
+    .classed("dim", d => sel && !near.has(d.id))
+    .select("text").attr("display", d => (sel ? near.has(d.id) : d.type === "datasets" || d.type === "organizations") ? null : "none");
+  d3.select("#nodes").selectAll("g.node").select("path").attr("fill", colorOf);
+  d3.select("#links").selectAll("line")
+    .attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
+    .classed("off", d => !d.active)
+    .classed("hi", d => sel && (d.source.id === sel.id || d.target.id === sel.id))
+    .classed("dim", d => sel && d.source.id !== sel.id && d.target.id !== sel.id);
+  d3.select("#hlabels").selectAll("text").classed("dim", !!sel);
+}
+function showTip(ev, html) { const t = $("tip"), r = $("stage").getBoundingClientRect(); t.innerHTML = html; t.style.display = "block"; t.style.left = Math.min(ev.clientX - r.left + 14, r.width - 290) + "px"; t.style.top = (ev.clientY - r.top + 14) + "px"; }
+function hideTip() { $("tip").style.display = "none"; }
+
+/* ---------- legend and side panel ---------- */
+function legend() {
+  const byType = $("colorBy").value === "type";
+  let h = "<h3>Entity type (click to hide)</h3>";
+  TYPE_KEYS.forEach((t, i) => {
+    const count = state.nodes.filter(n => n.type === t).length; if (!count) return;
+    const fill = byType ? SLOT(i) : "var(--ink3)";
+    h += `<div class="row ${state.hidden.has(t) ? "off" : ""}" data-type="${t}"><svg viewBox="-9 -9 18 18"><path d="${d3.symbol().type(TYPES[t].symbol).size(110)()}" fill="${fill}"/></svg>${TYPES[t].label} <span class="muted">${count}</span></div>`;
+  });
+  if (!byType) {
+    h += "<h3 style='margin-top:8px'>Louvain community</h3>";
+    state.communities.forEach(c => { h += `<div class="row" data-hub="${esc(c.hub.id)}"><span class="sw" style="background:${comColor(c.index)}"></span>${esc(c.label)} <span class="muted">${c.size}</span></div>`; });
+  }
+  $("legend").innerHTML = h;
+  $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => { const t = el.dataset.type; state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t); legend(); applyStyles(); tick(); });
+  $("legend").querySelectorAll("[data-hub]").forEach(el => el.onclick = () => select(el.dataset.hub));
+  const basis = $("basis").value === "deps" ? `${state.activeLinks} dependency links used` : `${state.links.length} links`;
+  $("stats").textContent = `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
+}
+function overview() {
+  const m = state.data.metadata || {};
+  let h = `<h2>${esc(m.templateName || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.lastUpdated || "?")}</div>`;
+  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">How to use this tool</a> explains how to read the results. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
+  h += "<h3>Communities</h3>";
+  state.communities.forEach(c => {
+    const mix = TYPE_KEYS.map(t => [TYPES[t].label, state.nodes.filter(n => n.community === c.index && n.type === t).length]).filter(d => d[1]).map(d => `${d[1]} ${d[0].toLowerCase()}${d[1] > 1 ? "s" : ""}`).join(", ");
+    h += `<div class="nb" style="display:block"><span class="dot" style="background:${comColor(c.index)}"></span> <a data-go="${esc(c.hub.id)}">${esc(c.label)}</a><div class="muted" style="font-size:11.5px">${mix}</div></div>`;
+  });
+  const by = state.critSort || "reach";
+  const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
+  h += `<h3>Most critical nodes</h3>`;
+  if (top.length) {
+    h += `<table class="rank"><tr><th>Node</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th></tr>`;
+    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a> <span class="muted">${TYPES[n.type].label.toLowerCase()}</span></td><td class="num">${n.reach}</td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr>`; });
+    h += `</table><p class="muted" style="font-size:11.5px;margin:6px 0 0">Traced through ${state.depsTraced} dependency records. Risk-weighted multiplies by a rough chance of failure taken from each record (R* for datasets, separation risk for people, stability for funding, risk level for systems); "–" means the record has no such field.</p>`;
+  } else h += `<p class="muted">No dependency records at this criticality level.</p>`;
+  const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
+  if (ds.length) {
+    h += "<h3>Datasets by R* vulnerability (0–100, higher = more vulnerable)</h3>";
+    ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">${rstar(n)} · ${esc(n.entity.riskAssessment.overallRiskLevel || "")}</span></div>`; });
+  }
+  $("panel").innerHTML = h; wireLinks();
+  $("helpLink").onclick = openHelp;
+  $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => { state.critSort = th.dataset.sort; overview(); });
+}
+const rstar = n => { const s = ((n.entity.riskAssessment || {}).rStarCompositeScore || {}).score; return typeof s === "number" ? s : null; };
+function detail(n) {
+  const e = n.entity;
+  let h = `<h2>${esc(n.name)}</h2><div class="sub"><span class="pill">${TYPES[n.type].label}</span>${e.subtype ? `<span class="pill">${esc(e.subtype)}</span>` : ""}<span class="pill"><span class="dot" style="background:${comColor(n.community)}"></span>${esc(state.communities[n.community].label)}</span><span class="muted">${esc(n.id)}</span></div>`;
+  const desc = (e.basicInformation || {}).description || (e.basicInformation || {}).biography;
+  if (desc) h += `<p>${esc(desc)}</p>`;
+  if (n.type === "datasets" && rstar(n) !== null) {
+    const ra = e.riskAssessment, c = ra.rStarComponents;
+    h += `<h3>R* vulnerability</h3><div class="score">${rstar(n)} <span class="muted" style="font-size:13px;font-weight:400">of 100 · ${esc(ra.overallRiskLevel || "")} risk</span></div><table style="margin-top:6px">`;
+    [["Data (D)", c.D_dataVulnerability], ["People (P)", c.P_peopleVulnerability], ["Repository resilience (RRS)", c.RRS_repositoryResilience], ["Data integrity (DIRS)", c.DIRS_dataIntegrityRisk]].forEach(([lab, comp]) => {
+      if (comp && typeof comp.score === "number") h += `<tr><td>${lab}</td><td>${comp.score}<div class="bar"><i style="width:${comp.score}%"></i></div></td></tr>`;
+    });
+    h += "</table>";
+  }
+  h += `<h3>Criticality</h3><table><tr><td>Datasets downstream</td><td>${n.reach}${n.reach ? ": " + n.downstream.sort((a, b) => a.short.localeCompare(b.short)).map(d => `<a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a>`).join(", ") : ""}</td></tr><tr><td>Direct dependents</td><td>${n.direct}</td></tr><tr><td>Chance of failure (rough)</td><td>${n.like ? `${n.like.p.toFixed(2)} <span class="muted">from ${esc(n.like.why)}</span>` : `<span class="muted">no field to base it on</span>`}</td></tr><tr><td>Risk-weighted</td><td>${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr></table>`;
+  h += `<h3>Links (${n.degree})</h3>`;
+  const groups = d3.groups(n.links.map(l => ({ l, other: l.source.id === n.id ? l.target : l.source })), d => d.other.type);
+  groups.sort((a, b) => TYPE_KEYS.indexOf(a[0]) - TYPE_KEYS.indexOf(b[0])).forEach(([type, items]) => {
+    items.sort((a, b) => a.other.short.localeCompare(b.other.short)).forEach(({ l, other }) => {
+      const rels = l.rels.map(r => (r.from === n.id ? "→ " : "← ") + r.label + (r.criticality ? ` (${r.criticality.toLowerCase()})` : ""));
+      h += `<div class="nb"><span class="muted">${TYPES[type].label}</span><a data-go="${esc(other.id)}">${esc(other.short)}</a><span class="rel">${rels.slice(0, 3).map(esc).join("<br>")}${rels.length > 3 ? `<br>+${rels.length - 3} more` : ""}</span></div>`;
+    });
+  });
+  const rows = flatten(e, "", []).filter(([k]) => k !== "id" && k !== "type");
+  h += `<details><summary>All ${rows.length} filled fields</summary><table>` + rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${state.byId.has(v) ? `<a data-go="${esc(v)}" style="cursor:pointer;text-decoration:underline">${esc(state.byId.get(v).short)}</a>` : esc(v)}</td></tr>`).join("") + "</table></details>";
+  $("panel").innerHTML = h; $("panel").scrollTop = 0; wireLinks();
+}
+function wireLinks() { $("panel").querySelectorAll("[data-go]").forEach(a => a.onclick = () => select(a.dataset.go)); }
+function select(id) {
+  state.selected = id && state.byId.has(id) ? id : null;
+  if (state.selected) { const n = state.byId.get(id); if (state.hidden.has(n.type)) { state.hidden.delete(n.type); legend(); } detail(n); } else overview();
+  applyStyles();
+}
+
+/* ---------- loading ---------- */
+function render(data) {
+  state.data = data; state.selected = null;
+  Object.assign(state, buildGraph(data));
+  if (!state.nodes.length) throw new Error("The JSON has no records in datasets, people, organizations, systems, instruments, platforms or fundingSources.");
+  const m = data.metadata || {};
+  $("notice").style.display = m.syntheticNotice ? "block" : "none"; $("notice").textContent = (m.syntheticNotice || "").replace(/^SYNTHETIC TEST DATA\.\s*/i, "Synthetic. ");
+  $("names").innerHTML = state.nodes.map(n => `<option value="${esc(n.name)}">`).join("");
+  recompute(true);
+}
+function recompute(fitNow) {
+  computeCriticality(); detectCommunities(); layout(); draw(); tick(); legend(); select(state.selected);
+  fit(!fitNow);
+}
+async function load(url) {
+  $("err").style.display = "none";
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+    render(await r.json());
+  } catch (e) {
+    $("err").style.display = "block";
+    $("err").textContent = `Could not load ${url}: ${e.message}. Check the address and that the host allows cross-origin requests.`;
+  }
+}
+$("colorBy").onchange = () => { legend(); applyStyles(); tick(); };
+function openHelp() { const d = $("help"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
+$("helpBtn").onclick = openHelp;
+$("help").querySelectorAll("[data-to]").forEach(a => a.onclick = () => { const t = $(a.dataset.to); $("help").scrollTo({ top: t.offsetTop - $("help").querySelector(".head").offsetHeight - 6, behavior: "smooth" }); });
+$("helpClose").onclick = () => $("help").close();
+$("help").addEventListener("click", e => { if (e.target === $("help")) $("help").close(); });
+$("sizeBy").onchange = () => { if (state.data) recompute(false); };
+$("critMin").onchange = () => { if (!state.data) return; if ($("sizeBy").value === "reach") recompute(false); else { computeCriticality(); select(state.selected); } };
+$("basis").onchange = () => { if (state.data) recompute(false); };
+$("res").oninput = () => { $("resv").textContent = (+$("res").value).toFixed(1); if (state.data) recompute(false); };
+$("search").onchange = () => { const q = $("search").value.trim().toLowerCase(); const n = state.nodes.find(n => n.name.toLowerCase() === q || n.id.toLowerCase() === q) || state.nodes.find(n => q && (n.name + " " + n.short + " " + n.id).toLowerCase().includes(q)); if (n) select(n.id); };
+$("load").onclick = () => { const u = $("url").value.trim(); if (u) { history.replaceState(null, "", "?data=" + encodeURIComponent(u)); load(u); } };
+$("url").onkeydown = e => { if (e.key === "Enter") $("load").click(); };
+window.addEventListener("resize", () => { if (state.data) fit(false); });
+
+const startUrl = new URLSearchParams(location.search).get("data") || DEFAULT_DATA_URL;
+$("url").value = startUrl;
+if (window.__KG_DATA__) render(window.__KG_DATA__); else load(startUrl);
+</script>
+</body>
+</html>

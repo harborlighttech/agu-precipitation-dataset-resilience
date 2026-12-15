@@ -1,0 +1,1489 @@
+{
+  "metadata": {
+    "version": "4.0",
+    "templateName": "US Federal Climate Data Knowledge Graph Template",
+    "purpose": "Track climate data assets across all US federal agencies with persistent identifiers, risk assessment, and preservation metadata",
+    "scope": "Applicable to NASA, NOAA, DOE, NSF, USGS, EPA, and other US federal climate data producers",
+    "lastUpdated": "2026-04-02",
+    "maintainedBy": "Climate Data Stewardship Community",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "schemaVersion": "4.0.0",
+    "vulnerabilityFramework": {
+      "name": "R* Composite Priority Index (Ensemble Approach to Data Risk Assessment)",
+      "version": "2.0",
+      "authors": [
+        "Stephen C. Diggs",
+        "Thomas R. Karl",
+        "Ralph Keeling"
+      ],
+      "description": "Rapid assessment methodology for evaluating climate data vulnerability. Developed through 70+ structured expert interviews across federal agencies, academic institutions, and international data centers. Prioritizes operational utility under conditions of uncertainty and incomplete information.",
+      "formula": "R* = 0.40·D + 0.30·P + 0.20·(1-RRS) + 0.10·DIRS",
+      "scoreRange": "0-100 (higher = greater vulnerability)",
+      "variables": {
+        "D": {
+          "name": "Data Vulnerability Score",
+          "weight": 0.4,
+          "range": "0-100",
+          "rationale": "Heaviest weight reflects that data loss is the primary outcome the framework is designed to prevent. Encompasses intrinsic irreplaceability, uniqueness of observational record, temporal extent, and downstream dependency chains. A dataset feeding IPCC assessments, operational forecasting, and regulatory compliance simultaneously carries compounding vulnerability that justifies the dominant coefficient."
+        },
+        "P": {
+          "name": "People/Personnel Vulnerability Score",
+          "weight": 0.3,
+          "range": "0-100",
+          "rationale": "Second-highest weight reflects empirical finding from expert interviews that personnel loss is the most common proximate cause of data degradation or loss. Captures retirement eligibility, succession planning gaps, institutional knowledge concentration, and single-point-of-failure dependencies on individuals who hold undocumented processing knowledge, calibration expertise, or quality control judgment."
+        },
+        "RRS": {
+          "name": "Repository Resilience Score",
+          "weight": 0.2,
+          "range": "0-100",
+          "rationale": "Inverted in the formula (1-RRS) so that higher R* always means greater vulnerability. Measures the institutional and technical capacity of the hosting repository to absorb shocks. Preferred source is the formal Repository Resilience Scorecard (RRS) from the Repository Crisis Scorecards (RCS) project (Zenodo DOI: 10.5281/zenodo.15208172), based on the Schuster et al. (2023) rubric. When the formal RCS has not been completed for the hosting repository, a rapid-assessment fallback checklist provides an approximate score.",
+          "note": "Inverted in formula: (1-RRS). A repository with RRS=80 contributes 0.20·(1-0.80)=0.04 to R*, reflecting low vulnerability. A repository with RRS=20 contributes 0.20·(1-0.20)=0.16, reflecting high vulnerability.",
+          "scoringSources": {
+            "tier1_preferred": {
+              "instrument": "Repository Crisis Scorecards — Repository Resilience Scorecard (RRS)",
+              "reference": "https://doi.org/10.5281/zenodo.15208172",
+              "basedOn": "Schuster, D. C., Mayernik, M. S., Mullendore, G. L., and Marquis, J. W. (2023). What about Model Data? Best Practices for Preservation and Replicability. Bull. Amer. Meteor. Soc., 104, E2053–E2064.",
+              "contact": "rcs@esipfed.org"
+            },
+            "tier2_fallback": {
+              "instrument": "R* Rapid Assessment Checklist (5-factor binary additive, 0-100)",
+              "useWhen": "Formal RCS Repository Resilience Scorecard has not been completed for the hosting repository"
+            }
+          }
+        },
+        "DIRS": {
+          "name": "Data Integrity Risk Score",
+          "weight": 0.1,
+          "range": "0-100",
+          "rationale": "Lowest weight reflects that integrity risks (bit rot, format obsolescence, checksum failures, documentation decay) are typically slower-onset and more detectable than personnel or funding disruptions. Still included because undetected integrity loss can be catastrophic and irreversible, particularly for long-duration observational records where recalibration against original sources may be impossible. Preferred source is the formal Data Impact and Recovery Scorecard (DIRS) from the Repository Crisis Scorecards (RCS) project, which covers dataset completeness and whether a third party could make sense of deposits and continue the mission of an impacted repository.",
+          "scoringSources": {
+            "tier1_preferred": {
+              "instrument": "Repository Crisis Scorecards — Data Impact and Recovery Scorecard (DIRS)",
+              "reference": "https://doi.org/10.5281/zenodo.15208172",
+              "basedOn": "Schuster, D. C., Mayernik, M. S., Mullendore, G. L., and Marquis, J. W. (2023). What about Model Data? Best Practices for Preservation and Replicability. Bull. Amer. Meteor. Soc., 104, E2053–E2064.",
+              "contact": "rcs@esipfed.org"
+            },
+            "tier2_fallback": {
+              "instrument": "R* Rapid Assessment Checklist (5-factor binary additive, 0-100)",
+              "useWhen": "Formal RCS Data Impact and Recovery Scorecard has not been completed for the hosting repository"
+            }
+          }
+        }
+      },
+      "methodologicalNotes": {
+        "assessmentType": "Rapid assessment methodology under development",
+        "empiricalBasis": "Weights derived from structured expert interviews (n=70+) and cross-validated against documented data loss events in the climate data community",
+        "precision": "Intended for relative prioritization across a portfolio of datasets, not absolute risk quantification. Scores are most meaningful when compared within a consistently assessed cohort.",
+        "updateFrequency": "Component scores should be reassessed annually or upon significant personnel, funding, or infrastructure changes"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "id": "dataset_unique_identifier",
+      "type": "Dataset",
+      "subtype": "[Observation/Model/Reanalysis/Product/Derived/Reference]",
+      "basicInformation": {
+        "name": "[Dataset Full Name]",
+        "shortName": "[Acronym/Short Name]",
+        "description": "[Detailed description including scientific purpose and scope]",
+        "alternativeNames": [
+          "[Alternative name 1]",
+          "[Alternative name 2]"
+        ],
+        "keywords": [
+          "climate",
+          "keyword2",
+          "keyword3"
+        ],
+        "discipline": "[Atmospheric Science/Oceanography/Cryosphere/Terrestrial/Multi-domain]",
+        "essentialClimateVariable": "[ECVs per GCOS - e.g., Temperature, Sea Level, etc.]"
+      },
+      "federalContext": {
+        "primaryAgency": "[NASA/NOAA/DOE/NSF/USGS/EPA/DOD/Other]",
+        "primaryAgencyDivision": "[e.g., NASA GSFC, NOAA NCEI, DOE ARM]",
+        "contributingAgencies": [
+          "[Agency 1]",
+          "[Agency 2]"
+        ],
+        "agencyAccessionNumber": {
+          "noaa": "NOAA-XXXX-XXXX-XXXX",
+          "nasa": "NASA-DAAC-XXXX",
+          "doe": "DOE-XXXX",
+          "other": "[Agency-specific identifier]"
+        },
+        "federalMandateAuthority": "[e.g., Clean Air Act, EO 13990, Congressional mandate]",
+        "interagencyAgreements": [
+          "[Agreement 1]",
+          "[Agreement 2]"
+        ]
+      },
+      "persistentIdentifiers": {
+        "doi": "https://doi.org/10.XXXX/XXXXXX",
+        "landingPage": "https://...",
+        "otherPIDs": {
+          "ark": "[ARK identifier]",
+          "handle": "[Handle identifier]",
+          "earthdata_uuid": "[NASA Earthdata UUID]"
+        },
+        "pidStatus": "[Assigned/Pending/None]",
+        "pidProvider": "[DataCite/EZID/Crossref/None]"
+      },
+      "dataGovernance": {
+        "dataStewardId": "person_steward_identifier",
+        "dataProducerId": "person_producer_identifier",
+        "responsibleOrganizationId": "organization_id",
+        "governanceBoard": "[Name of governing committee/board]",
+        "dataManagementPlan": {
+          "exists": "[Yes/No]",
+          "url": "[URL to DMP]",
+          "lastUpdated": "YYYY-MM-DD"
+        }
+      },
+      "accessAndLicensing": {
+        "accessLevel": "[Public/Restricted-Federal/Restricted-Research/Classified]",
+        "license": "[CC0/CC-BY-4.0/Public Domain/US Government Work/Other]",
+        "licenseURL": "https://...",
+        "accessRestrictions": "[None/ITAR/EAR/CUI/Other]",
+        "accessMethods": {
+          "primary": "[API/OPeNDAP/THREDDS/FTP/S3/HTTPS]",
+          "endpoints": [
+            "https://api.example.gov",
+            "s3://bucket-name"
+          ],
+          "authentication": "[None/OAuth/API Key/Certificate]"
+        },
+        "usageRestrictions": "[Free text description of any usage restrictions]",
+        "embargoUntil": "YYYY-MM-DD or null"
+      },
+      "technicalCharacteristics": {
+        "dataFormat": {
+          "primary": "[NetCDF/HDF5/GRIB/CSV/GeoTIFF/Zarr/Other]",
+          "versions": [
+            "[NetCDF-4]",
+            "[HDF5-1.10]"
+          ],
+          "compression": "[None/gzip/bzip2/LZ4]",
+          "conventions": [
+            "CF-1.8",
+            "ACDD-1.3",
+            "Other"
+          ]
+        },
+        "dataVolume": {
+          "size": "[Number]",
+          "units": "[TB/PB/GB]",
+          "growthRate": "[XX TB/year]",
+          "projectedSize5Year": "[Number + units]"
+        },
+        "updateFrequency": "[Real-time/Hourly/Daily/Weekly/Monthly/Annual/Static]",
+        "latency": "[Near real-time/<24hr/1-7 days/>7 days/Historical only]",
+        "processingLevel": "[Level 0/1A/1B/2/3/4 or Raw/QC/Calibrated/Derived/Gridded]",
+        "versioningScheme": "[Semantic/Date-based/Integer/Other]",
+        "currentVersion": "[Version number/date]"
+      },
+      "temporalCoverage": {
+        "startDate": "YYYY-MM-DD",
+        "endDate": "YYYY-MM-DD or 'ongoing'",
+        "isActive": "[Yes/No]",
+        "temporalResolution": "[e.g., 15-minute, daily, monthly]",
+        "plannedEndDate": "YYYY-MM-DD or 'indefinite'",
+        "dataGaps": [
+          {
+            "startDate": "YYYY-MM-DD",
+            "endDate": "YYYY-MM-DD",
+            "reason": "[Instrument failure/funding gap/etc.]"
+          }
+        ]
+      },
+      "spatialCoverage": {
+        "type": "GeoShape",
+        "description": "[Global/Regional/Point/Transect]",
+        "latitude": {
+          "min": "[degrees]",
+          "max": "[degrees]"
+        },
+        "longitude": {
+          "min": "[degrees]",
+          "max": "[degrees]"
+        },
+        "altitude": {
+          "min": "[meters/pressure levels]",
+          "max": "[meters/pressure levels]",
+          "verticalResolution": "[meters/levels]"
+        },
+        "spatialResolution": "[e.g., 0.25 degree, 1km, point measurements]",
+        "coordinateSystem": "[WGS84/NAD83/Other]"
+      },
+      "instrumentsAndPlatforms": {
+        "instruments": [
+          {
+            "instrumentId": "instrument_id",
+            "instrumentName": "[Instrument name]",
+            "instrumentType": "[Radiometer/Spectrometer/In-situ sensor/etc.]",
+            "platformId": "platform_id"
+          }
+        ],
+        "platforms": [
+          {
+            "platformId": "platform_id",
+            "platformName": "[Platform name]",
+            "platformType": "[Satellite/Aircraft/Ship/Buoy/Ground station/etc.]",
+            "operator": "[Organization]",
+            "status": "[Operational/Decommissioned/Planned]"
+          }
+        ],
+        "observingNetwork": "[AERONET/ARGO/NDBC/AmeriFlux/etc.]"
+      },
+      "scientificValue": {
+        "essentialClimateVariable": "[Per GCOS/NOAA CDR requirements]",
+        "climateDataRecord": "[Yes/No]",
+        "cdrMaturityLevel": "[Operational/Validated/Provisional/Not CDR]",
+        "uniqueness": "[Only source/One of few/Commonly available]",
+        "irreplaceable": "[Yes/No/Partially]",
+        "scientificCitations": {
+          "keyPapers": [
+            "doi1",
+            "doi2"
+          ],
+          "estimatedCitationCount": "[Number]",
+          "h-index": "[Number if applicable]"
+        },
+        "downstreamApplications": [
+          "[IPCC Reports]",
+          "[Operational weather forecasting]",
+          "[Air quality monitoring]",
+          "[Other application]"
+        ]
+      },
+      "preservationAndArchiving": {
+        "preservationStatus": "[Active/Preserved/At-risk/Not preserved]",
+        "primaryArchive": {
+          "organizationId": "organization_id",
+          "archiveName": "[e.g., NCEI, NASA DAAC]",
+          "archiveURL": "https://...",
+          "archiveLevel": "[Full/Partial/Metadata-only]"
+        },
+        "secondaryArchives": [
+          {
+            "organizationId": "organization_id",
+            "archiveName": "[Archive name]",
+            "mirrorType": "[Full mirror/Partial/Backup]",
+            "lastVerified": "YYYY-MM-DD"
+          }
+        ],
+        "storageLocations": {
+          "primary": {
+            "type": "[Cloud/On-prem/Hybrid]",
+            "provider": "[AWS/Google Cloud/NOAA HPSS/etc.]",
+            "region": "[US-East-1/specific data center]",
+            "redundancy": "[RAID/Replication level]"
+          },
+          "backup": {
+            "type": "[Cloud/On-prem/Tape]",
+            "provider": "[Provider name]",
+            "geographicSeparation": "[Distance/Different facility]"
+          },
+          "geographicReplication": "[Number of independent sites]"
+        },
+        "checksumVerification": {
+          "algorithm": "[MD5/SHA256/etc.]",
+          "lastVerified": "YYYY-MM-DD",
+          "verificationFrequency": "[Monthly/Quarterly/Annual]"
+        },
+        "formatMigration": {
+          "lastMigration": "YYYY-MM-DD",
+          "fromFormat": "[Format]",
+          "toFormat": "[Format]",
+          "nextPlannedMigration": "YYYY-MM-DD or 'None planned'"
+        }
+      },
+      "riskAssessment": {
+        "overallRiskLevel": "[Critical/High/Medium/Low]",
+        "rStarCompositeScore": {
+          "score": "[0-100 composite vulnerability score]",
+          "formula": "R* = 0.40·D + 0.30·P + 0.20·(1-RRS) + 0.10·DIRS",
+          "assessmentDate": "YYYY-MM-DD",
+          "assessedBy": "person_id",
+          "confidenceLevel": "[High/Medium/Low — reflects completeness of available information]"
+        },
+        "rStarComponents": {
+          "D_dataVulnerability": {
+            "score": "[0-100]",
+            "weight": 0.4,
+            "weightedContribution": "[score × 0.40]",
+            "note": "Binary additive checklist. Check each condition; sum points.",
+            "factors": {
+              "irreplaceableRecord": {
+                "condition": "Irreplaceable observational record: data cannot be re-collected if lost (e.g., historical in-situ measurements, satellite era records from decommissioned instruments)",
+                "points": 30,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 30]",
+                "notes": "[Why the record is or is not irreplaceable]"
+              },
+              "criticalDownstreamDependencies": {
+                "condition": "Critical downstream dependencies: dataset feeds ≥3 major applications (e.g., IPCC assessments, operational weather/climate forecasting, regulatory compliance, reanalysis products)",
+                "points": 25,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 25]",
+                "notes": "[List of downstream dependencies]"
+              },
+              "soleAuthoritativeSource": {
+                "condition": "Sole authoritative source: no equivalent product is held or produced by another organization",
+                "points": 20,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 20]",
+                "notes": "[Known equivalent or near-equivalent products, if any]"
+              },
+              "longDurationContinuity": {
+                "condition": "Long-duration continuity record: >20 years of continuous active data collection",
+                "points": 15,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 15]",
+                "notes": "[Record start date, any gaps]"
+              },
+              "essentialClimateVariable": {
+                "condition": "Essential Climate Variable: dataset supports an ECV as defined by GCOS",
+                "points": 10,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 10]",
+                "notes": "[Which ECV(s)]"
+              }
+            },
+            "totalScore": "[Sum of earned points, 0-100]",
+            "justification": "[Free text explaining the composite D score]"
+          },
+          "P_peopleVulnerability": {
+            "score": "[0-100]",
+            "weight": 0.3,
+            "weightedContribution": "[score × 0.30]",
+            "note": "Binary additive checklist. Check each condition; sum points.",
+            "factors": {
+              "noSuccessionPlan": {
+                "condition": "No documented succession plan: no written plan identifies a successor or outlines knowledge transfer steps for critical roles",
+                "points": 35,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 35]",
+                "notes": "[Succession plan status, any partial efforts]"
+              },
+              "retirementEligible": {
+                "condition": "Key personnel retirement-eligible: one or more people critical to dataset production or QC are eligible to retire within 2 years",
+                "points": 25,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 25]",
+                "notes": "[Who, eligibility dates, role criticality]"
+              },
+              "undocumentedKnowledge": {
+                "condition": "Critical undocumented knowledge: processing, calibration, or quality control expertise held by individual(s) but not captured in written documentation, code comments, or training materials",
+                "points": 25,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 25]",
+                "notes": "[What knowledge is undocumented, who holds it]"
+              },
+              "singlePointOfFailure": {
+                "condition": "Single person is point of failure: loss of one individual would halt dataset production, quality control, or distribution",
+                "points": 15,
+                "present": "[Yes/No]",
+                "earnedPoints": "[0 or 15]",
+                "notes": "[Who, what function, backup capacity]"
+              }
+            },
+            "totalScore": "[Sum of earned points, 0-100]",
+            "justification": "[Free text explaining the composite P score]"
+          },
+          "RRS_repositoryResilience": {
+            "score": "[0-100, where 100 = highly resilient repository]",
+            "weight": 0.2,
+            "invertedForFormula": "[1 - (score/100), so high RRS reduces R*]",
+            "weightedContribution": "[(1 - score/100) × 0.20 × 100]",
+            "scoringMethod": "[RCS_formal/rapid_assessment]",
+            "tier1_formalRCS": {
+              "used": "[Yes/No — Yes if formal Repository Crisis Scorecard has been completed]",
+              "rcsScore": "[Score from the Repository Resilience Scorecard, normalized to 0-100]",
+              "rcsAssessmentDate": "YYYY-MM-DD",
+              "rcsAssessedBy": "[Name/organization that completed the RCS]",
+              "rcsDocumentURL": "[URL or DOI to the completed scorecard]",
+              "rcsCrisisScenarioTested": "[Description of the crisis scenario used in the RCS assessment]"
+            },
+            "tier2_rapidAssessment": {
+              "used": "[Yes/No — Yes only if formal RCS has NOT been completed]",
+              "note": "Binary additive checklist. Check each condition; sum points. Use only when Tier 1 is unavailable.",
+              "factors": {
+                "geographicRedundancy": {
+                  "condition": "Geographic redundancy: ≥2 geographically independent sites hold verified copies",
+                  "points": 25,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 25]",
+                  "notes": "[Details on replication sites, verification status]"
+                },
+                "backupVerification": {
+                  "condition": "Regular backup integrity verification: checksum checks quarterly or more frequently",
+                  "points": 20,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 20]",
+                  "notes": "[Verification schedule, last verified date, algorithm used]"
+                },
+                "disasterRecoveryTesting": {
+                  "condition": "Disaster recovery plan tested within the past 2 years with documented results",
+                  "points": 20,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 20]",
+                  "notes": "[Last test date, outcome, gaps identified]"
+                },
+                "institutionalFundingStability": {
+                  "condition": "Stable institutional funding: no imminent political, budgetary, or administrative threat to continued operations",
+                  "points": 20,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 20]",
+                  "notes": "[Funding mechanism, political risk factors, next review date]"
+                },
+                "formatMigrationProgram": {
+                  "condition": "Active format migration program: documented plan for migrating data to current open formats as needed",
+                  "points": 15,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 15]",
+                  "notes": "[Last migration, target formats, schedule]"
+                }
+              },
+              "rapidAssessmentTotal": "[Sum of earned points, 0-100]"
+            },
+            "justification": "[Free text explaining the score, which tier was used, and why]"
+          },
+          "DIRS_dataIntegrityRisk": {
+            "score": "[0-100]",
+            "weight": 0.1,
+            "weightedContribution": "[score × 0.10]",
+            "scoringMethod": "[RCS_formal/rapid_assessment]",
+            "tier1_formalRCS": {
+              "used": "[Yes/No — Yes if formal Repository Crisis Scorecard has been completed]",
+              "rcsScore": "[Score from the Data Impact and Recovery Scorecard, normalized to 0-100]",
+              "rcsAssessmentDate": "YYYY-MM-DD",
+              "rcsAssessedBy": "[Name/organization that completed the RCS]",
+              "rcsDocumentURL": "[URL or DOI to the completed scorecard]",
+              "rcsScopeNotes": "[What aspects of dataset completeness and third-party recoverability were assessed]"
+            },
+            "tier2_rapidAssessment": {
+              "used": "[Yes/No — Yes only if formal RCS has NOT been completed]",
+              "note": "Binary additive checklist. Check each condition; sum points. Use only when Tier 1 is unavailable.",
+              "factors": {
+                "formatObsolescence": {
+                  "condition": "Proprietary or at-risk format: data stored in format whose reader tools are unmaintained or vendor-dependent",
+                  "points": 25,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 25]",
+                  "notes": "[Format name, reader tool status, vendor dependency]"
+                },
+                "noArchivalPlan": {
+                  "condition": "No long-term archival plan: no designated archive has formally accepted preservation responsibility",
+                  "points": 25,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 25]",
+                  "notes": "[Archive status, any pending agreements]"
+                },
+                "poorDocumentation": {
+                  "condition": "Incomplete or outdated documentation: metadata, processing descriptions, algorithm documentation, or provenance records are missing or stale",
+                  "points": 20,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 20]",
+                  "notes": "[What documentation exists, last update date, known gaps]"
+                },
+                "noPersistentIdentifier": {
+                  "condition": "No persistent identifier: dataset lacks a DOI, ARK, or other PID, or existing PIDs are not actively maintained",
+                  "points": 15,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 15]",
+                  "notes": "[PID type, provider, resolution status]"
+                },
+                "bitRotEvidence": {
+                  "condition": "Evidence of bit rot or media degradation: checksum mismatches detected, aging storage media, or no integrity checks performed",
+                  "points": 15,
+                  "present": "[Yes/No]",
+                  "earnedPoints": "[0 or 15]",
+                  "notes": "[Last integrity check, media age, any detected issues]"
+                }
+              },
+              "rapidAssessmentTotal": "[Sum of earned points, 0-100]"
+            },
+            "justification": "[Free text explaining the score, which tier was used, and why]"
+          }
+        },
+        "singlePointsOfFailure": [
+          {
+            "type": "[Person/System/Location/Funding]",
+            "description": "[Description]",
+            "mitigation": "[Mitigation strategy]"
+          }
+        ],
+        "redundancyScore": "[0-100, where 100 is fully redundant]",
+        "recoveryTimeObjective": "[hours/days]",
+        "recoveryPointObjective": "[acceptable data loss in hours/days]",
+        "lastContingencyTestDate": "YYYY-MM-DD",
+        "lastDisasterRecoveryDrill": "YYYY-MM-DD",
+        "contingencyPlan": {
+          "exists": "[Yes/No]",
+          "url": "[URL]",
+          "lastUpdated": "YYYY-MM-DD"
+        }
+      },
+      "criticalityAssessment": {
+        "preservationPriority": "[Critical/High/Medium/Low]",
+        "dataValue": "[Irreplaceable/High/Medium/Low]",
+        "justification": "[Detailed explanation of value and priority]",
+        "impactIfLost": {
+          "scientific": "[Description of scientific impact]",
+          "operational": "[Description of operational impact]",
+          "economic": "[Description of economic impact]",
+          "policy": "[Description of policy/regulatory impact]"
+        },
+        "stakeholderDependencies": [
+          "[IPCC]",
+          "[USGCRP]",
+          "[Operational agencies]",
+          "[Research community]",
+          "[International partners]"
+        ]
+      },
+      "dependencies": {
+        "inputDatasets": [
+          {
+            "datasetId": "dataset_id",
+            "relationship": "[Source/Calibration/Validation]",
+            "criticality": "[Critical/Important/Supplementary]"
+          }
+        ],
+        "requiredPeople": [
+          {
+            "personId": "person_id",
+            "role": "[PI/Data Manager/Calibration Specialist/etc.]",
+            "criticalityLevel": "[Critical/Important/Helpful]"
+          }
+        ],
+        "requiredSystems": [
+          {
+            "systemId": "system_id",
+            "role": "[Processing/Storage/Distribution/etc.]",
+            "criticalityLevel": "[Critical/Important/Helpful]"
+          }
+        ],
+        "requiredFunding": [
+          {
+            "fundingId": "funding_id",
+            "purpose": "[Operations/Maintenance/Development]",
+            "annualAmount": "[USD amount]"
+          }
+        ],
+        "externalDependencies": [
+          {
+            "type": "[International partner/Commercial service/etc.]",
+            "description": "[Description]",
+            "risk": "[High/Medium/Low]"
+          }
+        ]
+      },
+      "processingAndQuality": {
+        "processingPipeline": {
+          "codeRepository": "https://github.com/...",
+          "repositoryType": "[GitHub/GitLab/Internal]",
+          "codeLanguage": [
+            "Python",
+            "Fortran",
+            "Other"
+          ],
+          "documentationURL": "https://...",
+          "containerized": "[Yes/No]",
+          "containerRegistry": "[Docker Hub/GHCR/etc.]"
+        },
+        "qualityControl": {
+          "qcProcedures": "[Automated/Manual/Hybrid]",
+          "qcDocumentationURL": "https://...",
+          "uncertaintyQuantified": "[Yes/No]",
+          "validationStatus": "[Validated/Provisional/Experimental]",
+          "lastValidationDate": "YYYY-MM-DD"
+        },
+        "reprocessingHistory": [
+          {
+            "version": "[Version number]",
+            "date": "YYYY-MM-DD",
+            "changes": "[Description of changes]",
+            "reasonForReprocessing": "[Algorithm update/Bug fix/etc.]"
+          }
+        ]
+      },
+      "citationAndProvenance": {
+        "recommendedCitation": "[Full citation text]",
+        "datasetDOI": "https://doi.org/10.XXXX/XXXXXX",
+        "keyPublications": [
+          {
+            "doi": "https://doi.org/...",
+            "title": "[Paper title]",
+            "type": "[Algorithm/Validation/Application]"
+          }
+        ],
+        "provenance": {
+          "derivedFrom": [
+            "dataset_id_1",
+            "dataset_id_2"
+          ],
+          "provenanceDocumentation": "https://...",
+          "provenanceStandard": "[W3C PROV/ISO 19115/Other]"
+        }
+      },
+      "internationalContext": {
+        "internationalPartners": [
+          {
+            "organizationId": "org_id",
+            "role": "[Data provider/Co-investigator/Mirror site/etc.]",
+            "agreement": "[MOU/DUA/etc.]"
+          }
+        ],
+        "geos": "[Yes/No - Part of Group on Earth Observations]",
+        "wmo": "[Yes/No - Registered with World Meteorological Organization]",
+        "ceos": "[Yes/No - Committee on Earth Observation Satellites]",
+        "exportControl": "[ITAR/EAR/None]"
+      },
+      "userCommunity": {
+        "primaryUsers": [
+          "[Research community]",
+          "[Operational agencies]",
+          "[Public]"
+        ],
+        "estimatedUserCount": "[Number or estimate]",
+        "downloadStatistics": {
+          "averageMonthlyDownloads": "[Number]",
+          "uniqueUsersPerMonth": "[Number]",
+          "statisticsURL": "https://..."
+        },
+        "userSupport": {
+          "email": "[Support email]",
+          "forum": "[URL to user forum/support]",
+          "responseTime": "[hours/days]"
+        }
+      },
+      "metadata": {
+        "metadataStandard": [
+          "ISO 19115-2",
+          "FGDC",
+          "DataCite",
+          "Other"
+        ],
+        "metadataURL": "https://...",
+        "metadataLastUpdated": "YYYY-MM-DD",
+        "metadataCompleteness": "[Complete/Partial/Minimal]"
+      },
+      "additionalNotes": "[Free text for any additional context or special considerations]",
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "createdBy": "person_id",
+        "lastModified": "YYYY-MM-DD",
+        "modifiedBy": "person_id",
+        "reviewSchedule": "[Annual/Biennial]",
+        "nextReviewDate": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "person_unique_identifier",
+      "type": "Person",
+      "basicInformation": {
+        "name": "[Full Name]",
+        "nameVariants": [
+          "[Name variant 1]",
+          "[Name variant 2]"
+        ],
+        "biography": "[Brief professional biography]"
+      },
+      "persistentIdentifiers": {
+        "orcid": "https://orcid.org/XXXX-XXXX-XXXX-XXXX",
+        "researcherId": "https://www.researcherid.com/rid/...",
+        "scopusId": "[Scopus Author ID]",
+        "googleScholarId": "[Google Scholar ID]",
+        "otherIds": [
+          "[Other identifier]"
+        ]
+      },
+      "professionalAffiliation": {
+        "primaryEmployer": {
+          "organizationId": "organization_id",
+          "jobTitle": "[Official job title]",
+          "department": "[Department/Division]",
+          "employmentType": "[Federal/Contractor/Academic/Other]",
+          "federalGrade": "[GS-XX/SES/Not applicable]"
+        },
+        "secondaryAffiliations": [
+          {
+            "organizationId": "org_id",
+            "role": "[Adjunct/Visiting scientist/etc.]",
+            "percentage": "[% time]"
+          }
+        ]
+      },
+      "expertise": {
+        "primaryDiscipline": "[Discipline]",
+        "expertiseAreas": [
+          "[Area 1]",
+          "[Area 2]",
+          "[Area 3]"
+        ],
+        "dataRoles": [
+          "[Makes data]",
+          "[Analyzes data]",
+          "[Curates data]",
+          "[Preserves data]"
+        ],
+        "technicalSkills": [
+          "[Skill 1]",
+          "[Skill 2]"
+        ],
+        "yearsOfExperience": "[Number]",
+        "institutionalKnowledgeLevel": "[Critical/High/Medium/Low]",
+        "institutionalKnowledgeDescription": "[What unique knowledge this person holds]"
+      },
+      "responsibilitiesAndRoles": {
+        "criticalDatasets": [
+          {
+            "datasetId": "dataset_id",
+            "role": "[PI/Co-I/Data Manager/QC Lead/Archive Manager/etc.]",
+            "percentageOfTime": "[%]",
+            "canBeReplacedBy": [
+              "person_id_1",
+              "person_id_2",
+              "None"
+            ],
+            "knowledgeTransferStatus": "[Complete/In progress/Not started]"
+          }
+        ],
+        "criticalSystems": [
+          {
+            "systemId": "system_id",
+            "role": "[System administrator/Developer/etc.]",
+            "percentageOfTime": "[%]",
+            "canBeReplacedBy": [
+              "person_id_1",
+              "None"
+            ]
+          }
+        ],
+        "governance": [
+          {
+            "role": "[Chair/Member]",
+            "committee": "[Committee name]",
+            "term": "YYYY to YYYY"
+          }
+        ]
+      },
+      "careerStatus": {
+        "yearsOfService": {
+          "currentOrganization": "[Years]",
+          "totalInField": "[Years]"
+        },
+        "currentStatus": "[Active/Retired/Emeritus/Planning retirement]",
+        "retirementEligibility": {
+          "eligible": "[Yes/No]",
+          "eligibilityDate": "YYYY-MM-DD"
+        },
+        "separationRisk": {
+          "level": "[High/Medium/Low]",
+          "factors": [
+            "[Retirement eligible]",
+            "[Job offers elsewhere]",
+            "[etc.]"
+          ],
+          "probabilityNextYear": "[0-100%]",
+          "probabilityNext5Years": "[0-100%]"
+        }
+      },
+      "successionPlanning": {
+        "successionPlanExists": "[Yes/Partial/No]",
+        "successorIdentified": "[Yes/No]",
+        "successorId": "person_id or null",
+        "trainingPlanExists": "[Yes/No]",
+        "knowledgeTransferMechanism": [
+          "[Documentation]",
+          "[Mentoring]",
+          "[Job shadowing]",
+          "[Other]"
+        ],
+        "estimatedTransferTime": "[Months needed for full transfer]",
+        "criticalityIfLost": "[Critical/High/Medium/Low]",
+        "mitigationStrategy": "[Free text description]"
+      },
+      "productivityMetrics": {
+        "publicationsLast5Years": "[Number]",
+        "citationCount": "[Number]",
+        "h-index": "[Number]",
+        "datasetsProduced": "[Number]",
+        "softwarePackages": "[Number]"
+      },
+      "contactInformation": {
+        "email": "[Primary email]",
+        "alternateEmail": "[Alternate email]",
+        "telephone": "[Phone number]",
+        "officeLocation": "[Building/Room or Remote]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD",
+        "reviewFrequency": "[Annual/Biennial]",
+        "nextReviewDate": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "organizations": [
+    {
+      "id": "organization_unique_identifier",
+      "type": "Organization",
+      "subtype": "[Federal Agency/University/Research Institution/Non-profit/International/Private]",
+      "basicInformation": {
+        "name": "[Full official name]",
+        "shortName": "[Acronym]",
+        "alternativeNames": [
+          "[Name variant 1]"
+        ],
+        "description": "[Mission and scope]",
+        "website": "https://..."
+      },
+      "persistentIdentifiers": {
+        "ror": "https://ror.org/XXXXXXX",
+        "grid": "https://grid.ac/institutes/...",
+        "wikidata": "https://www.wikidata.org/wiki/...",
+        "lei": "[Legal Entity Identifier if applicable]",
+        "otherIds": [
+          "[Other identifier]"
+        ]
+      },
+      "federalContext": {
+        "isFederalAgency": "[Yes/No]",
+        "parentAgency": "[e.g., Department of Commerce for NOAA]",
+        "agencyCode": "[OMB agency code]",
+        "bureauCode": "[OMB bureau code]",
+        "governmentLevel": "[Federal/State/Local/International/Private]"
+      },
+      "address": {
+        "street": "[Street address]",
+        "city": "[City]",
+        "stateProvince": "[State/Province]",
+        "postalCode": "[ZIP/Postal code]",
+        "country": "[Country]",
+        "geolocation": {
+          "latitude": "[Decimal degrees]",
+          "longitude": "[Decimal degrees]"
+        }
+      },
+      "organizationalCapacity": {
+        "staffCount": "[Number of staff]",
+        "relevantExpertiseCount": "[Number with climate data expertise]",
+        "dataStorageCapacity": "[PB]",
+        "computingCapacity": "[TFLOPS or description]",
+        "annualBudget": "[USD amount]"
+      },
+      "roles": {
+        "dataProducer": "[Yes/No]",
+        "dataArchive": "[Yes/No]",
+        "dataDistributor": "[Yes/No]",
+        "researchInstitution": "[Yes/No]",
+        "fundingAgency": "[Yes/No]",
+        "policyMaker": "[Yes/No]"
+      },
+      "fundingAndStability": {
+        "primaryFundingSource": "funding_id",
+        "fundingMechanism": "[Direct appropriation/Grant/Contract/Other]",
+        "budgetCycle": "[Annual/Biennial/Other]",
+        "lastFundingReviewDate": "YYYY-MM-DD",
+        "nextFundingReviewDate": "YYYY-MM-DD",
+        "fundingStability": "[Stable/At risk/Uncertain]",
+        "politicalSensitivity": "[High/Medium/Low]",
+        "politicalRiskFactors": [
+          "[Factor 1]",
+          "[Factor 2]"
+        ]
+      },
+      "governanceAndPolicy": {
+        "governingBoard": "[Board name or N/A]",
+        "dataPolicy": {
+          "url": "https://...",
+          "summary": "[Brief summary]",
+          "lastUpdated": "YYYY-MM-DD"
+        },
+        "openDataCompliance": "[Yes/Partial/No]",
+        "fairCompliance": "[Yes/Partial/No]"
+      },
+      "partnerships": {
+        "domesticPartners": [
+          "org_id_1",
+          "org_id_2"
+        ],
+        "internationalPartners": [
+          "org_id_3",
+          "org_id_4"
+        ],
+        "mous": [
+          {
+            "partnerId": "org_id",
+            "purpose": "[Purpose]",
+            "startDate": "YYYY-MM-DD",
+            "endDate": "YYYY-MM-DD"
+          }
+        ]
+      },
+      "certifications": {
+        "iso9001": "[Yes/No]",
+        "iso27001": "[Yes/No]",
+        "worldDataSystem": "[Yes/No]",
+        "coreTrustSeal": "[Yes/No]",
+        "otherCertifications": [
+          "[Certification name]"
+        ]
+      },
+      "continuityAndRisk": {
+        "businessContinuityPlan": "[Yes/No]",
+        "disasterRecoveryPlan": "[Yes/No]",
+        "lastContinuityTest": "YYYY-MM-DD",
+        "organizationalRiskLevel": "[High/Medium/Low]",
+        "successionPlanForLeadership": "[Yes/No]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD",
+        "nextReviewDate": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "systems": [
+    {
+      "id": "system_unique_identifier",
+      "type": "SoftwareApplication",
+      "subtype": "[Processing System/Storage System/Distribution System/Archive/Database/Model/Tool]",
+      "basicInformation": {
+        "name": "[System name]",
+        "shortName": "[Acronym]",
+        "description": "[Detailed description of system function and purpose]",
+        "purpose": "[Primary purpose]",
+        "website": "https://..."
+      },
+      "ownership": {
+        "ownerOrganizationId": "organization_id",
+        "operatorOrganizationId": "organization_id",
+        "maintainerPersonId": "person_id",
+        "fundingSourceId": "funding_id"
+      },
+      "technicalDetails": {
+        "softwareType": "[Custom/COTS/Open source/Cloud service]",
+        "programmingLanguages": [
+          "Python",
+          "Fortran",
+          "C++"
+        ],
+        "operatingSystem": "[Linux/Windows/Cloud-native/etc.]",
+        "hardwarePlatform": "[Physical server/VM/Container/Cloud/HPC]",
+        "computeRequirements": "[CPU cores, RAM, GPU if applicable]",
+        "storageRequirements": "[TB/PB]",
+        "networkRequirements": "[Bandwidth requirements]"
+      },
+      "deployment": {
+        "location": "[On-premises/Cloud/Hybrid]",
+        "cloudProvider": "[AWS/GCP/Azure/None]",
+        "dataCenter": "[Data center location]",
+        "geographicRedundancy": "[Number of locations]"
+      },
+      "versioning": {
+        "currentVersion": "[Version number]",
+        "versioningScheme": "[Semantic/Date/Other]",
+        "releaseSchedule": "[Frequency of releases]",
+        "backwardCompatibility": "[Yes/No/Partial]"
+      },
+      "codeAndDocumentation": {
+        "sourceCodeRepository": "https://github.com/...",
+        "repositoryType": "[GitHub/GitLab/Internal]",
+        "openSource": "[Yes/No]",
+        "license": "[MIT/GPL/Apache/Proprietary]",
+        "documentation": {
+          "userGuide": "https://...",
+          "apiDocumentation": "https://...",
+          "developerGuide": "https://...",
+          "documentationQuality": "[Excellent/Good/Adequate/Poor]"
+        }
+      },
+      "dependencies": {
+        "upstreamSystems": [
+          {
+            "systemId": "system_id",
+            "relationship": "[Provides data/Provides processing/etc.]",
+            "criticalityLevel": "[Critical/Important/Optional]"
+          }
+        ],
+        "downstreamSystems": [
+          {
+            "systemId": "system_id",
+            "relationship": "[Consumes data/Uses processing/etc.]",
+            "criticalityLevel": "[Critical/Important/Optional]"
+          }
+        ],
+        "externalDependencies": [
+          {
+            "name": "[Dependency name]",
+            "type": "[Library/Service/API/etc.]",
+            "version": "[Version]",
+            "criticality": "[Critical/Important/Optional]"
+          }
+        ]
+      },
+      "operationalStatus": {
+        "status": "[Operational/Development/Testing/Deprecated/Decommissioned]",
+        "operationalSince": "YYYY-MM-DD",
+        "availability": "[99.9%/24-7/Business hours]",
+        "uptimeLastYear": "[Percentage]",
+        "plannedDowntime": "[Hours per month]",
+        "unplannedDowntime": "[Hours per month]",
+        "serviceLevel": {
+          "slaExists": "[Yes/No]",
+          "uptimeTarget": "[Percentage]",
+          "responseTimeTarget": "[seconds/minutes]"
+        }
+      },
+      "resilienceAndRecovery": {
+        "backupStrategy": {
+          "backupFrequency": "[Hourly/Daily/Weekly]",
+          "backupType": "[Full/Incremental/Differential]",
+          "backupLocation": "[Same site/Different site/Cloud]",
+          "backupTested": "[Yes/No]",
+          "lastBackupTest": "YYYY-MM-DD"
+        },
+        "geographicReplication": "[Number of sites]",
+        "disasterRecoveryPlan": "[Yes/No]",
+        "recoveryTimeObjective": "[hours/days]",
+        "recoveryPointObjective": "[hours/days]",
+        "lastDisasterRecoveryDrill": "YYYY-MM-DD",
+        "failoverCapability": "[Automatic/Manual/None]"
+      },
+      "security": {
+        "securityClassification": "[Public/CUI/Confidential/Secret]",
+        "cybersecurityFramework": "[NIST 800-53/FedRAMP/Other]",
+        "cybersecurityCertification": "[FedRAMP High/Moderate/Low/None]",
+        "lastSecurityAudit": "YYYY-MM-DD",
+        "encryptionAtRest": "[Yes/No]",
+        "encryptionInTransit": "[Yes/No]",
+        "accessControl": "[RBAC/ABAC/Other]",
+        "multiFactorAuth": "[Yes/No]",
+        "intrusionDetection": "[Yes/No]",
+        "penetrationTesting": "[Annual/Biennial/None]"
+      },
+      "performanceAndScalability": {
+        "processingCapacity": "[Records per hour/GB per hour/etc.]",
+        "currentLoad": "[Percentage of capacity]",
+        "scalability": "[Horizontal/Vertical/Limited]",
+        "performanceBottlenecks": [
+          "[Bottleneck 1]",
+          "[Bottleneck 2]"
+        ],
+        "loadBalancing": "[Yes/No]"
+      },
+      "lifecycle": {
+        "developmentStart": "YYYY-MM-DD",
+        "productionStart": "YYYY-MM-DD",
+        "expectedLifespan": "[Years]",
+        "endOfLifePlanned": "YYYY-MM-DD or 'Not planned'",
+        "endOfLifeReason": "[Technology obsolescence/Budget/Replacement planned/etc.]",
+        "replacementSystem": {
+          "identified": "[Yes/No]",
+          "systemId": "system_id or null",
+          "migrationPlanExists": "[Yes/No]",
+          "migrationPlanURL": "https://...",
+          "estimatedMigrationTime": "[Months]"
+        }
+      },
+      "maintenanceAndSupport": {
+        "maintenanceSchedule": "[Weekly/Monthly/Quarterly]",
+        "lastMaintenance": "YYYY-MM-DD",
+        "nextScheduledMaintenance": "YYYY-MM-DD",
+        "supportAvailability": "[24/7/Business hours/Best effort]",
+        "supportContact": "[Email/Phone]",
+        "vendorSupport": "[Yes/No]",
+        "vendorSupportExpiration": "YYYY-MM-DD or 'N/A'",
+        "communitySupport": "[Yes/No]"
+      },
+      "monitoring": {
+        "monitoringTools": [
+          "[Tool 1]",
+          "[Tool 2]"
+        ],
+        "loggingEnabled": "[Yes/No]",
+        "logRetention": "[Days/Months]",
+        "alertingConfigured": "[Yes/No]",
+        "alertingContacts": [
+          "email1@example.gov",
+          "email2@example.gov"
+        ]
+      },
+      "usageMetrics": {
+        "activeUsers": "[Number]",
+        "transactionsPerDay": "[Number]",
+        "dataProcessedPerMonth": "[TB]",
+        "usageStatisticsURL": "https://..."
+      },
+      "riskAssessment": {
+        "overallRiskLevel": "[Critical/High/Medium/Low]",
+        "singlePointOfFailure": "[Yes/No]",
+        "riskFactors": [
+          {
+            "factor": "[Factor description]",
+            "severity": "[High/Medium/Low]",
+            "mitigation": "[Mitigation description]"
+          }
+        ],
+        "techDebtLevel": "[High/Medium/Low]",
+        "modernizationNeeded": "[Yes/No]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD",
+        "nextReviewDate": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "instruments": [
+    {
+      "id": "instrument_unique_identifier",
+      "type": "Instrument",
+      "subtype": "[Satellite sensor/Ground sensor/Aircraft sensor/In-situ/etc.]",
+      "basicInformation": {
+        "name": "[Instrument full name]",
+        "shortName": "[Acronym]",
+        "description": "[Technical description]",
+        "instrumentType": "[Radiometer/Spectrometer/Radar/Lidar/Chemical sensor/etc.]"
+      },
+      "technicalSpecifications": {
+        "manufacturer": "[Manufacturer name]",
+        "model": "[Model number]",
+        "serialNumber": "[Serial number if applicable]",
+        "wavelengthRange": "[nm or frequency range]",
+        "spectralChannels": "[Number and wavelengths]",
+        "spatialResolution": "[meters/km]",
+        "temporalResolution": "[seconds/minutes/hours]",
+        "accuracy": "[Specifications]",
+        "precision": "[Specifications]",
+        "calibrationFrequency": "[Frequency of calibration]"
+      },
+      "deployment": {
+        "platformId": "platform_id",
+        "deploymentDate": "YYYY-MM-DD",
+        "decommissionDate": "YYYY-MM-DD or 'Ongoing'",
+        "operationalStatus": "[Operational/Testing/Failed/Decommissioned]",
+        "location": "[Geographic location or orbit]"
+      },
+      "dataProduction": {
+        "producedDatasets": [
+          "dataset_id_1",
+          "dataset_id_2"
+        ],
+        "dataFormat": "[Format]",
+        "dataVolume": "[GB per day/month]"
+      },
+      "calibration": {
+        "calibrationFacility": "organization_id",
+        "lastCalibration": "YYYY-MM-DD",
+        "nextCalibration": "YYYY-MM-DD",
+        "calibrationCoefficients": {
+          "url": "https://...",
+          "version": "[Version]"
+        }
+      },
+      "maintenance": {
+        "responsible": "person_id or organization_id",
+        "maintenanceSchedule": "[Frequency]",
+        "lastMaintenance": "YYYY-MM-DD",
+        "sparePartsAvailable": "[Yes/No]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "id": "platform_unique_identifier",
+      "type": "Platform",
+      "subtype": "[Satellite/Aircraft/Ship/Buoy/Tower/Ground station/etc.]",
+      "basicInformation": {
+        "name": "[Platform name]",
+        "alternativeNames": [
+          "[Alternative name]"
+        ],
+        "description": "[Description]",
+        "platformType": "[Type]"
+      },
+      "ownership": {
+        "owner": "organization_id",
+        "operator": "organization_id"
+      },
+      "deployment": {
+        "launchDate": "YYYY-MM-DD or N/A",
+        "deploymentLocation": "[Location or orbit]",
+        "operationalPeriod": {
+          "start": "YYYY-MM-DD",
+          "end": "YYYY-MM-DD or 'Ongoing'",
+          "plannedEnd": "YYYY-MM-DD or 'Indefinite'"
+        },
+        "operationalStatus": "[Operational/Standby/Failed/Decommissioned]"
+      },
+      "orbit": {
+        "orbitType": "[LEO/GEO/SSO/etc. or N/A]",
+        "altitude": "[km or N/A]",
+        "inclination": "[degrees or N/A]",
+        "period": "[minutes or N/A]"
+      },
+      "instruments": [
+        "instrument_id_1",
+        "instrument_id_2"
+      ],
+      "communication": {
+        "downlinkFrequency": "[Frequency or N/A]",
+        "dataRate": "[Mbps or N/A]",
+        "groundStations": [
+          "[Station 1]",
+          "[Station 2]"
+        ]
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "fundingSources": [
+    {
+      "id": "funding_unique_identifier",
+      "type": "FundingSponsor",
+      "subtype": "[Federal appropriation/Grant/Contract/International agreement/Other]",
+      "basicInformation": {
+        "name": "[Funding source name]",
+        "description": "[Purpose and scope of funding]",
+        "programName": "[Specific program name if applicable]"
+      },
+      "persistentIdentifiers": {
+        "ror": "https://ror.org/XXXXXXX",
+        "doi": "[DOI if applicable for grant]",
+        "grantNumber": "[Grant/Contract number]",
+        "otherIds": [
+          "[Other identifier]"
+        ]
+      },
+      "fundingDetails": {
+        "fundingAgencyId": "organization_id",
+        "fundingType": "[Appropriation/Grant/Contract/Cooperative agreement]",
+        "totalAmount": "[USD amount]",
+        "annualAmount": "[USD amount per year]",
+        "startDate": "YYYY-MM-DD",
+        "endDate": "YYYY-MM-DD",
+        "renewalPossible": "[Yes/No]",
+        "competitiveRenewal": "[Yes/No]"
+      },
+      "stabilityAssessment": {
+        "fundingStability": "[Stable/At risk/Uncertain]",
+        "politicalSensitivity": "[High/Medium/Low]",
+        "politicalRiskFactors": [
+          "[Administration change]",
+          "[Budget priorities]",
+          "[Congressional support]",
+          "[Other factor]"
+        ],
+        "continuingResolutionRisk": "[High/Medium/Low]",
+        "lastReviewDate": "YYYY-MM-DD",
+        "nextReviewDate": "YYYY-MM-DD"
+      },
+      "recipients": {
+        "primaryRecipient": "organization_id",
+        "secondaryRecipients": [
+          "organization_id_1",
+          "organization_id_2"
+        ],
+        "amountAllocations": [
+          {
+            "recipientId": "organization_id",
+            "amount": "[USD]",
+            "purpose": "[Purpose]"
+          }
+        ]
+      },
+      "supportedActivities": {
+        "datasets": [
+          "dataset_id_1",
+          "dataset_id_2"
+        ],
+        "systems": [
+          "system_id_1",
+          "system_id_2"
+        ],
+        "people": [
+          "person_id_1",
+          "person_id_2"
+        ]
+      },
+      "contingency": {
+        "contingencyPlanIfLost": "[Description]",
+        "alternativeFundingSources": [
+          "funding_id_1",
+          "funding_id_2"
+        ]
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD",
+        "nextReviewDate": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dependency_unique_identifier",
+      "type": "Dependency",
+      "subtype": "[Data/System/People/Funding/Infrastructure/Policy]",
+      "dependencyDetails": {
+        "description": "[Detailed description of dependency]",
+        "sourceId": "[ID of source entity]",
+        "sourceType": "[Dataset/System/Person/Organization/etc.]",
+        "targetId": "[ID of target entity]",
+        "targetType": "[Dataset/System/Person/Organization/etc.]",
+        "relationshipType": "[Requires/Produces/Validates/Calibrates/Funds/etc.]"
+      },
+      "criticalityAssessment": {
+        "criticality": "[Critical/High/Medium/Low]",
+        "impactIfBroken": "[Description of impact]",
+        "canBeWorkedAround": "[Yes/No]",
+        "workaroundDescription": "[Description if yes]",
+        "workaroundCost": "[Time/Resources required]"
+      },
+      "mitigation": {
+        "mitigationPlanExists": "[Yes/No]",
+        "mitigationStrategy": "[Description]",
+        "alternativeOptions": [
+          "[Option 1]",
+          "[Option 2]"
+        ],
+        "timeToImplementMitigation": "[Hours/Days/Months]"
+      },
+      "monitoring": {
+        "monitoringInPlace": "[Yes/No]",
+        "lastVerified": "YYYY-MM-DD",
+        "verificationFrequency": "[Daily/Weekly/Monthly]",
+        "alertOnFailure": "[Yes/No]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "documentation": [
+    {
+      "id": "doc_unique_identifier",
+      "type": "CreativeWork",
+      "subtype": "[User guide/Technical documentation/Algorithm description/QA plan/DMP/Other]",
+      "basicInformation": {
+        "title": "[Document title]",
+        "description": "[Brief description]",
+        "purpose": "[Purpose of document]"
+      },
+      "access": {
+        "url": "https://...",
+        "doi": "[DOI if published]",
+        "accessLevel": "[Public/Restricted/Internal]",
+        "format": "[PDF/HTML/Word/etc.]"
+      },
+      "versioning": {
+        "version": "[Version number]",
+        "maturity": "[Draft/Review/Final/Deprecated]",
+        "dateCreated": "YYYY-MM-DD",
+        "lastModified": "YYYY-MM-DD",
+        "authors": [
+          "person_id_1",
+          "person_id_2"
+        ],
+        "reviewers": [
+          "person_id_3"
+        ]
+      },
+      "relatedEntities": {
+        "documentsDataset": [
+          "dataset_id"
+        ],
+        "documentsSystem": [
+          "system_id"
+        ],
+        "documentsPerson": [
+          "person_id"
+        ],
+        "supersedes": [
+          "doc_id"
+        ],
+        "supersededBy": [
+          "doc_id"
+        ]
+      },
+      "preservation": {
+        "archivedLocation": "[Repository/Archive]",
+        "archiveURL": "https://...",
+        "preservationStatus": "[Preserved/At risk/Not preserved]"
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "lastUpdated": "YYYY-MM-DD"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event_unique_identifier",
+      "type": "Event",
+      "subtype": "[Incident/Maintenance/Migration/Review/Audit/Other]",
+      "eventDetails": {
+        "title": "[Event title]",
+        "description": "[Detailed description]",
+        "eventDate": "YYYY-MM-DD",
+        "duration": "[Hours/Days if applicable]",
+        "severity": "[Critical/High/Medium/Low/Informational]"
+      },
+      "affectedEntities": {
+        "datasets": [
+          "dataset_id"
+        ],
+        "systems": [
+          "system_id"
+        ],
+        "organizations": [
+          "organization_id"
+        ],
+        "people": [
+          "person_id"
+        ]
+      },
+      "outcome": {
+        "resolution": "[Description]",
+        "lessonsLearned": [
+          "[Lesson 1]",
+          "[Lesson 2]"
+        ],
+        "actionItems": [
+          {
+            "action": "[Action description]",
+            "responsible": "person_id",
+            "dueDate": "YYYY-MM-DD",
+            "status": "[Pending/In progress/Complete]"
+          }
+        ]
+      },
+      "documentation": {
+        "reportURL": "https://...",
+        "incidentTicket": "[Ticket number]",
+        "communicationsSent": [
+          "[Communication 1]"
+        ]
+      },
+      "recordHistory": {
+        "dateCreated": "YYYY-MM-DD",
+        "createdBy": "person_id"
+      }
+    }
+  ]
+}
