@@ -114,7 +114,9 @@ information is published as text:
 | `llms-full.txt` | Everything below in one file |
 | `llm/overview.md` | Counts, datasets ranked by R*, most critical records |
 | `llm/interpret.md` | The R* formula, dependency direction, criticality, communities, limits |
-| `llm/datasets.md`, `people.md`, ... | One section per record: key facts, criticality, every link |
+| `llm/datasets.md`, `people.md`, ... | One table per record type: main figures and a link to each record's file |
+| `llm/records/<id>.md` | One small file per record: key facts, criticality, every link |
+| `sitemap.xml` | The addresses above, for search engines |
 | `llm/dependencies.md` | Every dependency as "X depends on Y" |
 | `llm/criticality.md` | Downstream reach and risk-weighted rank for every record |
 | `llm/communities.md` | Louvain groups and the links that cross between them |
@@ -123,11 +125,10 @@ information is published as text:
 On the page, "Use with AI assistants" explains all of this to visitors and has a question box
 with "Ask Claude", "Ask ChatGPT" and "Copy prompt" buttons. The buttons open
 `https://claude.ai/new?q=...` and `https://chatgpt.com/?hints=search&q=...` with a prompt that
-contains a digest of the data (built in the page, about 10,000 characters at most), so the
-assistant does not have to open this site. Assistants often refuse to open links that arrive in
-a pre-filled prompt; a link the user types is usually allowed, and `llms-full.txt` can always
-be downloaded and attached. The site address used in that prompt comes from the page's
-own address, or from `PUBLIC_BASE` in `index.html` when the page is opened locally.
+holds only the question and the address of `llms.txt`; no data goes in the prompt, so it does
+not grow with the data. Some assistants (Claude among them) refuse to open an address that
+arrives in a pre-filled prompt. The prompt tells the assistant to say so, and the visitor then
+sends the address as their own message ("Copy index address"), after which it is allowed.
 
 To use it by hand, give the assistant the address of `llms.txt` and ask your question, for example:
 "Read https://<user>.github.io/<repo>/llms.txt and tell me which datasets are affected if the
@@ -140,7 +141,9 @@ time it runs; to rebuild them alone, or after moving the site to another address
 python tools/build_llm_files.py --base-url https://<user>.github.io/<repo>/
 ```
 
-Commit `llms.txt`, `llms-full.txt` and the `llm/` folder along with `data/kg.json`. Community
+Commit `llms.txt`, `llms-full.txt`, `sitemap.xml` and the `llm/` folder along with `data/kg.json`.
+The files are split so that each stays small as the data grows: an assistant reads the index,
+a table, and only the record files a question needs. Community
 detection in these files needs `pip install networkx`; without it that one file says so.
 
 The record-type icons are from Font Awesome Free (https://fontawesome.com), icons licensed

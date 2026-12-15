@@ -416,7 +416,7 @@
 
     <section id="a-ask">
       <h3>Ask a question</h3>
-      <p>You can put questions about this knowledge graph to an AI assistant such as Claude or ChatGPT in plain language, for example "which datasets are most at risk, and why?". Type a question, or pick one, and open it in the assistant of your choice. Your question is sent together with a summary of the data and a short explanation of how to read it, so the assistant can answer without having to open this website.</p>
+      <p>You can put questions about this knowledge graph to an AI assistant such as Claude or ChatGPT in plain language, for example "which datasets are most at risk, and why?". Type a question, or pick one, and open it in the assistant of your choice. Your question is sent with the address of this site's index file. The assistant reads the index, follows its links to the data it needs, and answers from that.</p>
       <div class="askbox">
         <label class="field" for="aiQ">Your question</label>
         <textarea id="aiQ" rows="2" spellcheck="true"></textarea>
@@ -425,26 +425,25 @@
           <button id="askClaude" class="primary" type="button">Ask Claude</button>
           <button id="askChatGPT" class="primary" type="button">Ask ChatGPT</button>
           <button id="copyPrompt" type="button">Copy prompt</button>
-          <a id="dlFull" class="btnlink" download="knowledge-graph-data.txt">Download the data as a text file</a>
+          <button id="copyUrl" type="button">Copy index address</button>
           <span id="copyDone" class="muted" role="status"></span>
         </div>
         <details><summary>See the full prompt that will be sent</summary><pre id="aiPrompt"></pre></details>
       </div>
       <p>Each button opens the assistant in a new tab with the prompt filled in. You need an account with that service. Claude shows the prompt for you to review and send; ChatGPT may send it straight away.</p>
-      <p><b>What the summary contains.</b> Every dataset with its R* score and the four parts of it; the other records, most depended-on first, with how many datasets rest on each and how fragile each is; every recorded dependency; and, if you clicked a record before opening this guide, that record's links. It reflects the current "Communities from" and "Resolution" settings.</p>
-      <p><b>If the assistant says it needs more detail</b>, or you want it to work from the complete data, press <b>Download the data as a text file</b> and attach that file to the chat. This is the most reliable route for detailed questions, such as which checklist factors lie behind a score.</p>
+      <div class="note"><b>If the assistant says it cannot open the address</b>, press <b>Copy index address</b>, paste the address into the chat as your reply and send it. It will then read the files. Claude in particular does this: it opens an address you send yourself, but not one that arrived in a prompt prepared by a web page. The prompt asks the assistant to tell you when this happens.</div>
     </section>
 
     <section id="a-why">
       <h3>How it works</h3>
-      <p>An assistant cannot see this map. There are three ways to give it the data, from quickest to most complete.</p>
-      <table>
-        <tr><td>1. The buttons above</td><td>The prompt carries a summary of the data, built from what this page has loaded. Nothing needs to be opened or attached. Best for most questions.</td></tr>
-        <tr><td>2. Attach the text file</td><td>Download the complete data as one text file and attach it to your chat. Works with any assistant that accepts files, and gives it every record in full.</td></tr>
-        <tr><td>3. Let the assistant read the site</td><td>The site publishes the data as plain text files, listed in an index called <a id="aiIndexLink" target="_blank" rel="noopener">llms.txt</a>. An assistant with web access can open the index and then the files it needs. Type or paste the index address into the chat yourself (see "Other assistants").</td></tr>
-      </table>
-      <p><b>Why the summary is sent with the prompt.</b> For safety, assistants are often not allowed to open a web address that arrives inside a pre-filled prompt, because a link someone else prepared could point anywhere. An address that you type into the chat yourself is treated as your own request and is usually allowed. The buttons therefore do not rely on the assistant opening this site.</p>
-      <p>All three routes give the same numbers as this page: the R* scores, the dependencies, the datasets downstream of each record and the risk-weighted ranking.</p>
+      <p>This page draws the map in your browser, so an assistant that simply opens the page sees an empty shell with no data. The site therefore also publishes the same information as small plain-text files that an assistant can read directly.</p>
+      <ul>
+        <li><b>An index file, <a id="aiIndexLink" target="_blank" rel="noopener">llms.txt</a>,</b> tells the assistant what this site is, lists the text files, and says which file answers which kind of question.</li>
+        <li><b>The assistant opens the index, then only the files it needs.</b> A question about one person needs the index, the reading guide and that person's record, a few thousand words in all, however large the whole graph is.</li>
+        <li><b>Nothing but your question and the index address is sent in the prompt.</b> The data stays on this site, so the prompt does not grow as records are added, and the assistant always reads the current version.</li>
+        <li><b>The text files hold the same numbers as this page:</b> the R* scores, the dependencies, the datasets downstream of each record and the risk-weighted ranking. The assistant does not see the map, the colors or what you have clicked.</li>
+      </ul>
+      <p><b>Why an assistant may ask you to send the address again.</b> As a safety measure, some assistants will only open a web address that you send yourself, a web search returns, or a page they have already opened links to. An address inside a prompt prepared by a web page does not always count as yours. Sending the address as your own message settles it, and from the index the assistant can follow every other link on this site.</p>
     </section>
 
     <section id="a-files">
@@ -454,8 +453,9 @@
         <tr><td><a data-file="llms.txt">llms.txt</a></td><td>The index. What the site is, a link to every file below, and which file to open for which question. Give an assistant this address and nothing else.</td></tr>
         <tr><td><a data-file="llm/overview.md">llm/overview.md</a></td><td>Counts of each kind of record, every dataset ranked by R* with its four component scores, and the most critical records.</td></tr>
         <tr><td><a data-file="llm/interpret.md">llm/interpret.md</a></td><td>How to read the data: the R* formula, which way a dependency runs, what "datasets downstream", "chance of failure" and "risk-weighted" mean, what a community is, and the limits of the data.</td></tr>
-        <tr><td><a data-file="llm/datasets.md">llm/datasets.md</a></td><td>One section per dataset: key facts, the R* breakdown with the checklist factors that apply, recorded single points of failure, criticality, and every link to another record.</td></tr>
-        <tr><td><a data-file="llm/people.md">llm/people.md</a>, <a data-file="llm/organizations.md">organizations.md</a>, <a data-file="llm/systems.md">systems.md</a>, <a data-file="llm/instruments.md">instruments.md</a>, <a data-file="llm/platforms.md">platforms.md</a>, <a data-file="llm/funding.md">funding.md</a></td><td>The same for each other kind of record. People include retirement and succession information; funding includes stability.</td></tr>
+        <tr><td><a data-file="llm/datasets.md">llm/datasets.md</a></td><td>A table with one row per dataset: R*, its four parts, datasets downstream and the risk-weighted figure, with a link to each dataset's own file.</td></tr>
+        <tr><td><a data-file="llm/people.md">llm/people.md</a>, <a data-file="llm/organizations.md">organizations.md</a>, <a data-file="llm/systems.md">systems.md</a>, <a data-file="llm/instruments.md">instruments.md</a>, <a data-file="llm/platforms.md">platforms.md</a>, <a data-file="llm/funding.md">funding.md</a></td><td>The same kind of table for each other kind of record.</td></tr>
+        <tr><td>llm/records/&lt;id&gt;.md</td><td>One small file per record, for example <a data-file="llm/records/ds-gauge-hourly.md">a dataset's</a>: key facts, the R* breakdown with the checklist factors that apply, recorded single points of failure, criticality, and every link to another record. People include retirement and succession information; funding includes stability. The assistant opens only the ones a question needs.</td></tr>
         <tr><td><a data-file="llm/dependencies.md">llm/dependencies.md</a></td><td>Every recorded dependency rewritten as "X depends on Y", with its criticality.</td></tr>
         <tr><td><a data-file="llm/criticality.md">llm/criticality.md</a></td><td>For every record: datasets downstream (with their ids), direct dependents, chance of failure and what it was based on, and the risk-weighted figure.</td></tr>
         <tr><td><a data-file="llm/communities.md">llm/communities.md</a></td><td>The groups found with the Louvain method, for all links and for dependencies only, and the links that cross between groups.</td></tr>
@@ -488,18 +488,17 @@
 
     <section id="a-other">
       <h3>Other assistants</h3>
-      <p>For any other assistant, press <b>Copy prompt</b> above and paste it in. The pasted prompt includes the data summary, so it works without web access.</p>
-      <p>To have an assistant with web access read the full files, type a message of your own that starts with the index address:</p>
+      <p>Any assistant that can open web pages can use these files. Press <b>Copy prompt</b> above and paste it into the assistant, or write your own message that starts with the index address:</p>
       <pre id="aiIndexUrl"></pre>
-      <p>For example: "Read the address above and tell me which datasets depend on the gauge quality-control system." If the assistant reports that it is not allowed to open the address, attach <a data-file="llms-full.txt">llms-full.txt</a> to your message instead.</p>
+      <p>For example: "Read the address above and tell me which datasets depend on the gauge quality-control system."</p>
+      <p>If an assistant cannot open web pages at all, download <a data-file="llms-full.txt">llms-full.txt</a>, which holds everything in one file, and attach it to your message.</p>
     </section>
 
     <section id="a-limits">
       <h3>Limits to keep in mind</h3>
       <div class="note">An assistant's answer is a reading of the data, not the data. For anything that matters, confirm it on the map or in the files.</div>
       <ul>
-        <li><b>The summary is not everything.</b> It leaves out the individual fields of each record and the checklist factors behind each score, and on a large graph it lists only the most depended-on records. For those details, attach the text file.</li>
-        <li><b>An assistant may be unable to open this site.</b> Web access can be switched off, and links inside a pre-filled prompt are often blocked. The buttons do not need it; the "read the site" route does. An answer with no record names or ids from this site is a sign that the assistant did not use the data.</li>
+        <li><b>The assistant must be able to open this site.</b> Web access can be switched off, and some assistants need you to send the address yourself (see "Ask a question"). An answer with no record names or ids from this site is a sign that the assistant did not read the files.</li>
         <li><b>Assistants can misread or miscount.</b> They are good at finding and explaining, less reliable at arithmetic across many records. The figures in the files are already calculated; ask the assistant to quote them, not to recompute them.</li>
         <li><b>It knows only what is recorded.</b> The same limits apply as for the map: a record with no dependencies entered looks unimportant when it may not be.</li>
         <li><b>The files are a snapshot.</b> They are rebuilt when the data is updated, and each one states the date.</li>
@@ -514,8 +513,9 @@
       <ul>
         <li>The text files are generated from <code>data/kg.json</code> by <code>tools/build_llm_files.py</code>.</li>
         <li><code>tools/sheet_to_json.py</code> runs that step automatically each time the spreadsheet is converted, so one command updates the map and the assistant files together.</li>
-        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code> and the <code>llm/</code> folder along with <code>data/kg.json</code>.</li>
+        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with <code>data/kg.json</code>.</li>
         <li>If the site moves to a new address, rebuild with <code>--base-url</code> so the links inside <code>llms.txt</code> point to the right place.</li>
+        <li>The build also writes <code>sitemap.xml</code>. Submitting it to search engines helps assistants find the site by searching, which is another way they are allowed to open it.</li>
       </ul>
     </section>
   </div>
@@ -892,48 +892,11 @@ const PUBLIC_BASE = "https://harborlighttech.github.io/agu-precipitation-dataset
 const siteBase = () => (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && !/claude|anthropic|usercontent/.test(location.hostname))
   ? new URL(".", location.href).href : PUBLIC_BASE;
 const fileUrl = f => siteBase() + f;
-/* The prompt carries a digest of the data itself. Assistants often refuse to open links that
- * arrive inside a pre-filled prompt, so the answer must not depend on fetching this site. */
-const PROMPT_BUDGET = 11000;                 // characters; Claude truncates q at about 14,000
-function dataDigest(budget) {
-  const m = state.data.metadata || {}, num = v => v === null || v === undefined ? "" : v;
-  const out = [];
-  out.push(`DATA as of ${m.lastUpdated || "unknown date"}` + (m.syntheticNotice ? ` - ${m.syntheticNotice} Say so in your answer.` : ""));
-  out.push("HOW TO READ IT: R* is a dataset vulnerability score, 0-100, higher = more vulnerable; R* = 0.4*D + 0.3*P + 0.2*(100-RRS) + 0.1*DIRS, where D = data vulnerability, P = people vulnerability, DIRS = data integrity risk (all higher = worse) and RRS = repository resilience (higher = better). " +
-    "\"down\" = number of datasets affected if the record fails, following high and critical dependencies including knock-on effects. \"chance\" = rough 0-1 likelihood of failure from recorded fields. \"rw\" = down x chance (risk-weighted). " +
-    "\"grp\" = community: records closely linked to each other, which share a fate; it is not a risk rating. Only recorded facts appear: a blank, a zero or a missing link means not entered, not safe.");
-  const ds = state.nodes.filter(n => n.type === "datasets").sort((a, b) => (rstar(b) ?? -1) - (rstar(a) ?? -1));
-  out.push("DATASETS: id | name | R* | assessor's risk level | D | P | RRS | DIRS | down | grp");
-  ds.forEach(n => { const c = ((n.entity.riskAssessment || {}).rStarComponents) || {}, sc = k => num((c[k] || {}).score);
-    out.push([n.id, n.name, num(rstar(n)), (n.entity.riskAssessment || {}).overallRiskLevel || "", sc("D_dataVulnerability"), sc("P_peopleVulnerability"), sc("RRS_repositoryResilience"), sc("DIRS_dataIntegrityRisk"), n.reach, n.community + 1].join(" | ")); });
-  const sel = state.selected ? state.byId.get(state.selected) : null;
-  if (sel) {
-    const links = sel.links.map(l => { const o = l.source.id === sel.id ? l.target : l.source; return `${o.id} (${l.rels.map(r => (r.from === sel.id ? ">" : "<") + r.label).join(", ")})`; });
-    out.push(`RECORD IN FOCUS: ${sel.id} "${sel.name}" (${TYPES[sel.type].label}); datasets downstream: ${sel.downstream.map(d => d.id).join(", ") || "none"}; links (> = this record refers to the other, < = the other refers to it): ${links.join("; ")}`.slice(0, 1800));
-  }
-  const others = state.nodes.filter(n => n.type !== "datasets").sort((a, b) => b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1));
-  const deps = [];
-  for (const d of state.data.dependencies || []) {
-    const dd = d.dependencyDetails || {}; if (!state.byId.has(dd.sourceId) || !state.byId.has(dd.targetId)) continue;
-    const prov = PROVIDES.test(dd.relationshipType || "") ? dd.sourceId : dd.targetId, dep = prov === dd.sourceId ? dd.targetId : dd.sourceId;
-    deps.push(`${dep}<${prov}(${String((d.criticalityAssessment || {}).criticality || "?").charAt(0).toUpperCase()})`);
-  }
-  // fill what is left of the budget: two thirds for the other records, the rest for dependencies
-  let used = out.join("\n").length, room = Math.max(0, budget - used - 400), rows = [], cut = 0;
-  for (const n of others) { const row = [n.id, TYPES[n.type].label, n.name, n.reach, n.like ? `${n.like.p.toFixed(2)} (${n.like.why})` : "", n.priority === null ? "" : n.priority.toFixed(1), n.community + 1].join(" | ");
-    if (rows.join("\n").length + row.length > room * 0.66) { cut = others.length - rows.length; break; } rows.push(row); }
-  out.push("OTHER RECORDS, most depended-on first: id | type | name | down | chance (basis) | rw | grp"); out.push(...rows);
-  if (cut) out.push(`(${cut} more records with fewer or no dependents are not listed here)`);
-  let dline = "", dcut = 0; const droom = budget - out.join("\n").length - 330;
-  for (let i = 0; i < deps.length; i++) { if (dline.length + deps[i].length + 2 > droom) { dcut = deps.length - i; break; } dline += (dline ? ", " : "") + deps[i]; }
-  out.push("DEPENDENCIES, written dependent<what-it-depends-on(criticality C/H/M/L): " + dline + (dcut ? ` (${dcut} more not listed)` : ""));
-  return out.join("\n");
-}
+/* The prompt holds no data, only the address of the index. The assistant reads llms.txt and
+ * follows its links, so the prompt stays the same size however large the data grows. */
 function buildPrompt() {
   const q = $("aiQ").value.trim() || "Give me a short overview of this knowledge graph and its three most urgent risks.";
-  const head = `I am looking at a knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on. A summary of its data is below. Answer my question from that summary: name the records you rely on with their ids, quote the figures given instead of recalculating them, and say plainly if the summary does not contain what you would need.\n\nQuestion: ${q}\n\n`;
-  const tail = `\n\nMore detail on every record (all fields, checklist factors, every link) is published as text at ${fileUrl("llms.txt")} . You do not need it for most questions. If my question needs it and you cannot open that address, tell me, and I will attach the file ${fileUrl("llms-full.txt")} .`;
-  return head + dataDigest(PROMPT_BUDGET - head.length - tail.length) + tail;
+  return `Please read ${fileUrl("llms.txt")}\n\nThat address is the index for a knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with an R* vulnerability score for each dataset. The index links to small text files on the same site and says which one answers which kind of question. Open the index, then llm/interpret.md (how to read the scores), then only the files you need.\n\nQuestion: ${q}\n\nWhen you answer: use only what those files say, name the records you relied on with their ids, quote figures from the files instead of recalculating them, and say so if the files mark the data as synthetic test data.\n\nIf you are not allowed to open the address, do not answer from general knowledge and do not search for it. Tell me, and ask me to send the address again as my next message; some assistants will only open an address that I send myself. Then try again.`;
 }
 function refreshAI() {
   const sel = state.selected ? state.byId.get(state.selected) : null, top = (state.nodes || []).slice().sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
@@ -949,7 +912,7 @@ function refreshAI() {
   if (!$("aiQ").value.trim() || $("aiQ").dataset.auto === "1") { $("aiQ").value = qs[0]; $("aiQ").dataset.auto = "1"; }
   $("aiPrompt").textContent = buildPrompt();
   $("aiIndexUrl").textContent = fileUrl("llms.txt");
-  $("aiIndexLink").href = fileUrl("llms.txt"); $("dlFull").href = fileUrl("llms-full.txt");
+  $("aiIndexLink").href = fileUrl("llms.txt");
   $("ai").querySelectorAll("[data-file]").forEach(a => { a.href = fileUrl(a.dataset.file); a.target = "_blank"; a.rel = "noopener"; });
 }
 function openAI() { refreshAI(); const d = $("ai"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
@@ -959,12 +922,13 @@ $("ai").addEventListener("click", e => { if (e.target === $("ai")) $("ai").close
 $("aiQ").oninput = () => { $("aiQ").dataset.auto = "0"; $("aiPrompt").textContent = buildPrompt(); };
 $("askClaude").onclick = () => window.open("https://claude.ai/new?q=" + encodeURIComponent(buildPrompt()), "_blank", "noopener");
 $("askChatGPT").onclick = () => window.open("https://chatgpt.com/?hints=search&q=" + encodeURIComponent(buildPrompt()), "_blank", "noopener");
-$("copyPrompt").onclick = async () => {
-  const text = buildPrompt();
-  try { await navigator.clipboard.writeText(text); $("copyDone").textContent = "Copied."; }
-  catch (e) { const r = document.createRange(); r.selectNodeContents($("aiPrompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("aiPrompt").closest("details").open = true; $("copyDone").textContent = "Select the prompt below and copy it."; }
-  setTimeout(() => $("copyDone").textContent = "", 4000);
-};
+async function copyText(text, el, what) {
+  try { await navigator.clipboard.writeText(text); $("copyDone").textContent = what + " copied."; }
+  catch (e) { el.closest("details") && (el.closest("details").open = true); const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copyDone").textContent = "Press Ctrl+C or Cmd+C to copy the selected text."; }
+  setTimeout(() => $("copyDone").textContent = "", 5000);
+}
+$("copyPrompt").onclick = () => copyText(buildPrompt(), $("aiPrompt"), "Prompt");
+$("copyUrl").onclick = () => copyText(fileUrl("llms.txt"), $("aiIndexUrl"), "Address");
 $("helpClose").onclick = () => $("help").close();
 $("help").addEventListener("click", e => { if (e.target === $("help")) $("help").close(); });
 $("sizeBy").onchange = () => { if (state.data) recompute(false); };

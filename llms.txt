@@ -13,13 +13,15 @@ Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such a
 
 ## Records
 
-- [Datasets](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md): 14 records, each with key facts, criticality and every link
-- [People](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/people.md): 18 records, each with key facts, criticality and every link
-- [Organizations](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/organizations.md): 8 records, each with key facts, criticality and every link
-- [Systems](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/systems.md): 8 records, each with key facts, criticality and every link
-- [Instruments](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/instruments.md): 8 records, each with key facts, criticality and every link
-- [Platforms](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/platforms.md): 6 records, each with key facts, criticality and every link
-- [Funding sources](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/funding.md): 6 records, each with key facts, criticality and every link
+- [Datasets](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md): table of 14 records with their main figures; each row links to that record's own file
+- [People](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/people.md): table of 18 records with their main figures; each row links to that record's own file
+- [Organizations](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/organizations.md): table of 8 records with their main figures; each row links to that record's own file
+- [Systems](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/systems.md): table of 8 records with their main figures; each row links to that record's own file
+- [Instruments](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/instruments.md): table of 8 records with their main figures; each row links to that record's own file
+- [Platforms](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/platforms.md): table of 6 records with their main figures; each row links to that record's own file
+- [Funding sources](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/funding.md): table of 6 records with their main figures; each row links to that record's own file
+
+Each record also has its own file at `https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/records/<id>.md` with its key facts, criticality and every link to other records. Open those for detail on a specific record; you do not need to read them all.
 
 ## Relationships and analysis
 
@@ -29,9 +31,9 @@ Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such a
 
 ## Which file answers which question
 
-- Which datasets are most at risk, and why? overview.md, then the dataset's section in datasets.md for its four components and checklist factors.
-- If a person leaves, or a system or funding source fails, what is affected? criticality.md ("Downstream dataset ids"), or that record's section.
-- What does a dataset rely on? Its "Links" list in datasets.md, and dependencies.md.
+- Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.
+- If a person leaves, or a system or funding source fails, what is affected? criticality.md ("Downstream dataset ids"), or that record's own file.
+- What does a dataset rely on? The "Links" list in its record file, and dependencies.md.
 - Where would one fix protect the most data? criticality.md, sorted by risk-weighted.
 - Which records share a fate, and where could a failure spread? communities.md.
 

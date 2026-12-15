@@ -8,18 +8,23 @@ with JavaScript. This script writes the same information as Markdown and compact
   llms-full.txt       everything below in one file
   llm/overview.md     counts, the datasets ranked by R*, the most critical records
   llm/interpret.md    what the fields, scores and groups mean, and their limits
-  llm/datasets.md     one section per dataset (also people, organizations, systems,
-  llm/....md          instruments, platforms, funding)
+  llm/datasets.md     one table row per dataset, linking to its own file (also people,
+  llm/....md          organizations, systems, instruments, platforms, funding)
+  llm/records/<id>.md one small file per record: key facts, criticality, every link
   llm/dependencies.md every dependency record as a sentence
   llm/criticality.md  downstream reach and risk-weighted ranking for every record
   llm/communities.md  groups found with the Louvain method (needs networkx)
   llm/graph.json      nodes and links in a compact form
+  sitemap.xml         list of these addresses for search engines
+
+Every file stays small as the data grows: an assistant reads the index, then a table,
+then only the record files it needs.
 
 Run it after every data update:
   python tools/build_llm_files.py --base-url https://<user>.github.io/<repo>/
 (tools/sheet_to_json.py runs it for you.)  Requires Python 3.9+; networkx is optional.
 """
-import argparse, json, os, re
+import argparse, glob, json, os, re
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -305,10 +310,32 @@ def build(data, base, outdir):
     files["overview.md"] = "\n".join(o) + "\n"
     files["interpret.md"] = INTERPRET
 
-    # ---- one file per record type
+    # ---- one table per record type, and one small file per record
+    u = lambda p: base.rstrip("/") + "/" + p
+    safe = lambda i: re.sub(r"[^A-Za-z0-9._-]", "_", i)
+    rec_url = lambda n: u(f"llm/records/{safe(n['id'])}.md")
+    fact = {"people": ("Job title", "professionalAffiliation.primaryEmployer.jobTitle"), "organizations": ("Parent agency", "federalContext.parentAgency"),
+            "systems": ("Status", "operationalStatus.status"), "instruments": ("Instrument type", "basicInformation.instrumentType"),
+            "platforms": ("Platform type", "basicInformation.platformType"), "fundingSources": ("Stability", "stabilityAssessment.fundingStability")}
+    records = {}
     for t, fname in FILES.items():
-        recs = [n for n in nodes if n["type"] == t]
-        files[fname] = f"# {plural(t).capitalize()} ({len(recs)})\n\n" + banner + "\n".join(record_md(G, n) for n in recs)
+        recs = sorted((n for n in nodes if n["type"] == t), key=lambda n: (-(G.rstar(n) or 0), -n["reach"], n["id"]))
+        rows = [f"# {plural(t).capitalize()} ({len(recs)})", "", banner + "One row per record. Open a record's own file for all its facts and links.", ""]
+        if t == "datasets":
+            rows += ["| Dataset | id | R* | Risk level | D | P | RRS | DIRS | Datasets downstream | Risk-weighted | Full record |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        else:
+            rows += [f"| {TYPES[t]} | id | {fact[t][0]} | Datasets downstream | Chance of failure | Risk-weighted | Full record |", "|---|---|---|---|---|---|---|"]
+        for n in recs:
+            ch = "" if n["chance"] is None else format(n["chance"], ".2f")
+            rw = "" if n["risk_weighted"] is None else n["risk_weighted"]
+            if t == "datasets":
+                c = g(n["entity"], "riskAssessment.rStarComponents", {})
+                sc = lambda k: (c.get(k) or {}).get("score")
+                rows.append(f"| {n['name']} | `{n['id']}` | {G.rstar(n)} | {g(n['entity'], 'riskAssessment.overallRiskLevel', '')} | {sc('D_dataVulnerability')} | {sc('P_peopleVulnerability')} | {sc('RRS_repositoryResilience')} | {sc('DIRS_dataIntegrityRisk')} | {n['reach']} | {rw} | [{n['id']}]({rec_url(n)}) |")
+            else:
+                rows.append(f"| {n['name']} | `{n['id']}` | {g(n['entity'], fact[t][1], '')} | {n['reach']} | {ch} | {rw} | [{n['id']}]({rec_url(n)}) |")
+            records[safe(n["id"])] = banner + record_md(G, n).replace("## ", "# ", 1)
+        files[fname] = "\n".join(rows) + "\n"
 
     # ---- dependencies
     d = ["# Dependencies", "", banner + f"{len(G.dep_sentences)} records. Each line is rewritten so the dependent comes first.", "",
@@ -363,7 +390,12 @@ def build(data, base, outdir):
         open(os.path.join(outdir, "llm", name), "w", encoding="utf-8").write(text)
     json.dump(graph, open(os.path.join(outdir, "llm", "graph.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
-    u = lambda p: base.rstrip("/") + "/" + p
+    rdir = os.path.join(outdir, "llm", "records")
+    os.makedirs(rdir, exist_ok=True)
+    for old in glob.glob(os.path.join(rdir, "*.md")):          # drop files of records that no longer exist
+        os.remove(old)
+    for name, text in records.items():
+        open(os.path.join(rdir, name + ".md"), "w", encoding="utf-8").write(text)
     index = [f"# {meta.get('templateName', 'Climate data knowledge graph')}", "",
              "> A knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, "
              "with a vulnerability score (R*) for each dataset. Use the files below to answer questions about it; the web page itself needs JavaScript and contains no data in its HTML.", "",
@@ -374,15 +406,17 @@ def build(data, base, outdir):
              f"- [How to interpret]({u('llm/interpret.md')}): the R* formula, dependency direction, criticality, communities, and the limits of the data. Read this before drawing conclusions.", "",
              "## Records", ""]
     for t, fname in FILES.items():
-        index.append(f"- [{plural(t).capitalize()}]({u('llm/' + fname)}): {sum(1 for n in nodes if n['type'] == t)} records, each with key facts, criticality and every link")
+        index.append(f"- [{plural(t).capitalize()}]({u('llm/' + fname)}): table of {sum(1 for n in nodes if n['type'] == t)} records with their main figures; each row links to that record's own file")
+    index += ["", f"Each record also has its own file at `{u('llm/records/')}<id>.md` with its key facts, criticality and every link to other records. "
+              "Open those for detail on a specific record; you do not need to read them all."]
     index += ["", "## Relationships and analysis", "",
               f"- [Dependencies]({u('llm/dependencies.md')}): every dependency as \"X depends on Y\" with its criticality",
               f"- [Criticality]({u('llm/criticality.md')}): datasets downstream, chance of failure and risk-weighted rank for every record",
               f"- [Communities]({u('llm/communities.md')}): groups found with the Louvain method, and the links that cross between them", "",
               "## Which file answers which question", "",
-              "- Which datasets are most at risk, and why? overview.md, then the dataset's section in datasets.md for its four components and checklist factors.",
-              "- If a person leaves, or a system or funding source fails, what is affected? criticality.md (\"Downstream dataset ids\"), or that record's section.",
-              "- What does a dataset rely on? Its \"Links\" list in datasets.md, and dependencies.md.",
+              "- Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.",
+              "- If a person leaves, or a system or funding source fails, what is affected? criticality.md (\"Downstream dataset ids\"), or that record's own file.",
+              "- What does a dataset rely on? The \"Links\" list in its record file, and dependencies.md.",
               "- Where would one fix protect the most data? criticality.md, sorted by risk-weighted.",
               "- Which records share a fate, and where could a failure spread? communities.md.", "",
               "## Optional", "",
@@ -392,8 +426,14 @@ def build(data, base, outdir):
               f"- [Interactive viewer]({u('')}): for people; requires JavaScript", ""]
     open(os.path.join(outdir, "llms.txt"), "w", encoding="utf-8").write("\n".join(index))
     order = ["overview.md", "interpret.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
-    full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join(files[f] for f in order)
+    full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
+    open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u(p)}</loc>{stamp}</url>\n" for p in pages) + "</urlset>\n")
+    files["records"] = records
     return G, files
 
 
@@ -404,7 +444,7 @@ def main():
     ap.add_argument("--base-url", default=DEFAULT_BASE, help="public address of the site, used for links in llms.txt")
     a = ap.parse_args()
     G, files = build(json.load(open(a.data, encoding="utf-8")), a.base_url, a.out)
-    print(f"wrote llms.txt, llms-full.txt and {len(files) + 1} files in llm/ ({len(G.nodes)} records, {len(G.links)} links)")
+    print(f"wrote llms.txt, llms-full.txt, sitemap.xml, {len(files)} files in llm/ and {len(files['records'])} in llm/records/ ({len(G.nodes)} records, {len(G.links)} links)")
 
 
 if __name__ == "__main__":
