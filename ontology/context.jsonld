@@ -1,0 +1,359 @@
+{
+ "@context": {
+  "@vocab": "https://schema.org/",
+  "pdr": "urn:org:agu:precip-dataset-risk:vocab:",
+  "prov": "http://www.w3.org/ns/prov#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "pdr:recordCreated": {
+   "@type": "xsd:date"
+  },
+  "pdr:recordCreatedBy": {
+   "@type": "@id"
+  },
+  "pdr:recordLastModified": {
+   "@type": "xsd:date"
+  },
+  "pdr:recordModifiedBy": {
+   "@type": "@id"
+  },
+  "pdr:nextReviewDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastDisasterRecoveryDrill": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastFundingReviewDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:nextFundingReviewDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastMaintenanceDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:usageStatistics": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:supersedes": {
+   "@type": "@id"
+  },
+  "pdr:supersededBy": {
+   "@type": "@id"
+  },
+  "pdr:dataSteward": {
+   "@type": "@id"
+  },
+  "pdr:responsibleOrganization": {
+   "@type": "@id"
+  },
+  "pdr:dataManagementPlan": {
+   "@type": "@id"
+  },
+  "pdr:embargoUntil": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasDataGap": {
+   "@type": "@id"
+  },
+  "pdr:primaryArchive": {
+   "@type": "@id"
+  },
+  "pdr:secondaryArchive": {
+   "@type": "@id"
+  },
+  "pdr:mirrorLastVerified": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasStorageLocation": {
+   "@type": "@id"
+  },
+  "pdr:checksumLastVerified": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasFormatMigration": {
+   "@type": "@id"
+  },
+  "pdr:migrationDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasSinglePointOfFailure": {
+   "@type": "@id"
+  },
+  "pdr:lastContingencyTestDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:contingencyPlan": {
+   "@type": "@id"
+  },
+  "pdr:requiresPerson": {
+   "@type": "@id"
+  },
+  "pdr:requiresSystem": {
+   "@type": "@id"
+  },
+  "pdr:requiresFunding": {
+   "@type": "@id"
+  },
+  "pdr:hasExternalDependency": {
+   "@type": "@id"
+  },
+  "pdr:processingCode": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:processingDocumentation": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:qcDocumentation": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:lastValidationDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasReprocessingEvent": {
+   "@type": "@id"
+  },
+  "pdr:reprocessingDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:provenanceDocumentation": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:internationalPartner": {
+   "@type": "@id"
+  },
+  "pdr:metadataRecord": {
+   "@type": "@id"
+  },
+  "pdr:usesFramework": {
+   "@type": "@id"
+  },
+  "pdr:componentRating": {
+   "@type": "@id"
+  },
+  "pdr:factorRating": {
+   "@type": "@id"
+  },
+  "pdr:ratedVariable": {
+   "@type": "@id"
+  },
+  "pdr:rcsAssessmentDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:frameworkVariable": {
+   "@type": "@id"
+  },
+  "pdr:criticalToDataset": {
+   "@type": "@id"
+  },
+  "pdr:criticalToSystem": {
+   "@type": "@id"
+  },
+  "pdr:canBeReplacedBy": {
+   "@type": "@id"
+  },
+  "pdr:governanceAppointment": {
+   "@type": "@id"
+  },
+  "pdr:retirementEligibilityDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:successor": {
+   "@type": "@id"
+  },
+  "pdr:dataPolicy": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:dataPolicyLastUpdated": {
+   "@type": "xsd:date"
+  },
+  "pdr:domesticPartner": {
+   "@type": "@id"
+  },
+  "pdr:hasMemorandumOfUnderstanding": {
+   "@type": "@id"
+  },
+  "pdr:agreementPartner": {
+   "@type": "@id"
+  },
+  "pdr:agreementStartDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:agreementEndDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastContinuityTestDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:userGuide": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:apiDocumentation": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:developerGuide": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:upstreamSystem": {
+   "@type": "@id"
+  },
+  "pdr:downstreamSystem": {
+   "@type": "@id"
+  },
+  "pdr:operationalSince": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastBackupTestDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:lastSecurityAuditDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:developmentStartDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:productionStartDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:plannedEndOfLifeDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:replacementSystem": {
+   "@type": "@id"
+  },
+  "pdr:migrationPlan": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:nextMaintenanceDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:vendorSupportExpirationDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasRiskFactor": {
+   "@type": "@id"
+  },
+  "pdr:mountedOnPlatform": {
+   "@type": "@id"
+  },
+  "pdr:deploymentDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:decommissionDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:producesDataset": {
+   "@type": "@id"
+  },
+  "pdr:calibrationFacility": {
+   "@type": "@id"
+  },
+  "pdr:lastCalibrationDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:nextCalibrationDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:calibrationCoefficients": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:maintenanceResponsible": {
+   "@type": "@id"
+  },
+  "pdr:ownerOrganization": {
+   "@type": "@id"
+  },
+  "pdr:operatorOrganization": {
+   "@type": "@id"
+  },
+  "pdr:launchDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:operationalStart": {
+   "@type": "xsd:date"
+  },
+  "pdr:operationalEnd": {
+   "@type": "xsd:date"
+  },
+  "pdr:plannedOperationalEnd": {
+   "@type": "xsd:date"
+  },
+  "pdr:carriesInstrument": {
+   "@type": "@id"
+  },
+  "pdr:fundingAgency": {
+   "@type": "@id"
+  },
+  "pdr:primaryRecipient": {
+   "@type": "@id"
+  },
+  "pdr:secondaryRecipient": {
+   "@type": "@id"
+  },
+  "pdr:hasFundingAllocation": {
+   "@type": "@id"
+  },
+  "pdr:allocationRecipient": {
+   "@type": "@id"
+  },
+  "pdr:fundsDataset": {
+   "@type": "@id"
+  },
+  "pdr:fundsSystem": {
+   "@type": "@id"
+  },
+  "pdr:fundsPerson": {
+   "@type": "@id"
+  },
+  "pdr:alternativeFundingSource": {
+   "@type": "@id"
+  },
+  "pdr:dependencySource": {
+   "@type": "@id"
+  },
+  "pdr:dependencyTarget": {
+   "@type": "@id"
+  },
+  "pdr:lastVerifiedDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:reviewer": {
+   "@type": "@id"
+  },
+  "pdr:documentsDataset": {
+   "@type": "@id"
+  },
+  "pdr:documentsSystem": {
+   "@type": "@id"
+  },
+  "pdr:documentsPerson": {
+   "@type": "@id"
+  },
+  "pdr:archiveUrl": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:affectsDataset": {
+   "@type": "@id"
+  },
+  "pdr:affectsSystem": {
+   "@type": "@id"
+  },
+  "pdr:affectsOrganization": {
+   "@type": "@id"
+  },
+  "pdr:affectsPerson": {
+   "@type": "@id"
+  },
+  "pdr:hasActionItem": {
+   "@type": "@id"
+  },
+  "pdr:actionResponsible": {
+   "@type": "@id"
+  },
+  "pdr:actionDueDate": {
+   "@type": "xsd:date"
+  },
+  "prov:wasDerivedFrom": {
+   "@type": "@id"
+  }
+ }
+}

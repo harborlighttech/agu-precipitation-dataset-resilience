@@ -5,6 +5,9 @@
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/overview.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/interpret.md</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md</loc><lastmod>2026-12-15</lastmod></url>

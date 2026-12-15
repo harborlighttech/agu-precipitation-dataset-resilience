@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGU Precipitation Dataset Risk vocabulary</title>
+<link rel="alternate" type="text/turtle" href="precip-dataset-risk.ttl">
+<link rel="alternate" type="application/ld+json" href="precip-dataset-risk.jsonld">
+<style>
+@font-face{font-family:Montserrat;src:url(../lib/fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Lora;src:url(../lib/fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+body{font-family:Lora,Georgia,serif;color:#244C5A;margin:0;line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+h1,h2,th,nav{font-family:Montserrat,system-ui,sans-serif} h1{font-size:1.7rem;margin:.2em 0} h2{margin-top:2em}
+a{color:#007DBA} code{background:#F5F7F8;padding:1px 5px;border-radius:3px;font-size:.9em}
+.wrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #D5DFE3}
+thead th{background:#E4F2FA;position:sticky;top:0} tbody th{font-weight:600;white-space:nowrap}
+</style></head><body><main>
+<nav><a href="../">Back to the knowledge graph</a></nav>
+<h1>AGU Precipitation Dataset Risk vocabulary</h1>
+<p>Classes and properties for describing the resilience and risk of US federal precipitation datasets: the people, organizations, systems, instruments, platforms and funding they depend on, and the R* vulnerability assessment. It extends schema.org; terms are defined here only where schema.org has no good match.</p>
+<p>Namespace: <code>urn:org:agu:precip-dataset-risk:vocab:</code> (prefix <code>pdr</code>). Version 0.1.0, generated 2026-12-15.
+Download: <a href="precip-dataset-risk.ttl">Turtle</a>, <a href="precip-dataset-risk.jsonld">JSON-LD</a>,
+<a href="context.jsonld">JSON-LD context for the data</a>. The data that use it: <a href="../data/kg.jsonld">data/kg.jsonld</a>.</p>
+<p>The namespace is a URN, so a term's address cannot be opened in a browser; this page and the files above are where the terms are defined.</p>
+<h2>Classes (16)</h2>
+<div class="wrap"><table><thead><tr><th>Class</th><th>Definition</th><th>Parent class</th></tr></thead><tbody>
+<tr id='ActionItem'><th scope='row'>pdr:ActionItem</th><td>A follow-up action agreed after an event, with who is responsible, when it is due and its status.</td><td>schema:PlanAction</td></tr>
+<tr id='DataGap'><th scope='row'>pdr:DataGap</th><td>A period inside a dataset&#x27;s time span for which no data exist.</td><td>schema:Event</td></tr>
+<tr id='Dependency'><th scope='row'>pdr:Dependency</th><td>A statement that one record relies on another, with how critical the reliance is and what is in place if it breaks.</td><td>schema:Intangible</td></tr>
+<tr id='ExternalDependency'><th scope='row'>pdr:ExternalDependency</th><td>Something a dataset or system relies on that lies outside the records in this graph: for example a partner data feed, a commercial service or a software library.</td><td>pdr:Dependency</td></tr>
+<tr id='FormatMigration'><th scope='row'>pdr:FormatMigration</th><td>A move of a dataset&#x27;s files from one file format to another.</td><td>schema:Event</td></tr>
+<tr id='FrameworkVariable'><th scope='row'>pdr:FrameworkVariable</th><td>One scored input of a vulnerability framework (for R*: D, P, RRS and DIRS), with its weight, range and rationale.</td><td>schema:DefinedTerm</td></tr>
+<tr id='FundingAllocation'><th scope='row'>pdr:FundingAllocation</th><td>The share of a funding source that goes to one recipient for one purpose.</td><td>schema:MonetaryAmount</td></tr>
+<tr id='Instrument'><th scope='row'>pdr:Instrument</th><td>A sensor or measuring device that produces observations used in a dataset.</td><td>schema:Thing</td></tr>
+<tr id='MemorandumOfUnderstanding'><th scope='row'>pdr:MemorandumOfUnderstanding</th><td>A written agreement between two organizations, with its purpose and the dates it runs.</td><td>schema:CreativeWork</td></tr>
+<tr id='Platform'><th scope='row'>pdr:Platform</th><td>The carrier an instrument is mounted on: for example a satellite, aircraft, ship, buoy or ground station.</td><td>schema:Thing</td></tr>
+<tr id='ReprocessingEvent'><th scope='row'>pdr:ReprocessingEvent</th><td>One reprocessing of a dataset: the version produced, when, what changed and why.</td><td>schema:Event</td></tr>
+<tr id='RiskFactor'><th scope='row'>pdr:RiskFactor</th><td>One named risk to a system, with how severe it is and what mitigates it.</td><td>schema:Rating</td></tr>
+<tr id='SinglePointOfFailure'><th scope='row'>pdr:SinglePointOfFailure</th><td>A person, system, location or funding line whose loss alone would stop a dataset from being produced or served.</td><td>pdr:Dependency</td></tr>
+<tr id='StorageLocation'><th scope='row'>pdr:StorageLocation</th><td>A place where a copy of a dataset is physically kept, with its provider, region and redundancy.</td><td>schema:Thing</td></tr>
+<tr id='System'><th scope='row'>pdr:System</th><td>A computing system that processes, stores, distributes or archives data: for example a processing pipeline, an archive, a database or a model.</td><td>schema:Thing</td></tr>
+<tr id='VulnerabilityFramework'><th scope='row'>pdr:VulnerabilityFramework</th><td>A published method for scoring how vulnerable a dataset is. In this graph, the R* Composite Priority Index.</td><td>schema:CreativeWork</td></tr>
+</tbody></table></div>
+<h2>Properties (428)</h2>
+<div class="wrap"><table><thead><tr><th>Property</th><th>Definition</th><th>Used on</th><th>Value</th><th>schema.org relation</th></tr></thead><tbody>
+<tr id='accessControlMethod'><th scope='row'>pdr:accessControlMethod</th><td>How access to the system is controlled, for example role-based access control.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='accessLevel'><th scope='row'>pdr:accessLevel</th><td>Who may obtain the item: public, restricted to federal users, restricted to researchers, or classified.</td><td>schema:Dataset, schema:DigitalDocument</td><td>xsd:string</td><td>related to schema:conditionsOfAccess</td></tr>
+<tr id='accessProtocol'><th scope='row'>pdr:accessProtocol</th><td>The main technical way the data are obtained, for example API, OPeNDAP, THREDDS, FTP, S3 or HTTPS.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='accessRestriction'><th scope='row'>pdr:accessRestriction</th><td>A legal or regulatory limit on access, for example ITAR, EAR or CUI export controls.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:conditionsOfAccess</td></tr>
+<tr id='accuracy'><th scope='row'>pdr:accuracy</th><td>How close the instrument&#x27;s measurements are to the true value.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='actionDescription'><th scope='row'>pdr:actionDescription</th><td>What is to be done.</td><td>pdr:ActionItem</td><td>xsd:string</td><td>related to schema:description</td></tr>
+<tr id='actionDueDate'><th scope='row'>pdr:actionDueDate</th><td>The date the action is due.</td><td>pdr:ActionItem</td><td>xsd:date</td><td>related to schema:endTime</td></tr>
+<tr id='actionItemStatus'><th scope='row'>pdr:actionItemStatus</th><td>How far the action has got: open, in progress or done.</td><td>pdr:ActionItem</td><td>xsd:string</td><td>related to schema:actionStatus</td></tr>
+<tr id='actionResponsible'><th scope='row'>pdr:actionResponsible</th><td>The person responsible for the action.</td><td>pdr:ActionItem</td><td>schema:Person</td><td>related to schema:agent</td></tr>
+<tr id='activeUserCount'><th scope='row'>pdr:activeUserCount</th><td>The number of people actively using the system.</td><td>pdr:System</td><td>xsd:integer</td><td>related to schema:interactionStatistic</td></tr>
+<tr id='additionalNotes'><th scope='row'>pdr:additionalNotes</th><td>Any further context that does not fit another field.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:description</td></tr>
+<tr id='affectsDataset'><th scope='row'>pdr:affectsDataset</th><td>A dataset the event affected.</td><td>schema:Event</td><td>schema:Dataset</td><td>narrower than schema:about</td></tr>
+<tr id='affectsOrganization'><th scope='row'>pdr:affectsOrganization</th><td>An organization the event affected.</td><td>schema:Event</td><td>schema:Organization</td><td>narrower than schema:about</td></tr>
+<tr id='affectsPerson'><th scope='row'>pdr:affectsPerson</th><td>A person the event affected.</td><td>schema:Event</td><td>schema:Person</td><td>narrower than schema:about</td></tr>
+<tr id='affectsSystem'><th scope='row'>pdr:affectsSystem</th><td>A system the event affected.</td><td>schema:Event</td><td>pdr:System</td><td>narrower than schema:about</td></tr>
+<tr id='agreementEndDate'><th scope='row'>pdr:agreementEndDate</th><td>The date the agreement ends.</td><td>pdr:MemorandumOfUnderstanding</td><td>xsd:date</td><td></td></tr>
+<tr id='agreementPartner'><th scope='row'>pdr:agreementPartner</th><td>The other organization in the agreement.</td><td>pdr:MemorandumOfUnderstanding</td><td>schema:Organization</td><td></td></tr>
+<tr id='agreementStartDate'><th scope='row'>pdr:agreementStartDate</th><td>The date the agreement starts.</td><td>pdr:MemorandumOfUnderstanding</td><td>xsd:date</td><td></td></tr>
+<tr id='agreementType'><th scope='row'>pdr:agreementType</th><td>The kind of agreement behind a partnership, for example an MOU or a data use agreement.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='alertingConfigured'><th scope='row'>pdr:alertingConfigured</th><td>Whether the system raises alerts on failure.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='alertingContact'><th scope='row'>pdr:alertingContact</th><td>Who receives the system&#x27;s alerts.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='alertOnFailure'><th scope='row'>pdr:alertOnFailure</th><td>Whether an alert is raised when the dependency fails.</td><td>pdr:Dependency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='allocationAmount'><th scope='row'>pdr:allocationAmount</th><td>The amount of the allocation, in US dollars.</td><td>pdr:FundingAllocation</td><td>xsd:decimal</td><td>related to schema:value</td></tr>
+<tr id='allocationPurpose'><th scope='row'>pdr:allocationPurpose</th><td>What the allocation pays for.</td><td>pdr:FundingAllocation</td><td>xsd:string</td><td></td></tr>
+<tr id='allocationRecipient'><th scope='row'>pdr:allocationRecipient</th><td>The organization that receives the allocation.</td><td>pdr:FundingAllocation</td><td>schema:Organization</td><td></td></tr>
+<tr id='alternativeFundingSource'><th scope='row'>pdr:alternativeFundingSource</th><td>Another funding source that could take over.</td><td>schema:FundingAgency</td><td>schema:FundingAgency</td><td></td></tr>
+<tr id='alternativeOption'><th scope='row'>pdr:alternativeOption</th><td>Something that could stand in for the thing depended on.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='annualBudget'><th scope='row'>pdr:annualBudget</th><td>The organization&#x27;s yearly budget.</td><td>schema:Organization</td><td>xsd:decimal</td><td></td></tr>
+<tr id='annualFundingAmount'><th scope='row'>pdr:annualFundingAmount</th><td>The amount of money provided, or needed, per year, in US dollars.</td><td>pdr:Dependency, schema:FundingAgency</td><td>xsd:decimal</td><td></td></tr>
+<tr id='apiDocumentation'><th scope='row'>pdr:apiDocumentation</th><td>Documentation of the system&#x27;s programming interface.</td><td>pdr:System</td><td>xsd:anyURI</td><td>related to schema:softwareHelp</td></tr>
+<tr id='archivedLocation'><th scope='row'>pdr:archivedLocation</th><td>Where the document is archived.</td><td>schema:DigitalDocument</td><td>xsd:string</td><td></td></tr>
+<tr id='archiveLevel'><th scope='row'>pdr:archiveLevel</th><td>How much of the dataset the archive holds: full, partial or metadata only.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='archiveUrl'><th scope='row'>pdr:archiveUrl</th><td>The web address of the archived copy of the document.</td><td>schema:DigitalDocument</td><td>xsd:anyURI</td><td>related to schema:archivedAt</td></tr>
+<tr id='assessmentType'><th scope='row'>pdr:assessmentType</th><td>The kind of assessment the framework produces.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='authenticationMethod'><th scope='row'>pdr:authenticationMethod</th><td>How users prove who they are to obtain the data: none, OAuth, API key or certificate.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='availabilityLevel'><th scope='row'>pdr:availabilityLevel</th><td>The hours or level of service the system is meant to provide.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='backupFrequency'><th scope='row'>pdr:backupFrequency</th><td>How often the system is backed up.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='backupLocation'><th scope='row'>pdr:backupLocation</th><td>Where backups are kept.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='backupTested'><th scope='row'>pdr:backupTested</th><td>Whether restoring from backup has been tested.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='backupType'><th scope='row'>pdr:backupType</th><td>The kind of backup taken: full, incremental or differential.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='budgetCycle'><th scope='row'>pdr:budgetCycle</th><td>How often the organization&#x27;s budget is set, for example annual or biennial.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='calibrationCoefficients'><th scope='row'>pdr:calibrationCoefficients</th><td>Where the instrument&#x27;s calibration coefficients are published.</td><td>pdr:Instrument</td><td>xsd:anyURI</td><td></td></tr>
+<tr id='calibrationCoefficientsVersion'><th scope='row'>pdr:calibrationCoefficientsVersion</th><td>The version of the calibration coefficients in use.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='calibrationFacility'><th scope='row'>pdr:calibrationFacility</th><td>The organization or facility that calibrates the instrument.</td><td>pdr:Instrument</td><td>schema:Organization</td><td></td></tr>
+<tr id='calibrationFrequency'><th scope='row'>pdr:calibrationFrequency</th><td>How often the instrument is calibrated.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='canBeReplacedBy'><th scope='row'>pdr:canBeReplacedBy</th><td>Someone who could take over the person&#x27;s role for this dataset or system.</td><td>schema:Role</td><td>schema:Person</td><td></td></tr>
+<tr id='canBeWorkedAround'><th scope='row'>pdr:canBeWorkedAround</th><td>Whether work can continue by another route if the dependency fails.</td><td>pdr:Dependency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='careerStatus'><th scope='row'>pdr:careerStatus</th><td>Where the person is in their career, for example active, planning retirement or departing.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='carriesInstrument'><th scope='row'>pdr:carriesInstrument</th><td>An instrument mounted on the platform.</td><td>pdr:Platform</td><td>pdr:Instrument</td><td></td></tr>
+<tr id='cdrMaturityLevel'><th scope='row'>pdr:cdrMaturityLevel</th><td>The maturity of the Climate Data Record: operational, validated, provisional or not a CDR.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='checksumAlgorithm'><th scope='row'>pdr:checksumAlgorithm</th><td>The algorithm used to check file integrity, for example SHA-256.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='checksumLastVerified'><th scope='row'>pdr:checksumLastVerified</th><td>The date file checksums were last verified.</td><td>schema:Dataset</td><td>xsd:date</td><td></td></tr>
+<tr id='checksumVerificationFrequency'><th scope='row'>pdr:checksumVerificationFrequency</th><td>How often file checksums are verified.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='citationCount'><th scope='row'>pdr:citationCount</th><td>The number of citations to the person&#x27;s work.</td><td>schema:Person</td><td>xsd:integer</td><td></td></tr>
+<tr id='cloudProvider'><th scope='row'>pdr:cloudProvider</th><td>The cloud vendor that hosts the system.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='communicationSent'><th scope='row'>pdr:communicationSent</th><td>A notice sent out about the event.</td><td>schema:Event</td><td>xsd:string</td><td></td></tr>
+<tr id='componentRating'><th scope='row'>pdr:componentRating</th><td>The rating of one framework variable (D, P, RRS or DIRS) within a review.</td><td>schema:Review</td><td>schema:Rating</td><td></td></tr>
+<tr id='compression'><th scope='row'>pdr:compression</th><td>The compression applied to the data files, for example gzip.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='computeRequirements'><th scope='row'>pdr:computeRequirements</th><td>The processing and memory the system needs.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='computingCapacity'><th scope='row'>pdr:computingCapacity</th><td>The organization&#x27;s computing capacity.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='confidenceLevel'><th scope='row'>pdr:confidenceLevel</th><td>How confident the assessor is in the score, given how complete the information was: high, medium or low.</td><td>schema:Review</td><td>xsd:string</td><td></td></tr>
+<tr id='conformsToConvention'><th scope='row'>pdr:conformsToConvention</th><td>A metadata or file convention the data follow, for example CF-1.8 or ACDD-1.3.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to dcterms:conformsTo</td></tr>
+<tr id='containerRegistry'><th scope='row'>pdr:containerRegistry</th><td>Where the pipeline&#x27;s container images are kept, for example Docker Hub or GHCR.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='contingencyPlan'><th scope='row'>pdr:contingencyPlan</th><td>The dataset&#x27;s contingency plan.</td><td>schema:Dataset</td><td>schema:DigitalDocument</td><td>narrower than schema:subjectOf</td></tr>
+<tr id='contingencyPlanIfLost'><th scope='row'>pdr:contingencyPlanIfLost</th><td>What would be done if the funding were lost.</td><td>schema:FundingAgency</td><td>xsd:string</td><td></td></tr>
+<tr id='continuingResolutionRisk'><th scope='row'>pdr:continuingResolutionRisk</th><td>How exposed the funding is to a continuing resolution or lapse in appropriations: high, medium or low.</td><td>schema:FundingAgency</td><td>xsd:string</td><td></td></tr>
+<tr id='coordinateSystem'><th scope='row'>pdr:coordinateSystem</th><td>The coordinate reference system of the data, for example WGS84.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='criticality'><th scope='row'>pdr:criticality</th><td>How much the dependent record relies on the other: critical, high (important), medium or low (helpful, supplementary).</td><td>pdr:Dependency, pdr:ExternalDependency</td><td>xsd:string</td><td></td></tr>
+<tr id='criticalityIfLost'><th scope='row'>pdr:criticalityIfLost</th><td>How serious losing the person would be: critical, high, medium or low.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='criticalityJustification'><th scope='row'>pdr:criticalityJustification</th><td>The reasoning behind the dataset&#x27;s value and preservation priority.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='criticalToDataset'><th scope='row'>pdr:criticalToDataset</th><td>A dataset that depends on this person.</td><td>schema:Role</td><td>schema:Dataset</td><td></td></tr>
+<tr id='criticalToSystem'><th scope='row'>pdr:criticalToSystem</th><td>A system that depends on this person.</td><td>schema:Role</td><td>pdr:System</td><td></td></tr>
+<tr id='currentLoad'><th scope='row'>pdr:currentLoad</th><td>How much of its capacity the system now uses.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='cybersecurityCertification'><th scope='row'>pdr:cybersecurityCertification</th><td>The cybersecurity certification the system holds.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='cybersecurityFramework'><th scope='row'>pdr:cybersecurityFramework</th><td>The cybersecurity framework the system follows, for example FedRAMP or NIST.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='dataCenter'><th scope='row'>pdr:dataCenter</th><td>The data centre where the system runs.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='dataFormat'><th scope='row'>pdr:dataFormat</th><td>The file format of the instrument&#x27;s output.</td><td>pdr:Instrument</td><td>xsd:string</td><td>related to schema:encodingFormat</td></tr>
+<tr id='dataManagementPlan'><th scope='row'>pdr:dataManagementPlan</th><td>The dataset&#x27;s data management plan.</td><td>schema:Dataset</td><td>schema:DigitalDocument</td><td>narrower than schema:subjectOf</td></tr>
+<tr id='dataPolicy'><th scope='row'>pdr:dataPolicy</th><td>The web address of the organization&#x27;s data policy.</td><td>schema:Organization</td><td>xsd:anyURI</td><td></td></tr>
+<tr id='dataPolicyLastUpdated'><th scope='row'>pdr:dataPolicyLastUpdated</th><td>The date the organization&#x27;s data policy was last updated.</td><td>schema:Organization</td><td>xsd:date</td><td></td></tr>
+<tr id='dataPolicySummary'><th scope='row'>pdr:dataPolicySummary</th><td>A short account of what the organization&#x27;s data policy says.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='dataProcessedPerMonth'><th scope='row'>pdr:dataProcessedPerMonth</th><td>The volume of data the system processes per month.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='dataRate'><th scope='row'>pdr:dataRate</th><td>The rate at which the platform sends data.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='dataRole'><th scope='row'>pdr:dataRole</th><td>A data-related role the person performs, for example data manager or calibration specialist.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='datasetKind'><th scope='row'>pdr:datasetKind</th><td>The broad kind of dataset: observation, model, reanalysis, product, derived or reference.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='datasetsProduced'><th scope='row'>pdr:datasetsProduced</th><td>The number of datasets the person has produced.</td><td>schema:Person</td><td>xsd:integer</td><td></td></tr>
+<tr id='dataSteward'><th scope='row'>pdr:dataSteward</th><td>The person who looks after the dataset day to day.</td><td>schema:Dataset</td><td>schema:Person</td><td>narrower than schema:contributor</td></tr>
+<tr id='dataStorageCapacity'><th scope='row'>pdr:dataStorageCapacity</th><td>The organization&#x27;s data storage capacity.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='dataValue'><th scope='row'>pdr:dataValue</th><td>The judged value of the data: irreplaceable, high, medium or low.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='dataVolume'><th scope='row'>pdr:dataVolume</th><td>The amount of data the instrument produces.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='decommissionDate'><th scope='row'>pdr:decommissionDate</th><td>The date the instrument was taken out of service.</td><td>pdr:Instrument</td><td>xsd:date</td><td></td></tr>
+<tr id='department'><th scope='row'>pdr:department</th><td>The department or unit the person works in.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='dependencyKind'><th scope='row'>pdr:dependencyKind</th><td>The broad category of a dependency, for example person, system, location, funding, library or commercial service.</td><td>pdr:Dependency, pdr:ExternalDependency, pdr:SinglePointOfFailure</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='dependencySource'><th scope='row'>pdr:dependencySource</th><td>The record at the &quot;from&quot; end of a dependency. It depends on the target, except where the relationship type says the source provides something (funds, produces, calibrates, validates, provides, supports, feeds); then the target depends on the source.</td><td>pdr:Dependency</td><td>schema:Thing</td><td></td></tr>
+<tr id='dependencyTarget'><th scope='row'>pdr:dependencyTarget</th><td>The record at the &quot;to&quot; end of a dependency.</td><td>pdr:Dependency</td><td>schema:Thing</td><td></td></tr>
+<tr id='dependencyVersion'><th scope='row'>pdr:dependencyVersion</th><td>The version of the external component relied on.</td><td>pdr:ExternalDependency</td><td>xsd:string</td><td></td></tr>
+<tr id='deploymentDate'><th scope='row'>pdr:deploymentDate</th><td>The date the instrument was deployed.</td><td>pdr:Instrument</td><td>xsd:date</td><td></td></tr>
+<tr id='deploymentLocation'><th scope='row'>pdr:deploymentLocation</th><td>Where the thing is deployed or runs.</td><td>pdr:Instrument, pdr:Platform, pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='developerGuide'><th scope='row'>pdr:developerGuide</th><td>The system&#x27;s guide for developers.</td><td>pdr:System</td><td>xsd:anyURI</td><td>related to schema:softwareHelp</td></tr>
+<tr id='developmentStartDate'><th scope='row'>pdr:developmentStartDate</th><td>The date development of the system began.</td><td>pdr:System</td><td>xsd:date</td><td>related to schema:dateCreated</td></tr>
+<tr id='discipline'><th scope='row'>pdr:discipline</th><td>The science domain the dataset belongs to, for example atmospheric science or oceanography.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:keywords</td></tr>
+<tr id='documentationQuality'><th scope='row'>pdr:documentationQuality</th><td>How good the system&#x27;s documentation is: comprehensive, adequate, poor or none.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='documentKind'><th scope='row'>pdr:documentKind</th><td>The broad kind of document, for example user guide, algorithm description or plan.</td><td>schema:DigitalDocument</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='documentMaturity'><th scope='row'>pdr:documentMaturity</th><td>How finished the document is: draft, reviewed or final.</td><td>schema:DigitalDocument</td><td>xsd:string</td><td>related to schema:creativeWorkStatus</td></tr>
+<tr id='documentsDataset'><th scope='row'>pdr:documentsDataset</th><td>A dataset the document describes.</td><td>schema:DigitalDocument</td><td>schema:Dataset</td><td>narrower than schema:about</td></tr>
+<tr id='documentsPerson'><th scope='row'>pdr:documentsPerson</th><td>A person whose role or knowledge the document records.</td><td>schema:DigitalDocument</td><td>schema:Person</td><td>narrower than schema:about</td></tr>
+<tr id='documentsSystem'><th scope='row'>pdr:documentsSystem</th><td>A system the document describes.</td><td>schema:DigitalDocument</td><td>pdr:System</td><td>narrower than schema:about</td></tr>
+<tr id='domesticPartner'><th scope='row'>pdr:domesticPartner</th><td>A partner organization inside the United States.</td><td>schema:Organization</td><td>schema:Organization</td><td></td></tr>
+<tr id='downlinkFrequency'><th scope='row'>pdr:downlinkFrequency</th><td>The radio frequency the platform uses to send data down.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='downstreamApplication'><th scope='row'>pdr:downstreamApplication</th><td>A product, report or service that uses the dataset, for example IPCC reports or operational forecasting.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='downstreamSystem'><th scope='row'>pdr:downstreamSystem</th><td>A system that receives data or services from this one.</td><td>pdr:Dependency</td><td>pdr:System</td><td></td></tr>
+<tr id='economicImpactIfLost'><th scope='row'>pdr:economicImpactIfLost</th><td>The economic consequence of losing the dataset.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='embargoUntil'><th scope='row'>pdr:embargoUntil</th><td>The date before which the data are not released.</td><td>schema:Dataset</td><td>xsd:date</td><td></td></tr>
+<tr id='empiricalBasis'><th scope='row'>pdr:empiricalBasis</th><td>The evidence the framework&#x27;s weights and conditions rest on.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='employmentType'><th scope='row'>pdr:employmentType</th><td>The basis on which the person is employed, for example federal, contractor or academic.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='encryptedAtRest'><th scope='row'>pdr:encryptedAtRest</th><td>Whether stored data are encrypted.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='encryptedInTransit'><th scope='row'>pdr:encryptedInTransit</th><td>Whether data are encrypted while being sent.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='endOfLifeReason'><th scope='row'>pdr:endOfLifeReason</th><td>Why the system is to be retired.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='essentialClimateVariable'><th scope='row'>pdr:essentialClimateVariable</th><td>The Essential Climate Variable, as defined by GCOS, that the dataset supports.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:variableMeasured</td></tr>
+<tr id='estimatedCitationCount'><th scope='row'>pdr:estimatedCitationCount</th><td>The estimated number of publications citing the dataset.</td><td>schema:Dataset</td><td>xsd:integer</td><td></td></tr>
+<tr id='estimatedMigrationTime'><th scope='row'>pdr:estimatedMigrationTime</th><td>How long moving to the replacement is expected to take.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='estimatedTransferTime'><th scope='row'>pdr:estimatedTransferTime</th><td>How long handing over the person&#x27;s knowledge is expected to take.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='estimatedUserCount'><th scope='row'>pdr:estimatedUserCount</th><td>The estimated number of users of the dataset.</td><td>schema:Dataset</td><td>xsd:integer</td><td></td></tr>
+<tr id='eventKind'><th scope='row'>pdr:eventKind</th><td>The broad kind of event, for example outage, funding lapse, staff departure or data loss.</td><td>schema:Event</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='expectedLifespan'><th scope='row'>pdr:expectedLifespan</th><td>How long the system is expected to remain in service.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='externalDependencyRisk'><th scope='row'>pdr:externalDependencyRisk</th><td>How risky the external dependency is: high, medium or low.</td><td>pdr:ExternalDependency</td><td>xsd:string</td><td></td></tr>
+<tr id='factorPresent'><th scope='row'>pdr:factorPresent</th><td>Whether the checklist condition holds for the dataset.</td><td>schema:Rating</td><td>xsd:boolean</td><td></td></tr>
+<tr id='factorRating'><th scope='row'>pdr:factorRating</th><td>The rating of one yes/no checklist condition that adds up to a component rating.</td><td>schema:Rating</td><td>schema:Rating</td><td></td></tr>
+<tr id='failoverCapability'><th scope='row'>pdr:failoverCapability</th><td>How the system switches to a standby when it fails: automatic, manual or none.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='fairCompliance'><th scope='row'>pdr:fairCompliance</th><td>Whether the organization follows the FAIR principles (findable, accessible, interoperable, reusable).</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='fallbackScoringCondition'><th scope='row'>pdr:fallbackScoringCondition</th><td>When the fallback scoring instrument should be used.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='fallbackScoringInstrument'><th scope='row'>pdr:fallbackScoringInstrument</th><td>The instrument that supplies the variable&#x27;s score when the preferred one has not been completed.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='federalGrade'><th scope='row'>pdr:federalGrade</th><td>The person&#x27;s federal pay grade.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='formalScorecardUsed'><th scope='row'>pdr:formalScorecardUsed</th><td>Whether a formal Repository Crisis Scorecard supplied the score.</td><td>schema:Rating</td><td>xsd:boolean</td><td></td></tr>
+<tr id='formula'><th scope='row'>pdr:formula</th><td>The formula that combines the variables into the composite score.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='frameworkUpdateFrequency'><th scope='row'>pdr:frameworkUpdateFrequency</th><td>How often assessments under the framework should be repeated.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='frameworkVariable'><th scope='row'>pdr:frameworkVariable</th><td>A variable that belongs to the framework.</td><td>pdr:VulnerabilityFramework</td><td>pdr:FrameworkVariable</td><td></td></tr>
+<tr id='fromFormat'><th scope='row'>pdr:fromFormat</th><td>The file format the data were migrated from.</td><td>pdr:FormatMigration</td><td>xsd:string</td><td></td></tr>
+<tr id='fundingAgency'><th scope='row'>pdr:fundingAgency</th><td>The organization that provides the money.</td><td>schema:FundingAgency</td><td>schema:Organization</td><td>related to schema:parentOrganization</td></tr>
+<tr id='fundingMechanism'><th scope='row'>pdr:fundingMechanism</th><td>How the organization is funded, for example appropriation, grant or contract.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='fundingPurpose'><th scope='row'>pdr:fundingPurpose</th><td>What the funding pays for: operations, maintenance or development.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='fundingSourceKind'><th scope='row'>pdr:fundingSourceKind</th><td>The broad kind of funding, for example federal appropriation or grant programme.</td><td>schema:FundingAgency</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='fundingStability'><th scope='row'>pdr:fundingStability</th><td>How secure the funding is: stable, uncertain or at risk.</td><td>schema:FundingAgency, schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='fundingType'><th scope='row'>pdr:fundingType</th><td>The instrument through which the money is provided, for example grant, contract or cooperative agreement.</td><td>schema:FundingAgency</td><td>xsd:string</td><td></td></tr>
+<tr id='fundsDataset'><th scope='row'>pdr:fundsDataset</th><td>A dataset the funding supports.</td><td>schema:FundingAgency</td><td>schema:Dataset</td><td></td></tr>
+<tr id='fundsPerson'><th scope='row'>pdr:fundsPerson</th><td>A person whose position the funding supports.</td><td>schema:FundingAgency</td><td>schema:Person</td><td></td></tr>
+<tr id='fundsSystem'><th scope='row'>pdr:fundsSystem</th><td>A system the funding supports.</td><td>schema:FundingAgency</td><td>pdr:System</td><td></td></tr>
+<tr id='gapReason'><th scope='row'>pdr:gapReason</th><td>Why the data gap happened, for example instrument failure or a funding gap.</td><td>pdr:DataGap</td><td>xsd:string</td><td></td></tr>
+<tr id='geographicRedundancy'><th scope='row'>pdr:geographicRedundancy</th><td>How far the system is duplicated across separate locations.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='geographicSeparation'><th scope='row'>pdr:geographicSeparation</th><td>How far the backup is from the primary copy, or whether it is in a different facility.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='governanceAppointment'><th scope='row'>pdr:governanceAppointment</th><td>A seat the person holds on a governing committee.</td><td>schema:Person</td><td>schema:Role</td><td></td></tr>
+<tr id='governanceBoard'><th scope='row'>pdr:governanceBoard</th><td>The committee or board that governs the dataset or organization.</td><td>schema:Dataset, schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='governanceCommittee'><th scope='row'>pdr:governanceCommittee</th><td>The committee on which the person serves.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='governanceRole'><th scope='row'>pdr:governanceRole</th><td>The person&#x27;s role on a governing committee.</td><td>schema:Role</td><td>xsd:string</td><td>related to schema:roleName</td></tr>
+<tr id='governanceTerm'><th scope='row'>pdr:governanceTerm</th><td>The period of the person&#x27;s committee appointment.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='governmentLevel'><th scope='row'>pdr:governmentLevel</th><td>The level of government the organization belongs to: federal, state, local, international or none.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='grantNumber'><th scope='row'>pdr:grantNumber</th><td>The grant, award or appropriation number.</td><td>schema:FundingAgency</td><td>xsd:string</td><td>related to schema:identifier</td></tr>
+<tr id='groundStation'><th scope='row'>pdr:groundStation</th><td>A ground station that receives the platform&#x27;s data.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='hardwarePlatform'><th scope='row'>pdr:hardwarePlatform</th><td>What the system runs on: physical server, virtual machine, container, cloud or high-performance computing.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='hasActionItem'><th scope='row'>pdr:hasActionItem</th><td>A follow-up action agreed after the event.</td><td>schema:Event</td><td>pdr:ActionItem</td><td></td></tr>
+<tr id='hasBusinessContinuityPlan'><th scope='row'>pdr:hasBusinessContinuityPlan</th><td>Whether the organization has a business continuity plan.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasCommunitySupport'><th scope='row'>pdr:hasCommunitySupport</th><td>Whether a user or developer community supports the system.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasContingencyPlan'><th scope='row'>pdr:hasContingencyPlan</th><td>Whether a contingency plan exists for the dataset.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasCoreTrustSeal'><th scope='row'>pdr:hasCoreTrustSeal</th><td>Whether the organization holds the CoreTrustSeal repository certification.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasDataGap'><th scope='row'>pdr:hasDataGap</th><td>A gap in the dataset&#x27;s time span.</td><td>schema:Dataset</td><td>pdr:DataGap</td><td></td></tr>
+<tr id='hasDataManagementPlan'><th scope='row'>pdr:hasDataManagementPlan</th><td>Whether a data management plan exists for the dataset.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasDisasterRecoveryPlan'><th scope='row'>pdr:hasDisasterRecoveryPlan</th><td>Whether a disaster recovery plan exists.</td><td>pdr:System, schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasExternalDependency'><th scope='row'>pdr:hasExternalDependency</th><td>Something outside this graph that the dataset or system relies on.</td><td>schema:Dataset, pdr:System</td><td>pdr:ExternalDependency</td><td></td></tr>
+<tr id='hasFormatMigration'><th scope='row'>pdr:hasFormatMigration</th><td>A file format migration the dataset has been through.</td><td>schema:Dataset</td><td>pdr:FormatMigration</td><td></td></tr>
+<tr id='hasFundingAllocation'><th scope='row'>pdr:hasFundingAllocation</th><td>A share of the funding assigned to one recipient.</td><td>schema:FundingAgency</td><td>pdr:FundingAllocation</td><td></td></tr>
+<tr id='hasGeographicReplication'><th scope='row'>pdr:hasGeographicReplication</th><td>Whether, and to what degree, the system is replicated to another location.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='hasIntrusionDetection'><th scope='row'>pdr:hasIntrusionDetection</th><td>Whether the system has intrusion detection.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasISO27001Certification'><th scope='row'>pdr:hasISO27001Certification</th><td>Whether the organization is certified to ISO 27001 (information security).</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasISO9001Certification'><th scope='row'>pdr:hasISO9001Certification</th><td>Whether the organization is certified to ISO 9001 (quality management).</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasLeadershipSuccessionPlan'><th scope='row'>pdr:hasLeadershipSuccessionPlan</th><td>Whether the organization has a succession plan for its leadership.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasLoadBalancing'><th scope='row'>pdr:hasLoadBalancing</th><td>Whether the system spreads work across several servers.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasMemorandumOfUnderstanding'><th scope='row'>pdr:hasMemorandumOfUnderstanding</th><td>An agreement the organization has signed with a partner.</td><td>schema:Organization</td><td>pdr:MemorandumOfUnderstanding</td><td></td></tr>
+<tr id='hasMigrationPlan'><th scope='row'>pdr:hasMigrationPlan</th><td>Whether a plan exists to move to the replacement.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasMitigationPlan'><th scope='row'>pdr:hasMitigationPlan</th><td>Whether a plan exists to reduce the risk of the dependency failing.</td><td>pdr:Dependency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasMultiFactorAuthentication'><th scope='row'>pdr:hasMultiFactorAuthentication</th><td>Whether sign-in needs more than one factor.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasReprocessingEvent'><th scope='row'>pdr:hasReprocessingEvent</th><td>A reprocessing the dataset has been through.</td><td>schema:Dataset</td><td>pdr:ReprocessingEvent</td><td></td></tr>
+<tr id='hasRiskFactor'><th scope='row'>pdr:hasRiskFactor</th><td>A risk factor identified for the system.</td><td>pdr:System</td><td>pdr:RiskFactor</td><td></td></tr>
+<tr id='hasServiceLevelAgreement'><th scope='row'>pdr:hasServiceLevelAgreement</th><td>Whether a service level agreement covers the system.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasSinglePointOfFailure'><th scope='row'>pdr:hasSinglePointOfFailure</th><td>A single point of failure identified for the dataset.</td><td>schema:Dataset</td><td>pdr:SinglePointOfFailure</td><td></td></tr>
+<tr id='hasStorageLocation'><th scope='row'>pdr:hasStorageLocation</th><td>A place where a copy of the dataset is stored.</td><td>schema:Dataset</td><td>pdr:StorageLocation</td><td></td></tr>
+<tr id='hasTrainingPlan'><th scope='row'>pdr:hasTrainingPlan</th><td>Whether a plan exists to train a successor.</td><td>schema:Person</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hasVendorSupport'><th scope='row'>pdr:hasVendorSupport</th><td>Whether a vendor supports the system.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='hIndex'><th scope='row'>pdr:hIndex</th><td>The h-index of the dataset or person: the largest h such that h works citing or by it have at least h citations each.</td><td>schema:Dataset, schema:Person</td><td>xsd:integer</td><td></td></tr>
+<tr id='impactIfBroken'><th scope='row'>pdr:impactIfBroken</th><td>What happens if the dependency fails.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='incidentTicket'><th scope='row'>pdr:incidentTicket</th><td>The reference of the incident ticket raised for the event.</td><td>schema:Event</td><td>xsd:string</td><td></td></tr>
+<tr id='institutionalKnowledgeDescription'><th scope='row'>pdr:institutionalKnowledgeDescription</th><td>What undocumented know-how the person holds.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='institutionalKnowledgeLevel'><th scope='row'>pdr:institutionalKnowledgeLevel</th><td>How much undocumented know-how the person holds: high, medium or low.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='instrumentKind'><th scope='row'>pdr:instrumentKind</th><td>The broad kind of instrument, for example satellite sensor or in-situ sensor.</td><td>pdr:Instrument</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='instrumentType'><th scope='row'>pdr:instrumentType</th><td>The measuring principle of the instrument, for example radar, radiometer or rain gauge.</td><td>pdr:Instrument</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='interagencyAgreement'><th scope='row'>pdr:interagencyAgreement</th><td>An agreement between agencies that covers the dataset.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='internationalPartner'><th scope='row'>pdr:internationalPartner</th><td>An organization outside the United States that takes part in the dataset or partners with the organization.</td><td>schema:Organization, schema:Role</td><td>schema:Organization</td><td>related to schema:contributor</td></tr>
+<tr id='invertedScore'><th scope='row'>pdr:invertedScore</th><td>For a variable where higher is better (RRS), one minus the score as a fraction, which is what enters the formula.</td><td>schema:Rating</td><td>xsd:decimal</td><td></td></tr>
+<tr id='irreplaceable'><th scope='row'>pdr:irreplaceable</th><td>Whether the data could be collected again if lost: yes, no or partially.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='isActive'><th scope='row'>pdr:isActive</th><td>Whether the dataset is still being added to.</td><td>schema:Dataset</td><td>xsd:boolean</td><td>related to schema:creativeWorkStatus</td></tr>
+<tr id='isBackwardCompatible'><th scope='row'>pdr:isBackwardCompatible</th><td>Whether new versions keep working with older data and interfaces.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isClimateDataRecord'><th scope='row'>pdr:isClimateDataRecord</th><td>Whether the dataset is a Climate Data Record.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isCompetitiveRenewal'><th scope='row'>pdr:isCompetitiveRenewal</th><td>Whether renewal has to be won in competition.</td><td>schema:FundingAgency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isContainerized'><th scope='row'>pdr:isContainerized</th><td>Whether the processing pipeline runs in software containers.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isDataArchive'><th scope='row'>pdr:isDataArchive</th><td>Whether the organization archives data.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isDataDistributor'><th scope='row'>pdr:isDataDistributor</th><td>Whether the organization distributes data.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isDataProducer'><th scope='row'>pdr:isDataProducer</th><td>Whether the organization produces data.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isFederalAgency'><th scope='row'>pdr:isFederalAgency</th><td>Whether the organization is a US federal agency.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isFundingAgency'><th scope='row'>pdr:isFundingAgency</th><td>Whether the organization funds others.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isOpenSource'><th scope='row'>pdr:isOpenSource</th><td>Whether the system&#x27;s source code is openly available.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isPolicyMaker'><th scope='row'>pdr:isPolicyMaker</th><td>Whether the organization sets policy.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isResearchInstitution'><th scope='row'>pdr:isResearchInstitution</th><td>Whether the organization carries out research.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isSinglePointOfFailure'><th scope='row'>pdr:isSinglePointOfFailure</th><td>Whether the loss of this system alone would stop what depends on it.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isSyntheticData'><th scope='row'>pdr:isSyntheticData</th><td>Whether the records are invented test data and not descriptions of real datasets, people or organizations.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='isWorldDataSystemMember'><th scope='row'>pdr:isWorldDataSystemMember</th><td>Whether the organization is a member of the World Data System.</td><td>schema:Organization</td><td>xsd:boolean</td><td></td></tr>
+<tr id='knowledgeTransferMechanism'><th scope='row'>pdr:knowledgeTransferMechanism</th><td>A way the person&#x27;s knowledge is being passed on, for example documentation, shadowing or mentoring.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='knowledgeTransferStatus'><th scope='row'>pdr:knowledgeTransferStatus</th><td>How far handing over the person&#x27;s knowledge has progressed: not started, in progress or complete.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='lastBackupTestDate'><th scope='row'>pdr:lastBackupTestDate</th><td>The date a restore from backup was last tested.</td><td>pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='lastCalibrationDate'><th scope='row'>pdr:lastCalibrationDate</th><td>The date the instrument was last calibrated.</td><td>pdr:Instrument</td><td>xsd:date</td><td></td></tr>
+<tr id='lastContingencyTestDate'><th scope='row'>pdr:lastContingencyTestDate</th><td>The date the contingency plan was last tested.</td><td>schema:Dataset</td><td>xsd:date</td><td></td></tr>
+<tr id='lastContinuityTestDate'><th scope='row'>pdr:lastContinuityTestDate</th><td>The date the continuity plan was last tested.</td><td>schema:Organization</td><td>xsd:date</td><td></td></tr>
+<tr id='lastDisasterRecoveryDrill'><th scope='row'>pdr:lastDisasterRecoveryDrill</th><td>The date of the most recent disaster recovery drill.</td><td>pdr:System, schema:Dataset</td><td>xsd:date</td><td></td></tr>
+<tr id='lastFundingReviewDate'><th scope='row'>pdr:lastFundingReviewDate</th><td>The date funding was last reviewed.</td><td>schema:FundingAgency, schema:Organization</td><td>xsd:date</td><td></td></tr>
+<tr id='lastMaintenanceDate'><th scope='row'>pdr:lastMaintenanceDate</th><td>The date of the most recent maintenance.</td><td>pdr:Instrument, pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='lastSecurityAuditDate'><th scope='row'>pdr:lastSecurityAuditDate</th><td>The date of the system&#x27;s last security audit.</td><td>pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='lastValidationDate'><th scope='row'>pdr:lastValidationDate</th><td>The date the dataset was last validated.</td><td>schema:Dataset</td><td>xsd:date</td><td></td></tr>
+<tr id='lastVerifiedDate'><th scope='row'>pdr:lastVerifiedDate</th><td>The date the dependency was last confirmed to be working.</td><td>pdr:Dependency</td><td>xsd:date</td><td></td></tr>
+<tr id='latency'><th scope='row'>pdr:latency</th><td>The delay between observation and availability of the data.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='launchDate'><th scope='row'>pdr:launchDate</th><td>The date the platform was launched or first deployed.</td><td>pdr:Platform</td><td>xsd:date</td><td></td></tr>
+<tr id='lessonLearned'><th scope='row'>pdr:lessonLearned</th><td>Something learned from the event.</td><td>schema:Event</td><td>xsd:string</td><td></td></tr>
+<tr id='loggingEnabled'><th scope='row'>pdr:loggingEnabled</th><td>Whether the system keeps logs.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='logRetention'><th scope='row'>pdr:logRetention</th><td>How long the system&#x27;s logs are kept.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='maintenanceResponsible'><th scope='row'>pdr:maintenanceResponsible</th><td>The person responsible for maintaining the instrument.</td><td>pdr:Instrument</td><td>schema:Person</td><td></td></tr>
+<tr id='maintenanceSchedule'><th scope='row'>pdr:maintenanceSchedule</th><td>How often routine maintenance is carried out.</td><td>pdr:Instrument, pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='mandateAuthority'><th scope='row'>pdr:mandateAuthority</th><td>The law, executive order or congressional mandate under which the dataset is produced.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='metadataCompleteness'><th scope='row'>pdr:metadataCompleteness</th><td>How complete the metadata are: complete, partial or minimal.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='metadataRecord'><th scope='row'>pdr:metadataRecord</th><td>The dataset&#x27;s formal metadata record.</td><td>schema:Dataset</td><td>schema:DigitalDocument</td><td>narrower than schema:subjectOf</td></tr>
+<tr id='metadataStandard'><th scope='row'>pdr:metadataStandard</th><td>A metadata standard the dataset&#x27;s metadata follow, for example ISO 19115-2 or DataCite.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='migrationDate'><th scope='row'>pdr:migrationDate</th><td>The date the format migration was carried out.</td><td>pdr:FormatMigration</td><td>xsd:date</td><td></td></tr>
+<tr id='migrationPlan'><th scope='row'>pdr:migrationPlan</th><td>The plan for moving to the replacement.</td><td>pdr:System</td><td>xsd:anyURI</td><td></td></tr>
+<tr id='mirrorLastVerified'><th scope='row'>pdr:mirrorLastVerified</th><td>The date the secondary copy was last checked against the primary.</td><td>schema:Role</td><td>xsd:date</td><td></td></tr>
+<tr id='mirrorType'><th scope='row'>pdr:mirrorType</th><td>What kind of copy a secondary archive holds: full mirror, partial or backup.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='mitigationStrategy'><th scope='row'>pdr:mitigationStrategy</th><td>What is done, or planned, to reduce the risk or soften the loss.</td><td>pdr:Dependency, pdr:RiskFactor, pdr:SinglePointOfFailure, schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='modernizationNeeded'><th scope='row'>pdr:modernizationNeeded</th><td>Whether the system needs modernizing.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='monitoringInPlace'><th scope='row'>pdr:monitoringInPlace</th><td>Whether the dependency is monitored.</td><td>pdr:Dependency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='monitoringTool'><th scope='row'>pdr:monitoringTool</th><td>A tool used to monitor the system.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='mountedOnPlatform'><th scope='row'>pdr:mountedOnPlatform</th><td>The platform that carries the instrument.</td><td>pdr:Instrument</td><td>pdr:Platform</td><td></td></tr>
+<tr id='networkRequirements'><th scope='row'>pdr:networkRequirements</th><td>The network capacity the system needs.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='nextCalibrationDate'><th scope='row'>pdr:nextCalibrationDate</th><td>The date the instrument is next due for calibration.</td><td>pdr:Instrument</td><td>xsd:date</td><td></td></tr>
+<tr id='nextFundingReviewDate'><th scope='row'>pdr:nextFundingReviewDate</th><td>The date funding is next due for review.</td><td>schema:FundingAgency, schema:Organization</td><td>xsd:date</td><td></td></tr>
+<tr id='nextMaintenanceDate'><th scope='row'>pdr:nextMaintenanceDate</th><td>The date of the next scheduled maintenance.</td><td>pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='nextPlannedMigration'><th scope='row'>pdr:nextPlannedMigration</th><td>The date of the next planned format migration, or &quot;none planned&quot;.</td><td>pdr:FormatMigration</td><td>xsd:string</td><td></td></tr>
+<tr id='nextReviewDate'><th scope='row'>pdr:nextReviewDate</th><td>The date this record is next due to be reviewed.</td><td>pdr:System, schema:Dataset, schema:FundingAgency, schema:Organization, schema:Person</td><td>xsd:date</td><td></td></tr>
+<tr id='numberOfReplicationSites'><th scope='row'>pdr:numberOfReplicationSites</th><td>The number of geographically independent sites that hold a copy of the dataset.</td><td>schema:Dataset</td><td>xsd:integer</td><td></td></tr>
+<tr id='observingNetwork'><th scope='row'>pdr:observingNetwork</th><td>The observing network the dataset belongs to, for example AERONET or ARGO.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='ombAgencyCode'><th scope='row'>pdr:ombAgencyCode</th><td>The organization&#x27;s Office of Management and Budget agency code.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='ombBureauCode'><th scope='row'>pdr:ombBureauCode</th><td>The organization&#x27;s Office of Management and Budget bureau code.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='openDataCompliance'><th scope='row'>pdr:openDataCompliance</th><td>Whether the organization meets open data requirements.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='operationalEnd'><th scope='row'>pdr:operationalEnd</th><td>The date the platform stopped operating.</td><td>pdr:Platform</td><td>xsd:date</td><td></td></tr>
+<tr id='operationalImpactIfLost'><th scope='row'>pdr:operationalImpactIfLost</th><td>What operational services would lose if the dataset were lost.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='operationalSince'><th scope='row'>pdr:operationalSince</th><td>The date the system went into operation.</td><td>pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='operationalStart'><th scope='row'>pdr:operationalStart</th><td>The date the platform began operating.</td><td>pdr:Platform</td><td>xsd:date</td><td></td></tr>
+<tr id='operationalStatus'><th scope='row'>pdr:operationalStatus</th><td>Whether the thing is currently working: operational, degraded, planned, deprecated or decommissioned.</td><td>pdr:Instrument, pdr:Platform, pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='operatorOrganization'><th scope='row'>pdr:operatorOrganization</th><td>The organization that operates the platform.</td><td>pdr:Platform</td><td>schema:Organization</td><td></td></tr>
+<tr id='orbitAltitude'><th scope='row'>pdr:orbitAltitude</th><td>The height of the platform&#x27;s orbit.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='orbitInclination'><th scope='row'>pdr:orbitInclination</th><td>The tilt of the platform&#x27;s orbit relative to the equator.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='orbitPeriod'><th scope='row'>pdr:orbitPeriod</th><td>The time the platform takes to complete one orbit.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='orbitType'><th scope='row'>pdr:orbitType</th><td>The kind of orbit a satellite platform flies, for example sun-synchronous or geostationary.</td><td>pdr:Platform</td><td>xsd:string</td><td></td></tr>
+<tr id='organizationalRiskLevel'><th scope='row'>pdr:organizationalRiskLevel</th><td>The overall risk level of the organization: critical, high, medium or low.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='organizationKind'><th scope='row'>pdr:organizationKind</th><td>The broad kind of organization, for example federal agency, university or company.</td><td>schema:Organization</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='otherCertification'><th scope='row'>pdr:otherCertification</th><td>Any other certification the organization holds.</td><td>schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='overallRiskLevel'><th scope='row'>pdr:overallRiskLevel</th><td>The overall risk level assigned to the dataset: critical, high, medium or low.</td><td>schema:Review</td><td>xsd:string</td><td></td></tr>
+<tr id='ownerOrganization'><th scope='row'>pdr:ownerOrganization</th><td>The organization that owns the platform.</td><td>pdr:Platform</td><td>schema:Organization</td><td></td></tr>
+<tr id='penetrationTestingStatus'><th scope='row'>pdr:penetrationTestingStatus</th><td>Whether and how often the system is penetration tested.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='percentageOfTime'><th scope='row'>pdr:percentageOfTime</th><td>The share of the person&#x27;s working time spent in the role.</td><td>schema:Role</td><td>xsd:string</td><td></td></tr>
+<tr id='performanceBottleneck'><th scope='row'>pdr:performanceBottleneck</th><td>A known limit on the system&#x27;s performance.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='pidStatus'><th scope='row'>pdr:pidStatus</th><td>Whether a persistent identifier has been assigned: assigned, pending or none.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='plannedDowntime'><th scope='row'>pdr:plannedDowntime</th><td>The scheduled downtime over the past year.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='plannedEndDate'><th scope='row'>pdr:plannedEndDate</th><td>The date production of the dataset is planned to end, or &quot;indefinite&quot;.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='plannedEndOfLifeDate'><th scope='row'>pdr:plannedEndOfLifeDate</th><td>The date the system is planned to be retired.</td><td>pdr:System</td><td>xsd:date</td><td>related to schema:expires</td></tr>
+<tr id='plannedOperationalEnd'><th scope='row'>pdr:plannedOperationalEnd</th><td>The date the platform is planned to stop operating.</td><td>pdr:Platform</td><td>xsd:date</td><td></td></tr>
+<tr id='platformKind'><th scope='row'>pdr:platformKind</th><td>The broad kind of platform.</td><td>pdr:Platform</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='platformType'><th scope='row'>pdr:platformType</th><td>What the platform is: satellite, aircraft, ship, buoy, ground station or other.</td><td>pdr:Platform</td><td>xsd:string</td><td>related to schema:additionalType</td></tr>
+<tr id='policyImpactIfLost'><th scope='row'>pdr:policyImpactIfLost</th><td>The policy or regulatory consequence of losing the dataset.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='politicalRiskFactor'><th scope='row'>pdr:politicalRiskFactor</th><td>A named political circumstance that could threaten the organization or funding line.</td><td>schema:FundingAgency, schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='politicalSensitivity'><th scope='row'>pdr:politicalSensitivity</th><td>How exposed the organization or funding line is to political change: high, medium or low.</td><td>schema:FundingAgency, schema:Organization</td><td>xsd:string</td><td></td></tr>
+<tr id='precision'><th scope='row'>pdr:precision</th><td>How repeatable the instrument&#x27;s measurements are.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='preferredScoringBasis'><th scope='row'>pdr:preferredScoringBasis</th><td>What the preferred scoring instrument is based on.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='preferredScoringContact'><th scope='row'>pdr:preferredScoringContact</th><td>Whom to contact about the preferred scoring instrument.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='preferredScoringInstrument'><th scope='row'>pdr:preferredScoringInstrument</th><td>The formal instrument that should supply the variable&#x27;s score when it is available.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='preferredScoringReference'><th scope='row'>pdr:preferredScoringReference</th><td>The published reference for the preferred scoring instrument.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='preservationPriority'><th scope='row'>pdr:preservationPriority</th><td>How urgent it is to preserve the dataset: critical, high, medium or low.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='preservationStatus'><th scope='row'>pdr:preservationStatus</th><td>How well the item is preserved: active, preserved, at risk or not preserved.</td><td>schema:Dataset, schema:DigitalDocument</td><td>xsd:string</td><td></td></tr>
+<tr id='primaryAgency'><th scope='row'>pdr:primaryAgency</th><td>The US federal agency chiefly responsible for the dataset.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:publisher</td></tr>
+<tr id='primaryAgencyDivision'><th scope='row'>pdr:primaryAgencyDivision</th><td>The division, centre or programme within the primary agency that is responsible for the dataset.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:publisher</td></tr>
+<tr id='primaryArchive'><th scope='row'>pdr:primaryArchive</th><td>The organization holding the authoritative archived copy of the dataset.</td><td>schema:Role</td><td>schema:Organization</td><td>narrower than schema:provider</td></tr>
+<tr id='primaryDiscipline'><th scope='row'>pdr:primaryDiscipline</th><td>The person&#x27;s main field.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='primaryRecipient'><th scope='row'>pdr:primaryRecipient</th><td>The main organization that receives the funding.</td><td>schema:FundingAgency</td><td>schema:Organization</td><td></td></tr>
+<tr id='primaryUserGroup'><th scope='row'>pdr:primaryUserGroup</th><td>A main group of users, for example the research community or operational agencies.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:audience</td></tr>
+<tr id='processingCapacity'><th scope='row'>pdr:processingCapacity</th><td>How much work the system can handle.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='processingCode'><th scope='row'>pdr:processingCode</th><td>The source code repository of the pipeline that produces the dataset.</td><td>schema:Dataset</td><td>xsd:anyURI</td><td>related to schema:isBasedOn</td></tr>
+<tr id='processingDocumentation'><th scope='row'>pdr:processingDocumentation</th><td>Documentation of the processing pipeline.</td><td>schema:Dataset</td><td>xsd:anyURI</td><td>related to schema:subjectOf</td></tr>
+<tr id='processingLevel'><th scope='row'>pdr:processingLevel</th><td>How far the data have been processed, for example Level 0 to Level 4, or raw, calibrated, derived, gridded.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='producesDataset'><th scope='row'>pdr:producesDataset</th><td>A dataset built from the instrument&#x27;s measurements.</td><td>pdr:Instrument</td><td>schema:Dataset</td><td></td></tr>
+<tr id='productionStartDate'><th scope='row'>pdr:productionStartDate</th><td>The date the system entered production.</td><td>pdr:System</td><td>xsd:date</td><td>related to schema:datePublished</td></tr>
+<tr id='programName'><th scope='row'>pdr:programName</th><td>The name of the programme the funding belongs to.</td><td>schema:FundingAgency</td><td>xsd:string</td><td>related to schema:alternateName</td></tr>
+<tr id='projectedVolume5Year'><th scope='row'>pdr:projectedVolume5Year</th><td>The expected size of the dataset five years from now.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='provenanceDocumentation'><th scope='row'>pdr:provenanceDocumentation</th><td>Documentation of where the data came from and how they were derived.</td><td>schema:Dataset</td><td>xsd:anyURI</td><td>related to schema:subjectOf</td></tr>
+<tr id='provenanceStandard'><th scope='row'>pdr:provenanceStandard</th><td>The standard used to record provenance, for example W3C PROV or ISO 19115.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='publicationsLast5Years'><th scope='row'>pdr:publicationsLast5Years</th><td>The number of publications by the person in the last five years.</td><td>schema:Person</td><td>xsd:integer</td><td></td></tr>
+<tr id='publicationType'><th scope='row'>pdr:publicationType</th><td>What a key publication is about: the algorithm, validation or an application.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='purpose'><th scope='row'>pdr:purpose</th><td>What the thing is for, in a sentence or two.</td><td>pdr:MemorandumOfUnderstanding, pdr:System, schema:DigitalDocument, schema:Dataset</td><td>xsd:string</td><td>related to schema:description</td></tr>
+<tr id='qcDocumentation'><th scope='row'>pdr:qcDocumentation</th><td>Documentation of the quality control procedure.</td><td>schema:Dataset</td><td>xsd:anyURI</td><td>related to schema:subjectOf</td></tr>
+<tr id='qcProcedure'><th scope='row'>pdr:qcProcedure</th><td>How quality control is carried out: automated, manual or hybrid.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='rapidAssessmentTotal'><th scope='row'>pdr:rapidAssessmentTotal</th><td>The sum of points earned on the rapid checklist, from 0 to 100.</td><td>schema:Rating</td><td>xsd:decimal</td><td></td></tr>
+<tr id='rapidAssessmentUsed'><th scope='row'>pdr:rapidAssessmentUsed</th><td>Whether the rapid checklist supplied the score.</td><td>schema:Rating</td><td>xsd:boolean</td><td></td></tr>
+<tr id='ratedVariable'><th scope='row'>pdr:ratedVariable</th><td>The framework variable a component rating scores.</td><td>schema:Rating</td><td>pdr:FrameworkVariable</td><td></td></tr>
+<tr id='rationale'><th scope='row'>pdr:rationale</th><td>Why the variable is in the framework and carries the weight it does.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='rcsAssessedBy'><th scope='row'>pdr:rcsAssessedBy</th><td>Who completed the formal scorecard.</td><td>schema:Rating</td><td>xsd:string</td><td></td></tr>
+<tr id='rcsAssessmentDate'><th scope='row'>pdr:rcsAssessmentDate</th><td>The date the formal scorecard was completed.</td><td>schema:Rating</td><td>xsd:date</td><td></td></tr>
+<tr id='rcsCrisisScenarioTested'><th scope='row'>pdr:rcsCrisisScenarioTested</th><td>The crisis scenario the formal scorecard was tested against.</td><td>schema:Rating</td><td>xsd:string</td><td></td></tr>
+<tr id='rcsDocument'><th scope='row'>pdr:rcsDocument</th><td>A link to the completed formal scorecard.</td><td>schema:Rating</td><td>xsd:string</td><td></td></tr>
+<tr id='rcsScopeNotes'><th scope='row'>pdr:rcsScopeNotes</th><td>Which aspects of completeness and recoverability the formal scorecard covered.</td><td>schema:Rating</td><td>xsd:string</td><td></td></tr>
+<tr id='rcsScore'><th scope='row'>pdr:rcsScore</th><td>The score from the formal scorecard, normalized to 0 to 100.</td><td>schema:Rating</td><td>xsd:decimal</td><td></td></tr>
+<tr id='recordCreated'><th scope='row'>pdr:recordCreated</th><td>The date this record was first entered in the knowledge graph (not the date the thing it describes was created).</td><td>pdr:Dependency, pdr:Instrument, pdr:Platform, pdr:System, schema:Dataset, schema:DigitalDocument, schema:Event, schema:FundingAgency, schema:Organization, schema:Person</td><td>xsd:date</td><td>related to schema:dateCreated</td></tr>
+<tr id='recordCreatedBy'><th scope='row'>pdr:recordCreatedBy</th><td>The person who first entered this record.</td><td>schema:Dataset, schema:Event</td><td>schema:Person</td><td>related to schema:creator</td></tr>
+<tr id='recordLastModified'><th scope='row'>pdr:recordLastModified</th><td>The date this record was last changed.</td><td>pdr:Dependency, pdr:Instrument, pdr:Platform, pdr:System, schema:Dataset, schema:DigitalDocument, schema:FundingAgency, schema:Organization, schema:Person</td><td>xsd:date</td><td>related to schema:dateModified</td></tr>
+<tr id='recordModifiedBy'><th scope='row'>pdr:recordModifiedBy</th><td>The person who last changed this record.</td><td>schema:Dataset</td><td>schema:Person</td><td></td></tr>
+<tr id='recoveryPointObjective'><th scope='row'>pdr:recoveryPointObjective</th><td>The largest acceptable amount of data loss after a failure, expressed as a time span.</td><td>pdr:System, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='recoveryTimeObjective'><th scope='row'>pdr:recoveryTimeObjective</th><td>The longest acceptable time to restore service after a failure.</td><td>pdr:System, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='redundancyScore'><th scope='row'>pdr:redundancyScore</th><td>How redundant the dataset&#x27;s holdings are, from 0 to 100, where 100 is fully redundant.</td><td>schema:Dataset</td><td>xsd:decimal</td><td></td></tr>
+<tr id='registeredWithCEOS'><th scope='row'>pdr:registeredWithCEOS</th><td>Whether the dataset is registered with the Committee on Earth Observation Satellites.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='registeredWithGEO'><th scope='row'>pdr:registeredWithGEO</th><td>Whether the dataset is part of the Group on Earth Observations.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='registeredWithWMO'><th scope='row'>pdr:registeredWithWMO</th><td>Whether the dataset is registered with the World Meteorological Organization.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='relationshipType'><th scope='row'>pdr:relationshipType</th><td>The kind of reliance a dependency expresses, for example processes, funds, calibrates, archives or provides data.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='releaseSchedule'><th scope='row'>pdr:releaseSchedule</th><td>How often new versions of the system are released.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='relevantExpertiseCount'><th scope='row'>pdr:relevantExpertiseCount</th><td>The number of staff with expertise relevant to the datasets in this graph.</td><td>schema:Organization</td><td>xsd:integer</td><td></td></tr>
+<tr id='renewalPossible'><th scope='row'>pdr:renewalPossible</th><td>Whether the funding can be renewed.</td><td>schema:FundingAgency</td><td>xsd:boolean</td><td></td></tr>
+<tr id='replacementIdentified'><th scope='row'>pdr:replacementIdentified</th><td>Whether a replacement for the system has been chosen.</td><td>pdr:System</td><td>xsd:boolean</td><td></td></tr>
+<tr id='replacementSystem'><th scope='row'>pdr:replacementSystem</th><td>The system chosen to replace this one.</td><td>pdr:System</td><td>pdr:System</td><td>related to schema:supersededBy</td></tr>
+<tr id='repositoryType'><th scope='row'>pdr:repositoryType</th><td>Where the source code is hosted: GitHub, GitLab, internal or other.</td><td>pdr:System, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='reprocessedVersion'><th scope='row'>pdr:reprocessedVersion</th><td>The dataset version the reprocessing produced.</td><td>pdr:ReprocessingEvent</td><td>xsd:string</td><td></td></tr>
+<tr id='reprocessingChanges'><th scope='row'>pdr:reprocessingChanges</th><td>What changed in the reprocessing.</td><td>pdr:ReprocessingEvent</td><td>xsd:string</td><td></td></tr>
+<tr id='reprocessingDate'><th scope='row'>pdr:reprocessingDate</th><td>The date the reprocessing was completed.</td><td>pdr:ReprocessingEvent</td><td>xsd:date</td><td>related to schema:startDate</td></tr>
+<tr id='reprocessingReason'><th scope='row'>pdr:reprocessingReason</th><td>Why the dataset was reprocessed, for example an algorithm update or a bug fix.</td><td>pdr:ReprocessingEvent</td><td>xsd:string</td><td></td></tr>
+<tr id='requiresFunding'><th scope='row'>pdr:requiresFunding</th><td>A funding source the dataset needs in order to keep being produced or served.</td><td>pdr:Dependency</td><td>schema:FundingAgency</td><td>related to schema:funder</td></tr>
+<tr id='requiresPerson'><th scope='row'>pdr:requiresPerson</th><td>A person the dataset needs in order to keep being produced or served.</td><td>pdr:Dependency</td><td>schema:Person</td><td>narrower than schema:contributor</td></tr>
+<tr id='requiresSystem'><th scope='row'>pdr:requiresSystem</th><td>A system the dataset needs in order to keep being produced or served.</td><td>pdr:Dependency</td><td>pdr:System</td><td></td></tr>
+<tr id='resolution'><th scope='row'>pdr:resolution</th><td>How the event was resolved.</td><td>schema:Event</td><td>xsd:string</td><td></td></tr>
+<tr id='responseTimeTarget'><th scope='row'>pdr:responseTimeTarget</th><td>The response time the service level agreement promises.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='responsibleOrganization'><th scope='row'>pdr:responsibleOrganization</th><td>The organization accountable for the dataset.</td><td>schema:Dataset</td><td>schema:Organization</td><td>narrower than schema:provider</td></tr>
+<tr id='retirementEligibilityDate'><th scope='row'>pdr:retirementEligibilityDate</th><td>The date from which the person can retire.</td><td>schema:Person</td><td>xsd:date</td><td></td></tr>
+<tr id='retirementEligible'><th scope='row'>pdr:retirementEligible</th><td>Whether the person is eligible to retire.</td><td>schema:Person</td><td>xsd:boolean</td><td></td></tr>
+<tr id='reviewer'><th scope='row'>pdr:reviewer</th><td>A person who reviewed the document.</td><td>schema:DigitalDocument</td><td>schema:Person</td><td>related to schema:reviewedBy</td></tr>
+<tr id='reviewSchedule'><th scope='row'>pdr:reviewSchedule</th><td>How often this record is due to be reviewed, for example annual or biennial.</td><td>schema:Dataset, schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='riskFactorDescription'><th scope='row'>pdr:riskFactorDescription</th><td>What the risk factor is.</td><td>pdr:RiskFactor</td><td>xsd:string</td><td></td></tr>
+<tr id='scalability'><th scope='row'>pdr:scalability</th><td>How the system can grow: horizontally, vertically or not at all.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='scientificImpactIfLost'><th scope='row'>pdr:scientificImpactIfLost</th><td>What science would lose if the dataset were lost.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='scope'><th scope='row'>pdr:scope</th><td>Which organizations and data the knowledge graph covers.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='scorePrecision'><th scope='row'>pdr:scorePrecision</th><td>How precisely the framework&#x27;s scores should be read.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='scoreRange'><th scope='row'>pdr:scoreRange</th><td>The range of the composite score and which end means more vulnerable.</td><td>pdr:VulnerabilityFramework</td><td>xsd:string</td><td></td></tr>
+<tr id='scoringMethod'><th scope='row'>pdr:scoringMethod</th><td>Which route produced the score: a formal Repository Crisis Scorecard or the rapid checklist.</td><td>schema:Rating</td><td>xsd:string</td><td></td></tr>
+<tr id='secondaryArchive'><th scope='row'>pdr:secondaryArchive</th><td>An organization holding a further copy or mirror of the dataset.</td><td>schema:Role</td><td>schema:Organization</td><td>narrower than schema:provider</td></tr>
+<tr id='secondaryRecipient'><th scope='row'>pdr:secondaryRecipient</th><td>A further organization that receives part of the funding.</td><td>schema:FundingAgency</td><td>schema:Organization</td><td></td></tr>
+<tr id='securityClassification'><th scope='row'>pdr:securityClassification</th><td>The security classification of the system.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='separationProbabilityNext5Years'><th scope='row'>pdr:separationProbabilityNext5Years</th><td>The estimated chance the person leaves within five years.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='separationProbabilityNextYear'><th scope='row'>pdr:separationProbabilityNextYear</th><td>The estimated chance the person leaves within a year.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='separationRiskFactor'><th scope='row'>pdr:separationRiskFactor</th><td>A reason the person may leave.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='separationRiskLevel'><th scope='row'>pdr:separationRiskLevel</th><td>How likely the person is to leave: high, medium or low.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='severity'><th scope='row'>pdr:severity</th><td>How serious the risk factor or event is: critical, high, medium or low.</td><td>pdr:RiskFactor, schema:Event</td><td>xsd:string</td><td></td></tr>
+<tr id='shortName'><th scope='row'>pdr:shortName</th><td>The acronym or short name a record is commonly known by.</td><td>pdr:Instrument, pdr:System, schema:Dataset, schema:Organization</td><td>xsd:string</td><td>narrower than schema:alternateName</td></tr>
+<tr id='softwarePackages'><th scope='row'>pdr:softwarePackages</th><td>The number of software packages the person has produced.</td><td>schema:Person</td><td>xsd:integer</td><td></td></tr>
+<tr id='softwareType'><th scope='row'>pdr:softwareType</th><td>How the software was obtained: custom-built, commercial off the shelf, open source or a cloud service.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='sparePartsAvailable'><th scope='row'>pdr:sparePartsAvailable</th><td>Whether spare parts for the instrument can still be obtained.</td><td>pdr:Instrument</td><td>xsd:boolean</td><td></td></tr>
+<tr id='spatialResolution'><th scope='row'>pdr:spatialResolution</th><td>The ground spacing of the data or the measurement, for example 0.25 degree or 1 km.</td><td>pdr:Instrument, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='spectralChannels'><th scope='row'>pdr:spectralChannels</th><td>The number of spectral channels the instrument has.</td><td>pdr:Instrument</td><td>xsd:integer</td><td></td></tr>
+<tr id='stakeholder'><th scope='row'>pdr:stakeholder</th><td>A body that depends on the dataset, for example IPCC or USGCRP.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:audience</td></tr>
+<tr id='storageProvider'><th scope='row'>pdr:storageProvider</th><td>Who runs the storage, for example a cloud vendor or an agency facility.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='storageRedundancy'><th scope='row'>pdr:storageRedundancy</th><td>The redundancy inside the storage location, for example a RAID or replication level.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='storageRegion'><th scope='row'>pdr:storageRegion</th><td>The cloud region or data centre where the copy is kept.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='storageRole'><th scope='row'>pdr:storageRole</th><td>Whether the storage location holds the primary copy or the backup.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='storageType'><th scope='row'>pdr:storageType</th><td>The kind of storage: cloud, on-premises, hybrid or tape.</td><td>pdr:StorageLocation</td><td>xsd:string</td><td></td></tr>
+<tr id='successionPlanStatus'><th scope='row'>pdr:successionPlanStatus</th><td>Whether a succession plan exists for the person&#x27;s role.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='successor'><th scope='row'>pdr:successor</th><td>The person named to take over.</td><td>schema:Person</td><td>schema:Person</td><td></td></tr>
+<tr id='successorIdentified'><th scope='row'>pdr:successorIdentified</th><td>Whether a successor has been named.</td><td>schema:Person</td><td>xsd:boolean</td><td></td></tr>
+<tr id='supersededBy'><th scope='row'>pdr:supersededBy</th><td>A later document that replaces this one.</td><td>schema:DigitalDocument</td><td>schema:DigitalDocument</td><td></td></tr>
+<tr id='supersedes'><th scope='row'>pdr:supersedes</th><td>An earlier document this one replaces.</td><td>schema:DigitalDocument</td><td>schema:DigitalDocument</td><td></td></tr>
+<tr id='supportAvailability'><th scope='row'>pdr:supportAvailability</th><td>When support for the system is available.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='supportContact'><th scope='row'>pdr:supportContact</th><td>How to reach support for the system.</td><td>pdr:System</td><td>xsd:string</td><td>related to schema:contactPoint</td></tr>
+<tr id='supportForum'><th scope='row'>pdr:supportForum</th><td>The forum or web page where users get help.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:url</td></tr>
+<tr id='supportResponseTime'><th scope='row'>pdr:supportResponseTime</th><td>How long users typically wait for a support reply.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='systemKind'><th scope='row'>pdr:systemKind</th><td>The broad kind of system: processing, storage, distribution, archive, database, model or tool.</td><td>pdr:System</td><td>xsd:string</td><td>related to schema:applicationCategory</td></tr>
+<tr id='systemRiskLevel'><th scope='row'>pdr:systemRiskLevel</th><td>The overall risk level of the system: critical, high, medium or low.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='systemVersion'><th scope='row'>pdr:systemVersion</th><td>The version of the system now in use.</td><td>pdr:System</td><td>xsd:string</td><td>related to schema:softwareVersion</td></tr>
+<tr id='technicalDebtLevel'><th scope='row'>pdr:technicalDebtLevel</th><td>How much overdue rework the system carries: high, medium or low.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='technicalSkill'><th scope='row'>pdr:technicalSkill</th><td>A technical skill the person has.</td><td>schema:Person</td><td>xsd:string</td><td></td></tr>
+<tr id='temporalResolution'><th scope='row'>pdr:temporalResolution</th><td>The time spacing of the data or the measurement, for example 15-minute, daily or monthly.</td><td>pdr:Instrument, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='timeToImplementMitigation'><th scope='row'>pdr:timeToImplementMitigation</th><td>How long putting the mitigation in place would take.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='toFormat'><th scope='row'>pdr:toFormat</th><td>The file format the data were migrated to.</td><td>pdr:FormatMigration</td><td>xsd:string</td><td></td></tr>
+<tr id='totalFundingAmount'><th scope='row'>pdr:totalFundingAmount</th><td>The total amount of the funding over its whole period, in US dollars.</td><td>schema:FundingAgency</td><td>xsd:decimal</td><td>related to schema:amount</td></tr>
+<tr id='transactionsPerDay'><th scope='row'>pdr:transactionsPerDay</th><td>The number of requests the system handles per day.</td><td>pdr:System</td><td>xsd:decimal</td><td>related to schema:interactionStatistic</td></tr>
+<tr id='uncertaintyQuantified'><th scope='row'>pdr:uncertaintyQuantified</th><td>Whether the dataset comes with quantified uncertainty.</td><td>schema:Dataset</td><td>xsd:boolean</td><td></td></tr>
+<tr id='uniqueness'><th scope='row'>pdr:uniqueness</th><td>Whether the dataset is the only source, one of a few, or commonly available.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='uniqueUsersPerMonth'><th scope='row'>pdr:uniqueUsersPerMonth</th><td>The number of distinct users who obtain the dataset in a typical month.</td><td>schema:Dataset</td><td>xsd:integer</td><td></td></tr>
+<tr id='unplannedDowntime'><th scope='row'>pdr:unplannedDowntime</th><td>The unscheduled downtime over the past year.</td><td>pdr:System</td><td>xsd:string</td><td></td></tr>
+<tr id='updateFrequency'><th scope='row'>pdr:updateFrequency</th><td>How often new data are added: real-time, hourly, daily, weekly, monthly, annual or static.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='upstreamSystem'><th scope='row'>pdr:upstreamSystem</th><td>A system this one receives data or services from.</td><td>pdr:Dependency</td><td>pdr:System</td><td></td></tr>
+<tr id='uptimeLastYear'><th scope='row'>pdr:uptimeLastYear</th><td>The percentage of the past year the system was up.</td><td>pdr:System</td><td>xsd:decimal</td><td></td></tr>
+<tr id='uptimeTarget'><th scope='row'>pdr:uptimeTarget</th><td>The uptime the service level agreement promises, as a percentage.</td><td>pdr:System</td><td>xsd:decimal</td><td></td></tr>
+<tr id='usageRestriction'><th scope='row'>pdr:usageRestriction</th><td>Any limit on how the data may be used once obtained.</td><td>schema:Dataset</td><td>xsd:string</td><td>related to schema:usageInfo</td></tr>
+<tr id='usageStatistics'><th scope='row'>pdr:usageStatistics</th><td>A web address where usage or download statistics are published.</td><td>pdr:System, schema:Dataset</td><td>xsd:anyURI</td><td></td></tr>
+<tr id='userGuide'><th scope='row'>pdr:userGuide</th><td>The system&#x27;s user guide.</td><td>pdr:System</td><td>xsd:anyURI</td><td>related to schema:softwareHelp</td></tr>
+<tr id='usesFramework'><th scope='row'>pdr:usesFramework</th><td>The vulnerability framework a review was scored with.</td><td>schema:Review</td><td>pdr:VulnerabilityFramework</td><td></td></tr>
+<tr id='validationStatus'><th scope='row'>pdr:validationStatus</th><td>How far the dataset has been validated: validated, provisional or experimental.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='variableNote'><th scope='row'>pdr:variableNote</th><td>A caution about reading the variable, for example that a higher RRS is better.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='variableRange'><th scope='row'>pdr:variableRange</th><td>The range of a variable&#x27;s score and which end means more vulnerable.</td><td>pdr:FrameworkVariable</td><td>xsd:string</td><td></td></tr>
+<tr id='variableWeight'><th scope='row'>pdr:variableWeight</th><td>The weight a variable carries in the framework formula, between 0 and 1.</td><td>schema:Rating, pdr:FrameworkVariable</td><td>xsd:decimal</td><td></td></tr>
+<tr id='vendorSupportExpirationDate'><th scope='row'>pdr:vendorSupportExpirationDate</th><td>The date vendor support ends.</td><td>pdr:System</td><td>xsd:date</td><td></td></tr>
+<tr id='verificationFrequency'><th scope='row'>pdr:verificationFrequency</th><td>How often the dependency is checked.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='versioningScheme'><th scope='row'>pdr:versioningScheme</th><td>How versions are numbered: semantic, date-based, integer or other.</td><td>pdr:System, schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='verticalResolution'><th scope='row'>pdr:verticalResolution</th><td>The vertical spacing of the data, in metres or levels.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='volumeGrowthRate'><th scope='row'>pdr:volumeGrowthRate</th><td>How fast the dataset grows, for example in terabytes per year.</td><td>schema:Dataset</td><td>xsd:string</td><td></td></tr>
+<tr id='wavelengthRange'><th scope='row'>pdr:wavelengthRange</th><td>The range of wavelengths or frequencies the instrument senses.</td><td>pdr:Instrument</td><td>xsd:string</td><td></td></tr>
+<tr id='weightedContribution'><th scope='row'>pdr:weightedContribution</th><td>The points a component adds to the composite score after weighting (and, for RRS, after inversion).</td><td>schema:Rating</td><td>xsd:decimal</td><td></td></tr>
+<tr id='workaroundCost'><th scope='row'>pdr:workaroundCost</th><td>What using the workaround would cost.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='workaroundDescription'><th scope='row'>pdr:workaroundDescription</th><td>The other route that could be used if the dependency fails.</td><td>pdr:Dependency</td><td>xsd:string</td><td></td></tr>
+<tr id='yearsAtOrganization'><th scope='row'>pdr:yearsAtOrganization</th><td>The person&#x27;s years with their current employer.</td><td>schema:Person</td><td>xsd:decimal</td><td></td></tr>
+<tr id='yearsInField'><th scope='row'>pdr:yearsInField</th><td>The person&#x27;s total years in the field.</td><td>schema:Person</td><td>xsd:decimal</td><td></td></tr>
+<tr id='yearsOfExperience'><th scope='row'>pdr:yearsOfExperience</th><td>The person&#x27;s years of relevant experience.</td><td>schema:Person</td><td>xsd:decimal</td><td></td></tr>
+</tbody></table></div>
+</main></body></html>

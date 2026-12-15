@@ -9,6 +9,8 @@
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Index of text files for AI assistants">
 <link rel="alternate" type="text/plain" href="llms-full.txt" title="All records and analysis as one text file">
 <link rel="alternate" type="application/json" href="data/kg.json" title="Full knowledge graph data">
+<link rel="alternate" type="application/ld+json" href="data/kg.jsonld" title="Knowledge graph as JSON-LD (schema.org plus the project vocabulary)">
+<link rel="alternate" type="text/turtle" href="ontology/precip-dataset-risk.ttl" title="Project vocabulary (RDF)">
 <link rel="alternate" type="application/json" href="llm/graph.json" title="Compact nodes and links">
 <script type="application/ld+json">
 {
@@ -20,6 +22,7 @@
   "isAccessibleForFree": true,
   "distribution": [
     {"@type": "DataDownload", "name": "Full knowledge graph", "encodingFormat": "application/json", "contentUrl": "data/kg.json"},
+    {"@type": "DataDownload", "name": "Knowledge graph as linked data", "encodingFormat": "application/ld+json", "contentUrl": "data/kg.jsonld"},
     {"@type": "DataDownload", "name": "Compact nodes and links", "encodingFormat": "application/json", "contentUrl": "llm/graph.json"},
     {"@type": "DataDownload", "name": "All records and analysis as text", "encodingFormat": "text/markdown", "contentUrl": "llms-full.txt"}
   ],
@@ -461,6 +464,8 @@
         <tr><td><a data-file="llm/communities.md">llm/communities.md</a></td><td>The groups found with the Louvain method, for all links and for dependencies only, and the links that cross between groups.</td></tr>
         <tr><td><a data-file="llms-full.txt">llms-full.txt</a></td><td>Everything above in one file, for assistants that work better from a single document.</td></tr>
         <tr><td><a data-file="llm/graph.json">llm/graph.json</a></td><td>A compact machine-readable version: each record with its scores, each link with its relationship labels. Useful when the assistant can run code.</td></tr>
+        <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td>The same records as linked data (JSON-LD), using schema.org and the project vocabulary. For RDF tools and SPARQL queries.</td></tr>
+        <tr><td><a data-file="ontology/">ontology/</a></td><td>The project vocabulary: definitions of the classes and properties that schema.org does not have, as a table, Turtle and JSON-LD.</td></tr>
         <tr><td><a data-file="data/kg.json">data/kg.json</a></td><td>The full source data, every field of every record. Large; an assistant should need it only for a detail the files above leave out.</td></tr>
       </table>
     </section>

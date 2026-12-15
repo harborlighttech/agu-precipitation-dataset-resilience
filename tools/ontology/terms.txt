@@ -1,0 +1,464 @@
+# Project ontology terms. One term per line:
+#   term | kind | parent | range | definition | JSON paths
+# kind: C class, O property whose value is another record or node, D property whose value is text, a number, a date or a yes/no
+# parent: superclass (classes) or super-property (properties); a leading ~ means "related to" rather than "narrower than"
+# range: for D: s text, b yes/no, d date, n number, i whole number, u web address; for O: the class of the value
+# paths: collection:path-ending, separated by ; (collections: ds pe org sys ins pf fund dep doc ev)
+#
+# ---- classes
+System|C|schema:Thing||A computing system that processes, stores, distributes or archives data: for example a processing pipeline, an archive, a database or a model.|
+Instrument|C|schema:Thing||A sensor or measuring device that produces observations used in a dataset.|
+Platform|C|schema:Thing||The carrier an instrument is mounted on: for example a satellite, aircraft, ship, buoy or ground station.|
+Dependency|C|schema:Intangible||A statement that one record relies on another, with how critical the reliance is and what is in place if it breaks.|
+SinglePointOfFailure|C|Dependency||A person, system, location or funding line whose loss alone would stop a dataset from being produced or served.|
+ExternalDependency|C|Dependency||Something a dataset or system relies on that lies outside the records in this graph: for example a partner data feed, a commercial service or a software library.|
+ReprocessingEvent|C|schema:Event||One reprocessing of a dataset: the version produced, when, what changed and why.|
+DataGap|C|schema:Event||A period inside a dataset's time span for which no data exist.|
+FormatMigration|C|schema:Event||A move of a dataset's files from one file format to another.|
+StorageLocation|C|schema:Thing||A place where a copy of a dataset is physically kept, with its provider, region and redundancy.|
+MemorandumOfUnderstanding|C|schema:CreativeWork||A written agreement between two organizations, with its purpose and the dates it runs.|
+RiskFactor|C|schema:Rating||One named risk to a system, with how severe it is and what mitigates it.|
+FundingAllocation|C|schema:MonetaryAmount||The share of a funding source that goes to one recipient for one purpose.|
+ActionItem|C|schema:PlanAction||A follow-up action agreed after an event, with who is responsible, when it is due and its status.|
+VulnerabilityFramework|C|schema:CreativeWork||A published method for scoring how vulnerable a dataset is. In this graph, the R* Composite Priority Index.|
+FrameworkVariable|C|schema:DefinedTerm||One scored input of a vulnerability framework (for R*: D, P, RRS and DIRS), with its weight, range and rationale.|
+# ---- shared across record types
+shortName|D|schema:alternateName|s|The acronym or short name a record is commonly known by.|ds:basicInformation.shortName;org:basicInformation.shortName;sys:basicInformation.shortName;ins:basicInformation.shortName
+purpose|D|~schema:description|s|What the thing is for, in a sentence or two.|sys:basicInformation.purpose;doc:basicInformation.purpose;org:mous[].purpose;kg:purpose
+recordCreated|D|~schema:dateCreated|d|The date this record was first entered in the knowledge graph (not the date the thing it describes was created).|*:recordHistory.dateCreated
+recordCreatedBy|O|~schema:creator|schema:Person|The person who first entered this record.|*:recordHistory.createdBy
+recordLastModified|D|~schema:dateModified|d|The date this record was last changed.|*:recordHistory.lastModified;*:recordHistory.lastUpdated
+recordModifiedBy|O||schema:Person|The person who last changed this record.|*:recordHistory.modifiedBy
+reviewSchedule|D||s|How often this record is due to be reviewed, for example annual or biennial.|*:recordHistory.reviewSchedule;*:recordHistory.reviewFrequency
+nextReviewDate|D||d|The date this record is next due to be reviewed.|*:recordHistory.nextReviewDate
+governanceBoard|D||s|The committee or board that governs the dataset or organization.|ds:dataGovernance.governanceBoard;org:governanceAndPolicy.governingBoard
+versioningScheme|D||s|How versions are numbered: semantic, date-based, integer or other.|ds:technicalCharacteristics.versioningScheme;sys:versioning.versioningScheme
+repositoryType|D||s|Where the source code is hosted: GitHub, GitLab, internal or other.|ds:processingPipeline.repositoryType;sys:codeAndDocumentation.repositoryType
+recoveryTimeObjective|D||s|The longest acceptable time to restore service after a failure.|ds:riskAssessment.recoveryTimeObjective;sys:resilienceAndRecovery.recoveryTimeObjective
+recoveryPointObjective|D||s|The largest acceptable amount of data loss after a failure, expressed as a time span.|ds:riskAssessment.recoveryPointObjective;sys:resilienceAndRecovery.recoveryPointObjective
+lastDisasterRecoveryDrill|D||d|The date of the most recent disaster recovery drill.|ds:riskAssessment.lastDisasterRecoveryDrill;sys:resilienceAndRecovery.lastDisasterRecoveryDrill
+hasDisasterRecoveryPlan|D||b|Whether a disaster recovery plan exists.|org:continuityAndRisk.disasterRecoveryPlan;sys:resilienceAndRecovery.disasterRecoveryPlan
+preservationStatus|D||s|How well the item is preserved: active, preserved, at risk or not preserved.|ds:preservationAndArchiving.preservationStatus;doc:preservation.preservationStatus
+accessLevel|D|~schema:conditionsOfAccess|s|Who may obtain the item: public, restricted to federal users, restricted to researchers, or classified.|ds:accessAndLicensing.accessLevel;doc:access.accessLevel
+spatialResolution|D||s|The ground spacing of the data or the measurement, for example 0.25 degree or 1 km.|ds:spatialCoverage.spatialResolution;ins:technicalSpecifications.spatialResolution
+temporalResolution|D||s|The time spacing of the data or the measurement, for example 15-minute, daily or monthly.|ds:temporalCoverage.temporalResolution;ins:technicalSpecifications.temporalResolution
+hIndex|D||i|The h-index of the dataset or person: the largest h such that h works citing or by it have at least h citations each.|ds:scientificCitations.h-index;pe:productivityMetrics.h-index
+mitigationStrategy|D||s|What is done, or planned, to reduce the risk or soften the loss.|pe:successionPlanning.mitigationStrategy;dep:mitigation.mitigationStrategy;ds:singlePointsOfFailure[].mitigation;sys:riskFactors[].mitigation
+criticality|D||s|How much the dependent record relies on the other: critical, high (important), medium or low (helpful, supplementary).|dep:criticalityAssessment.criticality;ds:inputDatasets[].criticality;ds:requiredPeople[].criticalityLevel;ds:requiredSystems[].criticalityLevel;sys:upstreamSystems[].criticalityLevel;sys:downstreamSystems[].criticalityLevel;sys:externalDependencies[].criticality
+relationshipType|D||s|The kind of reliance a dependency expresses, for example processes, funds, calibrates, archives or provides data.|dep:dependencyDetails.relationshipType;ds:inputDatasets[].relationship;ds:requiredPeople[].role;ds:requiredSystems[].role;sys:upstreamSystems[].relationship;sys:downstreamSystems[].relationship
+dependencyKind|D|~schema:additionalType|s|The broad category of a dependency, for example person, system, location, funding, library or commercial service.|dep:subtype;ds:singlePointsOfFailure[].type;ds:externalDependencies[].type;sys:externalDependencies[].type
+politicalSensitivity|D||s|How exposed the organization or funding line is to political change: high, medium or low.|org:fundingAndStability.politicalSensitivity;fund:stabilityAssessment.politicalSensitivity
+politicalRiskFactor|D||s|A named political circumstance that could threaten the organization or funding line.|org:fundingAndStability.politicalRiskFactors[];fund:stabilityAssessment.politicalRiskFactors[]
+fundingStability|D||s|How secure the funding is: stable, uncertain or at risk.|org:fundingAndStability.fundingStability;fund:stabilityAssessment.fundingStability
+lastFundingReviewDate|D||d|The date funding was last reviewed.|org:fundingAndStability.lastFundingReviewDate;fund:stabilityAssessment.lastReviewDate
+nextFundingReviewDate|D||d|The date funding is next due for review.|org:fundingAndStability.nextFundingReviewDate;fund:stabilityAssessment.nextReviewDate
+operationalStatus|D||s|Whether the thing is currently working: operational, degraded, planned, deprecated or decommissioned.|sys:operationalStatus.status;ins:deployment.operationalStatus;pf:deployment.operationalStatus
+deploymentLocation|D||s|Where the thing is deployed or runs.|sys:deployment.location;ins:deployment.location;pf:deployment.deploymentLocation
+maintenanceSchedule|D||s|How often routine maintenance is carried out.|sys:maintenanceAndSupport.maintenanceSchedule;ins:maintenance.maintenanceSchedule
+lastMaintenanceDate|D||d|The date of the most recent maintenance.|sys:maintenanceAndSupport.lastMaintenance;ins:maintenance.lastMaintenance
+usageStatistics|D||u|A web address where usage or download statistics are published.|ds:downloadStatistics.statisticsURL;sys:usageMetrics.usageStatisticsURL
+annualFundingAmount|D||n|The amount of money provided, or needed, per year, in US dollars.|ds:requiredFunding[].annualAmount;fund:fundingDetails.annualAmount
+severity|D||s|How serious the risk factor or event is: critical, high, medium or low.|sys:riskFactors[].severity;ev:eventDetails.severity
+supersedes|O||schema:DigitalDocument|An earlier document this one replaces.|doc:relatedEntities.supersedes[]
+supersededBy|O||schema:DigitalDocument|A later document that replaces this one.|doc:relatedEntities.supersededBy[]
+# ---- datasets
+datasetKind|D|~schema:additionalType|s|The broad kind of dataset: observation, model, reanalysis, product, derived or reference.|ds:subtype
+discipline|D|~schema:keywords|s|The science domain the dataset belongs to, for example atmospheric science or oceanography.|ds:basicInformation.discipline
+essentialClimateVariable|D|~schema:variableMeasured|s|The Essential Climate Variable, as defined by GCOS, that the dataset supports.|ds:basicInformation.essentialClimateVariable;ds:scientificValue.essentialClimateVariable
+primaryAgency|D|~schema:publisher|s|The US federal agency chiefly responsible for the dataset.|ds:federalContext.primaryAgency
+primaryAgencyDivision|D|~schema:publisher|s|The division, centre or programme within the primary agency that is responsible for the dataset.|ds:federalContext.primaryAgencyDivision
+mandateAuthority|D||s|The law, executive order or congressional mandate under which the dataset is produced.|ds:federalContext.federalMandateAuthority
+interagencyAgreement|D||s|An agreement between agencies that covers the dataset.|ds:federalContext.interagencyAgreements[]
+pidStatus|D||s|Whether a persistent identifier has been assigned: assigned, pending or none.|ds:persistentIdentifiers.pidStatus
+dataSteward|O|schema:contributor|schema:Person|The person who looks after the dataset day to day.|ds:dataGovernance.dataStewardId
+responsibleOrganization|O|schema:provider|schema:Organization|The organization accountable for the dataset.|ds:dataGovernance.responsibleOrganizationId
+hasDataManagementPlan|D||b|Whether a data management plan exists for the dataset.|ds:dataManagementPlan.exists
+dataManagementPlan|O|schema:subjectOf|schema:DigitalDocument|The dataset's data management plan.|
+accessRestriction|D|~schema:conditionsOfAccess|s|A legal or regulatory limit on access, for example ITAR, EAR or CUI export controls.|ds:accessAndLicensing.accessRestrictions;ds:internationalContext.exportControl
+accessProtocol|D||s|The main technical way the data are obtained, for example API, OPeNDAP, THREDDS, FTP, S3 or HTTPS.|ds:accessMethods.primary
+authenticationMethod|D||s|How users prove who they are to obtain the data: none, OAuth, API key or certificate.|ds:accessMethods.authentication
+usageRestriction|D|~schema:usageInfo|s|Any limit on how the data may be used once obtained.|ds:accessAndLicensing.usageRestrictions
+embargoUntil|D||d|The date before which the data are not released.|ds:accessAndLicensing.embargoUntil
+compression|D||s|The compression applied to the data files, for example gzip.|ds:dataFormat.compression
+conformsToConvention|D|~dcterms:conformsTo|s|A metadata or file convention the data follow, for example CF-1.8 or ACDD-1.3.|ds:dataFormat.conventions[]
+volumeGrowthRate|D||s|How fast the dataset grows, for example in terabytes per year.|ds:dataVolume.growthRate
+projectedVolume5Year|D||s|The expected size of the dataset five years from now.|ds:dataVolume.projectedSize5Year
+updateFrequency|D||s|How often new data are added: real-time, hourly, daily, weekly, monthly, annual or static.|ds:technicalCharacteristics.updateFrequency
+latency|D||s|The delay between observation and availability of the data.|ds:technicalCharacteristics.latency
+processingLevel|D||s|How far the data have been processed, for example Level 0 to Level 4, or raw, calibrated, derived, gridded.|ds:technicalCharacteristics.processingLevel
+isActive|D|~schema:creativeWorkStatus|b|Whether the dataset is still being added to.|ds:temporalCoverage.isActive
+plannedEndDate|D||s|The date production of the dataset is planned to end, or "indefinite".|ds:temporalCoverage.plannedEndDate
+hasDataGap|O||DataGap|A gap in the dataset's time span.|
+gapReason|D||s|Why the data gap happened, for example instrument failure or a funding gap.|ds:dataGaps[].reason
+verticalResolution|D||s|The vertical spacing of the data, in metres or levels.|ds:altitude.verticalResolution
+coordinateSystem|D||s|The coordinate reference system of the data, for example WGS84.|ds:spatialCoverage.coordinateSystem
+observingNetwork|D||s|The observing network the dataset belongs to, for example AERONET or ARGO.|ds:instrumentsAndPlatforms.observingNetwork
+isClimateDataRecord|D||b|Whether the dataset is a Climate Data Record.|ds:scientificValue.climateDataRecord
+cdrMaturityLevel|D||s|The maturity of the Climate Data Record: operational, validated, provisional or not a CDR.|ds:scientificValue.cdrMaturityLevel
+uniqueness|D||s|Whether the dataset is the only source, one of a few, or commonly available.|ds:scientificValue.uniqueness
+irreplaceable|D||s|Whether the data could be collected again if lost: yes, no or partially.|ds:scientificValue.irreplaceable
+estimatedCitationCount|D||i|The estimated number of publications citing the dataset.|ds:scientificCitations.estimatedCitationCount
+downstreamApplication|D||s|A product, report or service that uses the dataset, for example IPCC reports or operational forecasting.|ds:scientificValue.downstreamApplications[]
+primaryArchive|O|schema:provider|schema:Organization|The organization holding the authoritative archived copy of the dataset.|ds:primaryArchive.organizationId
+secondaryArchive|O|schema:provider|schema:Organization|An organization holding a further copy or mirror of the dataset.|ds:secondaryArchives[].organizationId
+archiveLevel|D||s|How much of the dataset the archive holds: full, partial or metadata only.|ds:primaryArchive.archiveLevel
+mirrorType|D||s|What kind of copy a secondary archive holds: full mirror, partial or backup.|ds:secondaryArchives[].mirrorType
+mirrorLastVerified|D||d|The date the secondary copy was last checked against the primary.|ds:secondaryArchives[].lastVerified
+hasStorageLocation|O||StorageLocation|A place where a copy of the dataset is stored.|
+storageRole|D||s|Whether the storage location holds the primary copy or the backup.|
+storageType|D||s|The kind of storage: cloud, on-premises, hybrid or tape.|ds:storageLocations.primary.type;ds:storageLocations.backup.type
+storageProvider|D||s|Who runs the storage, for example a cloud vendor or an agency facility.|ds:storageLocations.primary.provider;ds:storageLocations.backup.provider
+storageRegion|D||s|The cloud region or data centre where the copy is kept.|ds:storageLocations.primary.region
+storageRedundancy|D||s|The redundancy inside the storage location, for example a RAID or replication level.|ds:storageLocations.primary.redundancy
+geographicSeparation|D||s|How far the backup is from the primary copy, or whether it is in a different facility.|ds:storageLocations.backup.geographicSeparation
+numberOfReplicationSites|D||i|The number of geographically independent sites that hold a copy of the dataset.|ds:storageLocations.geographicReplication
+checksumAlgorithm|D||s|The algorithm used to check file integrity, for example SHA-256.|ds:checksumVerification.algorithm
+checksumLastVerified|D||d|The date file checksums were last verified.|ds:checksumVerification.lastVerified
+checksumVerificationFrequency|D||s|How often file checksums are verified.|ds:checksumVerification.verificationFrequency
+hasFormatMigration|O||FormatMigration|A file format migration the dataset has been through.|
+migrationDate|D||d|The date the format migration was carried out.|ds:formatMigration.lastMigration
+fromFormat|D||s|The file format the data were migrated from.|ds:formatMigration.fromFormat
+toFormat|D||s|The file format the data were migrated to.|ds:formatMigration.toFormat
+nextPlannedMigration|D||s|The date of the next planned format migration, or "none planned".|ds:formatMigration.nextPlannedMigration
+hasSinglePointOfFailure|O||SinglePointOfFailure|A single point of failure identified for the dataset.|
+redundancyScore|D||n|How redundant the dataset's holdings are, from 0 to 100, where 100 is fully redundant.|ds:riskAssessment.redundancyScore
+lastContingencyTestDate|D||d|The date the contingency plan was last tested.|ds:riskAssessment.lastContingencyTestDate
+hasContingencyPlan|D||b|Whether a contingency plan exists for the dataset.|ds:contingencyPlan.exists
+contingencyPlan|O|schema:subjectOf|schema:DigitalDocument|The dataset's contingency plan.|
+preservationPriority|D||s|How urgent it is to preserve the dataset: critical, high, medium or low.|ds:criticalityAssessment.preservationPriority
+dataValue|D||s|The judged value of the data: irreplaceable, high, medium or low.|ds:criticalityAssessment.dataValue
+criticalityJustification|D||s|The reasoning behind the dataset's value and preservation priority.|ds:criticalityAssessment.justification
+scientificImpactIfLost|D||s|What science would lose if the dataset were lost.|ds:impactIfLost.scientific
+operationalImpactIfLost|D||s|What operational services would lose if the dataset were lost.|ds:impactIfLost.operational
+economicImpactIfLost|D||s|The economic consequence of losing the dataset.|ds:impactIfLost.economic
+policyImpactIfLost|D||s|The policy or regulatory consequence of losing the dataset.|ds:impactIfLost.policy
+stakeholder|D|~schema:audience|s|A body that depends on the dataset, for example IPCC or USGCRP.|ds:criticalityAssessment.stakeholderDependencies[]
+requiresPerson|O|schema:contributor|schema:Person|A person the dataset needs in order to keep being produced or served.|ds:requiredPeople[].personId
+requiresSystem|O||System|A system the dataset needs in order to keep being produced or served.|ds:requiredSystems[].systemId
+requiresFunding|O|~schema:funder|schema:FundingAgency|A funding source the dataset needs in order to keep being produced or served.|ds:requiredFunding[].fundingId
+fundingPurpose|D||s|What the funding pays for: operations, maintenance or development.|ds:requiredFunding[].purpose
+hasExternalDependency|O||ExternalDependency|Something outside this graph that the dataset or system relies on.|
+externalDependencyRisk|D||s|How risky the external dependency is: high, medium or low.|ds:externalDependencies[].risk
+dependencyVersion|D||s|The version of the external component relied on.|sys:externalDependencies[].version
+processingCode|D|~schema:isBasedOn|u|The source code repository of the pipeline that produces the dataset.|ds:processingPipeline.codeRepository
+processingDocumentation|D|~schema:subjectOf|u|Documentation of the processing pipeline.|ds:processingPipeline.documentationURL
+isContainerized|D||b|Whether the processing pipeline runs in software containers.|ds:processingPipeline.containerized
+containerRegistry|D||s|Where the pipeline's container images are kept, for example Docker Hub or GHCR.|ds:processingPipeline.containerRegistry
+qcProcedure|D||s|How quality control is carried out: automated, manual or hybrid.|ds:qualityControl.qcProcedures
+qcDocumentation|D|~schema:subjectOf|u|Documentation of the quality control procedure.|ds:qualityControl.qcDocumentationURL
+uncertaintyQuantified|D||b|Whether the dataset comes with quantified uncertainty.|ds:qualityControl.uncertaintyQuantified
+validationStatus|D||s|How far the dataset has been validated: validated, provisional or experimental.|ds:qualityControl.validationStatus
+lastValidationDate|D||d|The date the dataset was last validated.|ds:qualityControl.lastValidationDate
+hasReprocessingEvent|O||ReprocessingEvent|A reprocessing the dataset has been through.|
+reprocessingDate|D|~schema:startDate|d|The date the reprocessing was completed.|ds:reprocessingHistory[].date
+reprocessedVersion|D||s|The dataset version the reprocessing produced.|ds:reprocessingHistory[].version
+reprocessingChanges|D||s|What changed in the reprocessing.|ds:reprocessingHistory[].changes
+reprocessingReason|D||s|Why the dataset was reprocessed, for example an algorithm update or a bug fix.|ds:reprocessingHistory[].reasonForReprocessing
+publicationType|D||s|What a key publication is about: the algorithm, validation or an application.|ds:keyPublications[].type
+provenanceDocumentation|D|~schema:subjectOf|u|Documentation of where the data came from and how they were derived.|ds:provenance.provenanceDocumentation
+provenanceStandard|D||s|The standard used to record provenance, for example W3C PROV or ISO 19115.|ds:provenance.provenanceStandard
+internationalPartner|O|~schema:contributor|schema:Organization|An organization outside the United States that takes part in the dataset or partners with the organization.|ds:internationalPartners[].organizationId;org:partnerships.internationalPartners[]
+agreementType|D||s|The kind of agreement behind a partnership, for example an MOU or a data use agreement.|ds:internationalPartners[].agreement
+registeredWithGEO|D||b|Whether the dataset is part of the Group on Earth Observations.|ds:internationalContext.geos
+registeredWithWMO|D||b|Whether the dataset is registered with the World Meteorological Organization.|ds:internationalContext.wmo
+registeredWithCEOS|D||b|Whether the dataset is registered with the Committee on Earth Observation Satellites.|ds:internationalContext.ceos
+primaryUserGroup|D|~schema:audience|s|A main group of users, for example the research community or operational agencies.|ds:userCommunity.primaryUsers[]
+estimatedUserCount|D||i|The estimated number of users of the dataset.|ds:userCommunity.estimatedUserCount
+uniqueUsersPerMonth|D||i|The number of distinct users who obtain the dataset in a typical month.|ds:downloadStatistics.uniqueUsersPerMonth
+supportForum|D|~schema:url|s|The forum or web page where users get help.|ds:userSupport.forum
+supportResponseTime|D||s|How long users typically wait for a support reply.|ds:userSupport.responseTime
+metadataStandard|D||s|A metadata standard the dataset's metadata follow, for example ISO 19115-2 or DataCite.|ds:metadata.metadataStandard[]
+metadataRecord|O|schema:subjectOf|schema:DigitalDocument|The dataset's formal metadata record.|
+metadataCompleteness|D||s|How complete the metadata are: complete, partial or minimal.|ds:metadata.metadataCompleteness
+additionalNotes|D|~schema:description|s|Any further context that does not fit another field.|ds:additionalNotes
+# ---- R* assessment (schema:Review and schema:Rating carry the scores; these fill what they lack)
+usesFramework|O||VulnerabilityFramework|The vulnerability framework a review was scored with.|
+confidenceLevel|D||s|How confident the assessor is in the score, given how complete the information was: high, medium or low.|ds:rStarCompositeScore.confidenceLevel
+overallRiskLevel|D||s|The overall risk level assigned to the dataset: critical, high, medium or low.|ds:riskAssessment.overallRiskLevel
+componentRating|O||schema:Rating|The rating of one framework variable (D, P, RRS or DIRS) within a review.|
+factorRating|O||schema:Rating|The rating of one yes/no checklist condition that adds up to a component rating.|
+ratedVariable|O||FrameworkVariable|The framework variable a component rating scores.|
+variableWeight|D||n|The weight a variable carries in the framework formula, between 0 and 1.|
+weightedContribution|D||n|The points a component adds to the composite score after weighting (and, for RRS, after inversion).|
+invertedScore|D||n|For a variable where higher is better (RRS), one minus the score as a fraction, which is what enters the formula.|
+scoringMethod|D||s|Which route produced the score: a formal Repository Crisis Scorecard or the rapid checklist.|
+factorPresent|D||b|Whether the checklist condition holds for the dataset.|
+formalScorecardUsed|D||b|Whether a formal Repository Crisis Scorecard supplied the score.|
+rapidAssessmentUsed|D||b|Whether the rapid checklist supplied the score.|
+rapidAssessmentTotal|D||n|The sum of points earned on the rapid checklist, from 0 to 100.|
+rcsScore|D||n|The score from the formal scorecard, normalized to 0 to 100.|
+rcsAssessmentDate|D||d|The date the formal scorecard was completed.|
+rcsAssessedBy|D||s|Who completed the formal scorecard.|
+rcsDocument|D||s|A link to the completed formal scorecard.|
+rcsCrisisScenarioTested|D||s|The crisis scenario the formal scorecard was tested against.|
+rcsScopeNotes|D||s|Which aspects of completeness and recoverability the formal scorecard covered.|
+frameworkVariable|O||FrameworkVariable|A variable that belongs to the framework.|
+formula|D||s|The formula that combines the variables into the composite score.|
+scoreRange|D||s|The range of the composite score and which end means more vulnerable.|
+variableRange|D||s|The range of a variable's score and which end means more vulnerable.|
+rationale|D||s|Why the variable is in the framework and carries the weight it does.|
+variableNote|D||s|A caution about reading the variable, for example that a higher RRS is better.|
+preferredScoringInstrument|D||s|The formal instrument that should supply the variable's score when it is available.|
+preferredScoringReference|D||s|The published reference for the preferred scoring instrument.|
+preferredScoringBasis|D||s|What the preferred scoring instrument is based on.|
+preferredScoringContact|D||s|Whom to contact about the preferred scoring instrument.|
+fallbackScoringInstrument|D||s|The instrument that supplies the variable's score when the preferred one has not been completed.|
+fallbackScoringCondition|D||s|When the fallback scoring instrument should be used.|
+assessmentType|D||s|The kind of assessment the framework produces.|
+empiricalBasis|D||s|The evidence the framework's weights and conditions rest on.|
+scorePrecision|D||s|How precisely the framework's scores should be read.|
+frameworkUpdateFrequency|D||s|How often assessments under the framework should be repeated.|
+scope|D||s|Which organizations and data the knowledge graph covers.|kg:scope
+isSyntheticData|D||b|Whether the records are invented test data and not descriptions of real datasets, people or organizations.|
+# ---- people
+department|D||s|The department or unit the person works in.|pe:primaryEmployer.department
+employmentType|D||s|The basis on which the person is employed, for example federal, contractor or academic.|pe:primaryEmployer.employmentType
+federalGrade|D||s|The person's federal pay grade.|pe:primaryEmployer.federalGrade
+percentageOfTime|D||s|The share of the person's working time spent in the role.|pe:secondaryAffiliations[].percentage;pe:criticalDatasets[].percentageOfTime;pe:criticalSystems[].percentageOfTime
+primaryDiscipline|D||s|The person's main field.|pe:expertise.primaryDiscipline
+dataRole|D||s|A data-related role the person performs, for example data manager or calibration specialist.|pe:expertise.dataRoles[]
+technicalSkill|D||s|A technical skill the person has.|pe:expertise.technicalSkills[]
+yearsOfExperience|D||n|The person's years of relevant experience.|pe:expertise.yearsOfExperience
+institutionalKnowledgeLevel|D||s|How much undocumented know-how the person holds: high, medium or low.|pe:expertise.institutionalKnowledgeLevel
+institutionalKnowledgeDescription|D||s|What undocumented know-how the person holds.|pe:expertise.institutionalKnowledgeDescription
+criticalToDataset|O||schema:Dataset|A dataset that depends on this person.|pe:criticalDatasets[].datasetId
+criticalToSystem|O||System|A system that depends on this person.|pe:criticalSystems[].systemId
+canBeReplacedBy|O||schema:Person|Someone who could take over the person's role for this dataset or system.|pe:criticalDatasets[].canBeReplacedBy[];pe:criticalSystems[].canBeReplacedBy[]
+knowledgeTransferStatus|D||s|How far handing over the person's knowledge has progressed: not started, in progress or complete.|pe:criticalDatasets[].knowledgeTransferStatus
+governanceAppointment|O||schema:Role|A seat the person holds on a governing committee.|
+governanceRole|D|~schema:roleName|s|The person's role on a governing committee.|pe:governance[].role
+governanceCommittee|D||s|The committee on which the person serves.|pe:governance[].committee
+governanceTerm|D||s|The period of the person's committee appointment.|pe:governance[].term
+yearsAtOrganization|D||n|The person's years with their current employer.|pe:yearsOfService.currentOrganization
+yearsInField|D||n|The person's total years in the field.|pe:yearsOfService.totalInField
+careerStatus|D||s|Where the person is in their career, for example active, planning retirement or departing.|pe:careerStatus.currentStatus
+retirementEligible|D||b|Whether the person is eligible to retire.|pe:retirementEligibility.eligible
+retirementEligibilityDate|D||d|The date from which the person can retire.|pe:retirementEligibility.eligibilityDate
+separationRiskLevel|D||s|How likely the person is to leave: high, medium or low.|pe:separationRisk.level
+separationRiskFactor|D||s|A reason the person may leave.|pe:separationRisk.factors[]
+separationProbabilityNextYear|D||s|The estimated chance the person leaves within a year.|pe:separationRisk.probabilityNextYear
+separationProbabilityNext5Years|D||s|The estimated chance the person leaves within five years.|pe:separationRisk.probabilityNext5Years
+successionPlanStatus|D||s|Whether a succession plan exists for the person's role.|pe:successionPlanning.successionPlanExists
+successorIdentified|D||b|Whether a successor has been named.|pe:successionPlanning.successorIdentified
+successor|O||schema:Person|The person named to take over.|pe:successionPlanning.successorId
+hasTrainingPlan|D||b|Whether a plan exists to train a successor.|pe:successionPlanning.trainingPlanExists
+knowledgeTransferMechanism|D||s|A way the person's knowledge is being passed on, for example documentation, shadowing or mentoring.|pe:successionPlanning.knowledgeTransferMechanism[]
+estimatedTransferTime|D||s|How long handing over the person's knowledge is expected to take.|pe:successionPlanning.estimatedTransferTime
+criticalityIfLost|D||s|How serious losing the person would be: critical, high, medium or low.|pe:successionPlanning.criticalityIfLost
+publicationsLast5Years|D||i|The number of publications by the person in the last five years.|pe:productivityMetrics.publicationsLast5Years
+citationCount|D||i|The number of citations to the person's work.|pe:productivityMetrics.citationCount
+datasetsProduced|D||i|The number of datasets the person has produced.|pe:productivityMetrics.datasetsProduced
+softwarePackages|D||i|The number of software packages the person has produced.|pe:productivityMetrics.softwarePackages
+# ---- organizations
+organizationKind|D|~schema:additionalType|s|The broad kind of organization, for example federal agency, university or company.|org:subtype
+isFederalAgency|D||b|Whether the organization is a US federal agency.|org:federalContext.isFederalAgency
+ombAgencyCode|D||s|The organization's Office of Management and Budget agency code.|org:federalContext.agencyCode
+ombBureauCode|D||s|The organization's Office of Management and Budget bureau code.|org:federalContext.bureauCode
+governmentLevel|D||s|The level of government the organization belongs to: federal, state, local, international or none.|org:federalContext.governmentLevel
+isDataProducer|D||b|Whether the organization produces data.|org:roles.dataProducer
+isDataArchive|D||b|Whether the organization archives data.|org:roles.dataArchive
+isDataDistributor|D||b|Whether the organization distributes data.|org:roles.dataDistributor
+isResearchInstitution|D||b|Whether the organization carries out research.|org:roles.researchInstitution
+isFundingAgency|D||b|Whether the organization funds others.|org:roles.fundingAgency
+isPolicyMaker|D||b|Whether the organization sets policy.|org:roles.policyMaker
+relevantExpertiseCount|D||i|The number of staff with expertise relevant to the datasets in this graph.|org:organizationalCapacity.relevantExpertiseCount
+dataStorageCapacity|D||s|The organization's data storage capacity.|org:organizationalCapacity.dataStorageCapacity
+computingCapacity|D||s|The organization's computing capacity.|org:organizationalCapacity.computingCapacity
+annualBudget|D||n|The organization's yearly budget.|org:organizationalCapacity.annualBudget
+fundingMechanism|D||s|How the organization is funded, for example appropriation, grant or contract.|org:fundingAndStability.fundingMechanism
+budgetCycle|D||s|How often the organization's budget is set, for example annual or biennial.|org:fundingAndStability.budgetCycle
+dataPolicy|D||u|The web address of the organization's data policy.|org:dataPolicy.url
+dataPolicySummary|D||s|A short account of what the organization's data policy says.|org:dataPolicy.summary
+dataPolicyLastUpdated|D||d|The date the organization's data policy was last updated.|org:dataPolicy.lastUpdated
+openDataCompliance|D||s|Whether the organization meets open data requirements.|org:governanceAndPolicy.openDataCompliance
+fairCompliance|D||s|Whether the organization follows the FAIR principles (findable, accessible, interoperable, reusable).|org:governanceAndPolicy.fairCompliance
+domesticPartner|O||schema:Organization|A partner organization inside the United States.|org:partnerships.domesticPartners[]
+hasMemorandumOfUnderstanding|O||MemorandumOfUnderstanding|An agreement the organization has signed with a partner.|
+agreementPartner|O||schema:Organization|The other organization in the agreement.|org:mous[].partnerId
+agreementStartDate|D||d|The date the agreement starts.|org:mous[].startDate
+agreementEndDate|D||d|The date the agreement ends.|org:mous[].endDate
+hasISO9001Certification|D||b|Whether the organization is certified to ISO 9001 (quality management).|org:certifications.iso9001
+hasISO27001Certification|D||b|Whether the organization is certified to ISO 27001 (information security).|org:certifications.iso27001
+isWorldDataSystemMember|D||b|Whether the organization is a member of the World Data System.|org:certifications.worldDataSystem
+hasCoreTrustSeal|D||b|Whether the organization holds the CoreTrustSeal repository certification.|org:certifications.coreTrustSeal
+otherCertification|D||s|Any other certification the organization holds.|org:certifications.otherCertifications[]
+hasBusinessContinuityPlan|D||b|Whether the organization has a business continuity plan.|org:continuityAndRisk.businessContinuityPlan
+lastContinuityTestDate|D||d|The date the continuity plan was last tested.|org:continuityAndRisk.lastContinuityTest
+organizationalRiskLevel|D||s|The overall risk level of the organization: critical, high, medium or low.|org:continuityAndRisk.organizationalRiskLevel
+hasLeadershipSuccessionPlan|D||b|Whether the organization has a succession plan for its leadership.|org:continuityAndRisk.successionPlanForLeadership
+# ---- systems
+systemKind|D|~schema:applicationCategory|s|The broad kind of system: processing, storage, distribution, archive, database, model or tool.|sys:subtype
+systemVersion|D|~schema:softwareVersion|s|The version of the system now in use.|sys:versioning.currentVersion
+softwareType|D||s|How the software was obtained: custom-built, commercial off the shelf, open source or a cloud service.|sys:technicalDetails.softwareType
+hardwarePlatform|D||s|What the system runs on: physical server, virtual machine, container, cloud or high-performance computing.|sys:technicalDetails.hardwarePlatform
+computeRequirements|D||s|The processing and memory the system needs.|sys:technicalDetails.computeRequirements
+networkRequirements|D||s|The network capacity the system needs.|sys:technicalDetails.networkRequirements
+cloudProvider|D||s|The cloud vendor that hosts the system.|sys:deployment.cloudProvider
+dataCenter|D||s|The data centre where the system runs.|sys:deployment.dataCenter
+geographicRedundancy|D||s|How far the system is duplicated across separate locations.|sys:deployment.geographicRedundancy
+releaseSchedule|D||s|How often new versions of the system are released.|sys:versioning.releaseSchedule
+isBackwardCompatible|D||b|Whether new versions keep working with older data and interfaces.|sys:versioning.backwardCompatibility
+isOpenSource|D||b|Whether the system's source code is openly available.|sys:codeAndDocumentation.openSource
+userGuide|D|~schema:softwareHelp|u|The system's user guide.|sys:documentation.userGuide
+apiDocumentation|D|~schema:softwareHelp|u|Documentation of the system's programming interface.|sys:documentation.apiDocumentation
+developerGuide|D|~schema:softwareHelp|u|The system's guide for developers.|sys:documentation.developerGuide
+documentationQuality|D||s|How good the system's documentation is: comprehensive, adequate, poor or none.|sys:documentation.documentationQuality
+upstreamSystem|O||System|A system this one receives data or services from.|sys:upstreamSystems[].systemId
+downstreamSystem|O||System|A system that receives data or services from this one.|sys:downstreamSystems[].systemId
+operationalSince|D||d|The date the system went into operation.|sys:operationalStatus.operationalSince
+availabilityLevel|D||s|The hours or level of service the system is meant to provide.|sys:operationalStatus.availability
+uptimeLastYear|D||n|The percentage of the past year the system was up.|sys:operationalStatus.uptimeLastYear
+plannedDowntime|D||s|The scheduled downtime over the past year.|sys:operationalStatus.plannedDowntime
+unplannedDowntime|D||s|The unscheduled downtime over the past year.|sys:operationalStatus.unplannedDowntime
+hasServiceLevelAgreement|D||b|Whether a service level agreement covers the system.|sys:serviceLevel.slaExists
+uptimeTarget|D||n|The uptime the service level agreement promises, as a percentage.|sys:serviceLevel.uptimeTarget
+responseTimeTarget|D||s|The response time the service level agreement promises.|sys:serviceLevel.responseTimeTarget
+backupFrequency|D||s|How often the system is backed up.|sys:backupStrategy.backupFrequency
+backupType|D||s|The kind of backup taken: full, incremental or differential.|sys:backupStrategy.backupType
+backupLocation|D||s|Where backups are kept.|sys:backupStrategy.backupLocation
+backupTested|D||b|Whether restoring from backup has been tested.|sys:backupStrategy.backupTested
+lastBackupTestDate|D||d|The date a restore from backup was last tested.|sys:backupStrategy.lastBackupTest
+hasGeographicReplication|D||s|Whether, and to what degree, the system is replicated to another location.|sys:resilienceAndRecovery.geographicReplication
+failoverCapability|D||s|How the system switches to a standby when it fails: automatic, manual or none.|sys:resilienceAndRecovery.failoverCapability
+securityClassification|D||s|The security classification of the system.|sys:security.securityClassification
+cybersecurityFramework|D||s|The cybersecurity framework the system follows, for example FedRAMP or NIST.|sys:security.cybersecurityFramework
+cybersecurityCertification|D||s|The cybersecurity certification the system holds.|sys:security.cybersecurityCertification
+lastSecurityAuditDate|D||d|The date of the system's last security audit.|sys:security.lastSecurityAudit
+encryptedAtRest|D||b|Whether stored data are encrypted.|sys:security.encryptionAtRest
+encryptedInTransit|D||b|Whether data are encrypted while being sent.|sys:security.encryptionInTransit
+accessControlMethod|D||s|How access to the system is controlled, for example role-based access control.|sys:security.accessControl
+hasMultiFactorAuthentication|D||b|Whether sign-in needs more than one factor.|sys:security.multiFactorAuth
+hasIntrusionDetection|D||b|Whether the system has intrusion detection.|sys:security.intrusionDetection
+penetrationTestingStatus|D||s|Whether and how often the system is penetration tested.|sys:security.penetrationTesting
+processingCapacity|D||s|How much work the system can handle.|sys:performanceAndScalability.processingCapacity
+currentLoad|D||s|How much of its capacity the system now uses.|sys:performanceAndScalability.currentLoad
+scalability|D||s|How the system can grow: horizontally, vertically or not at all.|sys:performanceAndScalability.scalability
+performanceBottleneck|D||s|A known limit on the system's performance.|sys:performanceAndScalability.performanceBottlenecks[]
+hasLoadBalancing|D||b|Whether the system spreads work across several servers.|sys:performanceAndScalability.loadBalancing
+developmentStartDate|D|~schema:dateCreated|d|The date development of the system began.|sys:lifecycle.developmentStart
+productionStartDate|D|~schema:datePublished|d|The date the system entered production.|sys:lifecycle.productionStart
+expectedLifespan|D||s|How long the system is expected to remain in service.|sys:lifecycle.expectedLifespan
+plannedEndOfLifeDate|D|~schema:expires|d|The date the system is planned to be retired.|sys:lifecycle.endOfLifePlanned
+endOfLifeReason|D||s|Why the system is to be retired.|sys:lifecycle.endOfLifeReason
+replacementIdentified|D||b|Whether a replacement for the system has been chosen.|sys:replacementSystem.identified
+replacementSystem|O|~schema:supersededBy|System|The system chosen to replace this one.|sys:replacementSystem.systemId
+hasMigrationPlan|D||b|Whether a plan exists to move to the replacement.|sys:replacementSystem.migrationPlanExists
+migrationPlan|D||u|The plan for moving to the replacement.|sys:replacementSystem.migrationPlanURL
+estimatedMigrationTime|D||s|How long moving to the replacement is expected to take.|sys:replacementSystem.estimatedMigrationTime
+nextMaintenanceDate|D||d|The date of the next scheduled maintenance.|sys:maintenanceAndSupport.nextScheduledMaintenance
+supportAvailability|D||s|When support for the system is available.|sys:maintenanceAndSupport.supportAvailability
+supportContact|D|~schema:contactPoint|s|How to reach support for the system.|sys:maintenanceAndSupport.supportContact
+hasVendorSupport|D||b|Whether a vendor supports the system.|sys:maintenanceAndSupport.vendorSupport
+vendorSupportExpirationDate|D||d|The date vendor support ends.|sys:maintenanceAndSupport.vendorSupportExpiration
+hasCommunitySupport|D||b|Whether a user or developer community supports the system.|sys:maintenanceAndSupport.communitySupport
+monitoringTool|D||s|A tool used to monitor the system.|sys:monitoring.monitoringTools[]
+loggingEnabled|D||b|Whether the system keeps logs.|sys:monitoring.loggingEnabled
+logRetention|D||s|How long the system's logs are kept.|sys:monitoring.logRetention
+alertingConfigured|D||b|Whether the system raises alerts on failure.|sys:monitoring.alertingConfigured
+alertingContact|D||s|Who receives the system's alerts.|sys:monitoring.alertingContacts[]
+activeUserCount|D|~schema:interactionStatistic|i|The number of people actively using the system.|sys:usageMetrics.activeUsers
+transactionsPerDay|D|~schema:interactionStatistic|n|The number of requests the system handles per day.|sys:usageMetrics.transactionsPerDay
+dataProcessedPerMonth|D||s|The volume of data the system processes per month.|sys:usageMetrics.dataProcessedPerMonth
+systemRiskLevel|D||s|The overall risk level of the system: critical, high, medium or low.|sys:riskAssessment.overallRiskLevel
+isSinglePointOfFailure|D||b|Whether the loss of this system alone would stop what depends on it.|sys:riskAssessment.singlePointOfFailure
+hasRiskFactor|O||RiskFactor|A risk factor identified for the system.|
+riskFactorDescription|D||s|What the risk factor is.|sys:riskFactors[].factor
+technicalDebtLevel|D||s|How much overdue rework the system carries: high, medium or low.|sys:riskAssessment.techDebtLevel
+modernizationNeeded|D||b|Whether the system needs modernizing.|sys:riskAssessment.modernizationNeeded
+# ---- instruments
+instrumentKind|D|~schema:additionalType|s|The broad kind of instrument, for example satellite sensor or in-situ sensor.|ins:subtype
+instrumentType|D|~schema:additionalType|s|The measuring principle of the instrument, for example radar, radiometer or rain gauge.|ins:basicInformation.instrumentType
+wavelengthRange|D||s|The range of wavelengths or frequencies the instrument senses.|ins:technicalSpecifications.wavelengthRange
+spectralChannels|D||i|The number of spectral channels the instrument has.|ins:technicalSpecifications.spectralChannels
+accuracy|D||s|How close the instrument's measurements are to the true value.|ins:technicalSpecifications.accuracy
+precision|D||s|How repeatable the instrument's measurements are.|ins:technicalSpecifications.precision
+calibrationFrequency|D||s|How often the instrument is calibrated.|ins:technicalSpecifications.calibrationFrequency
+mountedOnPlatform|O||Platform|The platform that carries the instrument.|ins:deployment.platformId
+deploymentDate|D||d|The date the instrument was deployed.|ins:deployment.deploymentDate
+decommissionDate|D||d|The date the instrument was taken out of service.|ins:deployment.decommissionDate
+producesDataset|O||schema:Dataset|A dataset built from the instrument's measurements.|ins:dataProduction.producedDatasets[]
+dataFormat|D|~schema:encodingFormat|s|The file format of the instrument's output.|ins:dataProduction.dataFormat
+dataVolume|D||s|The amount of data the instrument produces.|ins:dataProduction.dataVolume
+calibrationFacility|O||schema:Organization|The organization or facility that calibrates the instrument.|ins:calibration.calibrationFacility
+lastCalibrationDate|D||d|The date the instrument was last calibrated.|ins:calibration.lastCalibration
+nextCalibrationDate|D||d|The date the instrument is next due for calibration.|ins:calibration.nextCalibration
+calibrationCoefficients|D||u|Where the instrument's calibration coefficients are published.|ins:calibrationCoefficients.url
+calibrationCoefficientsVersion|D||s|The version of the calibration coefficients in use.|ins:calibrationCoefficients.version
+maintenanceResponsible|O||schema:Person|The person responsible for maintaining the instrument.|ins:maintenance.responsible
+sparePartsAvailable|D||b|Whether spare parts for the instrument can still be obtained.|ins:maintenance.sparePartsAvailable
+# ---- platforms
+platformKind|D|~schema:additionalType|s|The broad kind of platform.|pf:subtype
+platformType|D|~schema:additionalType|s|What the platform is: satellite, aircraft, ship, buoy, ground station or other.|pf:basicInformation.platformType
+ownerOrganization|O||schema:Organization|The organization that owns the platform.|pf:ownership.owner
+operatorOrganization|O||schema:Organization|The organization that operates the platform.|pf:ownership.operator
+launchDate|D||d|The date the platform was launched or first deployed.|pf:deployment.launchDate
+operationalStart|D||d|The date the platform began operating.|pf:operationalPeriod.start
+operationalEnd|D||d|The date the platform stopped operating.|pf:operationalPeriod.end
+plannedOperationalEnd|D||d|The date the platform is planned to stop operating.|pf:operationalPeriod.plannedEnd
+orbitType|D||s|The kind of orbit a satellite platform flies, for example sun-synchronous or geostationary.|pf:orbit.orbitType
+orbitAltitude|D||s|The height of the platform's orbit.|pf:orbit.altitude
+orbitInclination|D||s|The tilt of the platform's orbit relative to the equator.|pf:orbit.inclination
+orbitPeriod|D||s|The time the platform takes to complete one orbit.|pf:orbit.period
+carriesInstrument|O||Instrument|An instrument mounted on the platform.|pf:instruments[]
+downlinkFrequency|D||s|The radio frequency the platform uses to send data down.|pf:communication.downlinkFrequency
+dataRate|D||s|The rate at which the platform sends data.|pf:communication.dataRate
+groundStation|D||s|A ground station that receives the platform's data.|pf:communication.groundStations[]
+# ---- funding sources
+fundingSourceKind|D|~schema:additionalType|s|The broad kind of funding, for example federal appropriation or grant programme.|fund:subtype
+fundingType|D||s|The instrument through which the money is provided, for example grant, contract or cooperative agreement.|fund:fundingDetails.fundingType
+programName|D|~schema:alternateName|s|The name of the programme the funding belongs to.|fund:basicInformation.programName
+grantNumber|D|~schema:identifier|s|The grant, award or appropriation number.|fund:persistentIdentifiers.grantNumber
+fundingAgency|O|~schema:parentOrganization|schema:Organization|The organization that provides the money.|fund:fundingDetails.fundingAgencyId
+totalFundingAmount|D|~schema:amount|n|The total amount of the funding over its whole period, in US dollars.|fund:fundingDetails.totalAmount
+renewalPossible|D||b|Whether the funding can be renewed.|fund:fundingDetails.renewalPossible
+isCompetitiveRenewal|D||b|Whether renewal has to be won in competition.|fund:fundingDetails.competitiveRenewal
+continuingResolutionRisk|D||s|How exposed the funding is to a continuing resolution or lapse in appropriations: high, medium or low.|fund:stabilityAssessment.continuingResolutionRisk
+primaryRecipient|O||schema:Organization|The main organization that receives the funding.|fund:recipients.primaryRecipient
+secondaryRecipient|O||schema:Organization|A further organization that receives part of the funding.|fund:recipients.secondaryRecipients[]
+hasFundingAllocation|O||FundingAllocation|A share of the funding assigned to one recipient.|
+allocationRecipient|O||schema:Organization|The organization that receives the allocation.|fund:amountAllocations[].recipientId
+allocationAmount|D|~schema:value|n|The amount of the allocation, in US dollars.|fund:amountAllocations[].amount
+allocationPurpose|D||s|What the allocation pays for.|fund:amountAllocations[].purpose
+fundsDataset|O||schema:Dataset|A dataset the funding supports.|fund:supportedActivities.datasets[]
+fundsSystem|O||System|A system the funding supports.|fund:supportedActivities.systems[]
+fundsPerson|O||schema:Person|A person whose position the funding supports.|fund:supportedActivities.people[]
+contingencyPlanIfLost|D||s|What would be done if the funding were lost.|fund:contingency.contingencyPlanIfLost
+alternativeFundingSource|O||schema:FundingAgency|Another funding source that could take over.|fund:contingency.alternativeFundingSources[]
+# ---- dependencies
+dependencySource|O||schema:Thing|The record at the "from" end of a dependency. It depends on the target, except where the relationship type says the source provides something (funds, produces, calibrates, validates, provides, supports, feeds); then the target depends on the source.|dep:dependencyDetails.sourceId
+dependencyTarget|O||schema:Thing|The record at the "to" end of a dependency.|dep:dependencyDetails.targetId
+impactIfBroken|D||s|What happens if the dependency fails.|dep:criticalityAssessment.impactIfBroken
+canBeWorkedAround|D||b|Whether work can continue by another route if the dependency fails.|dep:criticalityAssessment.canBeWorkedAround
+workaroundDescription|D||s|The other route that could be used if the dependency fails.|dep:criticalityAssessment.workaroundDescription
+workaroundCost|D||s|What using the workaround would cost.|dep:criticalityAssessment.workaroundCost
+hasMitigationPlan|D||b|Whether a plan exists to reduce the risk of the dependency failing.|dep:mitigation.mitigationPlanExists
+alternativeOption|D||s|Something that could stand in for the thing depended on.|dep:mitigation.alternativeOptions[]
+timeToImplementMitigation|D||s|How long putting the mitigation in place would take.|dep:mitigation.timeToImplementMitigation
+monitoringInPlace|D||b|Whether the dependency is monitored.|dep:monitoring.monitoringInPlace
+lastVerifiedDate|D||d|The date the dependency was last confirmed to be working.|dep:monitoring.lastVerified
+verificationFrequency|D||s|How often the dependency is checked.|dep:monitoring.verificationFrequency
+alertOnFailure|D||b|Whether an alert is raised when the dependency fails.|dep:monitoring.alertOnFailure
+# ---- documentation
+documentKind|D|~schema:additionalType|s|The broad kind of document, for example user guide, algorithm description or plan.|doc:subtype
+documentMaturity|D|~schema:creativeWorkStatus|s|How finished the document is: draft, reviewed or final.|doc:versioning.maturity
+reviewer|O|~schema:reviewedBy|schema:Person|A person who reviewed the document.|doc:versioning.reviewers[]
+documentsDataset|O|schema:about|schema:Dataset|A dataset the document describes.|doc:relatedEntities.documentsDataset[]
+documentsSystem|O|schema:about|System|A system the document describes.|doc:relatedEntities.documentsSystem[]
+documentsPerson|O|schema:about|schema:Person|A person whose role or knowledge the document records.|doc:relatedEntities.documentsPerson[]
+archivedLocation|D||s|Where the document is archived.|doc:preservation.archivedLocation
+archiveUrl|D|~schema:archivedAt|u|The web address of the archived copy of the document.|doc:preservation.archiveURL
+# ---- events
+eventKind|D|~schema:additionalType|s|The broad kind of event, for example outage, funding lapse, staff departure or data loss.|ev:subtype
+affectsDataset|O|schema:about|schema:Dataset|A dataset the event affected.|ev:affectedEntities.datasets[]
+affectsSystem|O|schema:about|System|A system the event affected.|ev:affectedEntities.systems[]
+affectsOrganization|O|schema:about|schema:Organization|An organization the event affected.|ev:affectedEntities.organizations[]
+affectsPerson|O|schema:about|schema:Person|A person the event affected.|ev:affectedEntities.people[]
+resolution|D||s|How the event was resolved.|ev:outcome.resolution
+lessonLearned|D||s|Something learned from the event.|ev:outcome.lessonsLearned[]
+incidentTicket|D||s|The reference of the incident ticket raised for the event.|ev:documentation.incidentTicket
+communicationSent|D||s|A notice sent out about the event.|ev:documentation.communicationsSent[]
+hasActionItem|O||ActionItem|A follow-up action agreed after the event.|
+actionDescription|D|~schema:description|s|What is to be done.|ev:actionItems[].action
+actionResponsible|O|~schema:agent|schema:Person|The person responsible for the action.|ev:actionItems[].responsible
+actionDueDate|D|~schema:endTime|d|The date the action is due.|ev:actionItems[].dueDate
+actionItemStatus|D|~schema:actionStatus|s|How far the action has got: open, in progress or done.|ev:actionItems[].status

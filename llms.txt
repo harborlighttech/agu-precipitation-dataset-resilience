@@ -42,4 +42,7 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 - [Everything in one file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt)
 - [Compact graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json): nodes with scores, links with relationship labels
 - [Full source data (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json): every field of every record; large
+- [Linked data (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): the same records as RDF, using schema.org and the project vocabulary; large
+- [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties
+- [Vocabulary (web page)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/): the same definitions as a table
 - [Interactive viewer](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/): for people; requires JavaScript

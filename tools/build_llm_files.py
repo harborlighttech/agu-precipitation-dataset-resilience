@@ -423,12 +423,15 @@ def build(data, base, outdir):
               f"- [Everything in one file]({u('llms-full.txt')})",
               f"- [Compact graph (JSON)]({u('llm/graph.json')}): nodes with scores, links with relationship labels",
               f"- [Full source data (JSON)]({u('data/kg.json')}): every field of every record; large",
+              f"- [Linked data (JSON-LD)]({u('data/kg.jsonld')}): the same records as RDF, using schema.org and the project vocabulary; large",
+              f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties",
+              f"- [Vocabulary (web page)]({u('ontology/')}): the same definitions as a table",
               f"- [Interactive viewer]({u('')}): for people; requires JavaScript", ""]
     open(os.path.join(outdir, "llms.txt"), "w", encoding="utf-8").write("\n".join(index))
     order = ["overview.md", "interpret.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
     full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

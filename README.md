@@ -15,6 +15,10 @@ relationship was invented to test the viewer.
 | `data/kg.json` | The knowledge graph the app loads by default |
 | `data/kg-workbook.xlsx` | The same data as a workbook, one tab per content type |
 | `tools/sheet_to_json.py` | Converts the Google Spreadsheet (or an .xlsx export) to JSON |
+| `data/kg.jsonld` | The same data as JSON-LD: schema.org plus the project vocabulary |
+| `ontology/` | The project vocabulary (`precip-dataset-risk.ttl`, `.jsonld`), the JSON-LD context and a readable term list |
+| `tools/json_to_jsonld.py` | Converts `data/kg.json` to `data/kg.jsonld` |
+| `tools/ontology/` | `terms.txt` (every own class and property, with its definition and the fields it covers), `schema_map.txt` (fields kept as schema.org), and `build_ontology.py` |
 | `tools/template.json` | The JSON template (schema 4.0.0) the converter follows |
 | `tools/generate_synthetic.py` | Regenerates the synthetic data |
 
@@ -102,6 +106,40 @@ Fonts and colors follow https://data.agu.org/impactful-datasets/ : Montserrat fo
 labels, Lora for running text, and that site's ink, rule and category colors. They are set as
 CSS variables at the top of `index.html`. The font files in `lib/fonts/` are under the SIL Open
 Font License (license texts alongside).
+
+## Linked data (JSON-LD) and the project vocabulary
+
+`data/kg.jsonld` holds the same records as `data/kg.json`, as RDF. schema.org is the default
+vocabulary. Where schema.org has no good match, the file uses the project's own classes and
+properties, defined in `ontology/precip-dataset-risk.ttl` under the namespace
+`urn:org:agu:precip-dataset-risk:vocab:` (prefix `pdr`). The namespace is a URN, so a term cannot
+be opened in a browser; `ontology/index.html` lists every term with its definition.
+
+- Record ids: a DOI or ROR is the node's `@id` where one exists; otherwise
+  `urn:org:agu:precip-dataset-risk:{concept}:{uuid}`. The uuid is derived from the record's
+  spreadsheet id, so it does not change between runs. Every record also carries its spreadsheet
+  id, and any DOI or ROR, as `schema:identifier` → `schema:PropertyValue`.
+- Dataset fields follow Science-on-Schema.org 1.3.0 where it has a recommendation
+  (identifier, license, distribution, temporal and spatial coverage, `prov:wasDerivedFrom`).
+- The R* assessment is a `schema:Review` per dataset: `reviewRating` holds the composite score,
+  `pdr:componentRating` the four variables, and `pdr:factorRating` each checklist condition.
+  `bestRating` and `worstRating` say which end is good: 0 is best for R*, D, P and DIRS; 100 is
+  best for RRS.
+- Nested dependency lists (a dataset's required people, systems, funding and input datasets; a
+  system's upstream and downstream systems) become `pdr:Dependency` nodes, next to the records
+  from the `dependencies` tab.
+- People's persistent identifiers (ORCID and the like) are left out on purpose.
+
+To change a mapping or a definition, edit `tools/ontology/terms.txt` or `schema_map.txt`, then run:
+
+```
+python tools/ontology/build_ontology.py     # rewrites ontology/
+python tools/json_to_jsonld.py              # rewrites data/kg.jsonld
+python tools/ontology/mapping.py            # lists template fields that have no mapping
+```
+
+`tools/sheet_to_json.py` rewrites `data/kg.jsonld` every time it writes `data/kg.json`. The viewer
+still reads `data/kg.json`.
 
 ## Letting an AI assistant answer questions about the data
 

@@ -362,6 +362,11 @@ def main():
             print(f"wrote llms.txt, llms-full.txt and llm/ in {site}")
         except Exception as e:             # never lose the JSON because of the extras
             print(f"could not rebuild the assistant files ({e}); run tools/build_llm_files.py", file=sys.stderr)
+    try:                                   # the same data as JSON-LD (schema.org plus the project ontology)
+        import json_to_jsonld
+        json_to_jsonld.convert(a.out, os.path.splitext(a.out)[0] + ".jsonld")
+    except Exception as e:
+        print(f"could not write the JSON-LD file ({e}); run tools/json_to_jsonld.py", file=sys.stderr)
 
 
 if __name__ == "__main__":
