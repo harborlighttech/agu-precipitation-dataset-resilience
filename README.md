@@ -123,7 +123,10 @@ information is published as text:
 On the page, "Use with AI assistants" explains all of this to visitors and has a question box
 with "Ask Claude", "Ask ChatGPT" and "Copy prompt" buttons. The buttons open
 `https://claude.ai/new?q=...` and `https://chatgpt.com/?hints=search&q=...` with a prompt that
-points the assistant at `llms.txt`. The site address used in that prompt comes from the page's
+contains a digest of the data (built in the page, about 10,000 characters at most), so the
+assistant does not have to open this site. Assistants often refuse to open links that arrive in
+a pre-filled prompt; a link the user types is usually allowed, and `llms-full.txt` can always
+be downloaded and attached. The site address used in that prompt comes from the page's
 own address, or from `PUBLIC_BASE` in `index.html` when the page is opened locally.
 
 To use it by hand, give the assistant the address of `llms.txt` and ask your question, for example:
