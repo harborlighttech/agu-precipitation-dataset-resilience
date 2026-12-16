@@ -43,3 +43,10 @@ Built 2026-12-15 after Adam accepted the criticality table. Decisions are in `re
 - Five new forms give the scorer two experience levels. Decision: the "Scorer experience" filter counts such a form in both groups.
 - Result: 25 datasets have a scored R* assessment (was 20). By the median: 1 in Mirror now, 14 in Stabilize and mirror, 10 in Monitor.
 - Privacy check repeated: no scorer ID in either file; scorer names that appear (13) all come from the export's own text, none from the score files.
+
+## Update, 16 December 2026: text files for AI assistants
+
+- `tools/build_llm_workshop.py` writes `llm/workshop/` from `data/precip.jsonld`: overview, interpret, datasets, scores, dependencies, criticality, other-records, one file per dataset (179), and a compact graph.json. `tools/build_llm_files.py` calls it and lists the workshop files first in `llms.txt`, `llms-full.txt` and the sitemap.
+- The files use the page's rules (median for the single R* value, tiers, high dependencies followed) and were checked against the page for all 963 records: downstream counts, direct dependents, R* and UReDI values and cascade counts agree.
+- Notes on a dependency that involves a person are left out, so no descriptive text sits beside a pseudonym. Other notes are shortened to about 220 characters.
+- The "Ask AI" prompt now says which graph the visitor is looking at, and offers workshop questions when the workshop graph is shown.

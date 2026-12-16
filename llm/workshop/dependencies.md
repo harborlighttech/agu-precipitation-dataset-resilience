@@ -1,0 +1,689 @@
+# Workshop graph: dependencies
+
+677 dependencies, each written "X depends on Y". The strength is derived from the kind of relationship, not judged by a person. Only high ones are followed when counting what is downstream.
+
+## High (514)
+
+- 20CR (`20cr`) depends on Person 2B04 (`person-2b047382`, person): lead
+- 30-minute, hourly and daily products (`cmorph-cdr-products`) depends on Merging and downscaling the factors (`cmorph-factor-merge`, processing step): processing method
+- ANUSPLIN (`anusplin`) depends on Thin-plate smoothing splines (TPSS) (`tpss`, processing step): processing method
+- AORC (`aorc`) depends on Person 41E6 (`person-41e6a93c`, person): lead
+- AORC (`aorc`) depends on Person 5441 (`person-5441db45`, person): lead
+- AORC (`aorc`) depends on PRISM (`prism`, dataset): built from it
+- ASOS (`asos`) depends on DoD (`dod`, organization): produces it
+- ASOS (`asos`) depends on FAA (`faa`, organization): produces it
+- ASOS (`asos`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- ASOS (`asos`) depends on NOAA NWS (`noaa-nws`, organization): produces it
+- ASOS (`asos`) depends on NWS monitoring and review (`asos-nws-monitoring`, processing step): quality control
+- ASOS (`asos`) depends on Person 0AC5 (`person-0ac5d373`, person): lead
+- ASOS (`asos`) depends on Person 70A2 (`person-70a20c2d`, person): lead
+- ASOS (`asos`) depends on Person C847 (`person-c847369e`, person): team member
+- ASOS (`asos`) depends on Tipping-bucket rain gauges (`tipping-bucket-gauge`, instrument): instrument
+- ASOS (`asos`) depends on Weighing precipitation gauges (`weighing-gauge`, instrument): instrument
+- ASOS 1-minute data (`asos-1min`) depends on ASOS (`asos`, dataset): built from it
+- ASOS 5-minute data (`asos-5min`) depends on ASOS (`asos`, dataset): built from it
+- Automated gauge QC (`cpc-gauge-qc`) depends on CPC gauge collections (`cpc-special-collections`, dataset): direct input
+- Automated gauge QC (`cpc-gauge-qc`) depends on CPC GTS gauge database (`cpc-gts-database`, dataset): direct input
+- Automated quality assurance (Durre et al. 2010) (`ghcnd-automated-qa`) depends on Combining by source precedence (`ghcnd-source-hierarchy`, processing step): processing method
+- Automated quality assurance (Durre et al. 2010) (`ghcnd-automated-qa`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- Averaging to 0.5° boxes (`cpc-box-averaging`) depends on Optimal interpolation (OI) (`cpc-oi`, processing step): processing method
+- Averaging to grid boxes (`precl-box-averaging`) depends on Optimal interpolation (Gandin) (`precl-oi`, processing step): processing method
+- AWPAG firmware filtering (`asos-awpag-firmware`) depends on Weighing precipitation gauges (`weighing-gauge`, instrument): instrument
+- B1-to-CPC adjustment (`chirp3-b1-adjustment`) depends on CHIRP3 (`chirp3`, processing step): processing method
+- CAI (PRISM regression) (`prism-cai`) depends on Manual QC review (`prism-manual-qc`, processing step): quality control
+- CAI (PRISM regression) (`prism-cai`) depends on PRISM normals (`prism-normals`, dataset): direct input
+- Calibration to the Final (`imerg-climatological-calibration`) depends on IMERG V07 Final (`imerg-v07-final`, dataset): direct input
+- Calibration to the Final (`imerg-climatological-calibration`) depends on Morphing and Kalman filter (`imerg-kalman-filter`, processing step): processing method
+- Calibration to TMI (`cmorph-pmw-calibration`) depends on NASA GPROF Level 2 (`nasa-gprof-l2`, dataset): direct input
+- Calibration to TMI (`cmorph-pmw-calibration`) depends on NESDIS MSPPS (`nesdis-mspps`, dataset): direct input
+- Calibration to TMI (`cmorph-pmw-calibration`) depends on TRMM (TMI and PR) (`trmm`, observing system): observing system
+- CAMS (`cams`) depends on CLIMAT reports (`climat-reports`, observing system): observing system
+- CAMS (`cams`) depends on SYNOP reports (WMO GTS) (`synop-gts`, observing system): observing system
+- Catchment land model (`catchment-lsm`) depends on Precipitation correction (`merra2-precip-correction`, processing step): processing method
+- CHC station archive (`chc-station-archive`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- CHC station archive (`chc-station-archive`) depends on GHCN-Monthly (GHCNm) (`ghcn-monthly`, dataset): direct input
+- CHC station archive (`chc-station-archive`) depends on Global Summary of the Day (GSOD) (`gsod`, dataset): direct input
+- CHC station archive (`chc-station-archive`) depends on GTS (CPC CADB) (`cpc-cadb`, dataset): direct input
+- CHC station archive (`chc-station-archive`) depends on MCDW (`mcdw`, dataset): direct input
+- CHC station archive (`chc-station-archive`) depends on Other national met services (`national-met-services`, organization): contributing network
+- CHC station archive (`chc-station-archive`) depends on Rain gauges (`rain-gauges`, instrument): instrument
+- CHC station archive (`chc-station-archive`) depends on SSOD version 2 (`ssod-v2`, dataset): direct input
+- CHIRP3 (`chirp3`) depends on CHPclim v2 (`chpclim-v2`, dataset): direct input
+- CHIRP3 (`chirp3`) depends on Cold cloud duration (`chirps-ccd`, processing step): processing method
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Daily disaggregation (`chirps-daily-split`, processing step): processing method
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on FEWS NET (`fews-net`, organization): main funder
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on IMERG Late V07 (`imerg-late-run`, dataset): built from it
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 13F9 (`person-13f92989`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 261B (`person-261bd5c7`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 2DD0 (`person-2dd0c839`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 2EAF (`person-2eafb832`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 800A (`person-800a2046`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 8D45 (`person-8d45943d`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person A094 (`person-a094469b`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person B058 (`person-b0583ccd`, person): lead
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person D112 (`person-d112986b`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person D8DA (`person-d8da4f84`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person E048 (`person-e048b23e`, person): team member
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on UCSB CHC (`ucsb-chc`, archive): maintained and distributed by
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on USGS EROS (`usgs-eros`, organization): main funder
+- Classification (CSF) (`dpr-csf`) depends on Vertical profile (VER) (`dpr-ver`, processing step): processing method
+- Climatologically aided interpolation (`tc-cai`) depends on CHELSA v2.1 normals (`chelsa-v21`, dataset): direct input
+- Climatologically aided interpolation (`tc-cai`) depends on Ratio anomalies (`tc-ratio-anomalies`, processing step): processing method
+- Climatology (Shepard) (`precl-climatology`) depends on Station matching and QC (`precl-station-merge-qc`, processing step): quality control
+- Cloud motion vectors (`cmorph-motion-vectors`) depends on CPC merged IR (`cpc-merged-ir`, dataset): direct input
+- CMAP (`cmap`) depends on Gauge blending (Reynolds 1988) (`cmap-gauge-blending`, processing step): processing method
+- CMAP (`cmap`) depends on NOAA CPC (`noaa-cpc`, archive): maintained and distributed by
+- CMAP (`cmap`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- CMAP (`cmap`) depends on NOAA PSL (`noaa-psl`, archive): maintained and distributed by
+- CMAP (`cmap`) depends on Ocean bias removal (atoll gauges) (`cmap-ocean-adjustment`, processing step): processing method
+- CMAP (`cmap`) depends on Person 2FE2 (`person-2fe2135c`, person): team member
+- CMAP (`cmap`) depends on Person 6572 (`person-6572b69a`, person): lead
+- CMAP rescaled to GPCP V2.1 (`merra2-cmap-rescaling`) depends on CMAP (`cmap`, dataset): direct input
+- CMAP rescaled to GPCP V2.1 (`merra2-cmap-rescaling`) depends on GPCP V2.1 pentads (`gpcp-v21-pentad`, dataset): direct input
+- CMORPH-CDR (`cmorph-cdr`) depends on 30-minute, hourly and daily products (`cmorph-cdr-products`, processing step): processing method
+- CMORPH-CDR (`cmorph-cdr`) depends on CPC Unified (`cpc-unified`, dataset): built from it
+- CMORPH-CDR (`cmorph-cdr`) depends on NOAA CDR Program (`noaa-cdr-program`, organization): main funder
+- CMORPH-CDR (`cmorph-cdr`) depends on NOAA CPC (`noaa-cpc`, archive): produces it
+- CMORPH-CDR (`cmorph-cdr`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- CMORPH-CDR (`cmorph-cdr`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- CMORPH-CDR (`cmorph-cdr`) depends on Person 2FE2 (`person-2fe2135c`, person): team member
+- CMORPH-CDR (`cmorph-cdr`) depends on Person 6904 (`person-69041129`, person): team member
+- CoCoRaHS (`cocorahs`) depends on Colorado Climate Center (`colorado-climate-center`, organization): maintained and distributed by
+- CoCoRaHS (`cocorahs`) depends on Donors (CSU giving drives) (`cocorahs-donors`, organization): main funder
+- CoCoRaHS (`cocorahs`) depends on Manual rain gauges (`manual-rain-gauge`, instrument): instrument
+- CoCoRaHS (`cocorahs`) depends on NOAA Office of Education (`noaa-office-of-education`, organization): main funder
+- CoCoRaHS (`cocorahs`) depends on NSF (`nsf`, organization): main funder
+- CoCoRaHS (`cocorahs`) depends on Paying data users (`cocorahs-data-users`, organization): main funder
+- CoCoRaHS (`cocorahs`) depends on Person 40AD (`person-40ad331c`, person): team member
+- CoCoRaHS (`cocorahs`) depends on Person 6F2B (`person-6f2bee94`, person): team member
+- CoCoRaHS (`cocorahs`) depends on Person 7E0D (`person-7e0dc3cc`, person): team member
+- CoCoRaHS (`cocorahs`) depends on Person AC3D (`person-ac3d3c22`, person): team member
+- CoCoRaHS (`cocorahs`) depends on Person CE2D (`person-ce2da3af`, person): team member
+- CoCoRaHS (`cocorahs`) depends on QC tickets and observer follow-up (`cocorahs-qc-tickets`, processing step): quality control
+- CoCoRaHS observing procedures (`cocorahs-observing-procedures`) depends on Hail pad (`hail-pad`, instrument): instrument
+- CoCoRaHS observing procedures (`cocorahs-observing-procedures`) depends on Manual rain gauges (`manual-rain-gauge`, instrument): instrument
+- CoCoRaHS observing procedures (`cocorahs-observing-procedures`) depends on Snowboard and ruler (`snowboard-ruler`, instrument): instrument
+- Cold cloud duration (`chirps-ccd`) depends on CPC merged IR (`cpc-merged-ir`, dataset): direct input
+- Cold cloud duration (`chirps-ccd`) depends on GridSat-B1 (`gridsat-b1`, dataset): direct input
+- Combining (FUSE) (`gpcp-daily-fuse`) depends on Daily IMERG at 0.5° (`gpcp-daily-imerg-avg`, processing step): processing method
+- Combining (FUSE) (`gpcp-daily-fuse`) depends on TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`, processing step): processing method
+- Combining by source precedence (`ghcnd-source-hierarchy`) depends on Station classification and matching (`ghcnd-station-matching`, processing step): processing method
+- COOP (`coop`) depends on Manual rain gauges (`manual-rain-gauge`, instrument): instrument
+- COOP (`coop`) depends on Weighing precipitation gauges (`weighing-gauge`, instrument): instrument
+- COOP paper forms (`ghcnd-coop-paper-forms`) depends on COOP (`coop`, observing network): contributing network
+- CORRA (`corra`) depends on GPM 2A-DPR (`gpm-2adpr`, dataset): built from it
+- CORRA (`corra`) depends on GPM Core Observatory (`gpm-core-observatory`, observing system): observing system
+- CORRA (`corra`) depends on TRMM (TMI and PR) (`trmm`, observing system): observing system
+- CPC CONUS gauge analysis (1/8°) (`cpc-conus-gauge-narr`) depends on Rain gauges (`rain-gauges`, instrument): instrument
+- CPC gauge collections (`cpc-special-collections`) depends on COOP (`coop`, observing network): contributing network
+- CPC gauge collections (`cpc-special-collections`) depends on Mexico's SMN stations (`mexico-smn-stations`, observing network): contributing network
+- CPC GTS gauge database (`cpc-gts-database`) depends on SYNOP reports (WMO GTS) (`synop-gts`, observing system): observing system
+- CPC merged IR (`cpc-merged-ir`) depends on Geostationary IR satellites (`geostationary-ir-satellites`, observing system): observing system
+- CPC Unified (`cpc-unified`) depends on Averaging to 0.5° boxes (`cpc-box-averaging`, processing step): processing method
+- CPC Unified (`cpc-unified`) depends on NOAA CPC (`noaa-cpc`, archive): maintained and distributed by
+- CPC Unified (`cpc-unified`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- CPC Unified (`cpc-unified`) depends on Person 0200 (`person-0200f8ed`, person): team member
+- CPC Unified (`cpc-unified`) depends on Person 1993 (`person-1993b3e5`, person): team member
+- CPC Unified (`cpc-unified`) depends on Person 2FE2 (`person-2fe2135c`, person): team member
+- CPC Unified (`cpc-unified`) depends on Person 5326 (`person-53263620`, person): team member
+- CPC Unified (`cpc-unified`) depends on Person 6904 (`person-69041129`, person): team member
+- CR3000 datalogger (`campbell-cr3000`) depends on Vaisala DRD11A wetness sensor (`vaisala-drd11a`, instrument): instrument
+- CR3000 datalogger (`campbell-cr3000`) depends on Weighing precipitation gauges (`weighing-gauge`, instrument): instrument
+- CRTM (`crtm`) depends on Observation QC and bias correction (`merra2-obs-qc`, processing step): quality control
+- Daily accumulation (`persiann-cdr-daily-sum`) depends on GPCP bias adjustment (`persiann-cdr-gpcp-adjustment`, processing step): processing method
+- Daily climatology (PRISM) (`cpc-prism-climatology`) depends on Automated gauge QC (`cpc-gauge-qc`, processing step): quality control
+- Daily disaggregation (`chirps-daily-split`) depends on ERA5 (`era5`, dataset): direct input
+- Daily disaggregation (`chirps-daily-split`) depends on IMERG Late V07 (`imerg-late-run`, dataset): direct input
+- Daily disaggregation (`chirps-daily-split`) depends on Pentad–month rescaling (`chirps-pentad-monthly`, processing step): processing method
+- Daily IMERG at 0.5° (`gpcp-daily-imerg-avg`) depends on IMERG V07 Final (`imerg-v07-final`, dataset): direct input
+- Daily manual review (`cocorahs-daily-review`) depends on Data-entry checks (`cocorahs-entry-checks`, processing step): quality control
+- Daily product (`imerg-late-daily`) depends on Calibration to the Final (`imerg-climatological-calibration`, processing step): processing method
+- Daily product (`imerg-late-daily`) depends on Liquid-phase probability (`imerg-plp`, processing step): processing method
+- Daily sums (PSL) (`psl-daily-sum`) depends on Eta model (`eta-model`, processing step): processing method
+- Daily totals (24-hour LST day) (`uscrn-daily-aggregation`) depends on Official Algorithm for Precipitation (OAP) (`uscrn-oap`, processing step): processing method
+- Daily–monthly consistency (`prism-daily-monthly`) depends on Radar-aided interpolation and besting (`prism-rai-besting`, processing step): processing method
+- Data-entry checks (`cocorahs-entry-checks`) depends on CoCoRaHS observing procedures (`cocorahs-observing-procedures`, processing step): processing method
+- Daymet annual summaries (`daymet-annual`) depends on Daymet V4 R1 (`daymet-daily`, dataset): built from it
+- Daymet monthly summaries (`daymet-monthly`) depends on Daymet V4 R1 (`daymet-daily`, dataset): built from it
+- Daymet observation-time shift (`daymet-obs-time-shift`) depends on Daymet station screening and quality control (`daymet-station-screening`, processing step): quality control
+- Daymet spatial interpolation and extrapolation (`daymet-interpolation`) depends on Daymet station-distance and search-radius selection (`daymet-station-selection`, processing step): processing method
+- Daymet station screening and quality control (`daymet-station-screening`) depends on Canadian Centre for Climate Services station data (`cccs-stations`, dataset): direct input
+- Daymet station screening and quality control (`daymet-station-screening`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- Daymet station-distance and search-radius selection (`daymet-station-selection`) depends on Daymet observation-time shift (`daymet-obs-time-shift`, processing step): processing method
+- Daymet V4 R1 (`daymet-daily`) depends on CoCoRaHS (`cocorahs`, dataset): contributing network
+- Daymet V4 R1 (`daymet-daily`) depends on Daymet spatial interpolation and extrapolation (`daymet-interpolation`, processing step): processing method
+- Daymet V4 R1 (`daymet-daily`) depends on DOE BER (`doe-ber`, organization): main funder
+- Daymet V4 R1 (`daymet-daily`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- Daymet V4 R1 (`daymet-daily`) depends on NASA ESDIS (`nasa-esdis`, organization): main funder
+- Daymet V4 R1 (`daymet-daily`) depends on ORNL DAAC (`ornl-daac`, archive): maintained and distributed by
+- Daymet V4 R1 (`daymet-daily`) depends on ORNL ESD (`ornl-esd`, organization): produces it
+- Daymet V4 R1 (`daymet-daily`) depends on Person 097A (`person-097a2e42`, person): team member
+- Daymet V4 R1 (`daymet-daily`) depends on Person 27C9 (`person-27c994de`, person): lead
+- Daymet V4 R1 (`daymet-daily`) depends on Person 6A85 (`person-6a85c8d5`, person): lead
+- DCP and ACU processing and QC (`asos-acu`) depends on AWPAG firmware filtering (`asos-awpag-firmware`, processing step): processing method
+- DCP and ACU processing and QC (`asos-acu`) depends on Freezing rain sensor (`asos-freezing-rain-sensor`, instrument): instrument
+- DCP and ACU processing and QC (`asos-acu`) depends on Present weather sensor (LEDWI) (`asos-ledwi`, instrument): instrument
+- DCP and ACU processing and QC (`asos-acu`) depends on Tipping-bucket rain gauges (`tipping-bucket-gauge`, instrument): instrument
+- Diagnostic review (`gpcp-daily-diagnostics`) depends on Liquid-phase probability (`gpcp-daily-plp`, processing step): processing method
+- Diagnostic review (`gpcp-daily-diagnostics`) depends on Scaling to the monthly (`gpcp-daily-monthly-scaling`, processing step): processing method
+- Drop-size distribution (DSD) (`dpr-dsd`) depends on Classification (CSF) (`dpr-csf`, processing step): processing method
+- DSI-3200 Cooperative Summary of the Day (`dsi-3200`) depends on COOP (`coop`, observing network): contributing network
+- DSI-3206 CDMP Cooperative Summary of the Day (`dsi-3206`) depends on COOP (`coop`, observing network): contributing network
+- DSI-3207 WxCoder3 Cooperative Summary of the Day (`dsi-3207`) depends on COOP (`coop`, observing network): contributing network
+- EDAS (`edas`) depends on Latent-heating assimilation (`narr-latent-heating`, processing step): processing method
+- EDAS (`edas`) depends on Observation QC (`narr-obs-qc`, processing step): quality control
+- EOF modes from OPI (`prec-eof-modes`) depends on OPI (`opi`, dataset): direct input
+- EOF reconstruction (PREC/O) (`prec-eof-reconstruction`) depends on CAMS (`cams`, dataset): direct input
+- EOF reconstruction (PREC/O) (`prec-eof-reconstruction`) depends on EOF modes from OPI (`prec-eof-modes`, processing step): processing method
+- ERA5 gap filling (`chirp3-era5-fill`) depends on B1-to-CPC adjustment (`chirp3-b1-adjustment`, processing step): processing method
+- ERA5 gap filling (`chirp3-era5-fill`) depends on ERA5 (`era5`, dataset): direct input
+- Eta model (`eta-model`) depends on EDAS (`edas`, processing step): processing method
+- Eta model (`eta-model`) depends on NCEP–DOE R2 (`ncep-doe-r2`, dataset): direct input
+- Eta model (`eta-model`) depends on Noah LSM (`noah-lsm`, processing step): processing method
+- FROGS (`frogs`) depends on CPC Unified (`cpc-unified`, dataset): built from it
+- Gauge blending (Reynolds 1988) (`cmap-gauge-blending`) depends on GPCC (`gpcc`, dataset): direct input
+- Gauge blending (Reynolds 1988) (`cmap-gauge-blending`) depends on Maximum likelihood merging (`cmap-max-likelihood`, processing step): processing method
+- Gauge blending (Reynolds 1988) (`cmap-gauge-blending`) depends on Xie et al. (1996) (`xie-1996`, dataset): direct input
+- GEOS-5.12.4 model (`geos-5-12-4`) depends on Incremental analysis update (`merra2-iau`, processing step): processing method
+- GHCN-Daily (`ghcn-daily`) depends on ASOS (`asos`, dataset): built from it
+- GHCN-Daily (`ghcn-daily`) depends on Automated quality assurance (Durre et al. 2010) (`ghcnd-automated-qa`, processing step): quality control
+- GHCN-Daily (`ghcn-daily`) depends on CoCoRaHS (`cocorahs`, dataset): built from it
+- GHCN-Daily (`ghcn-daily`) depends on COOP (`coop`, observing network): contributing network
+- GHCN-Daily (`ghcn-daily`) depends on GHCNd Operations Team (`ghcnd-operations-team`, organization): team member
+- GHCN-Daily (`ghcn-daily`) depends on Mexico's SMN stations (`mexico-smn-stations`, observing network): contributing network
+- GHCN-Daily (`ghcn-daily`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- GHCN-Daily (`ghcn-daily`) depends on NOAA NESDIS (`noaa-nesdis`, organization): main funder
+- GHCN-Daily (`ghcn-daily`) depends on Person 0AC5 (`person-0ac5d373`, person): lead
+- GHCN-Daily (`ghcn-daily`) depends on Person 4151 (`person-41512a63`, person): team member
+- GHCN-Daily (`ghcn-daily`) depends on Person 8411 (`person-8411e03f`, person): team member
+- GHCN-Daily (`ghcn-daily`) depends on RAWS (`raws`, observing network): contributing network
+- GHCN-Daily (`ghcn-daily`) depends on Record integrity checks (`ghcnd-record-integrity-checks`, processing step): quality control
+- GHCN-Daily (`ghcn-daily`) depends on SNOTEL (`snotel`, observing network): contributing network
+- GHCN-Daily (`ghcn-daily`) depends on USCRN (`uscrn-daily`, dataset): built from it
+- GHCN-Monthly (GHCNm) (`ghcn-monthly`) depends on GHCN-Daily (`ghcn-daily`, dataset): built from it
+- GHCNh (`ghcnh`) depends on ASOS (`asos`, dataset): built from it
+- GHCNm (`ghcn-m`) depends on Person DB7F (`person-db7f5a96`, person): lead
+- Global Summary of the Day (GSOD) (`gsod`) depends on SYNOP reports (WMO GTS) (`synop-gts`, observing system): observing system
+- GOES Data Collection System (`goes-dcs`) depends on CR3000 datalogger (`campbell-cr3000`, instrument): instrument
+- GPCC (`gpcc`) depends on Rain gauges (`rain-gauges`, instrument): instrument
+- GPCP bias adjustment (`persiann-cdr-gpcp-adjustment`) depends on GPCP V2.3 Monthly (`gpcp-monthly-v23`, dataset): direct input
+- GPCP bias adjustment (`persiann-cdr-gpcp-adjustment`) depends on Noise threshold (`persiann-cdr-threshold`, processing step): processing method
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Diagnostic review (`gpcp-daily-diagnostics`, processing step): quality control
+- GPCP Daily V3.3 (`gpcp-daily`) depends on IMERG Late V07 (`imerg-late-run`, dataset): built from it
+- GPCP Daily V3.3 (`gpcp-daily`) depends on MERRA-2 (`merra-2`, dataset): built from it
+- GPCP Daily V3.3 (`gpcp-daily`) depends on NASA GES DISC (`nasa-ges-disc`, organization): maintained and distributed by
+- GPCP Daily V3.3 (`gpcp-daily`) depends on NASA GSFC (`nasa-gsfc`, organization): produces it
+- GPCP Daily V3.3 (`gpcp-daily`) depends on NASA MEaSUREs (U. Arizona) (`nasa-measures-gpcp`, organization): main funder
+- GPCP Daily V3.3 (`gpcp-daily`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 1842 (`person-18425493`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 5310 (`person-531022db`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 6C50 (`person-6c50b300`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 8818 (`person-8818c2da`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 88A8 (`person-88a8c176`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person 9B75 (`person-9b75d6c9`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person E0D5 (`person-e0d56d67`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on Person E6F3 (`person-e6f3b65b`, person): team member
+- GPCP Daily V3.3 (`gpcp-daily`) depends on U. Arizona (`univ-arizona`, organization): produces it
+- GPCP Daily V3.3 (`gpcp-daily`) depends on UMD ESSIC (`umd-essic`, organization): produces it
+- GPCP V2.1 pentads (`gpcp-v21-pentad`) depends on CMAP (`cmap`, dataset): built from it
+- GPCP V2.3 Monthly (`gpcp-monthly-v23`) depends on DMSP SSM/I and SSMIS (`ssmi-ssmis`, observing system): observing system
+- GPCP V2.3 Monthly (`gpcp-monthly-v23`) depends on Geostationary IR satellites (`geostationary-ir-satellites`, observing system): observing system
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on AIRS V6 precipitation (`airs-precip`, dataset): direct input
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on DMSP SSM/I and SSMIS (`ssmi-ssmis`, observing system): observing system
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on MERRA-2 (`merra-2`, dataset): built from it
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on PERSIANN-CDR (`persiann-cdr-daily`, dataset): built from it
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on TOVS precipitation (`tovs-precip`, dataset): direct input
+- GPI (`gpi`) depends on Geostationary IR satellites (`geostationary-ir-satellites`, observing system): observing system
+- GPM 2A-DPR (`gpm-2adpr`) depends on JAXA (`jaxa`, organization): produces it
+- GPM 2A-DPR (`gpm-2adpr`) depends on JAXA G-Portal (`jaxa-gportal`, archive): maintained and distributed by
+- GPM 2A-DPR (`gpm-2adpr`) depends on NASA Earth Science (`nasa-earth-science`, organization): main funder
+- GPM 2A-DPR (`gpm-2adpr`) depends on NASA GES DISC (`nasa-ges-disc`, organization): maintained and distributed by
+- GPM 2A-DPR (`gpm-2adpr`) depends on NASA PPS (`nasa-pps`, organization): maintained and distributed by
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person 36F2 (`person-36f236b2`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person 4113 (`person-411344d1`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person 75A4 (`person-75a475ec`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person A1B2 (`person-a1b2e441`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person DA06 (`person-da0636be`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person DACA (`person-dacabb41`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person EB2A (`person-eb2ab1e6`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Person EE09 (`person-ee0949fe`, person): team member
+- GPM 2A-DPR (`gpm-2adpr`) depends on Solver (SLV) (`dpr-slv`, processing step): processing method
+- GPM 2A-Ka (`gpm-2aka`) depends on KaPR Level 1B (`dpr-kapr-l1b`, dataset): direct input
+- GPM 2A-Ku (`gpm-2aku`) depends on KuPR Level 1B (`dpr-kupr-l1b`, dataset): direct input
+- GPM DPR (KuPR and KaPR) (`gpm-dpr`) depends on GPM Core Observatory (`gpm-core-observatory`, observing system): observing system
+- GPM GV (`gpm-gv`) depends on Person 1CD5 (`person-1cd5e7a8`, person): lead
+- GPM Level 3 radar products (`gpm-dpr-level3`) depends on GPM 2A-DPR (`gpm-2adpr`, dataset): built from it
+- GPROF (`gprof`) depends on Level 1C intercalibration (`imerg-l1c-xcal`, processing step): processing method
+- gridMET (`gridmet`) depends on PRISM (`prism`, dataset): built from it
+- GridSat-B1 (`gridsat-b1`) depends on Geostationary IR satellites (`geostationary-ir-satellites`, observing system): observing system
+- GridSat-B1 (`gridsat`) depends on Person 7C66 (`person-7c66da7a`, person): lead
+- GSI 3D-Var analysis (`merra2-gsi-3dvar`) depends on CRTM (`crtm`, processing step): processing method
+- GSMaP V8 (`gsmap-v8`) depends on Person C3C6 (`person-c3c6972c`, person): lead
+- GSN subset (`ghcnd-gsn-subset`) depends on GHCN-Daily (`ghcn-daily`, dataset): built from it
+- GSOM (`gsom`) depends on GHCN-Daily (`ghcn-daily`, dataset): built from it
+- GV-MRMS (`gv-mrms`) depends on Person 1CD5 (`person-1cd5e7a8`, person): lead
+- GV-MRMS (`gv-mrms`) depends on Person 20BF (`person-20bf257f`, person): lead
+- HadGHCND (`hadghcnd`) depends on GHCN-Daily (`ghcn-daily`, dataset): built from it
+- Hourly split (`narr-hourly-split`) depends on CPC CONUS gauge analysis (1/8°) (`cpc-conus-gauge-narr`, dataset): direct input
+- Hourly split (`narr-hourly-split`) depends on Mexico gauge analysis (1°) (`cpc-mexico-gauge-analysis`, dataset): direct input
+- Hourly split (`narr-hourly-split`) depends on NCEP–DOE R2 (`ncep-doe-r2`, dataset): direct input
+- Hourly split (`narr-hourly-split`) depends on Stage IV (`stage-iv`, dataset): direct input
+- HPRCC (`hprcc`) depends on COOP (`coop`, observing network): contributing network
+- IMERG Late V07 (`imerg-late-run`) depends on Daily product (`imerg-late-daily`, processing step): processing method
+- IMERG Late V07 (`imerg-late-run`) depends on GPM microwave constellation (`passive-microwave-constellation`, observing system): observing system
+- IMERG Late V07 (`imerg-late-run`) depends on NASA Earth Science (`nasa-earth-science`, organization): main funder
+- IMERG Late V07 (`imerg-late-run`) depends on NASA GES DISC (`nasa-ges-disc`, organization): maintained and distributed by
+- IMERG Late V07 (`imerg-late-run`) depends on NASA GSFC (`nasa-gsfc`, organization): produces it
+- IMERG Late V07 (`imerg-late-run`) depends on NASA PPS (`nasa-pps`, organization): maintained and distributed by
+- IMERG Late V07 (`imerg-late-run`) depends on PERSIANN-CDR (`persiann-cdr-daily`, dataset): built from it
+- IMERG Late V07 (`imerg-late-run`) depends on Person 140B (`person-140b972e`, person): team member
+- IMERG Late V07 (`imerg-late-run`) depends on Person 8818 (`person-8818c2da`, person): team member
+- IMERG Late V07 (`imerg-late-run`) depends on Person 88A8 (`person-88a8c176`, person): team member
+- IMERG Late V07 (`imerg-late-run`) depends on Person 9B75 (`person-9b75d6c9`, person): team member
+- IMERG Late V07 (`imerg-late-run`) depends on Person A53F (`person-a53fded2`, person): team member
+- IMERG Late V07 (`imerg-late-run`) depends on Person EAB7 (`person-eab7b3d1`, person): team member
+- IMERG V07 Final (`imerg-v07-final`) depends on GPM microwave constellation (`passive-microwave-constellation`, observing system): observing system
+- IMERG V07 Final (`imerg-v07-final`) depends on MERRA-2 (`merra-2`, dataset): built from it
+- Incremental analysis update (`merra2-iau`) depends on GSI 3D-Var analysis (`merra2-gsi-3dvar`, processing step): processing method
+- Infrared preparation (`persiann-cdr-ir-prep`) depends on GridSat-B1 (`gridsat-b1`, dataset): direct input
+- Infrared preparation (`persiann-cdr-ir-prep`) depends on Input checks (`persiann-cdr-qc`, processing step): quality control
+- Ingest quality checks (`uscrn-ingest-qc`) depends on GOES Data Collection System (`goes-dcs`, observing system): observing system
+- Input screening (`imerg-input-qc`) depends on GPROF (`gprof`, processing step): processing method
+- Integrated Surface Database (ISD) (`isd`) depends on ASOS (`asos`, dataset): built from it
+- ISCCP B1 (`isccp-b1`) depends on Geostationary IR satellites (`geostationary-ir-satellites`, observing system): observing system
+- KaPR Level 1B (`dpr-kapr-l1b`) depends on GPM DPR (KuPR and KaPR) (`gpm-dpr`, instrument): instrument
+- KuPR Level 1B (`dpr-kupr-l1b`) depends on GPM DPR (KuPR and KaPR) (`gpm-dpr`, instrument): instrument
+- Land PDF matching to gauges (`cmorph-land-bias-correction`) depends on CPC Unified (`cpc-unified`, dataset): direct input
+- Land PDF matching to gauges (`cmorph-land-bias-correction`) depends on Snow and ice screening (`cmorph-snow-qc`, processing step): quality control
+- Latent-heating assimilation (`narr-latent-heating`) depends on Hourly split (`narr-hourly-split`, processing step): processing method
+- Latent-heating assimilation (`narr-latent-heating`) depends on Ocean taper (`narr-ocean-taper`, processing step): processing method
+- LCD (`lcd`) depends on ASOS (`asos`, dataset): built from it
+- Legates–Willmott (`legates-willmott`) depends on Station QC (`chirps-station-qc`, processing step): quality control
+- Level 1C intercalibration (`imerg-l1c-xcal`) depends on GPM microwave constellation (`passive-microwave-constellation`, observing system): observing system
+- Liquid-phase probability (`gpcp-daily-plp`) depends on IMERG V07 Final (`imerg-v07-final`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on ASOS (`asos`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on Australian Bureau of Meteorology station data (`bom-stations`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on CoCoRaHS (`cocorahs`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on COOP paper forms (`ghcnd-coop-paper-forms`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on Datzilla (`datzilla`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on DSI-3200 Cooperative Summary of the Day (`dsi-3200`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on DSI-3206 CDMP Cooperative Summary of the Day (`dsi-3206`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on DSI-3207 WxCoder3 Cooperative Summary of the Day (`dsi-3207`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on DSI-3210 (`dsi-3210`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on ECA&D (`eca-d`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on Environment and Climate Change Canada station data (`eccc-stations`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on HPRCC (`hprcc`, organization): direct input
+- Location screening (`ghcnd-location-screening`) depends on International collection (`ghcnd-international-collection`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on NWS CF6 summaries (`nws-cf6`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on Other national met services (`national-met-services`, organization): direct input
+- Location screening (`ghcnd-location-screening`) depends on RAWS (`raws`, observing network): direct input
+- Location screening (`ghcnd-location-screening`) depends on SNOTEL (`snotel`, observing network): direct input
+- Location screening (`ghcnd-location-screening`) depends on U.S. Fort data (`us-fort-data`, dataset): direct input
+- Location screening (`ghcnd-location-screening`) depends on USCRN (`uscrn-daily`, dataset): direct input
+- Manual QC review (`prism-manual-qc`) depends on Radar and spatial QC (`prism-radar-spatial-qc`, processing step): quality control
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on GPI (`gpi`, dataset): direct input
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on MSU estimates (Spencer) (`msu-spencer`, dataset): direct input
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on NCEP/NCAR R1 (`ncep-ncar-r1`, dataset): direct input
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on OPI (`opi`, dataset): direct input
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on SSM/I emission estimates (`ssmi-emission-estimates`, dataset): direct input
+- Maximum likelihood merging (`cmap-max-likelihood`) depends on SSM/I scattering estimates (`ssmi-scattering-estimates`, dataset): direct input
+- Merging and downscaling the factors (`cmorph-factor-merge`) depends on Land PDF matching to gauges (`cmorph-land-bias-correction`, processing step): processing method
+- Merging and downscaling the factors (`cmorph-factor-merge`) depends on Ocean adjustment to GPCP (`cmorph-ocean-bias-correction`, processing step): processing method
+- MERRA-2 (`merra-2`) depends on Catchment land model (`catchment-lsm`, processing step): processing method
+- MERRA-2 (`merra-2`) depends on CMAP (`cmap`, dataset): built from it
+- MERRA-2 (`merra-2`) depends on CPC Unified (`cpc-unified`, dataset): direct input
+- MERRA-2 (`merra-2`) depends on NASA GES DISC (`nasa-ges-disc`, organization): maintained and distributed by
+- MERRA-2 (`merra-2`) depends on NASA GMAO (`nasa-gmao`, organization): produces it
+- MERRA-2 (`merra-2`) depends on NASA MAP program (`nasa-map-program`, organization): main funder
+- MERRA-2 (`merra-2`) depends on Person 8DA1 (`person-8da16eee`, person): team member
+- MERRA-2 (`merra-2`) depends on Person E766 (`person-e7662f79`, person): lead
+- Mexico gauge analysis (1°) (`cpc-mexico-gauge-analysis`) depends on Rain gauges (`rain-gauges`, instrument): instrument
+- Microwave calibration to CORRA (`imerg-pmw-intercalibration`) depends on CORRA (`corra`, dataset): direct input
+- Microwave calibration to CORRA (`imerg-pmw-intercalibration`) depends on GPCP V3.2 Monthly (`gpcp-monthly-v32`, dataset): direct input
+- Microwave calibration to CORRA (`imerg-pmw-intercalibration`) depends on Input screening (`imerg-input-qc`, processing step): quality control
+- Microwave composite (MWCOMB) (`cmorph-mwcomb`) depends on Calibration to TMI (`cmorph-pmw-calibration`, processing step): processing method
+- Monthly nClimGrid consistency (`nclimgrid-monthly-alignment`) depends on Precipitation postprocessing (`nclimgrid-precip-postprocessing`, processing step): processing method
+- Morphing (raw CMORPH) (`cmorph-morphing`) depends on Cloud motion vectors (`cmorph-motion-vectors`, processing step): processing method
+- Morphing (raw CMORPH) (`cmorph-morphing`) depends on Microwave composite (MWCOMB) (`cmorph-mwcomb`, processing step): processing method
+- Morphing and Kalman filter (`imerg-kalman-filter`) depends on Microwave calibration to CORRA (`imerg-pmw-intercalibration`, processing step): processing method
+- Morphing and Kalman filter (`imerg-kalman-filter`) depends on PDIR-Now IR estimates (`imerg-pdir`, processing step): processing method
+- MRMS (`mrms`) depends on NEXRAD radars (`nexrad`, observing system): observing system
+- MRMS QPE (`mrms-qpe`) depends on Person 0350 (`person-03503c7a`, person): lead
+- MRMS QPE (`mrms-qpe`) depends on Person 2F78 (`person-2f786206`, person): lead
+- MRMS QPE (`mrms-qpe`) depends on Person D9DB (`person-d9dbfecf`, person): lead
+- MSU estimates (Spencer) (`msu-spencer`) depends on MSU (`msu`, observing system): observing system
+- NARR Daily (`narr-daily`) depends on CMAP (`cmap`, dataset): built from it
+- NARR Daily (`narr-daily`) depends on Daily sums (PSL) (`psl-daily-sum`, processing step): processing method
+- NARR Daily (`narr-daily`) depends on NCEP EMC (`ncep-emc`, organization): produces it
+- NARR Daily (`narr-daily`) depends on NOAA CPC (`noaa-cpc`, archive): produces it
+- NARR Daily (`narr-daily`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- NARR Daily (`narr-daily`) depends on NOAA OAR (`noaa-oar`, organization): main funder
+- NARR Daily (`narr-daily`) depends on NOAA OGP (`noaa-ogp`, organization): main funder
+- NARR Daily (`narr-daily`) depends on NOAA PSL (`noaa-psl`, archive): maintained and distributed by
+- NARR Daily (`narr-daily`) depends on Person 0812 (`person-081297e2`, person): lead
+- NASA GPROF Level 2 (`nasa-gprof-l2`) depends on GPM microwave constellation (`passive-microwave-constellation`, observing system): observing system
+- nClimGrid-Daily (`nclimgrid-daily`) depends on ASOS (`asos`, dataset): contributing network
+- nClimGrid-Daily (`nclimgrid-daily`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- nClimGrid-Daily (`nclimgrid-daily`) depends on Monthly nClimGrid consistency (`nclimgrid-monthly-alignment`, processing step): processing method
+- nClimGrid-Daily (`nclimgrid-daily`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- nClimGrid-Daily (`nclimgrid-daily`) depends on NOAA NESDIS (`noaa-nesdis`, organization): main funder
+- nClimGrid-Daily (`nclimgrid-daily`) depends on Person 56EF (`person-56ef3e02`, person): team member
+- nClimGrid-Daily area averages (`nclimgrid-area-averages`) depends on nClimGrid-Daily (`nclimgrid-daily`, dataset): built from it
+- NESDIS MSPPS (`nesdis-mspps`) depends on GPM microwave constellation (`passive-microwave-constellation`, observing system): observing system
+- Network and observing-time filter (`nclimgrid-network-time-filter`) depends on Automated quality assurance (Durre et al. 2010) (`ghcnd-automated-qa`, processing step): quality control
+- Noise threshold (`persiann-cdr-threshold`) depends on PERSIANN neural network (`persiann-ann`, processing step): processing method
+- NWS monitoring and review (`asos-nws-monitoring`) depends on Reports and summaries (`asos-reporting`, processing step): processing method
+- Observation QC (`narr-obs-qc`) depends on Aircraft reports (`aircraft-observations`, observing system): observing system
+- Observation QC (`narr-obs-qc`) depends on COADS (`coads`, dataset): direct input
+- Observation QC (`narr-obs-qc`) depends on Radiosondes (`radiosondes`, observing system): observing system
+- Observation QC (`narr-obs-qc`) depends on Surface observations (`surface-observations`, observing system): observing system
+- Observation QC (`narr-obs-qc`) depends on TOVS-1B radiances (`tovs-radiances`, observing system): observing system
+- Observation QC (`narr-obs-qc`) depends on Wind profilers (`wind-profilers`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Aircraft reports (`aircraft-observations`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Atmospheric motion vectors (`atmospheric-motion-vectors`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on GPS radio occultation (`gps-radio-occultation`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on ICOADS (`icoads`, dataset): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on NEXRAD radars (`nexrad`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Ocean surface winds (`ocean-surface-winds`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Ozone retrievals (SBUV, MLS, OMI) (`satellite-ozone-retrievals`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Radiosondes (`radiosondes`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Satellite radiances (ATOVS, AIRS, IASI…) (`satellite-radiances-merra2`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Surface observations (`surface-observations`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on TOVS-1B radiances (`tovs-radiances`, observing system): observing system
+- Observation QC and bias correction (`merra2-obs-qc`) depends on Wind profilers (`wind-profilers`, observing system): observing system
+- Ocean adjustment to GPCP (`cmorph-ocean-bias-correction`) depends on GPCP pentad (`gpcp-pentad`, dataset): direct input
+- Ocean adjustment to GPCP (`cmorph-ocean-bias-correction`) depends on Snow and ice screening (`cmorph-snow-qc`, processing step): quality control
+- Ocean bias removal (atoll gauges) (`cmap-ocean-adjustment`) depends on Maximum likelihood merging (`cmap-max-likelihood`, processing step): processing method
+- Ocean bias removal (atoll gauges) (`cmap-ocean-adjustment`) depends on Pacific atoll gauges (`atoll-gauges`, dataset): direct input
+- Ocean taper (`narr-ocean-taper`) depends on CMORPH (`cmorph`, dataset): direct input
+- Official Algorithm for Precipitation (OAP) (`uscrn-oap`) depends on Ingest quality checks (`uscrn-ingest-qc`, processing step): quality control
+- OPI (`opi`) depends on AVHRR OLR (`avhrr-olr`, observing system): observing system
+- Optimal interpolation (Gandin) (`precl-oi`) depends on Climatology (Shepard) (`precl-climatology`, processing step): processing method
+- Optimal interpolation (OI) (`cpc-oi`) depends on Daily climatology (PRISM) (`cpc-prism-climatology`, processing step): processing method
+- Other national met services (`national-met-services`) depends on GCOS Surface Network (GSN) (`gsn`, observing network): contributing network
+- PDIR-Now IR estimates (`imerg-pdir`) depends on CPC merged IR (`cpc-merged-ir`, dataset): direct input
+- PDIR-Now IR estimates (`imerg-pdir`) depends on Microwave calibration to CORRA (`imerg-pmw-intercalibration`, processing step): processing method
+- Pentad–month rescaling (`chirps-pentad-monthly`) depends on Station blending (`chirps-station-blending`, processing step): processing method
+- PERSIANN neural network (`persiann-ann`) depends on Infrared preparation (`persiann-cdr-ir-prep`, processing step): processing method
+- PERSIANN V3 (`persiann-v3`) depends on Person 530B (`person-530b7c66`, person): lead
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on Daily accumulation (`persiann-cdr-daily-sum`, processing step): processing method
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on NOAA CDR Program (`noaa-cdr-program`, organization): main funder
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on Person 81A7 (`person-81a74a6f`, person): lead
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on UC Irvine CHRS (`uci-chrs`, organization): maintained and distributed by
+- PMP (`pmp`) depends on Person A1B3 (`person-a1b3f764`, person): lead
+- PREC (`prec`) depends on EOF reconstruction (PREC/O) (`prec-eof-reconstruction`, processing step): processing method
+- PREC (`prec`) depends on NOAA CPC (`noaa-cpc`, archive): maintained and distributed by
+- PREC (`prec`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- PREC (`prec`) depends on Person 0200 (`person-0200f8ed`, person): team member
+- PREC (`prec`) depends on PREC/L (`precl`, dataset): direct input
+- PREC/L (`precl`) depends on Averaging to grid boxes (`precl-box-averaging`, processing step): processing method
+- PREC/L (`precl`) depends on CAMS (`cams`, dataset): direct input
+- PREC/L (`precl`) depends on GHCN v2 (monthly) (`ghcn-v2`, dataset): direct input
+- PREC/L (`precl`) depends on NOAA CPC (`noaa-cpc`, archive): maintained and distributed by
+- PREC/L (`precl`) depends on NOAA NWS (`noaa-nws`, organization): main funder
+- PREC/L (`precl`) depends on Person 0200 (`person-0200f8ed`, person): team member
+- Precipitation correction (`merra2-precip-correction`) depends on CMAP rescaled to GPCP V2.1 (`merra2-cmap-rescaling`, processing step): processing method
+- Precipitation correction (`merra2-precip-correction`) depends on CPC Unified (`cpc-unified`, dataset): direct input
+- Precipitation correction (`merra2-precip-correction`) depends on GEOS-5.12.4 model (`geos-5-12-4`, processing step): processing method
+- Precipitation correction (`merra2-precip-correction`) depends on GPCP V2.1 pentads (`gpcp-v21-pentad`, dataset): direct input
+- Precipitation postprocessing (`nclimgrid-precip-postprocessing`) depends on ANUSPLIN (`anusplin`, processing step): processing method
+- Precipitation validation (`asos-precip-validation`) depends on DCP and ACU processing and QC (`asos-acu`, processing step): quality control
+- Precipitation validation (`asos-precip-validation`) depends on Precipitation type and intensity (`asos-precip-identification`, processing step): processing method
+- Preparation (PRE) (`dpr-pre`) depends on GPM 2A-Ka (`gpm-2aka`, dataset): direct input
+- Preparation (PRE) (`dpr-pre`) depends on GPM 2A-Ku (`gpm-2aku`, dataset): direct input
+- PRISM (`prism`) depends on ASOS (`asos`, dataset): contributing network
+- PRISM (`prism`) depends on CoCoRaHS (`cocorahs`, dataset): contributing network
+- PRISM (`prism`) depends on Daily–monthly consistency (`prism-daily-monthly`, processing step): processing method
+- PRISM (`prism`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- PRISM (`prism`) depends on Person 41BA (`person-41ba36cb`, person): team member
+- PRISM (`prism`) depends on Person 586B (`person-586bc46e`, person): team member
+- PRISM (`prism`) depends on Person 889B (`person-889b99ee`, person): team member
+- PRISM (`prism`) depends on Person 8F33 (`person-8f33b000`, person): team member
+- PRISM (`prism`) depends on Person B379 (`person-b379a149`, person): team member
+- PRISM (`prism`) depends on Person B95D (`person-b95d49e2`, person): team member
+- PRISM (`prism`) depends on Person BA58 (`person-ba58b618`, person): team member
+- PRISM (`prism`) depends on PRISM Group (OSU) (`prism-group`, archive): maintained and distributed by
+- PRISM (`prism`) depends on USDA RMA (`usda-rma`, organization): main funder
+- PRISM daily normals (`prism-norm91d`) depends on PRISM (`prism`, dataset): built from it
+- PRISM normals (`prism-normals`) depends on LTER sites (`uslter`, observing network): contributing network
+- PRISM normals (`prism-normals`) depends on NRCS snow courses (`nrcs-snow-courses`, observing network): contributing network
+- PRISM-day re-apportioning (`prism-reapportioning`) depends on Station screening and checks (`prism-station-screening`, processing step): quality control
+- QC tickets and observer follow-up (`cocorahs-qc-tickets`) depends on Daily manual review (`cocorahs-daily-review`, processing step): quality control
+- Radar and spatial QC (`prism-radar-spatial-qc`) depends on PRISM-day re-apportioning (`prism-reapportioning`, processing step): processing method
+- Radar-aided interpolation and besting (`prism-rai-besting`) depends on CAI (PRISM regression) (`prism-cai`, processing step): processing method
+- Radar-aided interpolation and besting (`prism-rai-besting`) depends on MRMS (`mrms`, dataset): direct input
+- Radar-aided interpolation and besting (`prism-rai-besting`) depends on Stage IV (`stage-iv`, dataset): direct input
+- Ratio anomalies (`tc-ratio-anomalies`) depends on ERA5 (`era5`, dataset): direct input
+- Reports and summaries (`asos-reporting`) depends on Freezing rain detection (ABF) (`asos-freezing-rain-detection`, processing step): processing method
+- Reports and summaries (`asos-reporting`) depends on Tipping-bucket high-rate correction (`asos-htb-correction`, processing step): processing method
+- Scaling to the monthly (`gpcp-daily-monthly-scaling`) depends on Combining (FUSE) (`gpcp-daily-fuse`, processing step): processing method
+- Scaling to the monthly (`gpcp-daily-monthly-scaling`) depends on GPCP V3.3 Monthly (`gpcp-monthly-v33`, dataset): direct input
+- SNOTEL (`snotel`) depends on Snow gauges and snow-water-equivalent instruments (`snow-swe-instruments`, instrument): instrument
+- SNOTEL (`snotel`) depends on Tipping-bucket rain gauges (`tipping-bucket-gauge`, instrument): instrument
+- Snow and ice screening (`cmorph-snow-qc`) depends on CPC merged IR (`cpc-merged-ir`, dataset): direct input
+- Snow and ice screening (`cmorph-snow-qc`) depends on Morphing (raw CMORPH) (`cmorph-morphing`, processing step): processing method
+- Solver (SLV) (`dpr-slv`) depends on Surface reference technique (SRT) (`dpr-srt`, processing step): processing method
+- SSM/I emission estimates (`ssmi-emission-estimates`) depends on DMSP SSM/I and SSMIS (`ssmi-ssmis`, observing system): observing system
+- SSM/I scattering estimates (`ssmi-scattering-estimates`) depends on DMSP SSM/I and SSMIS (`ssmi-ssmis`, observing system): observing system
+- Stage IV (`stage-iv`) depends on NEXRAD radars (`nexrad`, observing system): observing system
+- Stage IV (`stage4-qpe`) depends on Person 9B91 (`person-9b9164be`, person): lead
+- Station blending (`chirps-station-blending`) depends on ERA5 gap filling (`chirp3-era5-fill`, processing step): quality control
+- Station blending (`chirps-station-blending`) depends on Legates–Willmott (`legates-willmott`, processing step): processing method
+- Station classification and matching (`ghcnd-station-matching`) depends on Location screening (`ghcnd-location-screening`, processing step): processing method
+- Station matching and QC (`precl-station-merge-qc`) depends on CAMS (`cams`, dataset): direct input
+- Station matching and QC (`precl-station-merge-qc`) depends on GHCN v2 (monthly) (`ghcn-v2`, dataset): direct input
+- Station QC (`chirps-station-qc`) depends on CHC station archive (`chc-station-archive`, dataset): direct input
+- Station screening and checks (`prism-station-screening`) depends on AgriMet (`agrimet`, observing network): contributing network
+- Station screening and checks (`prism-station-screening`) depends on AgWeatherNet (`agweathernet`, observing network): contributing network
+- Station screening and checks (`prism-station-screening`) depends on ASOS (`asos`, dataset): contributing network
+- Station screening and checks (`prism-station-screening`) depends on CDEC (`cdec`, observing network): contributing network
+- Station screening and checks (`prism-station-screening`) depends on CoCoRaHS (`cocorahs`, dataset): contributing network
+- Station screening and checks (`prism-station-screening`) depends on GHCN-Daily (`ghcn-daily`, dataset): direct input
+- Station screening and checks (`prism-station-screening`) depends on MesoWest / Synoptic (`mesowest`, dataset): direct input
+- Station screening and checks (`prism-station-screening`) depends on NWS HYD feed (HADS, ALERT) (`nws-hyd-feed`, dataset): direct input
+- Station screening and checks (`prism-station-screening`) depends on RAWS (`raws`, observing network): contributing network
+- Station screening and checks (`prism-station-screening`) depends on SNOTEL (`snotel`, observing network): contributing network
+- Station screening and checks (`prism-station-screening`) depends on USCRN (`uscrn-daily`, dataset): contributing network
+- Station screening and checks (`prism-station-screening`) depends on WRCC (`wrcc`, observing network): contributing network
+- Surface reference technique (SRT) (`dpr-srt`) depends on Drop-size distribution (DSD) (`dpr-dsd`, processing step): processing method
+- TerraClimate (`terraclimate`) depends on Climatologically aided interpolation (`tc-cai`, processing step): processing method
+- TerraClimate (`terraclimate`) depends on Climatology Lab (UC Merced) (`climatology-lab`, archive): produces it
+- TerraClimate (`terraclimate`) depends on Person 5562 (`person-5562d26e`, person): team member
+- TerraClimate (`terraclimate`) depends on Person 5D68 (`person-5d6890bb`, person): team member
+- TerraClimate (`terraclimate`) depends on U. Idaho NKN (`uidaho-nkn`, archive): maintained and distributed by
+- TerraClimate +2/+3 °C scenarios (`terraclimate-scenarios`) depends on TerraClimate (`terraclimate`, dataset): built from it
+- Thin-plate smoothing splines (TPSS) (`tpss`) depends on Network and observing-time filter (`nclimgrid-network-time-filter`, processing step): processing method
+- Tipping-bucket high-rate correction (`asos-htb-correction`) depends on Precipitation validation (`asos-precip-validation`, processing step): quality control
+- TMPA (`tmpa`) depends on Person 88A8 (`person-88a8c176`, person): lead
+- TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`) depends on AIRS V6 precipitation (`airs-precip`, dataset): direct input
+- TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`) depends on GPCP V3.3 Monthly (`gpcp-monthly-v33`, dataset): direct input
+- TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`) depends on IMERG V07 Final (`imerg-v07-final`, dataset): direct input
+- TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`) depends on TOVS precipitation (`tovs-precip`, dataset): direct input
+- USCRN (`uscrn-daily`) depends on Daily totals (24-hour LST day) (`uscrn-daily-aggregation`, processing step): processing method
+- USCRN (`uscrn-daily`) depends on NOAA ARL ATDD (`noaa-arl-atdd`, organization): produces it
+- USCRN (`uscrn-daily`) depends on NOAA NCEI (`noaa-ncei`, archive): maintained and distributed by
+- USCRN (`uscrn-daily`) depends on NOAA NESDIS (`noaa-nesdis`, organization): main funder
+- USCRN (`uscrn-daily`) depends on NOAA OAR (`noaa-oar`, organization): main funder
+- USCRN (`uscrn-daily`) depends on Person 061B (`person-061be03a`, person): team member
+- USCRN (`uscrn-daily`) depends on Person 1225 (`person-1225ec59`, person): team member
+- USCRN (`uscrn-daily`) depends on Person 4DD2 (`person-4dd2e3ac`, person): team member
+- USCRN (`uscrn-daily`) depends on Person 6FFF (`person-6fff2459`, person): team member
+- USCRN (`uscrn-daily`) depends on Person 9FF4 (`person-9ff40882`, person): team member
+- USCRN (`uscrn-daily`) depends on Person BCFC (`person-bcfcfb74`, person): team member
+- USCRN (`uscrn-daily`) depends on Person C250 (`person-c2505b75`, person): team member
+- USCRN (`uscrn-daily`) depends on Person D44E (`person-d44edab1`, person): team member
+- USCRN (`uscrn-daily`) depends on Person E44D (`person-e44d539c`, person): team member
+- USCRN (`uscrn-daily`) depends on Weighing precipitation gauges (`weighing-gauge`, instrument): instrument
+- USHCN (`ushcn`) depends on GHCN-Daily (`ghcn-daily`, dataset): built from it
+- Vertical profile (VER) (`dpr-ver`) depends on Preparation (PRE) (`dpr-pre`, processing step): processing method
+
+## Medium (71)
+
+- ASOS (`asos`) depends on Campbell Scientific (`campbell-scientific`, organization): contractor
+- ASOS (`asos`) depends on CyberData Technologies (`cyberdata-technologies`, organization): contractor
+- Automated gauge QC (`cpc-gauge-qc`) depends on CMORPH (`cmorph`, dataset): used in quality control
+- Automated gauge QC (`cpc-gauge-qc`) depends on CPC daily climatology (`cpc-daily-climatology`, reference source): used in quality control
+- Automated gauge QC (`cpc-gauge-qc`) depends on GFS forecasts (`gfs`, dataset): used in quality control
+- Automated gauge QC (`cpc-gauge-qc`) depends on Neighboring station observations (`neighboring-stations`, reference source): used in quality control
+- CAI (PRISM regression) (`prism-cai`) depends on Digital elevation model (DEM) (`dem`, dataset): supporting input
+- Catchment land model (`catchment-lsm`) depends on Land cover and LAI (`land-cover-lai-merra2`, dataset): supporting input
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Person 11D5 (`person-11d5c724`, person): oversees the team
+- Cloud motion vectors (`cmorph-motion-vectors`) depends on NCEP/NCAR R1 (`ncep-ncar-r1`, dataset): supporting input
+- CMAP (`cmap`) depends on GPCP V1 (`gpcp-v1`, dataset): validated against
+- CoCoRaHS (`cocorahs`) depends on Person 0A50 (`person-0a501b32`, person): oversees the team
+- CoCoRaHS (`cocorahs`) depends on Solliance (`solliance`, organization): contractor
+- Daily climatology (PRISM) (`cpc-prism-climatology`) depends on PRISM normals (`prism-normals`, dataset): supporting input
+- Daily manual review (`cocorahs-daily-review`) depends on Neighboring station observations (`neighboring-stations`, reference source): used in quality control
+- Daily manual review (`cocorahs-daily-review`) depends on NWS MPE maps (`nws-mpe`, reference source): used in quality control
+- Daily manual review (`cocorahs-daily-review`) depends on Weather radar maps (`radar-maps`, reference source): used in quality control
+- Daymet land-water mask (`daymet-land-water-mask`) depends on MODIS MOD44W (`modis-mod44w`, dataset): supporting input
+- Daymet spatial interpolation and extrapolation (`daymet-interpolation`) depends on Digital elevation model (DEM) (`dem`, dataset): supporting input
+- Daymet V4 R1 (`daymet-daily`) depends on Daymet land-water mask (`daymet-land-water-mask`, dataset): supporting input
+- Daymet V4 R1 (`daymet-daily`) depends on Leave-one-out cross-validation (`leave-one-out-cv`, processing step): evaluation method
+- Daymet V4 R1 (`daymet-daily`) depends on Person C492 (`person-c49273b5`, person): oversees the team
+- Daymet V4 R1 (`daymet-daily`) depends on UT-Battelle (`ut-battelle`, organization): contractor
+- Digital elevation model (DEM) (`dem`) depends on SRTM elevation data (`srtm`, dataset): supporting input
+- Eta model (`eta-model`) depends on Sea and lake ice (`sea-lake-ice`, dataset): supporting input
+- Eta model (`eta-model`) depends on SST analysis (`sst-analysis`, dataset): supporting input
+- GEOS-5.12.4 model (`geos-5-12-4`) depends on Aerosol optical depth (`aerosol-aod-obs`, observing system): supporting input
+- GEOS-5.12.4 model (`geos-5-12-4`) depends on NRLSSI v2.1 solar irradiance (`nrlssi-v21`, dataset): supporting input
+- GEOS-5.12.4 model (`geos-5-12-4`) depends on RCP 4.5 greenhouse gases (`rcp45-ghg`, dataset): supporting input
+- GEOS-5.12.4 model (`geos-5-12-4`) depends on SST and sea ice (OISST, OSTIA) (`sst-sea-ice-merra2`, dataset): supporting input
+- GHCN-Daily (`ghcn-daily`) depends on Neighboring station observations (`neighboring-stations`, reference source): used in quality control
+- GHCN-Daily (`ghcn-daily`) depends on Person CA73 (`person-ca7389ce`, person): oversees the team
+- GHCN-Daily (`ghcn-daily`) depends on Riverside Technology (`riverside-technology`, organization): contractor
+- GHCN-Daily (`ghcn-daily`) depends on Station climatologies (`station-climatologies`, reference source): used in quality control
+- GHCN-Daily (`ghcn-daily`) depends on WMO extremes archive (`world-precip-extremes`, reference source): used in quality control
+- GPCP Daily V3.3 (`gpcp-daily`) depends on STC at NASA GSFC (`stc-gsfc`, organization): contractor
+- GPM 2A-DPR (`gpm-2adpr`) depends on GPM Validation Network (`gpm-gv-network`, observing network): validated against
+- GPM 2A-DPR (`gpm-2adpr`) depends on RESTEC (`restec`, organization): contractor
+- IMERG Late V07 (`imerg-late-run`) depends on GMU CEOSR (`gmu-ceosr`, organization): contractor
+- IMERG Late V07 (`imerg-late-run`) depends on Person 77AD (`person-77ada486`, person): oversees the team
+- IMERG Late V07 (`imerg-late-run`) depends on STC at NASA GSFC (`stc-gsfc`, organization): contractor
+- Ingest quality checks (`uscrn-ingest-qc`) depends on ISIS station metadata (`uscrn-isis`, reference source): supporting input
+- Liquid-phase probability (`imerg-plp`) depends on JMA forecast fields (`jma-forecast`, dataset): supporting input
+- MERRA-2 (`merra-2`) depends on ADNET (`adnet`, organization): contractor
+- MERRA-2 (`merra-2`) depends on GPCP V2.2 (`gpcp-v22`, dataset): validated against
+- MERRA-2 (`merra-2`) depends on Person 1F29 (`person-1f299bae`, person): oversees the team
+- MERRA-2 (`merra-2`) depends on SSAI and NASA GSFC (`ssai-gsfc`, organization): contractor
+- Morphing and Kalman filter (`imerg-kalman-filter`) depends on GEOS FP (`geos-fp`, dataset): supporting input
+- Morphing and Kalman filter (`imerg-kalman-filter`) depends on NOAA Autosnow (`noaa-autosnow`, dataset): supporting input
+- nClimGrid-Daily (`nclimgrid-daily`) depends on Daymet V4 R1 (`daymet-daily`, dataset): validated against
+- nClimGrid-Daily (`nclimgrid-daily`) depends on nClimGrid-Monthly (`nclimgrid-monthly`, dataset): consistency reference
+- nClimGrid-Daily (`nclimgrid-daily`) depends on PHA (`pha`, processing step): indirect method
+- nClimGrid-Daily (`nclimgrid-daily`) depends on PRISM (`prism`, dataset): validated against
+- Noah LSM (`noah-lsm`) depends on Snow analysis (`snow-analysis`, dataset): supporting input
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on CPC Unified (`cpc-unified`, dataset): validated against
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on GPCP 1DD V1.3 (`gpcp-1dd-v13`, dataset): validated against
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on Person 0156 (`person-0156b764`, person): oversees the team
+- PREC/L (`precl`) depends on CRU (New et al. 2000) (`cru-new-2000`, dataset): validated against
+- PREC/L (`precl`) depends on Dai et al. (1997) (`dai-1997`, dataset): validated against
+- PREC/L (`precl`) depends on GPCC (`gpcc`, dataset): validated against
+- PREC/L (`precl`) depends on Xie et al. (1996) (`xie-1996`, dataset): validated against
+- Precipitation correction (`merra2-precip-correction`) depends on GEOS FP-IT (`geos-fp-it`, dataset): supporting input
+- Preparation (PRE) (`dpr-pre`) depends on NOAA Autosnow (`noaa-autosnow`, dataset): supporting input
+- Snow and ice screening (`cmorph-snow-qc`) depends on NOAA IMS snow and ice (`noaa-ims`, dataset): supporting input
+- TerraClimate (`terraclimate`) depends on GHCN v2 (monthly) (`ghcn-v2`, dataset): validated against
+- TerraClimate (`terraclimate`) depends on SNOTEL (`snotel`, observing network): validated against
+- Thin-plate smoothing splines (TPSS) (`tpss`) depends on GTOPO30 elevation data (`gtopo30`, dataset): supporting input
+- USCRN (`uscrn-daily`) depends on ORAU (`orau`, organization): contractor
+- USCRN (`uscrn-daily`) depends on Person C95A (`person-c95a43cd`, person): oversees the team
+- Vertical profile (VER) (`dpr-ver`) depends on JMA forecast fields (`jma-forecast`, dataset): supporting input
+- Vertical profile (VER) (`dpr-ver`) depends on JMA GANAL (`jma-ganal`, dataset): supporting input
+
+## Low (92)
+
+- ASOS (`asos`) depends on aviationweather.gov (`awc-data-api`, organization): access service
+- ASOS (`asos`) depends on NOAA NESDIS (`noaa-nesdis`, organization): smaller funding route
+- ASOS (`asos`) depends on NWS API (`nws-api`, organization): access service
+- CAMS (`cams`) depends on NCAR historical records (`ncar-historical-records`, dataset): historical source
+- CHELSA v2.1 normals (`chelsa-v21`) depends on GPCC (`gpcc`, dataset): indirect input
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on Climate Engine (`climate-engine`, organization): access service
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on NASA MEaSUREs (U. Arizona) (`nasa-measures-gpcp`, organization): smaller funding route
+- CHIRPS v3 Daily (`chirps-v3-daily`) depends on UCAR EMNP (`ucar-emnp`, organization): smaller funding route
+- CHPclim v2 (`chpclim-v2`) depends on CHPclim v1 (`chpclim-v1`, dataset): indirect input
+- CHPclim v2 (`chpclim-v2`) depends on Digital elevation model (DEM) (`dem`, dataset): indirect input
+- CHPclim v2 (`chpclim-v2`) depends on GPCC normals (`gpcc-normals`, dataset): indirect input
+- CHPclim v2 (`chpclim-v2`) depends on IMERG V06 Final (`imerg-v06-final`, dataset): indirect input
+- CMAP (`cmap`) depends on ERDDAP (upwell) (`psl-erddap-upwell`, organization): access service
+- CMAP (`cmap`) depends on NOAA OAR (`noaa-oar`, organization): smaller funding route
+- CMORPH-CDR (`cmorph-cdr`) depends on CISESS (`cisess`, organization): cooperative institute
+- CMORPH-CDR (`cmorph-cdr`) depends on NOAA NESDIS (`noaa-nesdis`, organization): smaller funding route
+- CoCoRaHS (`cocorahs`) depends on CoCoRaHS Data Explorer (`cocorahs-data-explorer`, organization): access service
+- CoCoRaHS (`cocorahs`) depends on CoCoRaHS Export Manager (`cocorahs-export-manager`, organization): access service
+- CoCoRaHS (`cocorahs`) depends on CoCoRaHS maps (`cocorahs-maps`, organization): access service
+- CoCoRaHS (`cocorahs`) depends on CoCoRaHS View Data (`cocorahs-viewdata`, organization): access service
+- CoCoRaHS (`cocorahs`) depends on Colorado Ag. Experiment Station (`colorado-aes`, organization): smaller funding route
+- CoCoRaHS (`cocorahs`) depends on National Mesonet Program (`national-mesonet-program`, organization): smaller funding route
+- CoCoRaHS (`cocorahs`) depends on NOAA NIDIS (`noaa-nidis`, organization): smaller funding route
+- CPC CONUS gauge analysis (1/8°) (`cpc-conus-gauge-narr`) depends on PRISM (`prism`, dataset): indirect input
+- CPC Unified (`cpc-unified`) depends on NOAA OAR (`noaa-oar`, organization): smaller funding route
+- Daily IMERG at 0.5° (`gpcp-daily-imerg-avg`) depends on IMERG Late V07 (`imerg-late-run`, dataset): secondary input
+- Daymet V4 R1 (`daymet-daily`) depends on Daymet Single Pixel tool (`daymet-single-pixel`, organization): access service
+- Daymet V4 R1 (`daymet-daily`) depends on NASA Earthdata (`nasa-earthdata`, organization): access service
+- Daymet V4 R1 (`daymet-daily`) depends on NASA Terrestrial Ecology (`nasa-te-program`, organization): smaller funding route
+- GHCN-Daily (`ghcn-daily`) depends on CISESS (`cisess`, organization): cooperative institute
+- GHCN-Daily (`ghcn-daily`) depends on Climate Data Online (`noaa-cdo`, organization): access service
+- GHCN-Daily (`ghcn-daily`) depends on Environment and Climate Change Canada station data (`eccc-stations`, dataset): indirect input
+- GHCN-Daily (`ghcn-daily`) depends on NOAA CPO (`noaa-cpo`, organization): smaller funding route
+- Global Summary of the Day (GSOD) (`gsod`) depends on Integrated Surface Database (ISD) (`isd`, dataset): indirect input
+- GPCP Daily V3.3 (`gpcp-daily`) depends on CISESS (`cisess`, organization): cooperative institute
+- GPCP Daily V3.3 (`gpcp-daily`) depends on PERSIANN-CDR (`persiann-cdr-daily`, dataset): indirect input
+- GPCP V2.3 Monthly (`gpcp-monthly-v23`) depends on AIRS V6 precipitation (`airs-precip`, dataset): indirect input
+- GPCP V2.3 Monthly (`gpcp-monthly-v23`) depends on GPCC (`gpcc`, dataset): indirect input
+- GPCP V2.3 Monthly (`gpcp-monthly-v23`) depends on TOVS precipitation (`tovs-precip`, dataset): indirect input
+- GPCP V3.2 Monthly (`gpcp-monthly-v32`) depends on GPCC (`gpcc`, dataset): indirect input
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on GPCC (`gpcc`, dataset): indirect input
+- GPCP V3.3 Monthly (`gpcp-monthly-v33`) depends on MCTG climatology (`mctg`, dataset): indirect input
+- GPM 2A-DPR (`gpm-2adpr`) depends on NASA Earthdata (`nasa-earthdata`, organization): access service
+- GridSat-B1 (`gridsat-b1`) depends on ISCCP B1 (`isccp-b1`, dataset): indirect input
+- Hourly split (`narr-hourly-split`) depends on Canada gauge analysis (1°) (`cpc-canada-gauge-analysis`, dataset): historical source
+- Hourly split (`narr-hourly-split`) depends on Hourly gauge analysis (2.5°) (`cpc-hourly-gauge-analysis`, dataset): historical source
+- IMERG Late V07 (`imerg-late-run`) depends on CPC merged IR (`cpc-merged-ir`, dataset): indirect input
+- IMERG Late V07 (`imerg-late-run`) depends on JAXA (`jaxa`, organization): smaller funding route
+- IMERG Late V07 (`imerg-late-run`) depends on OPeNDAP, subsetters, Giovanni (`ges-disc-services`, organization): access service
+- IMERG Late V07 (`imerg-late-run`) depends on PMM Publisher API (`pmm-publisher-api`, organization): access service
+- IMERG V07 Final (`imerg-v07-final`) depends on CPC merged IR (`cpc-merged-ir`, dataset): indirect input
+- IMERG V07 Final (`imerg-v07-final`) depends on GPCC (`gpcc`, dataset): indirect input
+- IMERG V07 Final (`imerg-v07-final`) depends on GridSat-B1 (`gridsat-b1`, dataset): indirect input
+- KaPR Level 1B (`dpr-kapr-l1b`) depends on SRTM elevation (`srtm-dem`, dataset): indirect input
+- KuPR Level 1B (`dpr-kupr-l1b`) depends on SRTM elevation (`srtm-dem`, dataset): indirect input
+- Liquid-phase probability (`gpcp-daily-plp`) depends on IMERG Late V07 (`imerg-late-run`, dataset): secondary input
+- Location screening (`ghcnd-location-screening`) depends on Global Summary of the Day (GSOD) (`gsod`, dataset): secondary input
+- Location screening (`ghcnd-location-screening`) depends on Integrated Surface Database (ISD) (`isd`, dataset): indirect input
+- Location screening (`ghcnd-location-screening`) depends on SSOD version 2 (`ssod-v2`, dataset): secondary input
+- MERRA-2 (`merra-2`) depends on GESTAR II (`gestar-ii`, organization): cooperative institute
+- MERRA-2 (`merra-2`) depends on NASA Earth Science (`nasa-earth-science`, organization): smaller funding route
+- MERRA-2 (`merra-2`) depends on NASA Earthdata (`nasa-earthdata`, organization): access service
+- MERRA-2 (`merra-2`) depends on OPeNDAP, subsetters, Giovanni (`ges-disc-services`, organization): access service
+- NARR Daily (`narr-daily`) depends on NOAA ARO (`noaa-aro`, organization): smaller funding route
+- NARR Daily (`narr-daily`) depends on PRISM (`prism`, dataset): indirect input
+- nClimGrid-Daily (`nclimgrid-daily`) depends on CISESS (`cisess`, organization): cooperative institute
+- nClimGrid-Daily (`nclimgrid-daily`) depends on NCEI THREDDS (`ncei-thredds`, organization): access service
+- nClimGrid-Daily (`nclimgrid-daily`) depends on NOAA NIDIS (`noaa-nidis`, organization): smaller funding route
+- Observation QC and bias correction (`merra2-obs-qc`) depends on SSM/I and TMI rain rates (`ssmi-tmi-rain-rates`, dataset): historical source
+- Ocean taper (`narr-ocean-taper`) depends on CMAP (`cmap`, dataset): historical source
+- PDIR-Now IR estimates (`imerg-pdir`) depends on PERSIANN-CDR (`persiann-cdr-daily`, dataset): secondary input
+- PDIR-Now IR estimates (`imerg-pdir`) depends on WorldClim v2 (`worldclim-v2`, dataset): secondary input
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on GridSat-B1 (`gridsat-b1`, dataset): indirect input
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on NCEI ERDDAP (`ncei-erddap`, organization): access service
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on NCEI THREDDS (`ncei-thredds`, organization): access service
+- PERSIANN-CDR (`persiann-cdr-daily`) depends on Stage IV (`stage-iv`, dataset): historical source
+- PREC (`prec`) depends on ERDDAP (upwell) (`psl-erddap-upwell`, organization): access service
+- PREC (`prec`) depends on NOAA OAR (`noaa-oar`, organization): smaller funding route
+- PREC/L (`precl`) depends on ERDDAP (upwell) (`psl-erddap-upwell`, organization): access service
+- PREC/L (`precl`) depends on NOAA OAR (`noaa-oar`, organization): smaller funding route
+- PRISM (`prism`) depends on NACSE web service (`nacse-web-service`, organization): access service
+- Radar-aided interpolation and besting (`prism-rai-besting`) depends on Stage II unbiased (`stage-ii`, dataset): historical source
+- Station blending (`chirps-station-blending`) depends on IMERG V06 Final (`imerg-v06-final`, dataset): indirect input
+- TerraClimate (`terraclimate`) depends on Climate Engine (`climate-engine`, organization): access service
+- TerraClimate (`terraclimate`) depends on Climate Toolbox (`climate-toolbox`, organization): access service
+- TerraClimate (`terraclimate`) depends on Earth Engine research awards (`gee-research-awards`, organization): smaller funding route
+- TerraClimate (`terraclimate`) depends on TerraClimate FTP (v1.0) (`terraclimate-ftp`, organization): access service
+- TOVS/AIRS calibrated to IMERG (`gpcp-daily-sounder-calibration`) depends on IMERG Late V07 (`imerg-late-run`, dataset): secondary input
+- USCRN (`uscrn-daily`) depends on CISESS (`cisess`, organization): cooperative institute
+- USCRN (`uscrn-daily`) depends on NCEI USCRN portal (`uscrn-portal`, organization): access service
+- Xie et al. (1996) (`xie-1996`) depends on CAMS (`cams`, dataset): indirect input
+- Xie et al. (1996) (`xie-1996`) depends on GHCN v2 (monthly) (`ghcn-v2`, dataset): indirect input

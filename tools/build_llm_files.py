@@ -25,7 +25,7 @@ Run it after every data update:
   python tools/build_llm_files.py --base-url https://<user>.github.io/<repo>/
 (tools/sheet_to_json.py runs it for you.)  Requires Python 3.9+; networkx is optional.
 """
-import argparse, glob, json, os, re
+import argparse, glob, json, os, re, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -553,31 +553,48 @@ def build(data, base, outdir):
         os.remove(old)
     for name, text in records.items():
         open(os.path.join(rdir, name + ".md"), "w", encoding="utf-8").write(text)
-    index = [f"# {meta.get('templateName', 'Climate data knowledge graph')}", "",
-             "> A knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, "
-             "with a vulnerability score (R*) for each dataset. Use the files below to answer questions about it; the web page itself needs JavaScript and contains no data in its HTML.", "",
+    # the workshop graph (real data) has its own files, written by build_llm_workshop.py
+    wpath, wshop, wfiles, wpages = os.path.join(outdir, "data", "precip.jsonld"), [], {}, []
+    if os.path.exists(wpath):
+        sys.path.insert(0, HERE)
+        import build_llm_workshop
+        _, wfiles, wshop, wpages = build_llm_workshop.build(json.load(open(wpath, encoding="utf-8")), base, outdir)
+    head = ["# Precipitation dataset risk knowledge graph", "",
+            "> Knowledge graphs of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with vulnerability scores (R*, UReDI) for datasets. "
+            "Use the files below to answer questions; the web page itself needs JavaScript and contains no data in its HTML.", "",
+            "This site holds TWO graphs. Do not mix them." + (" (1) The workshop graph: real precipitation datasets, the one the web page opens on. Use it unless the question is about the test data." if wshop else ""),
+            " (2) The synthetic test graph: invented data for trying the tools out." if wshop else "", ""]
+    index = head + wshop + ([
+             "### Which workshop file answers which question", "",
+             "- Which datasets are most at risk, and how much do scorers agree? workshop/overview.md, then workshop/scores.md.",
+             "- Why does a dataset have the score it has, and what does it depend on? That dataset's own file in workshop/records/.",
+             "- How do scores differ by scorer experience (expert, heavy user, light user, never used)? workshop/scores.md.",
+             "- If an organization, archive, person, instrument or network failed, which datasets are affected? workshop/criticality.md.",
+             "- How do the scores of a dataset compare with those of the datasets it is built from? Its record file lists what it depends on; look up each one's scores in workshop/datasets.md.",
+             "- What is not known or not recorded? workshop/interpret.md (limits), and datasets with no score in workshop/datasets.md.", ""] if wshop else []) + [
+             "## The synthetic test graph", "",
              (synthetic + " Say so when you answer from it.\n" if synthetic else ""),
              f"Data last updated {meta.get('lastUpdated', '?')}, schema {meta.get('schemaVersion', '?')}. Records are identified by ids such as `ds-...` (dataset), `p-...` (person), `sys-...`, `org-...`, `fund-...`.", "",
-             "## Start here", "",
+             "### Start here (synthetic)", "",
              f"- [Overview]({u('llm/overview.md')}): record counts, datasets ranked by R*, the most critical records",
              f"- [How to interpret]({u('llm/interpret.md')}): the R* formula, dependency direction, criticality, communities, and the limits of the data. Read this before drawing conclusions.", "",
-             "## Records", ""]
+             "### Records (synthetic)", ""]
     for t, fname in FILES.items():
         index.append(f"- [{plural(t).capitalize()}]({u('llm/' + fname)}): table of {sum(1 for n in nodes if n['type'] == t)} records with their main figures; each row links to that record's own file")
     index += ["", f"Each record also has its own file at `{u('llm/records/')}<id>.md` with its key facts, criticality and every link to other records. "
               "Open those for detail on a specific record; you do not need to read them all."]
-    index += ["", "## Relationships and analysis", "",
+    index += ["", "### Relationships and analysis (synthetic)", "",
               f"- [Dependencies]({u('llm/dependencies.md')}): every dependency as \"X depends on Y\" with its criticality",
               f"- [Criticality]({u('llm/criticality.md')}): datasets downstream, chance of failure and risk-weighted rank for every record",
               f"- [Communities]({u('llm/communities.md')}): groups found with the Louvain method, and the links that cross between them", "",
-              "## The graph itself: linked data anyone can reuse", "",
-              f"- [The workshop graph (JSON-LD)]({u('data/precip.jsonld')}): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment. This is what the web page opens on. People are pseudonymized. Large (about 4 MB). The other files in this index summarize the synthetic test graph, not this one.",
+              "## The graphs themselves: linked data anyone can reuse", "",
+              f"- [The workshop graph (JSON-LD)]({u('data/precip.jsonld')}): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment, as RDF. This is what the web page opens on. People are pseudonymized. Large (about 5 MB); prefer the workshop text files above.",
               f"- [Evidence for the workshop graph (JSON-LD)]({u('data/precip-evidence.jsonld')}): evidence items, gap items and research runs; large (about 5 MB)",
-              f"- [The graph (JSON-LD)]({u('data/kg.jsonld')}): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.",
+              f"- [The synthetic graph (JSON-LD)]({u('data/kg.jsonld')}): every record, dependency and R* assessment of the test data as RDF, using schema.org and the project vocabulary. The web page shows it when \"Synthetic test data\" is chosen. Large; read reuse.md first.",
               f"- [How to reuse the graph]({u('llm/reuse.md')}): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples",
               f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties (prefix pdr); also as [a page]({u('ontology/')}) and [JSON-LD]({u('ontology/precip-dataset-risk.jsonld')})",
-              f"- [Crosswalk]({u('crosswalk/crosswalk.csv')}): where each field of the earlier JSON is in the JSON-LD; also as [a page]({u('crosswalk/')})", "",
-              "## Which file answers which question", "",
+              f"- [Crosswalk]({u('crosswalk/crosswalk.csv')}): where each field of the earlier JSON is in the JSON-LD; also as [a page]({u('crosswalk/')}). For the workshop files: [crosswalk]({u('crosswalk/workshop.csv')}), [page]({u('crosswalk/workshop.html')})", "",
+              "## Which synthetic file answers which question", "",
               "- How can I use this graph in my own tools, or what does a term in it mean? reuse.md, then the vocabulary.",
               "- Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.",
               "- If a person leaves, or a system or funding source fails, what is affected? criticality.md (\"Downstream dataset ids\"), or that record's own file.",
@@ -585,16 +602,19 @@ def build(data, base, outdir):
               "- Where would one fix protect the most data? criticality.md, sorted by risk-weighted.",
               "- Which records share a fate, and where could a failure spread? communities.md.", "",
               "## Optional", "",
-              f"- [Everything in one file]({u('llms-full.txt')})",
-              f"- [Compact graph (JSON)]({u('llm/graph.json')}): nodes with scores, links with relationship labels",
-              f"- [Full source data (JSON)]({u('data/kg.json')}): every field of every record; large",
+              f"- [Everything in one file]({u('llms-full.txt')}): the workshop summary files, then the synthetic files",
+              f"- [Compact synthetic graph (JSON)]({u('llm/graph.json')}): nodes with scores, links with relationship labels",
+              f"- [Full synthetic source data (JSON)]({u('data/kg.json')}): every field of every record; large",
               f"- [JSON-LD context]({u('ontology/context.jsonld')})",
               f"- [Interactive viewer]({u('')}): for people; requires JavaScript", ""]
     open(os.path.join(outdir, "llms.txt"), "w", encoding="utf-8").write("\n".join(index))
     order = ["overview.md", "interpret.md", "reuse.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
-    full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
+    worder = ["overview.md", "interpret.md", "datasets.md", "scores.md", "criticality.md", "dependencies.md"]
+    wfull = ["# PART 1. THE WORKSHOP GRAPH (REAL DATA)"] + [wfiles[f] for f in worder] + ["# PART 2. THE SYNTHETIC TEST GRAPH (INVENTED DATA)"] if wfiles else []
+    full = "\n".join(head) + "\n\n" + "\n\n---\n\n".join(wfull + [files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
     pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv", "crosswalk/workshop.html", "crosswalk/workshop.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages += wpages
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -610,6 +630,8 @@ def main():
     ap.add_argument("--base-url", default=DEFAULT_BASE, help="public address of the site, used for links in llms.txt")
     a = ap.parse_args()
     G, files = build(json.load(open(a.data, encoding="utf-8")), a.base_url, a.out)
+    if os.path.exists(os.path.join(a.out, "llm", "workshop")):
+        print("wrote llm/workshop/ from data/precip.jsonld")
     print(f"wrote llms.txt, llms-full.txt, sitemap.xml, {len(files)} files in llm/ and {len(files['records'])} in llm/records/ ({len(G.nodes)} records, {len(G.links)} links)")
 
 

@@ -75,6 +75,7 @@ To rebuild from a new export:
 ```
 PDR_ID_KEY='<the secret key>' python tools/export_to_jsonld.py \
     --export <path to dataset-export folder> --scores <path to all-scores folder>
+python tools/build_llm_files.py        # refreshes the text files for AI assistants, for both graphs
 ```
 
 Ids are stable from one export to the next. Things other than people get a DOI or a UUID derived from the
@@ -112,8 +113,6 @@ On the page, "Graph" switches between the workshop data and the synthetic test d
 
 Not yet done for the workshop data:
 
-- The text files for AI assistants (`llms.txt`, `llm/`) summarize the synthetic graph only. `llms.txt`
-  points to the workshop files, but there are no ready-made summaries of them yet.
 - The synthetic data still uses the older R* checklist. It is to be regenerated on the real framework
   (R* 2.0, 19 conditions), with the Google Sheet's R* columns.
 
@@ -295,6 +294,27 @@ information is published as text:
 | `llm/criticality.md` | Downstream reach and risk-weighted rank for every record |
 | `llm/communities.md` | Louvain groups and the links that cross between them |
 | `llm/graph.json` | Compact nodes and links |
+
+The files above describe the synthetic graph. The workshop graph has its own set, which `llms.txt` lists
+first and tells assistants to use unless the question is about the test data:
+
+| File | Contents |
+|---|---|
+| `llm/workshop/overview.md` | Counts, scored datasets ranked by R* with every scorer's value and the tier, the records most datasets depend on |
+| `llm/workshop/interpret.md` | R* and its tiers, UReDI, why a dataset has several scores, scorer experience, how dependency strength was derived, limits |
+| `llm/workshop/datasets.md` | One row per dataset with all R* and UReDI values and a link to its file |
+| `llm/workshop/scores.md` | Every assessment: scorer pseudonym, experience, score, tier, R* components; summary by experience level |
+| `llm/workshop/dependencies.md` | Every dependency as "X depends on Y", by derived strength |
+| `llm/workshop/criticality.md` | For each record, the datasets downstream, with and without paths through processing steps |
+| `llm/workshop/other-records.md` | The records that are not datasets |
+| `llm/workshop/records/<id>.md` | One file per dataset: facts, scores, what it depends on, what depends on it |
+| `llm/workshop/graph.json` | Compact nodes with scores, and dependencies |
+
+`tools/build_llm_workshop.py` writes them from `data/precip.jsonld` alone, using the same rules as the page,
+and `tools/build_llm_files.py` calls it. Notes attached to a dependency on a person are left out of these
+files, so no descriptive text sits beside a pseudonym. `llms-full.txt` holds the workshop summary files
+first, then the synthetic ones. The "Ask AI" prompt tells the assistant which of the two graphs the
+visitor is looking at.
 
 On the page, "Ask AI" explains all of this to visitors and has a question box
 with "Ask Claude", "Ask ChatGPT" and "Copy prompt" buttons. The buttons open

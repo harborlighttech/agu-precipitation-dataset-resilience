@@ -564,6 +564,15 @@
       <p>All of these are public files on this site. You can open them yourself to check an answer.</p>
       <table>
         <tr><td><a data-file="llms.txt">llms.txt</a></td><td>The index. What the site is, a link to every file below, and which file to open for which question. Give an assistant this address and nothing else.</td></tr>
+        <tr><td colspan="2"><b>The workshop graph (real data)</b></td></tr>
+        <tr><td><a data-file="llm/workshop/overview.md">llm/workshop/overview.md</a></td><td>Counts of each kind of record, the scored datasets ranked by R* with every scorer's value, the tier of each, and the records the most datasets depend on.</td></tr>
+        <tr><td><a data-file="llm/workshop/interpret.md">llm/workshop/interpret.md</a></td><td>How to read the workshop data: the R* formula and tiers, UReDI, why a dataset has several scores, scorer experience, how dependency strength was derived, and the limits.</td></tr>
+        <tr><td><a data-file="llm/workshop/datasets.md">llm/workshop/datasets.md</a></td><td>One row per dataset with all its R* and UReDI values, with a link to each dataset's own file.</td></tr>
+        <tr><td><a data-file="llm/workshop/scores.md">llm/workshop/scores.md</a></td><td>Every assessment: the scorer (a pseudonym), their experience with the dataset, the score, tier and R* components, and a summary by experience level.</td></tr>
+        <tr><td><a data-file="llm/workshop/dependencies.md">llm/workshop/dependencies.md</a>, <a data-file="llm/workshop/criticality.md">criticality.md</a>, <a data-file="llm/workshop/other-records.md">other-records.md</a></td><td>Every dependency as "X depends on Y"; for each record, the datasets that depend on it; and the records that are not datasets.</td></tr>
+        <tr><td>llm/workshop/records/&lt;id&gt;.md</td><td>One file per dataset, for example <a data-file="llm/workshop/records/ghcn-daily.md">GHCN-Daily's</a>: facts, every score, what it depends on, what depends on it.</td></tr>
+        <tr><td><a data-file="data/precip.jsonld">data/precip.jsonld</a></td><td>The workshop graph as linked data (JSON-LD). This is the file the map opens on.</td></tr>
+        <tr><td colspan="2"><b>The synthetic test graph</b></td></tr>
         <tr><td><a data-file="llm/overview.md">llm/overview.md</a></td><td>Counts of each kind of record, every dataset ranked by R* with its four component scores, and the most critical records.</td></tr>
         <tr><td><a data-file="llm/interpret.md">llm/interpret.md</a></td><td>How to read the data: the R* formula, which way a dependency runs, what "datasets downstream", "chance of failure" and "risk-weighted" mean, what a community is, and the limits of the data.</td></tr>
         <tr><td><a data-file="llm/reuse.md">llm/reuse.md</a></td><td>How to reuse the graph in other tools: where the JSON-LD and the vocabulary are, how ids, dependencies and R* scores are written, and a worked query.</td></tr>
@@ -575,7 +584,7 @@
         <tr><td><a data-file="llm/communities.md">llm/communities.md</a></td><td>The groups found with the Louvain method, for all links and for dependencies only, and the links that cross between groups.</td></tr>
         <tr><td><a data-file="llms-full.txt">llms-full.txt</a></td><td>Everything above in one file, for assistants that work better from a single document.</td></tr>
         <tr><td><a data-file="llm/graph.json">llm/graph.json</a></td><td>A compact machine-readable version: each record with its scores, each link with its relationship labels. Useful when the assistant can run code.</td></tr>
-        <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td>The same records as linked data (JSON-LD), using schema.org and the project vocabulary. This is the file the map reads. For RDF tools and SPARQL queries.</td></tr>
+        <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td>The synthetic records as linked data (JSON-LD), using schema.org and the project vocabulary. The map reads it when "Synthetic test data" is chosen. For RDF tools and SPARQL queries.</td></tr>
         <tr><td><a data-file="crosswalk/">crosswalk/</a></td><td>Where each field of the earlier JSON is in the linked data: 815 fields, searchable, with a CSV download.</td></tr>
         <tr><td><a data-file="ontology/">ontology/</a></td><td>The project vocabulary: definitions of the classes and properties that schema.org does not have, as a table, Turtle and JSON-LD.</td></tr>
         <tr><td><a data-file="data/kg.json">data/kg.json</a></td><td>The full source data, every field of every record. Large; an assistant should need it only for a detail the files above leave out.</td></tr>
@@ -628,9 +637,9 @@
     <section id="a-maintain">
       <h3>Keeping it current (for the site maintainer)</h3>
       <ul>
-        <li>The map reads <code>data/kg.jsonld</code>. The text files are generated from the same data by <code>tools/build_llm_files.py</code>.</li>
+        <li>The map reads <code>data/precip.jsonld</code> (workshop) and <code>data/kg.jsonld</code> (synthetic). The text files for both are generated from the same data by <code>tools/build_llm_files.py</code>, which calls <code>tools/build_llm_workshop.py</code> for the workshop graph. Run it after every rebuild of the workshop graph.</li>
         <li><code>tools/sheet_to_json.py</code> runs that step automatically each time the spreadsheet is converted, so one command updates the map and the assistant files together.</li>
-        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with <code>data/kg.json</code> and <code>data/kg.jsonld</code>.</li>
+        <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with the data files.</li>
         <li>If the site moves to a new address, rebuild with <code>--base-url</code> so the links inside <code>llms.txt</code> point to the right place.</li>
         <li>The build also writes <code>sitemap.xml</code>. Submitting it to search engines helps assistants find the site by searching, which is another way they are allowed to open it.</li>
       </ul>
@@ -1379,17 +1388,23 @@ const fileUrl = f => siteBase() + f;
  * follows its links, so the prompt stays the same size however large the data grows. */
 function buildPrompt() {
   const q = $("aiQ").value.trim() || "Give me a short overview of this knowledge graph and its three most urgent risks.";
-  return `Please read ${fileUrl("llms.txt")}\n\nThat address is the index for a knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with an R* vulnerability score for each dataset. The index links to small text files on the same site and says which one answers which kind of question. Open the index, then llm/interpret.md (how to read the scores), then only the files you need.\n\nQuestion: ${q}\n\nWhen you answer: use only what those files say, name the records you relied on with their ids, quote figures from the files instead of recalculating them, and say so if the files mark the data as synthetic test data.\n\nIf you are not allowed to open the address, do not answer from general knowledge and do not search for it. Tell me, and ask me to send the address again as my next message; some assistants will only open an address that I send myself. Then try again.`;
+  const syn = !!(state.meta && state.meta.synthetic);
+  const which = syn ? "My question is about the SYNTHETIC TEST graph: use the files directly under llm/, not the ones under llm/workshop/." : "My question is about the WORKSHOP graph (real data): use the files under llm/workshop/, not the synthetic ones.";
+  const interp = syn ? "llm/interpret.md" : "llm/workshop/interpret.md";
+  return `Please read ${fileUrl("llms.txt")}\n\nThat address is the index for a site with two knowledge graphs of climate datasets and what they depend on: the workshop graph (real precipitation datasets with R* and UReDI scores) and a synthetic test graph (invented data). ${which} The index links to small text files on the same site and says which one answers which kind of question. Open the index, then ${interp} (how to read the scores), then only the files you need.\n\nQuestion: ${q}\n\nWhen you answer: use only what those files say, name the records you relied on with their ids, quote figures from the files instead of recalculating them, and say so if the files mark the data as synthetic test data.\n\nIf you are not allowed to open the address, do not answer from general knowledge and do not search for it. Tell me, and ask me to send the address again as my next message; some assistants will only open an address that I send myself. Then try again.`;
 }
 function refreshAI() {
   const sel = state.selected ? state.byId.get(state.selected) : null, top = (state.nodes || []).slice().sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
-  const qs = [];
+  const qs = [], syn = !!(state.meta && state.meta.synthetic);
   if (sel) {
-    if (sel.type === "datasets") qs.push(`Why is the dataset "${sel.name}" (${sel.id}) rated as it is, and what does it depend on?`);
+    if (sel.type === "datasets") { qs.push(`Why is the dataset "${sel.name}" (${sel.id}) rated as it is, and what does it depend on?`);
+      if (!syn) qs.push(`How do the R* and UReDI scores of "${sel.shortFull}" (${sel.id}) compare with those of the datasets it depends on?`); }
     else qs.push(`If "${sel.name}" (${sel.id}) failed or left, which datasets would be affected and how badly?`);
   }
-  qs.push("Which datasets are most at risk, and what is driving each score?", "Which single person, system or funding source should we protect first, and why?",
+  if (syn) qs.push("Which datasets are most at risk, and what is driving each score?", "Which single person, system or funding source should we protect first, and why?",
           "Where could a failure spread from one group of datasets to another?", "Write a one-paragraph briefing on the three most urgent risks.", "What important information looks like it has not been recorded yet?", REUSE_Q);
+  else qs.push("Which datasets are most at risk, and how much do the scorers agree on each?", "How do R* scores differ by scorer experience (expert, heavy user, light user, never used)?",
+          "Which organizations, archives or instruments do the most datasets depend on?", "Which high-scoring datasets feed other datasets, and which ones?", "Write a one-paragraph briefing on the three most urgent risks.", "What important information looks like it has not been recorded yet?", REUSE_Q);
   $("aiChips").innerHTML = qs.map(q => `<button type="button">${esc(q)}</button>`).join("");
   $("aiChips").querySelectorAll("button").forEach(b => b.onclick = () => { $("aiQ").value = b.textContent; $("aiPrompt").textContent = buildPrompt(); });
   if (!$("aiQ").value.trim() || $("aiQ").dataset.auto === "1") { $("aiQ").value = qs[0]; $("aiQ").dataset.auto = "1"; }

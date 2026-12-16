@@ -1,17 +1,45 @@
-# US Federal Climate Data Knowledge Graph Template
+# Precipitation dataset risk knowledge graph
 
-> A knowledge graph of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with a vulnerability score (R*) for each dataset. Use the files below to answer questions about it; the web page itself needs JavaScript and contains no data in its HTML.
+> Knowledge graphs of climate datasets and the people, organizations, systems, instruments, platforms and funding they depend on, with vulnerability scores (R*, UReDI) for datasets. Use the files below to answer questions; the web page itself needs JavaScript and contains no data in its HTML.
+
+This site holds TWO graphs. Do not mix them. (1) The workshop graph: real precipitation datasets, the one the web page opens on. Use it unless the question is about the test data.
+ (2) The synthetic test graph: invented data for trying the tools out.
+
+## The workshop graph (real data): start here
+
+Real precipitation datasets assessed at a workshop: 179 datasets and 784 other records, 677 dependencies, and 159 R* and UReDI assessments. 25 datasets have a scored R*. This is what the web page opens on. People are pseudonymized. All the metadata used for this knowledge graph came from research done by Lynne Merchant.
+
+- [Overview](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/overview.md): counts, the scored datasets ranked by R* with every score, the records most datasets depend on
+- [How to interpret](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/interpret.md): R*, tiers, UReDI, scorer experience, how dependency strength was derived, and the limits. Read this before drawing conclusions.
+- [Datasets](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/datasets.md): one row per dataset with all its R* and UReDI values; each links to that dataset's own file
+- [Every assessment](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/scores.md): each scorer's score, experience level, tier and R* components, and a summary by experience level
+- [Dependencies](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/dependencies.md): every dependency as "X depends on Y"
+- [What is downstream](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/criticality.md): for each record, the datasets that depend on it
+- [Other records](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/other-records.md): people, organizations, archives, instruments, platforms, processing steps, observing systems and networks
+- Each dataset has its own file at `https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/records/<id>.md`: facts, every score, what it depends on, what depends on it
+- [Compact graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/graph.json); the full graph as [JSON-LD](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip.jsonld) (about 5 MB) with its [evidence file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip-evidence.jsonld)
+
+### Which workshop file answers which question
+
+- Which datasets are most at risk, and how much do scorers agree? workshop/overview.md, then workshop/scores.md.
+- Why does a dataset have the score it has, and what does it depend on? That dataset's own file in workshop/records/.
+- How do scores differ by scorer experience (expert, heavy user, light user, never used)? workshop/scores.md.
+- If an organization, archive, person, instrument or network failed, which datasets are affected? workshop/criticality.md.
+- How do the scores of a dataset compare with those of the datasets it is built from? Its record file lists what it depends on; look up each one's scores in workshop/datasets.md.
+- What is not known or not recorded? workshop/interpret.md (limits), and datasets with no score in workshop/datasets.md.
+
+## The synthetic test graph
 
 SYNTHETIC TEST DATA. Every organization, dataset, person, score and relationship in this file is invented. Say so when you answer from it.
 
 Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such as `ds-...` (dataset), `p-...` (person), `sys-...`, `org-...`, `fund-...`.
 
-## Start here
+### Start here (synthetic)
 
 - [Overview](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/overview.md): record counts, datasets ranked by R*, the most critical records
 - [How to interpret](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/interpret.md): the R* formula, dependency direction, criticality, communities, and the limits of the data. Read this before drawing conclusions.
 
-## Records
+### Records (synthetic)
 
 - [Datasets](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/datasets.md): table of 14 records with their main figures; each row links to that record's own file
 - [People](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/people.md): table of 18 records with their main figures; each row links to that record's own file
@@ -23,22 +51,22 @@ Data last updated 2026-12-15, schema 4.0.0. Records are identified by ids such a
 
 Each record also has its own file at `https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/records/<id>.md` with its key facts, criticality and every link to other records. Open those for detail on a specific record; you do not need to read them all.
 
-## Relationships and analysis
+### Relationships and analysis (synthetic)
 
 - [Dependencies](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/dependencies.md): every dependency as "X depends on Y" with its criticality
 - [Criticality](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/criticality.md): datasets downstream, chance of failure and risk-weighted rank for every record
 - [Communities](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/communities.md): groups found with the Louvain method, and the links that cross between them
 
-## The graph itself: linked data anyone can reuse
+## The graphs themselves: linked data anyone can reuse
 
-- [The workshop graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip.jsonld): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment. This is what the web page opens on. People are pseudonymized. Large (about 4 MB). The other files in this index summarize the synthetic test graph, not this one.
+- [The workshop graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip.jsonld): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment, as RDF. This is what the web page opens on. People are pseudonymized. Large (about 5 MB); prefer the workshop text files above.
 - [Evidence for the workshop graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip-evidence.jsonld): evidence items, gap items and research runs; large (about 5 MB)
-- [The graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.
+- [The synthetic graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): every record, dependency and R* assessment of the test data as RDF, using schema.org and the project vocabulary. The web page shows it when "Synthetic test data" is chosen. Large; read reuse.md first.
 - [How to reuse the graph](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/reuse.md): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples
 - [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties (prefix pdr); also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/) and [JSON-LD](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld)
-- [Crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/crosswalk.csv): where each field of the earlier JSON is in the JSON-LD; also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/)
+- [Crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/crosswalk.csv): where each field of the earlier JSON is in the JSON-LD; also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/). For the workshop files: [crosswalk](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/workshop.csv), [page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/workshop.html)
 
-## Which file answers which question
+## Which synthetic file answers which question
 
 - How can I use this graph in my own tools, or what does a term in it mean? reuse.md, then the vocabulary.
 - Which datasets are most at risk, and why? overview.md, then that dataset's own record file for its four components and checklist factors.
@@ -49,8 +77,8 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 
 ## Optional
 
-- [Everything in one file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt)
-- [Compact graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json): nodes with scores, links with relationship labels
-- [Full source data (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json): every field of every record; large
+- [Everything in one file](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llms-full.txt): the workshop summary files, then the synthetic files
+- [Compact synthetic graph (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/graph.json): nodes with scores, links with relationship labels
+- [Full synthetic source data (JSON)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json): every field of every record; large
 - [JSON-LD context](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/context.jsonld)
 - [Interactive viewer](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/): for people; requires JavaScript

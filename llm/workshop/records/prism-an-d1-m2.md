@@ -1,0 +1,24 @@
+# PRISM AN precipitation, daily version D1 and monthly version M2 (2013)
+
+Dataset in the workshop graph. Id `prism-an-d1-m2`. Short name: PRISM D1 / M2.
+
+- Owner: PRISM Group (OSU)
+
+## Scores
+
+No R* or UReDI assessment is recorded for this dataset.
+
+## What it depends on
+
+Nothing recorded.
+
+## What depends on it directly
+
+Nothing recorded.
+
+## Datasets downstream
+
+No dataset is recorded as depending on it.
+
+
+Strengths are derived from the kind of relationship, not judged by a person. See https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/workshop/interpret.md.
