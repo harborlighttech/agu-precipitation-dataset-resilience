@@ -83,9 +83,22 @@ the node it is on and what changed. It is generated from `tools/ontology/export_
 that documents what `tools/export_to_jsonld.py` does: change the two together, then run
 `python tools/build_crosswalk.py`.
 
-On the page, "Graph" switches between the workshop data and the synthetic test data. "R* shown as"
-(median, mean, highest, lowest, most recent) and "Scorers counted" (all, experts only) set how several
-scorers' R* scores become the one value the map uses; web-research suggestions are listed but never counted.
+On the page, "Graph" switches between the workshop data and the synthetic test data.
+
+- A dataset's panel always lists every R* and UReDI assessment, with the lowest and highest value.
+- "R* shown as" sets what lists show: every scorer's value side by side ("All values", the default), or
+  the median, mean, highest or lowest. Where the map needs one number (size, color, ranking) it uses that
+  choice, and the median under "All values". "Scorers counted" can limit it to experts. Web-research
+  suggestions are listed but never counted.
+- "Scores along the dependency chain" in a dataset's panel puts its R* and UReDI values beside those of
+  the datasets it is built from and the datasets built from it (following inputs through processing steps).
+- "Color by: R* score" or "UReDI priority" shades datasets from light (low) to dark (high).
+- Archives (organizations that hold data) are their own entity type.
+- A record's links are grouped by kind of relationship: direct inputs together, "built from it" together.
+- "Dependencies traced" sets how strong a dependency must be to be followed. Critical: cannot work without
+  it. High: important, losing it seriously degrades the record. Medium and low: helpful or supplementary.
+  In the workshop data the criticality is derived from the kind of relationship and nothing is rated
+  critical, so "High and critical" follows the high ones and "Critical only" finds nothing.
 
 Not yet done for the workshop data:
 

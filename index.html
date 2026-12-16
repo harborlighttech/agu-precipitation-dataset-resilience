@@ -197,14 +197,14 @@
   </div>
   <div class="toolbar">
     <label class="field" title="Which graph to show. The workshop data is the real assessment of precipitation datasets; the synthetic data is an invented test set.">Graph <select id="graph"><option value="data/precip.jsonld">Workshop data</option><option value="data/kg.jsonld">Synthetic test data</option><option value="" hidden>Other address</option></select></label>
-    <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option></select></label>
+    <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option><option value="rstar">R* score (datasets)</option><option value="uredi">UReDI priority (datasets)</option></select></label>
     <label class="field" title="Which links the Louvain method uses. Dependencies only: just the records in the dependencies collection, weighted by criticality (critical 4, high 3, medium 2, low 1).">Communities from <select id="basis"><option value="all">All links</option><option value="deps">Dependencies only</option></select></label>
     <label class="field" title="Higher values split the graph into more, smaller communities">Resolution <span class="row"><input id="res" type="range" min="0.4" max="2" step="0.1" value="1"><span id="resv">1.0</span></span></label>
     <label class="field" title="What node size shows. Downstream datasets: how many datasets would be affected if this node failed, following the dependency records.">Size by <select id="sizeBy"><option value="links">Number of links</option><option value="reach">Downstream datasets</option></select></label>
     <label class="field" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: everything that would be affected if it failed, following dependencies step by step.">On click, show <select id="mode"><option value="links">Direct links</option><option value="cascade">Cascading impact</option></select></label>
-    <label class="field" title="A dataset can have R* assessments from several scorers. This sets how they are combined into the one value the map uses for size, ranking and chance of failure. Every assessment is still listed in the panel.">R* shown as <select id="agg"><option value="median">Median</option><option value="mean">Mean</option><option value="max">Highest</option><option value="min">Lowest</option><option value="latest">Most recent</option></select></label>
+    <label class="field" title="A dataset can have R* and UReDI assessments from several scorers. All values: lists show every scorer's value side by side. Median, Mean, Highest, Lowest: lists show that one value. The panel for a dataset always shows every assessment with the lowest and highest. Where the map needs a single number (size, color, ranking, chance of failure) it uses this choice, and the median when All values is chosen.">R* shown as <select id="agg"><option value="all">All values</option><option value="median">Median</option><option value="mean">Mean</option><option value="max">Highest</option><option value="min">Lowest</option></select></label>
     <label class="field" title="Whose assessments are combined. Web-research suggestions are never counted.">Scorers counted <select id="aggWho"><option value="all">All scorers</option><option value="expert">Experts only</option></select></label>
-    <label class="field" title="Which dependency records count when tracing what is downstream of a node">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
+    <label class="field" title="How strong a dependency must be to be followed when working out what is downstream of a record (the cascade, datasets downstream, the most critical records). Every dependency has a criticality: Critical = it cannot work without this; High = important, losing it would seriously degrade it; Medium and Low = helpful or supplementary. High and critical follows the first two and ignores the rest. Critical only follows hard requirements. All follows every dependency. In the workshop data the criticality is derived from the kind of relationship, not judged by a person, and nothing is rated Critical, so Critical only finds nothing there.">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
     <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
   </div>
 </header>
@@ -276,7 +276,9 @@
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
         <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map now highlights everything that would be affected if that record failed: the records that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. The panel lists the same records step by step. It follows the dependencies at the level set in "Dependencies traced", so try "All" to include the weaker ones. It shows what is recorded as depending on what; it does not say a failure is likely.</li>
         <li><b>Choose the graph.</b> "Graph" switches between the workshop data (real precipitation datasets, as assessed at the workshop) and the synthetic test data (invented, for trying the tool).</li>
-        <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. "R* shown as" sets how the scorers' composite scores are combined into the one value the map uses (median, mean, highest, lowest or most recent), and "Scorers counted" can limit it to scorers who said they are experts on the dataset. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
+        <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". "Scorers counted" can limit it to scorers who said they are experts on the dataset. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
+        <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
+        <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
         <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
@@ -377,7 +379,7 @@
         <li>The <b>Most critical nodes</b> list in the overview ranks records by "Datasets downstream". Click the "Risk-weighted" heading to rank by that instead.</li>
         <li><b>When the two rankings disagree, that is informative.</b> A person with the widest reach but a trained successor drops down the risk-weighted list; a person with a smaller reach, near retirement and with no successor, rises.</li>
         <li><b>Size by: Downstream datasets</b> shows the same count on the map: the bigger the icon, the more depends on it.</li>
-        <li><b>Dependencies traced</b> sets which dependencies count. "High and critical" ignores minor ones; "Critical only" shows the hard requirements; "All" includes everything recorded.</li>
+        <li><b>Dependencies traced</b> sets how strong a dependency must be to be followed. Every dependency carries a criticality. <b>Critical</b> means the dependent record cannot work without the other. <b>High</b> means it is important and losing it would seriously degrade the record. <b>Medium</b> and <b>low</b> mean helpful or supplementary. "High and critical" follows the first two and ignores the rest, which is the default because it shows what would really break. "Critical only" follows hard requirements alone. "All" follows everything recorded. In the workshop data the criticality was not judged by a person: it is derived from the kind of relationship (a direct input, processing step, producer, maintainer, main funder or team member is high; indirect inputs, validation and smaller funders are medium; a weak link drops a level), and nothing is rated critical. So there "High and critical" means the high ones, and "Critical only" finds nothing.</li>
         <li><b>A dash</b> in the risk-weighted column means nothing recorded for that record says how fragile it is.</li>
       </ul>
     </section>
@@ -602,6 +604,7 @@ const TYPES = {
   datasets: { label: "Dataset", icon: "database", w: 448, h: 512, d: "M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2S96.4 246.5 49.5 229.8c-17.6-6.3-34.7-14.2-49.5-24L0 288c0 44.2 100.3 80 224 80s224-35.8 224-80l0-82.2zm0-77.8l0-48C448 35.8 347.7 0 224 0S0 35.8 0 80l0 48c0 44.2 100.3 80 224 80s224-35.8 224-80zM398.5 389.8C351.6 406.5 289.9 416 224 416S96.4 406.5 49.5 389.8c-17.6-6.3-34.7-14.2-49.5-24L0 432c0 44.2 100.3 80 224 80s224-35.8 224-80l0-66.2c-14.8 9.8-31.8 17.7-49.5 24z" },
   people: { label: "Person", icon: "user", w: 448, h: 512, d: "M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z" },
   organizations: { label: "Organization", icon: "building-columns", w: 512, h: 512, d: "M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" },
+  archives: { label: "Archive", icon: "box-archive", w: 512, h: 512, d: "M0 64C0 46.3 14.3 32 32 32l448 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96L0 64zM32 176l448 0 0 240c0 35.3-28.7 64-64 64L96 480c-35.3 0-64-28.7-64-64l0-240zm152 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z" },
   systems: { label: "System", icon: "server", w: 448, h: 512, d: "M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z" },
   instruments: { label: "Instrument", icon: "gauge-high", w: 512, h: 512, d: "M0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM256 416c35.3 0 64-28.7 64-64 0-16.2-6-31.1-16-42.3l69.5-138.9c5.9-11.9 1.1-26.3-10.7-32.2s-26.3-1.1-32.2 10.7L261.1 288.2c-1.7-.1-3.4-.2-5.1-.2-35.3 0-64 28.7-64 64s28.7 64 64 64zM176 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM96 288a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm352-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z" },
   platforms: { label: "Platform", icon: "satellite", w: 512, h: 512, d: "M199 7c9.4-9.4 24.6-9.4 33.9 0l89.4 89.4 55-55c12.5-12.5 32.8-12.5 45.3 0l48 48c12.5 12.5 12.5 32.8 0 45.3l-55 55 89.4 89.4c9.4 9.4 9.4 24.6 0 33.9l-96 96c-9.4 9.4-24.6 9.4-33.9 0l-89.4-89.4-15.5 15.5c11.4 24.6 17.8 52 17.8 80.9 0 31.7-7.7 61.5-21.2 87.8-4.7 9-16.7 10.3-23.8 3.1l-96.3-96.3-60 60c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l60-60-96.3-96.3c-7.2-7.2-5.9-19.2 3.1-23.8 26.3-13.6 56.2-21.2 87.8-21.2 28.9 0 56.3 6.4 80.9 17.8L192.4 226.3 103 137c-9.4-9.4-9.4-24.6 0-33.9L199 7zm17 50.9l-62.1 62.1 72.4 72.4 62.1-62.1-72.4-72.4zM392 358.1l62.1-62.1-72.4-72.4-62.1 62.1 72.4 72.4z" },
@@ -655,7 +658,8 @@ function fromJsonLd(doc) {
   const collect = v => { if (Array.isArray(v)) v.forEach(collect); else if (v && typeof v === "object") { if (v["@id"] && Object.keys(v).length > 1) index.set(v["@id"], v); Object.values(v).forEach(collect); } };
   collect(doc["@graph"]);
   for (const node of doc["@graph"]) {
-    const type = LD_TYPES[arr(node["@type"])[0]], id = recordId(node);
+    let type = LD_TYPES[arr(node["@type"])[0]]; const id = recordId(node);
+    if (type === "organizations" && val(node["pdr:isDataArchive"]) === true) type = "archives";      // an organization that holds data is shown as an archive
     if (!type || !id || byId.has(id)) continue;
     const name = val(node.name) || id, sh = val(node["pdr:shortName"]) || name;
     const n = { id, iri: node["@id"], type, name, short: sh.length > 26 ? sh.slice(0, 24).trimEnd() + "…" : sh, subtype: val(node[KIND[type]]), desc: val(node.description), node, links: [] };
@@ -703,7 +707,7 @@ function fromJsonLd(doc) {
       const source = val(r["pdr:assessmentSource"]) || "";
       return { kind: /^uredi/i.test(fwName) ? "uredi" : "rstar", source, suggestion: /suggestion/i.test(source), scorer: who ? val(who.name) : "",
                experience: arr(r["pdr:scorerExperience"]).map(val), score: typeof score === "number" ? score : null, hasTiers: !!fw["pdr:triageThresholds"],
-               tier: val(r["pdr:triageTier"]) || val(r["pdr:priorityTier"]) || "", level: val(r["pdr:overallRiskLevel"]) || "", date: String(val(r.dateCreated) || "").slice(0, 10),
+               triplet: val(r["pdr:urediTriplet"]) || "", tier: val(r["pdr:triageTier"]) || val(r["pdr:priorityTier"]) || "", level: val(r["pdr:overallRiskLevel"]) || "", date: String(val(r.dateCreated) || "").slice(0, 10),
                components: arr(r["pdr:componentRating"]).map(c => [val(c.reviewAspect), val(c.ratingValue), val((index.get(val(c["pdr:ratedVariable"])) || {}).name)]) };
     });
     n.rstar = null; n.riskLevel = ""; n.components = []; n.rstarN = 0;
@@ -730,7 +734,7 @@ function likelihood(n) {                     // rough 0-1 chance of failure, fro
   }
   if (n.type === "fundingSources") { const st = val(e["pdr:fundingStability"]), p = { stable: 0.15, uncertain: 0.5, "at risk": 0.8 }[String(st || "").toLowerCase()]; return p === undefined ? null : { p, why: `funding ${String(st).toLowerCase()}` }; }
   if (n.type === "systems") { const l = val(e["pdr:systemRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `system risk level ${String(l).toLowerCase()}` }; }
-  if (n.type === "organizations") { const l = val(e["pdr:organizationalRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
+  if (n.type === "organizations" || n.type === "archives") { const l = val(e["pdr:organizationalRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
   return null;
 }
 function computeCriticality() {
@@ -778,7 +782,7 @@ function cascadeHtml(n) {
   steps.forEach(([step, items]) => {
     const names = items.map(d => state.byId.get(d[0])).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
     h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` +
-         names.map(x => `<a data-go="${esc(x.id)}" style="cursor:pointer;text-decoration:underline">${esc(x.short)}</a> <span class="muted">${TYPES[x.type].label.toLowerCase()}</span>`).join(", ") + `</div></div>`;
+         names.map(x => `<a data-go="${esc(x.id)}" style="cursor:pointer;text-decoration:underline">${esc(x.short)}</a> <span class="muted">${TYPES[x.type].label.toLowerCase()}${x.type === "datasets" && x.rstarAll.length ? ` (R* ${x.rstarAll.length > 1 ? x.rstarAll[0] + "–" + x.rstarAll[x.rstarAll.length - 1] : x.rstarAll[0]})` : ""}</span>`).join(", ") + `</div></div>`;
   });
   return h;
 }
@@ -824,7 +828,14 @@ const radius = n => $("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0)
 // transform that centers a type's icon in a circle of radius r, filling about 60% of its width
 const iconFit = (type, r) => { const t = TYPES[type], k = (r * 1.16) / Math.max(t.w, t.h); return `translate(${-t.w * k / 2},${-t.h * k / 2}) scale(${k})`; };
 const comColor = i => state.communities[i].none ? "var(--other)" : SLOT(i);
-const colorOf = n => $("colorBy").value === "type" ? SLOT(TYPE_KEYS.indexOf(n.type)) : comColor(n.community);
+const SCORE_RAMP = { rstar: ["#F3DED6", "#8C2F12"], uredi: ["#DCE6F4", "#1F3F7A"] };      // one hue each, light (low) to dark (high)
+const scoreColor = (mode, v) => d3.interpolateRgb(...SCORE_RAMP[mode])(Math.max(0, Math.min(100, v)) / 100);
+const colorOf = n => {
+  const mode = $("colorBy").value;
+  if (mode === "type") return SLOT(TYPE_KEYS.indexOf(n.type));
+  if (mode === "rstar" || mode === "uredi") { const v = n.type === "datasets" ? n[mode] : null; return typeof v === "number" ? scoreColor(mode, v) : n.type === "datasets" ? "#9AA9B0" : "#D3DBDF"; }
+  return comColor(n.community);
+};
 
 function layout() {
   const { width, height } = $("stage").getBoundingClientRect();
@@ -942,7 +953,12 @@ function legend() {
     const fill = byType ? SLOT(i) : "var(--ink3)";
     h += `<div class="row ${state.hidden.has(t) ? "off" : ""}" data-type="${t}"><svg viewBox="-11 -11 22 22"><circle r="11" fill="${fill}"/><path d="${TYPES[t].d}" transform="${iconFit(t, 11)}" fill="#fff"/></svg>${TYPES[t].label} <span class="muted">${count}</span></div>`;
   });
-  if (!byType) {
+  const scoreMode = ["rstar", "uredi"].includes($("colorBy").value) ? $("colorBy").value : null;
+  if (scoreMode) {
+    const name = scoreMode === "rstar" ? "R* score" : "UReDI priority", scored = state.nodes.filter(n => n.type === "datasets" && typeof n[scoreMode] === "number").length;
+    h += `<h3 style='margin-top:8px'>${name}</h3><div style="height:10px;border-radius:5px;background:linear-gradient(90deg, ${SCORE_RAMP[scoreMode][0]}, ${SCORE_RAMP[scoreMode][1]})"></div><div style="display:flex;justify-content:space-between" class="muted"><span>0</span><span>${scoreMode === "rstar" ? "more vulnerable" : "higher priority"}</span><span>100</span></div>`;
+    h += `<div class="row"><span class="sw" style="background:#9AA9B0"></span>Dataset with no score</div><div class="row"><span class="sw" style="background:#D3DBDF"></span>Not a dataset</div><div class="muted" style="padding-top:3px">${scored} datasets scored${$("agg").value === "all" ? "; color uses the median" : "; color uses the " + $("agg").selectedOptions[0].textContent.toLowerCase()}</div>`;
+  } else if (!byType) {
     h += "<h3 style='margin-top:8px'>Louvain community</h3>";
     state.communities.slice(0, 12).forEach(c => { h += `<div class="row" data-hub="${esc(c.hub.id)}"><span class="sw" style="background:${comColor(c.index)}"></span>${esc(c.label)} <span class="muted">${c.size}</span></div>`; });
     if (state.communities.length > 12) h += `<div class="muted" style="padding:3px 0 0 22px">and ${state.communities.length - 12} smaller groups, listed in the panel</div>`;
@@ -972,8 +988,8 @@ function overview() {
   } else h += `<p class="muted">No dependency records at this criticality level.</p>`;
   const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
   if (ds.length) {
-    h += `<h3>Datasets by R* vulnerability (0–100, higher = more vulnerable)</h3>${ds.some(n => n.rstarN > 1) ? `<p class="muted" style="font-size:11.5px;margin:4px 0 6px">Where several scorers assessed a dataset, this is the ${esc(aggLabel())}; the number in brackets is how many assessments it rests on.</p>` : ""}`;
-    ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">${rstar(n)}${n.riskLevel ? " · " + esc(n.riskLevel) : ""}${n.rstarN > 1 ? ` <span class="muted">(${n.rstarN})</span>` : ""}</span></div>`; });
+    h += `<h3>Datasets by R* vulnerability (0–100, higher = more vulnerable)</h3>${ds.some(n => n.rstarAll.length > 1) ? `<p class="muted" style="font-size:11.5px;margin:4px 0 6px">${$("agg").value === "all" ? "Where several scorers assessed a dataset, every value is listed. Ordered by the median." : `Where several scorers assessed a dataset, this is the ${esc(aggLabel())}, with the lowest and highest in brackets.`} Click a dataset to see its scores beside those of the datasets it depends on.</p>` : ""}`;
+    ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">R* ${scoreText(n, "rstar")}${n.urediAll.length ? " · UReDI " + scoreText(n, "uredi") : ""}</span></div>`; });
   }
   $("panel").innerHTML = h; wireLinks();
   $("helpLink").onclick = openHelp; $("aiLink").onclick = openAI; $("dataLink").onclick = openReuse;
@@ -995,8 +1011,7 @@ function counted(n, kind) {
 function combine(reviews, pick) {
   const how = $("agg").value, vals = reviews.map(pick).filter(v => typeof v === "number");
   if (!vals.length) return null;
-  if (how === "latest") { const last = [...reviews].filter(r => typeof pick(r) === "number").sort((a, b) => a.date < b.date ? 1 : -1)[0]; return pick(last); }
-  return round1(AGG[how](vals));
+  return round1(AGG[how === "all" ? "median" : how](vals));          // "All values" lists every value; where one number is needed it is the median
 }
 function consolidate() {
   for (const n of state.nodes) {
@@ -1009,29 +1024,77 @@ function consolidate() {
     n.riskLevel = n.rstar === null ? "" : tiered ? (n.rstar >= 70 ? "Mirror now" : n.rstar >= 40 ? "Stabilize and mirror" : "Monitor") : (rs.length === 1 ? rs[0].level : "");
     const us = counted(n, "uredi");
     n.urediN = us.length; n.uredi = combine(us, r => r.score);
+    n.rstarAll = rs.map(r => r.score).sort((a, b) => a - b); n.urediAll = us.map(r => r.score).sort((a, b) => a - b);
   }
 }
-const aggLabel = () => $("agg").selectedOptions[0].textContent.toLowerCase() + ($("aggWho").value === "all" ? "" : ", experts only");
+/* A dataset's score as text, following "R* shown as": every value, or the one chosen with the range beside it. */
+function scoreText(n, kind) {
+  const all = n[kind + "All"] || [], v = n[kind];
+  if (!all.length) return '<span class="muted">–</span>';
+  if (all.length === 1) return String(all[0]);
+  if ($("agg").value === "all") return all.join(", ");
+  return `${v} <span class="muted">(${all[0]}–${all[all.length - 1]})</span>`;
+}
+/* Datasets one step up or down the dependency chain, passing through processing steps only, at any criticality. */
+function chainDatasets(n, map) {
+  const found = new Set(), seen = new Set([n.id]), queue = [n.id];
+  while (queue.length) {
+    for (const next of map.get(queue.shift()) || []) {
+      if (seen.has(next)) continue; seen.add(next);
+      const m = state.byId.get(next);
+      if (m.type === "datasets") found.add(m); else if (m.type === "steps") queue.push(next);
+    }
+  }
+  return [...found];
+}
+function chainHtml(n) {
+  const up = chainDatasets(n, state.chain.providers), down = chainDatasets(n, state.chain.dependents);
+  if (!up.length && !down.length) return "";
+  const scored = d => d.rstarAll.length || d.urediAll.length;
+  const rows = (list, cls) => { const s = list.filter(scored).sort((a, b) => (b.rstar ?? -1) - (a.rstar ?? -1) || a.short.localeCompare(b.short));
+    return s.map(d => `<tr><td><a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a></td><td>${scoreText(d, "rstar")}</td><td>${scoreText(d, "uredi")}</td></tr>`).join(""); };
+  const unscored = list => { const u = list.filter(d => !scored(d)).sort((a, b) => a.short.localeCompare(b.short)); return u.length ? `<details><summary>${u.length} more with no scores yet</summary><p style="margin:6px 0">${u.map(d => `<a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a>`).join(", ")}</p></details>` : ""; };
+  const block = (title, list, none) => `<tr><th colspan="3" style="text-align:left;padding-top:10px">${title} (${list.length})</th></tr>` + (rows(list) || `<tr><td colspan="3" class="muted">${list.length ? "None of these has a score yet." : none}</td></tr>`);
+  let h = `<h3>Scores along the dependency chain</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">How this dataset's scores sit beside those of the datasets it is built from and the datasets built from it. A high score upstream is a risk this dataset inherits; a high score here is passed on downstream. Follows input and processing links of any strength.</p>`;
+  h += `<table><tr><th style="text-align:left">Dataset</th><th style="text-align:left">R*</th><th style="text-align:left">UReDI</th></tr>`;
+  h += block("Built from", up, "No input datasets recorded.");
+  h += `<tr><th colspan="3" style="text-align:left;padding-top:10px">This dataset</th></tr><tr><td><b>${esc(n.short)}</b></td><td>${scoreText(n, "rstar")}</td><td>${scoreText(n, "uredi")}</td></tr>`;
+  h += block("Built from it", down, "No dataset recorded as built from it.");
+  h += `</table>${unscored(up.concat(down))}`;
+  return h;
+}
+const aggLabel = () => $("agg").value === "all" ? "median" : $("agg").selectedOptions[0].textContent.toLowerCase();
 function assessmentsHtml(n) {
-  const row = r => `<tr><td>${esc(r.source || "Assessment")}${r.scorer ? `<div class="muted" style="font-size:11px">${esc(r.scorer)}${r.experience.length ? " · " + esc(r.experience.join(", ")) : ""}</div>` : ""}</td><td>${r.score === null ? '<span class="muted">not scored</span>' : r.score}${r.tier || r.level ? `<div class="muted" style="font-size:11px">${esc(r.tier || r.level)}</div>` : ""}</td><td class="muted">${esc(r.date)}</td></tr>`;
+  const who = r => `${esc(r.source || "Assessment")}${r.scorer ? `<div class="muted" style="font-size:11px">${esc(r.scorer)}${r.experience.length ? " · " + esc(r.experience.join(", ")) : ""}</div>` : ""}`;
+  const head = (kind, unit) => {
+    const all = n[kind + "All"], v = n[kind];
+    if (!all.length) return `<p class="muted">No scorer assessment with a ${unit}${$("aggWho").value === "all" ? "" : " from an expert"}, so this dataset has no value on the map.</p>`;
+    if (all.length === 1) return `<div class="score">${all[0]} <span class="muted" style="font-size:13px;font-weight:400">of 100 · one scored assessment</span></div>`;
+    const range = `<div class="score">${all[0]} to ${all[all.length - 1]}</div><div class="muted" style="font:400 13px var(--f-display);margin:2px 0 4px">of 100 · lowest and highest of ${all.length} scored assessments</div>`;
+    return range + `<p class="muted" style="font-size:11.5px;margin:2px 0 6px">All values: ${all.join(", ")}. ${aggLabel()[0].toUpperCase() + aggLabel().slice(1)}: ${v}${$("agg").value === "all" ? " (used where the map needs one number)" : ' (chosen in "R* shown as"; used on the map)'}.</p>`;
+  };
   let h = "";
   const rs = n.reviews.filter(r => r.kind === "rstar"), us = n.reviews.filter(r => r.kind === "uredi");
   if (rs.length) {
-    h += `<h3>R* vulnerability</h3>`;
-    if (n.rstar !== null) {
-      h += `<div class="score">${n.rstar} <span class="muted" style="font-size:13px;font-weight:400">of 100${n.riskLevel ? " · " + esc(n.riskLevel) + (n.riskIsTier ? "" : " risk") : ""}</span></div>`;
-      if (rs.length > 1 || rs[0].suggestion) h += `<p class="muted" style="font-size:11.5px;margin:2px 0 6px">The ${esc(aggLabel())} of ${n.rstarN} scorer assessment${n.rstarN === 1 ? "" : "s"} with a composite score. Change this with "R* shown as" above.</p>`;
-      h += `<table style="margin-top:6px">`;
+    h += `<h3>R* vulnerability</h3>` + head("rstar", "composite score");
+    if (n.rstar !== null && n.riskLevel) h += `<p style="margin:0 0 6px"><span class="pill">${esc(n.riskLevel)}${n.riskIsTier ? "" : " risk"}</span>${n.rstarAll.length > 1 ? ` <span class="muted" style="font-size:11.5px">tier of the ${esc(aggLabel())}</span>` : ""}</p>`;
+    const comp = r => COMPONENT.map(k => { const c = r.components.find(x => x[0] === k); return `${k} ${c && typeof c[1] === "number" ? c[1] : "–"}`; }).join(" · ");
+    h += `<table><tr><th style="text-align:left">Assessment</th><th style="text-align:left">R*</th></tr>` + rs.map(r => `<tr><td>${who(r)}<div class="muted" style="font-size:11px">${esc(comp(r))}</div></td><td>${r.score === null ? '<span class="muted">not scored</span>' : `<b>${r.score}</b>`}${r.tier || r.level ? `<div class="muted" style="font-size:11px">${esc(r.tier || r.level)}</div>` : ""}<div class="muted" style="font-size:11px">${esc(r.date)}</div></td></tr>`).join("") + "</table>";
+    if (n.rstarAll.length > 1) {
+      h += `<table style="margin-top:8px"><tr><th style="text-align:left" colspan="2">By variable: ${esc(aggLabel())}, with lowest to highest</th></tr>`;
+      const scored = counted(n, "rstar");
+      n.components.forEach(([key, v, name]) => { if (typeof v !== "number") return; const vals = scored.map(r => (r.components.find(x => x[0] === key) || [])[1]).filter(x => typeof x === "number").sort((a, b) => a - b);
+        h += `<tr><td>${esc(name || key)} (${key})</td><td>${v} <span class="muted">(${vals[0]}–${vals[vals.length - 1]})</span><div class="bar"><i style="width:${v}%"></i></div></td></tr>`; });
+      h += "</table>";
+    } else if (n.rstar !== null) {
+      h += `<table style="margin-top:8px">`;
       n.components.forEach(([key, v, name]) => { if (typeof v === "number") h += `<tr><td>${esc(name || key)} (${key})</td><td>${v}<div class="bar"><i style="width:${v}%"></i></div></td></tr>`; });
       h += "</table>";
-    } else h += `<p class="muted">No scorer assessment with a composite score${$("aggWho").value === "all" ? "" : " from an expert"}, so this dataset has no R* value on the map.</p>`;
-    if (rs.length > 1 || rs[0].source) h += `<details${rs.length <= 4 ? " open" : ""}><summary>${rs.length} R* assessment${rs.length === 1 ? "" : "s"} on record</summary><table>${rs.map(row).join("")}</table></details>`;
+    }
   }
   if (us.length) {
-    h += `<h3>UReDI priority</h3>`;
-    if (n.uredi !== null) h += `<div class="score">${n.uredi} <span class="muted" style="font-size:13px;font-weight:400">of 100 · ${n.uredi >= 65 ? "Critical" : n.uredi >= 40 ? "High" : n.uredi >= 20 ? "Moderate" : "Low"} priority · ${esc(aggLabel())} of ${n.urediN}</span></div>`;
-    else h += `<p class="muted">No complete UReDI assessment by a scorer.</p>`;
-    h += `<details${us.length <= 4 ? " open" : ""}><summary>${us.length} UReDI assessment${us.length === 1 ? "" : "s"} on record</summary><table>${us.map(row).join("")}</table></details>`;
+    h += `<h3>UReDI priority</h3>` + head("uredi", "priority score");
+    h += `<table><tr><th style="text-align:left">Assessment</th><th style="text-align:left">UReDI</th></tr>` + us.map(r => `<tr><td>${who(r)}${r.triplet ? `<div class="muted" style="font-size:11px">U, RD*, I*: ${esc(r.triplet)}</div>` : ""}</td><td>${r.score === null ? '<span class="muted">not scored</span>' : `<b>${r.score}</b>`}${r.tier ? `<div class="muted" style="font-size:11px">${esc(r.tier)}</div>` : ""}<div class="muted" style="font-size:11px">${esc(r.date)}</div></td></tr>`).join("") + "</table>";
   }
   return h;
 }
@@ -1039,14 +1102,21 @@ function detail(n) {
   let h = `<h2>${esc(n.name)}</h2><div class="sub"><span class="pill">${TYPES[n.type].label}</span>${n.subtype ? `<span class="pill">${esc(n.subtype)}</span>` : ""}<span class="pill"><span class="dot" style="background:${comColor(n.community)}"></span>${esc(state.communities[n.community].label)}</span><span class="muted">${esc(n.id)}</span></div>`;
   if (n.desc) h += `<p>${esc(n.desc)}</p>`;
   if (n.type === "datasets" && n.reviews.length) h += assessmentsHtml(n);
+  if (n.type === "datasets") h += chainHtml(n);
   if ($("mode").value === "cascade") h += cascadeHtml(n);
   h += `<h3>Criticality</h3><table><tr><td>Datasets downstream</td><td>${n.reach}${n.reach ? ": " + n.downstream.sort((a, b) => a.short.localeCompare(b.short)).map(d => `<a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a>`).join(", ") : ""}</td></tr><tr><td>Direct dependents</td><td>${n.direct}</td></tr><tr><td>Chance of failure (rough)</td><td>${n.like ? `${n.like.p.toFixed(2)} <span class="muted">from ${esc(n.like.why)}</span>` : `<span class="muted">no field to base it on</span>`}</td></tr><tr><td>Risk-weighted</td><td>${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr></table>`;
   h += `<h3>Links (${n.degree})</h3>`;
-  const groups = d3.groups(n.links.map(l => ({ l, other: l.source.id === n.id ? l.target : l.source })), d => d.other.type);
-  groups.sort((a, b) => TYPE_KEYS.indexOf(a[0]) - TYPE_KEYS.indexOf(b[0])).forEach(([type, items]) => {
-    items.sort((a, b) => a.other.short.localeCompare(b.other.short)).forEach(({ l, other }) => {
-      const rels = l.rels.map(r => (r.from === n.id ? "→ " : "← ") + r.label + (r.criticality ? ` (${r.criticality.toLowerCase()})` : ""));
-      h += `<div class="nb"><span class="muted">${TYPES[type].label}</span><a data-go="${esc(other.id)}">${esc(other.short)}</a><span class="rel">${rels.slice(0, 3).map(esc).join("<br>")}${rels.length > 3 ? `<br>+${rels.length - 3} more` : ""}</span></div>`;
+  // grouped by kind of relationship: all direct inputs together, everything built from it together, and so on
+  const rels = n.links.flatMap(l => l.rels.map(r => ({ r, other: l.source.id === n.id ? l.target : l.source, out: r.from === n.id })));
+  const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+  const groups = d3.groups(rels, d => (d.out ? "" : "←") + d.r.label).sort((a, b) => (b[1][0].r.dependency ? 1 : 0) - (a[1][0].r.dependency ? 1 : 0) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  // heading wording: "Direct input of" lists what this record feeds; "Built from" lists what it is made from
+  const heading = (label, out) => { const l = label.toLowerCase(); if (/^built from it/.test(l)) return out ? "Built from" : "Built from it"; return cap(label) + (out || /\b(it|by|against|in)$/.test(l) ? "" : " of"); };
+  groups.forEach(([, items]) => {
+    const first = items[0];
+    h += `<div style="font:600 12px var(--f-display);margin:10px 0 2px">${esc(heading(first.r.label, first.out))} <span class="muted" style="font-weight:400">(${items.length})${first.r.dependency ? "" : " · link, not a dependency"}</span></div>`;
+    items.sort((a, b) => TYPE_KEYS.indexOf(a.other.type) - TYPE_KEYS.indexOf(b.other.type) || a.other.short.localeCompare(b.other.short)).forEach(({ r, other }) => {
+      h += `<div class="nb"><span class="muted">${TYPES[other.type].label}</span><a data-go="${esc(other.id)}">${esc(other.short)}</a><span class="rel">${r.criticality ? esc(r.criticality.toLowerCase()) : ""}</span></div>`;
     });
   });
   const rows = flatten(n.node, "", []);
@@ -1097,7 +1167,14 @@ function render(data) {
   Object.assign(state, fromJsonLd(data));
   if (!state.nodes.length) throw new Error("the file has no dataset, person, organization, system, instrument, platform or funding source records");
   // labels shown before anything is selected: on a small graph every dataset and organization; on a large one the assessed datasets and the best-connected records
-  state.labelled = new Set(state.nodes.length <= 120 ? state.nodes.filter(n => n.type === "datasets" || n.type === "organizations").map(n => n.id)
+  state.chain = { providers: new Map(), dependents: new Map() };            // every dependency, whatever its criticality
+  for (const d of state.deps) {
+    if (!state.byId.has(d.source) || !state.byId.has(d.target)) continue;
+    const provider = PROVIDES.test(d.rel) ? d.source : d.target, dependent = provider === d.source ? d.target : d.source;
+    (state.chain.dependents.get(provider) || state.chain.dependents.set(provider, new Set()).get(provider)).add(dependent);
+    (state.chain.providers.get(dependent) || state.chain.providers.set(dependent, new Set()).get(dependent)).add(provider);
+  }
+  state.labelled = new Set(state.nodes.length <= 120 ? state.nodes.filter(n => n.type === "datasets" || n.type === "organizations" || n.type === "archives").map(n => n.id)
     : [...state.nodes.filter(n => n.reviews.length).map(n => n.id), ...[...state.nodes].sort((a, b) => b.degree - a.degree).slice(0, 30).map(n => n.id)]);
   $("notice").style.display = state.meta.synthetic ? "block" : "none";
   $("notice").textContent = "Synthetic. Every organization, dataset, person, score and relationship in this file is invented.";
