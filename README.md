@@ -198,8 +198,9 @@ graph (a pair with several relationships gets a higher weight).
 
 ## Most critical nodes
 
-The side panel ranks nodes by **datasets downstream**: how many datasets would be affected,
-directly or through a chain, if that node failed. It is traced through the merged
+The side panel's "Most critical nodes" table opens ranked by **risk-weighted** (first column), highest
+first; click the "Datasets downstream" heading to rank by that instead. **Datasets downstream** is how
+many datasets would be affected, directly or through a chain, if that node failed. It is traced through the merged
 dependencies only, and only those rated high or critical.
 
 Direction: a dependency record reads "source *relationship* target". The source depends on

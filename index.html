@@ -332,7 +332,7 @@
         <tr><td>Scorer experience</td><td>Counts only the scorers who rated their own experience with the dataset as expert, heavy user, light user or never used. Colors, bands and rankings change to match.</td></tr>
         <tr><td>Communities from, Resolution</td><td>Shown only with "Group by: Louvain community". They change what the grouping is based on and how fine it is.</td></tr>
         <tr><td>Data URL</td><td>The file on the map. You can load another JSON-LD file that follows the same vocabulary.</td></tr>
-        <tr><td>Legend</td><td>Lower left. Click an entity type to show only that type; click more to add them; "Show all" and "Hide all" reset. The arrow at its top right shrinks it.</td></tr>
+        <tr><td>Legend</td><td>Lower left. Click an entity type to show only that type; click more to add them; "Show all" and "Hide all" reset. It starts shrunk to a small "Legend" box; the arrow at its top right opens it and shrinks it again.</td></tr>
         <tr><td>Zoom</td><td>The +, − and fit buttons at the lower right, or scroll. Drag the background to move the map; drag an icon to pull it aside.</td></tr>
         <tr><td>Side panel width</td><td>Drag the short bar on the panel's left edge. Double-click it to reset.</td></tr>
         <tr><td>Ask AI, Get the data</td><td>Top right. "Ask AI" sends a question about the graph to an AI assistant. "Get the data" has the graph and its vocabulary as linked data.</td></tr>
@@ -405,6 +405,7 @@
         <li><b>Only the main dependencies are followed</b>: those rated high or critical. Weaker ones are listed under Links but not followed.</li>
         <li><b>In the workshop data the rating was not judged by a person.</b> It is derived from the kind of relationship: a direct input, processing step, producer, maintainer, main funder or team member is high; an indirect input, validation source or smaller funder is medium; a weak link drops a level. Treat it as a first sorting, not a finding.</li>
         <li><b>Downstream is not likelihood.</b> A long cascade says a lot rests on the record. It does not say the record is likely to fail. Pair it with the scores: a record with much downstream and a high R* (or, for a person, no successor) is where to look first.</li>
+        <li><b>"Most critical nodes"</b> in the overview opens ranked by <b>Risk-weighted</b>: datasets downstream multiplied by a rough chance of failure. It puts first the records that much rests on and that are themselves fragile. Click a column heading to rank by the other figure.</li>
         <li><b>"Chance of failure" and "Risk-weighted"</b> appear where a record has something to base them on (a dataset's R*, a person's recorded risk). They are rough, and mostly filled in for the synthetic data. A dash means nothing recorded says how fragile the record is.</li>
       </ul>
     </section>
@@ -436,7 +437,7 @@
         <tr><td>How do a dataset's scores relate to those of its inputs?</td><td>Click the dataset and read "Scores along the dependency chain".</td></tr>
         <tr><td>If this archive, organization or person failed, what is affected?</td><td>Set "On click, show" to Cascading impact, then find and click the record.</td></tr>
         <tr><td>What does this dataset rely on?</td><td>Click it and read Links, which are grouped by kind of relationship.</td></tr>
-        <tr><td>What do the most datasets rest on?</td><td>Overview, "Most critical nodes", or set "Size by: Downstream datasets" and look for the largest icons.</td></tr>
+        <tr><td>What do the most datasets rest on?</td><td>Overview, "Most critical nodes": click the "Datasets downstream" heading to rank by it. Or set "Size by: Downstream datasets" and look for the largest icons.</td></tr>
         <tr><td>Do experts see it differently?</td><td>Set "Scorer experience" to Expert and watch which datasets change band or lose their score.</td></tr>
         <tr><td>Where is a vulnerable dataset feeding others?</td><td>Set "Color by: R* score", turn on Cascading impact, and click the darkest datasets.</td></tr>
         <tr><td>What has not been assessed?</td><td>The "Not scored" band, and gray datasets with "Color by: R* score".</td></tr>
@@ -1094,11 +1095,11 @@ function legend() {
     if (state.communities.length > 12) h += `<div class="muted" style="padding:3px 0 0 22px">and ${state.communities.length - 12} smaller groups, listed in the panel</div>`;
   }
   // a button in the corner shrinks the legend to its title and brings it back
-  const small = !!state.legendCollapsed;
+  const small = state.legendCollapsed !== false;       // the legend starts shrunk
   const toggle = `<button id="legendToggle" type="button" title="${small ? "Show the legend" : "Shrink the legend"}" aria-label="${small ? "Show the legend" : "Shrink the legend"}" aria-expanded="${!small}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${small ? "M3 10l5-5 5 5" : "M3 6l5 5 5-5"}"/></svg></button>`;
   $("legend").classList.toggle("collapsed", small);
   $("legend").innerHTML = toggle + (small ? "<h3>Legend</h3>" : h);
-  $("legendToggle").onclick = () => { state.legendCollapsed = !state.legendCollapsed; legend(); };
+  $("legendToggle").onclick = () => { state.legendCollapsed = !small; legend(); };
   // With everything showing, a click shows only that type. Once some are hidden, a click adds or removes a type.
   $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => {
     const t = el.dataset.type;
@@ -1149,12 +1150,12 @@ function overview() {
     h += `<div class="nb" style="display:block"><span class="dot" style="background:${comColor(c.index)}"></span> <a data-go="${esc(c.hub.id)}">${esc(c.label)}</a><div class="muted" style="font-size:11.5px">${mix}</div></div>`;
   });
   }
-  const by = state.critSort || "reach";
+  const by = state.critSort || "priority";
   const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
   h += `<h3>Most critical nodes</h3>`;
   if (top.length) {
-    h += `<table class="rank"><tr><th>Node</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th></tr>`;
-    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a> <span class="muted">${TYPES[n.type].label.toLowerCase()}</span></td><td class="num">${n.reach}</td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr>`; });
+    h += `<table class="rank"><tr><th>Node</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th></tr>`;
+    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a> <span class="muted">${TYPES[n.type].label.toLowerCase()}</span></td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td><td class="num">${n.reach}</td></tr>`; });
     h += `</table><p class="muted" style="font-size:11.5px;margin:6px 0 0">Traced through ${state.depsTraced} dependency records. Risk-weighted multiplies by a rough chance of failure taken from each record (R* for datasets, separation risk for people, stability for funding, risk level for systems); "–" means the record has no such field.</p>`;
   } else h += `<p class="muted">No dependency records at this criticality level.</p>`;
   const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
@@ -1465,7 +1466,7 @@ const tour = (() => {
     requestAnimationFrame(place); setTimeout(() => { if (!$("tour").hidden) place(); }, 450);     // again once the toolbar and map have settled
     $("tourNext").focus();
   }
-  function restore() { if (!saved) return; setGroup(saved.group); setMode(saved.mode); select(saved.selected); }
+  function restore() { if (!saved) return; if (saved.legend && state.legendCollapsed === false) { state.legendCollapsed = true; legend(); } setGroup(saved.group); setMode(saved.mode); select(saved.selected); }
   function end() { if ($("tour").hidden) return; restore(); saved = null; $("tour").hidden = true; removeEventListener("resize", place); removeEventListener("keydown", keys, true); $("helpBtn").focus(); }
   function keys(ev) {
     if (ev.key === "Escape") { ev.preventDefault(); end(); }
@@ -1478,8 +1479,8 @@ const tour = (() => {
   function start() {
     if (!state.data) return;
     $("help").close();
-    if (state.legendCollapsed) { state.legendCollapsed = false; legend(); }
-    saved = { mode: modeVal(), selected: state.selected, group: $("groupBy").value };
+    saved = { mode: modeVal(), selected: state.selected, group: $("groupBy").value, legend: state.legendCollapsed !== false };
+    if (saved.legend) { state.legendCollapsed = false; legend(); }             // the tour shows the legend open
     demo = pickDemo(); select(demo.id); list = usable(); select(null);     // the panel has to be drawn once to know which steps apply
     i = 0; $("tour").hidden = false;
     addEventListener("resize", place); addEventListener("keydown", keys, true);
