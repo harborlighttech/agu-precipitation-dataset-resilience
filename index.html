@@ -125,7 +125,6 @@
   .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
   #aiBtn, #dataBtn { display: inline-flex; align-items: center; white-space: nowrap; }
   button .bi { width: 14px; height: 14px; flex: none; fill: currentColor; margin-right: 7px; }
-  .linkhit { stroke: transparent; stroke-width: 12; }
   .link.picked { stroke: var(--secondary); stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
   .link.casc { stroke: var(--c2); stroke-opacity: .95; stroke-width: 2.4; stroke-dasharray: none; }
   .node.hit1 .bg { stroke: var(--c2); stroke-width: 3; }
@@ -267,7 +266,7 @@
 </noscript>
 <main>
   <div id="stage">
-    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="linkhits"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
+    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
     <div id="tip"></div>
     <div id="legend"></div>
     <div id="stats"></div>
@@ -998,15 +997,11 @@ function draw() {
       .call(d3.drag().on("start", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
         .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
         .on("end", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0); d.fx = d.fy = null; }));
-  // a wide invisible line over each link, so a thin line is easy to hover and click
-  d3.select("#linkhits").selectAll("line").data(state.links, d => d.source.id + "|" + d.target.id).join("line").attr("class", "linkhit")
-    .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}`)).on("mouseleave", hideTip);
   d3.select("#hulls").selectAll("path").data(state.communities, d => d.index).join("path").attr("class", "hull");
   d3.select("#hlabels").selectAll("text").data(state.communities, d => d.index).join("text").attr("class", "hull-label").text(d => d.label);
   applyStyles();
 }
 function tick() {
-  d3.select("#linkhits").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
   d3.select("#links").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
   d3.select("#nodes").selectAll("g.node").attr("transform", d => `translate(${d.x},${d.y})`);
   const byColor = $("colorBy").value === "community";
@@ -1021,7 +1016,6 @@ function tick() {
 }
 function applyStyles() {
   const sel = state.selected ? state.byId.get(state.selected) : null;
-  d3.select("#linkhits").selectAll("line").attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null);
   if (state.pickedLink && !sel) {                       // a relationship line is selected: show the line and its two records
     const L = state.pickedLink, ends = new Set([L.source.id, L.target.id]);
     d3.select("#nodes").selectAll("g.node").attr("display", d => state.hidden.has(d.type) ? "none" : null)

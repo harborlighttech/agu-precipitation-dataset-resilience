@@ -218,8 +218,8 @@ record. The scales are a starting point, set in `likelihood()` in `index.html`:
 
 "Size by: Downstream datasets" sizes the nodes by the same count.
 
-Hovering over a line names the relationships between its two records. Lines are not clickable; a
-record's panel lists its links grouped by kind of relationship.
+Lines do not respond to hovering or clicking; a record's panel lists its links grouped by kind of
+relationship.
 
 The "On click, show" toggle (Direct links, the default, or Cascading impact) switches what a click highlights from a node's direct links to
 everything downstream of it: each affected record is marked with the number of steps from the clicked
