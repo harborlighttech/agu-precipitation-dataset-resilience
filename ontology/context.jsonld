@@ -352,6 +352,81 @@
   "pdr:actionDueDate": {
    "@type": "xsd:date"
   },
+  "pdr:doiSource": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:citationSource": {
+   "@type": "xsd:anyURI"
+  },
+  "pdr:hasFileFormat": {
+   "@type": "@id"
+  },
+  "pdr:hasVersion": {
+   "@type": "@id"
+  },
+  "pdr:hasRelatedProduct": {
+   "@type": "@id"
+  },
+  "pdr:metadataConvertedDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:hasMetadataFollowUp": {
+   "@type": "@id"
+  },
+  "pdr:listedArchive": {
+   "@type": "@id"
+  },
+  "pdr:describedArchive": {
+   "@type": "@id"
+  },
+  "pdr:rstarRepository": {
+   "@type": "@id"
+  },
+  "pdr:hasLinkClaim": {
+   "@type": "@id"
+  },
+  "pdr:claimSource": {
+   "@type": "@id"
+  },
+  "pdr:claimTarget": {
+   "@type": "@id"
+  },
+  "pdr:claimedFor": {
+   "@type": "@id"
+  },
+  "pdr:relatedTo": {
+   "@type": "@id"
+  },
+  "pdr:companionOf": {
+   "@type": "@id"
+  },
+  "pdr:predecessor": {
+   "@type": "@id"
+  },
+  "pdr:formerTeamMember": {
+   "@type": "@id"
+  },
+  "pdr:mirroredAt": {
+   "@type": "@id"
+  },
+  "pdr:hasCondition": {
+   "@type": "@id"
+  },
+  "pdr:concernsCondition": {
+   "@type": "@id"
+  },
+  "pdr:fromResearchRun": {
+   "@type": "@id"
+  },
+  "pdr:researchSubject": {
+   "@type": "@id"
+  },
+  "pdr:dataFlowCheckedDate": {
+   "@type": "xsd:date"
+  },
+  "pdr:dataFlowSection": {
+   "@type": "@id"
+  },
   "prov:wasDerivedFrom": {
    "@type": "@id"
   }

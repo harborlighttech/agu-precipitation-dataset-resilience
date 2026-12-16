@@ -47,6 +47,38 @@ relationship was invented to test the viewer.
   the map no longer draws a direct dataset-to-platform link; people's persistent identifiers.
 - **`pidProvider`** is kept, as `pdr:pidProvider` on the DOI's identifier node.
 
+## The workshop data
+
+The page opens on `data/precip.jsonld`, built from the NYCE precipitation workshop's dataset export and
+scores. `docs/decisions/` records every choice behind it. In short:
+
+- 35 datasets and the 641 entities of the export's joined network, plus people, instruments and platforms
+  named only in a dataset's metadata.
+- People are pseudonymized: a person node has a role label and a keyed id, not a name. Scorers appear as
+  "Scorer XXXX" with their experience level; names, emails and ORCIDs in the score files are never read
+  into the output. Free text (notes, evidence, a person's title and status) is kept as the sources have
+  it and can name people, so the graph is pseudonymized, not anonymous.
+- Every assessment is its own `schema:Review`: the web-research suggestion and each scorer's R* and
+  UReDI forms. The page combines scorers' R* scores as the viewer chooses ("R* shown as").
+- Dependencies come from the export's links. Related, companion, predecessor, earlier version, former
+  team member, mirror and contributor are plain links; every other relation type is a dependency, with a
+  criticality derived from the relation type and link strength (marked as derived, not assessed).
+- Evidence items, gap items and research runs are in `data/precip-evidence.jsonld`.
+
+To rebuild from a new export:
+
+```
+PDR_ID_KEY='<the secret key>' python tools/export_to_jsonld.py \
+    --export <path to dataset-export folder> --scores <path to all-scores folder>
+```
+
+Ids are stable from one export to the next. Things other than people get a DOI or a UUID derived from the
+export's own entity id. People and scorers get a keyed UUID, so the same key must be used every time. The
+key is not in this repository and must never be committed; without it, person and scorer ids would change.
+
+Not yet done for the workshop data: the text files for AI assistants (`llms.txt`, `llm/`) and the
+crosswalk still describe the synthetic graph only.
+
 ## Files
 
 | Path | What it is |
@@ -55,7 +87,10 @@ relationship was invented to test the viewer.
 | `data/kg.json` | The knowledge graph as plain JSON (schema 4.0.0), written from the spreadsheet |
 | `data/kg-workbook.xlsx` | The same data as a workbook, one tab per content type |
 | `tools/sheet_to_json.py` | Converts the Google Spreadsheet (or an .xlsx export) to JSON |
-| `data/kg.jsonld` | The same data as JSON-LD (schema.org plus the project vocabulary); the app loads this by default |
+| `data/precip.jsonld` | The workshop graph: the real precipitation datasets, what they depend on and every R* and UReDI assessment. The app opens on this |
+| `data/precip-evidence.jsonld` | Evidence items, gap items, research runs and data-flow text behind the workshop graph |
+| `tools/export_to_jsonld.py` | Builds the two files above from the workshop's dataset export and scores (needs the secret key; see below) |
+| `data/kg.jsonld` | The synthetic test graph as JSON-LD (schema.org plus the project vocabulary); pick "Synthetic test data" under "Graph" |
 | `crosswalk/` | Where each field of the JSON is in the JSON-LD (`index.html`, `crosswalk.csv`) |
 | `tools/build_crosswalk.py` | Rewrites `crosswalk/` from the mapping tables |
 | `ontology/` | The project vocabulary (`precip-dataset-risk.ttl`, `.jsonld`), the JSON-LD context and a readable term list |

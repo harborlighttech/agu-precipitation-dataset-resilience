@@ -220,6 +220,150 @@
    }
   },
   {
+   "@id": "pdr:ProcessingStep",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Processing step",
+   "rdfs:comment": "A method or stage in making a dataset, for example a retrieval algorithm, a quality-control step or a merging step.",
+   "rdfs:subClassOf": {
+    "@id": "schema:Intangible"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:ObservingSystem",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Observing system",
+   "rdfs:comment": "A source of observations that feeds datasets, for example satellite sounder radiances, wind profilers or geostationary infrared imagery.",
+   "rdfs:subClassOf": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:ObservingNetwork",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Observing network",
+   "rdfs:comment": "A network of stations or observers with an operator, for example COOP, ASOS or CoCoRaHS.",
+   "rdfs:subClassOf": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:ReferenceSource",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Reference source",
+   "rdfs:comment": "Something a dataset is checked against, for example neighboring station observations, a climatology or an archive of extremes.",
+   "rdfs:subClassOf": {
+    "@id": "schema:CreativeWork"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:DatasetVersion",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Dataset version",
+   "rdfs:comment": "One version of a dataset, with its label, status, identifier, period and resolution.",
+   "rdfs:subClassOf": {
+    "@id": "schema:Dataset"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:RelatedProduct",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Related product",
+   "rdfs:comment": "A sibling product of a dataset, with a statement of how the two differ.",
+   "rdfs:subClassOf": {
+    "@id": "schema:CreativeWork"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:MetadataFollowUp",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Metadata follow up",
+   "rdfs:comment": "A later answer or note that amended a dataset's metadata after it was first written.",
+   "rdfs:subClassOf": {
+    "@id": "schema:CreativeWork"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:LinkClaim",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Link claim",
+   "rdfs:comment": "One dataset's own statement of a link between two entities: its wording, grouping, strength, note and sources. Two datasets can describe the same link differently; each description is a claim.",
+   "rdfs:subClassOf": {
+    "@id": "schema:Claim"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:FrameworkCondition",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Framework condition",
+   "rdfs:comment": "One scored item of a framework below its variables: a yes/no checklist condition of R*, or a component of UReDI scored against a rubric.",
+   "rdfs:subClassOf": {
+    "@id": "pdr:FrameworkVariable"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:EvidenceItem",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Evidence item",
+   "rdfs:comment": "One piece of web-research evidence bearing on a framework condition for a dataset.",
+   "rdfs:subClassOf": {
+    "@id": "schema:CreativeWork"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:GapItem",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Gap item",
+   "rdfs:comment": "Something the research looked for and did not find, could not see because it is not public, or never searched.",
+   "rdfs:subClassOf": {
+    "@id": "pdr:EvidenceItem"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:ResearchRun",
+   "@type": "rdfs:Class",
+   "rdfs:label": "Research run",
+   "rdfs:comment": "One web-research run: the question asked, when, and the sources it read.",
+   "rdfs:subClassOf": {
+    "@id": "schema:SearchAction"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
    "@id": "pdr:shortName",
    "@type": "rdf:Property",
    "rdfs:label": "Short name",
@@ -7947,6 +8091,2719 @@
    ],
    "schema:rangeIncludes": {
     "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:precipitationBasis",
+   "@type": "rdf:Property",
+   "rdfs:label": "Precipitation basis",
+   "rdfs:comment": "What the precipitation values are based on, for example gauges, radar, satellite passive microwave or reanalysis.",
+   "rdfs:seeAlso": {
+    "@id": "schema:measurementTechnique"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:dataSourceGroup",
+   "@type": "rdf:Property",
+   "rdfs:label": "Data source group",
+   "rdfs:comment": "The broad source group the workshop dashboard files the dataset under, for example gauge-based or satellite.",
+   "rdfs:seeAlso": {
+    "@id": "schema:keywords"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:coverageGroup",
+   "@type": "rdf:Property",
+   "rdfs:label": "Coverage group",
+   "rdfs:comment": "The broad coverage group the workshop dashboard files the dataset under, for example global land or quasi-global.",
+   "rdfs:seeAlso": {
+    "@id": "schema:keywords"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cdrStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cdr status",
+   "rdfs:comment": "Whether, and in what sense, the dataset is a formal Climate Data Record, in the source's words.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:updateStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Update status",
+   "rdfs:comment": "Whether the dataset is still updated and how, in the source's words.",
+   "rdfs:seeAlso": {
+    "@id": "schema:creativeWorkStatus"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:periodOfRecord",
+   "@type": "rdf:Property",
+   "rdfs:label": "Period of record",
+   "rdfs:comment": "The span of time the dataset covers, as worded on the dashboard.",
+   "rdfs:seeAlso": {
+    "@id": "schema:temporalCoverage"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:curatorStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Curator statement",
+   "rdfs:comment": "Who curates the dataset, as worded on the dashboard. May name an office, a team or a person.",
+   "rdfs:seeAlso": {
+    "@id": "schema:maintainer"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:archiveStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Archive statement",
+   "rdfs:comment": "Where the dataset is archived, as worded on the dashboard.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasWebResearch",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has web research",
+   "rdfs:comment": "Whether web research was carried out on the dataset for the workshop.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:fullName",
+   "@type": "rdf:Property",
+   "rdfs:label": "Full name",
+   "rdfs:comment": "The long official name of the dataset.",
+   "rdfs:subPropertyOf": {
+    "@id": "schema:alternateName"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:project",
+   "@type": "rdf:Property",
+   "rdfs:label": "Project",
+   "rdfs:comment": "The programme or project the dataset belongs to.",
+   "rdfs:seeAlso": {
+    "@id": "schema:isPartOf"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:productName",
+   "@type": "rdf:Property",
+   "rdfs:label": "Product name",
+   "rdfs:comment": "The product name the provider uses for the dataset.",
+   "rdfs:subPropertyOf": {
+    "@id": "schema:alternateName"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:doiNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Doi note",
+   "rdfs:comment": "A note on which DOI identifies what, where a dataset has several or none.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:doiSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Doi source",
+   "rdfs:comment": "Where the DOI was found.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:anyURI"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:citationSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Citation source",
+   "rdfs:comment": "Where the recommended citation was found.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:anyURI"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:temporalCoverageNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Temporal coverage note",
+   "rdfs:comment": "A caveat about the dataset's period of record or time sampling.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:earliestObservation",
+   "@type": "rdf:Property",
+   "rdfs:label": "Earliest observation",
+   "rdfs:comment": "The date of the earliest observation in the dataset, where that differs from the stated start.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:recordLength",
+   "@type": "rdf:Property",
+   "rdfs:label": "Record length",
+   "rdfs:comment": "How long the record is.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:otherTemporalResolution",
+   "@type": "rdf:Property",
+   "rdfs:label": "Other temporal resolution",
+   "rdfs:comment": "Another time step the dataset is offered at, and where.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:inputTemporalResolution",
+   "@type": "rdf:Property",
+   "rdfs:label": "Input temporal resolution",
+   "rdfs:comment": "The time step of the inputs the dataset is made from.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:accumulationPeriod",
+   "@type": "rdf:Property",
+   "rdfs:label": "Accumulation period",
+   "rdfs:comment": "The period over which one value is accumulated, for example about 24 hours read at 7 a.m. local time.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:latestDataCheck",
+   "@type": "rdf:Property",
+   "rdfs:label": "Latest data check",
+   "rdfs:comment": "A dated note on how far the data reached when last checked.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:landOceanCoverage",
+   "@type": "rdf:Property",
+   "rdfs:label": "Land ocean coverage",
+   "rdfs:comment": "Whether the dataset covers land, ocean or both.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gridType",
+   "@type": "rdf:Property",
+   "rdfs:label": "Grid type",
+   "rdfs:comment": "The kind of grid the data are on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gridDimensions",
+   "@type": "rdf:Property",
+   "rdfs:label": "Grid dimensions",
+   "rdfs:comment": "The number of grid cells in each direction.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gridSpacingDegrees",
+   "@type": "rdf:Property",
+   "rdfs:label": "Grid spacing degrees",
+   "rdfs:comment": "The grid spacing in degrees.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gridSpacingKm",
+   "@type": "rdf:Property",
+   "rdfs:label": "Grid spacing km",
+   "rdfs:comment": "The approximate grid spacing in kilometres.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:stationCount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Station count",
+   "rdfs:comment": "The number of stations behind the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:countriesCovered",
+   "@type": "rdf:Property",
+   "rdfs:label": "Countries covered",
+   "rdfs:comment": "The countries the dataset covers.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:swathWidth",
+   "@type": "rdf:Property",
+   "rdfs:label": "Swath width",
+   "rdfs:comment": "The width of the satellite swath.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:spatialCoverageNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Spatial coverage note",
+   "rdfs:comment": "A caveat about the dataset's spatial coverage or resolution.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasFileFormat",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has file format",
+   "rdfs:comment": "A file format the dataset is offered in.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:MediaObject"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:fileExtension",
+   "@type": "rdf:Property",
+   "rdfs:label": "File extension",
+   "rdfs:comment": "The file extension of the format.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:MediaObject"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:formatDescription",
+   "@type": "rdf:Property",
+   "rdfs:label": "Format description",
+   "rdfs:comment": "What is offered in the format and where.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:MediaObject"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:formatNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Format note",
+   "rdfs:comment": "A caveat about the dataset's file formats.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:datasetStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Dataset status",
+   "rdfs:comment": "The state of the dataset: ongoing, ended, superseded and so on.",
+   "rdfs:seeAlso": {
+    "@id": "schema:creativeWorkStatus"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:datasetStatusLabel",
+   "@type": "rdf:Property",
+   "rdfs:label": "Dataset status label",
+   "rdfs:comment": "A short label for the dataset's state.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:statusEvidence",
+   "@type": "rdf:Property",
+   "rdfs:label": "Status evidence",
+   "rdfs:comment": "A dated fact that shows the dataset's state.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasVersion",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has version",
+   "rdfs:comment": "A version of the dataset.",
+   "rdfs:seeAlso": {
+    "@id": "schema:hasPart"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:DatasetVersion"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:versionStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Version status",
+   "rdfs:comment": "Whether the version is current, superseded, retired and so on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:DatasetVersion"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasRelatedProduct",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has related product",
+   "rdfs:comment": "A sibling product of the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:RelatedProduct"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:productDifference",
+   "@type": "rdf:Property",
+   "rdfs:label": "Product difference",
+   "rdfs:comment": "How the related product differs from the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:RelatedProduct"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:metadataSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Metadata source",
+   "rdfs:comment": "The file the dataset's description was converted from.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:metadataSourceSection",
+   "@type": "rdf:Property",
+   "rdfs:label": "Metadata source section",
+   "rdfs:comment": "The part of the source the description came from. \"ChatGPT answer\" means the description was drafted by an AI assistant and then checked.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:metadataConvertedDate",
+   "@type": "rdf:Property",
+   "rdfs:label": "Metadata converted date",
+   "rdfs:comment": "The date the description was converted from its source.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:date"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasMetadataFollowUp",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has metadata follow up",
+   "rdfs:comment": "A later answer that amended the dataset's description.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:MetadataFollowUp"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:reviewNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Review note",
+   "rdfs:comment": "A dated note on what was checked or updated in the dataset's description.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:peopleNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "People note",
+   "rdfs:comment": "A note on who leads the dataset and what the sources do not say.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:accessRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Access role",
+   "rdfs:comment": "The part an access point plays: primary, mirror and so on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointType",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint type",
+   "rdfs:comment": "The kind of access point: landing page, S3 bucket, API and so on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointPurpose",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint purpose",
+   "rdfs:comment": "What the access point is for.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointDetails",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint details",
+   "rdfs:comment": "Further details of the access point, as text.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cloudBucket",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cloud bucket",
+   "rdfs:comment": "The cloud storage bucket.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cloudRegion",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cloud region",
+   "rdfs:comment": "The cloud region.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cloudContainer",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cloud container",
+   "rdfs:comment": "The cloud storage container.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cloudStorageAccount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cloud storage account",
+   "rdfs:comment": "The cloud storage account.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:cloudDataset",
+   "@type": "rdf:Property",
+   "rdfs:label": "Cloud dataset",
+   "rdfs:comment": "The dataset name inside a cloud data service.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointFormats",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint formats",
+   "rdfs:comment": "The formats served at the access point.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint status",
+   "rdfs:comment": "Whether the access point is still updated.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointUpdateFrequency",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint update frequency",
+   "rdfs:comment": "How often the access point is updated.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:endpointAccess",
+   "@type": "rdf:Property",
+   "rdfs:label": "Endpoint access",
+   "rdfs:comment": "Who may use the access point and how.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:DataDownload"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:accessNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Access note",
+   "rdfs:comment": "A note on logins and on changes to how the dataset is reached.",
+   "rdfs:seeAlso": {
+    "@id": "schema:conditionsOfAccess"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:listedArchive",
+   "@type": "rdf:Property",
+   "rdfs:label": "Listed archive",
+   "rdfs:comment": "An archive the dashboard names for the dataset.",
+   "rdfs:seeAlso": {
+    "@id": "schema:provider"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Organization"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:describedArchive",
+   "@type": "rdf:Property",
+   "rdfs:label": "Described archive",
+   "rdfs:comment": "An archive the dataset's description names, with its role.",
+   "rdfs:seeAlso": {
+    "@id": "schema:provider"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Organization"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:rstarRepository",
+   "@type": "rdf:Property",
+   "rdfs:label": "Rstar repository",
+   "rdfs:comment": "A repository the R* evidence for the dataset was filed under.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Organization"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:archiveRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Archive role",
+   "rdfs:comment": "The part the archive plays for the dataset: primary, mirror and so on.",
+   "rdfs:seeAlso": {
+    "@id": "schema:roleName"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Role"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:archiveDescription",
+   "@type": "rdf:Property",
+   "rdfs:label": "Archive description",
+   "rdfs:comment": "What the archive holds for the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Role"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:repositoryRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Repository role",
+   "rdfs:comment": "How the repository relates to the dataset in the R* evidence: parent, child or producer site.",
+   "rdfs:seeAlso": {
+    "@id": "schema:roleName"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Role"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:producerStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Producer statement",
+   "rdfs:comment": "Who makes the dataset, in the source's words.",
+   "rdfs:seeAlso": {
+    "@id": "schema:producer"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:producerIsRepository",
+   "@type": "rdf:Property",
+   "rdfs:label": "Producer is repository",
+   "rdfs:comment": "Whether the producer also serves as a repository for the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasArchivePage",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has archive page",
+   "rdfs:comment": "Whether the workshop site has a page of research on the archive or instrument group.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Organization"
+    },
+    {
+     "@id": "pdr:Instrument"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:instrumentRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Instrument role",
+   "rdfs:comment": "The part the instrument category plays in the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Instrument"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:instrumentSummary",
+   "@type": "rdf:Property",
+   "rdfs:label": "Instrument summary",
+   "rdfs:comment": "A summary of the instruments behind the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:instrumentNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Instrument note",
+   "rdfs:comment": "A caveat about the instruments behind the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:inputProductStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Input product statement",
+   "rdfs:comment": "A product the dataset takes as input, as text.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:processingChainStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Processing chain statement",
+   "rdfs:comment": "A stage of the dataset's processing chain, as text.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gaugeAdjustment",
+   "@type": "rdf:Property",
+   "rdfs:label": "Gauge adjustment",
+   "rdfs:comment": "How gauge data are used to adjust the estimates.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:legacyInput",
+   "@type": "rdf:Property",
+   "rdfs:label": "Legacy input",
+   "rdfs:comment": "An input used by an earlier version of the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:instrumentExample",
+   "@type": "rdf:Property",
+   "rdfs:label": "Instrument example",
+   "rdfs:comment": "An example of an instrument behind the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:teamRole",
+   "@type": "rdf:Property",
+   "rdfs:label": "Team role",
+   "rdfs:comment": "The person's role on the dataset, in the source's words.",
+   "rdfs:seeAlso": {
+    "@id": "schema:jobTitle"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Person"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:personStatusNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Person status note",
+   "rdfs:comment": "What the sources say about whether the person is still in the role.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Person"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:processingOrder",
+   "@type": "rdf:Property",
+   "rdfs:label": "Processing order",
+   "rdfs:comment": "The step's place in the processing order, 1 first; steps can share a place.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ProcessingStep"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:processingStage",
+   "@type": "rdf:Property",
+   "rdfs:label": "Processing stage",
+   "rdfs:comment": "The name of the stage the step belongs to.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ProcessingStep"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:ownerStatement",
+   "@type": "rdf:Property",
+   "rdfs:label": "Owner statement",
+   "rdfs:comment": "The organization named for the entity, as text.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Thing"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:linkStrength",
+   "@type": "rdf:Property",
+   "rdfs:label": "Link strength",
+   "rdfs:comment": "How firm the link is: solid, or dashed for a weaker link.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    },
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:relationGroup",
+   "@type": "rdf:Property",
+   "rdfs:label": "Relation group",
+   "rdfs:comment": "The group the workshop site files the link under: inputs, algorithms, distribution, people and so on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    },
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:graphBranch",
+   "@type": "rdf:Property",
+   "rdfs:label": "Graph branch",
+   "rdfs:comment": "The branch of the site's dataset graph that draws the link.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    },
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:linkLayer",
+   "@type": "rdf:Property",
+   "rdfs:label": "Link layer",
+   "rdfs:comment": "Which view the link came from: hub (an entity linked straight to the dataset) or flow (the processing chain).",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    },
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasLinkClaim",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has link claim",
+   "rdfs:comment": "A statement the dependency was built from.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:LinkClaim"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:claimSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Claim source",
+   "rdfs:comment": "The entity at the start of the claimed link.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:claimTarget",
+   "@type": "rdf:Property",
+   "rdfs:label": "Claim target",
+   "rdfs:comment": "The entity at the end of the claimed link.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:claimedFor",
+   "@type": "rdf:Property",
+   "rdfs:label": "Claimed for",
+   "rdfs:comment": "The dataset whose network makes the claim.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:LinkClaim"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Dataset"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:criticalityBasis",
+   "@type": "rdf:Property",
+   "rdfs:label": "Criticality basis",
+   "rdfs:comment": "How the criticality was arrived at: assessed by a person, or derived from the relation type.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:Dependency"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:relatedTo",
+   "@type": "rdf:Property",
+   "rdfs:label": "Related to",
+   "rdfs:comment": "An entity that is related but is not an input.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Thing"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:companionOf",
+   "@type": "rdf:Property",
+   "rdfs:label": "Companion of",
+   "rdfs:comment": "A companion dataset produced alongside this one.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Dataset"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:predecessor",
+   "@type": "rdf:Property",
+   "rdfs:label": "Predecessor",
+   "rdfs:comment": "The dataset or system this one took over from.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Thing"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:formerTeamMember",
+   "@type": "rdf:Property",
+   "rdfs:label": "Former team member",
+   "rdfs:comment": "A person who used to work on the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Thing"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Person"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:mirroredAt",
+   "@type": "rdf:Property",
+   "rdfs:label": "Mirrored at",
+   "rdfs:comment": "A place that holds a copy of the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Thing"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:assessmentSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Assessment source",
+   "rdfs:comment": "Where the assessment came from: the R* Vulnerability Scoring page, the R* Scoring Calculator, the UReDI Calculator, or a suggestion from web research. The R* pages treat unanswered conditions differently, so scores from different sources are not strictly comparable.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:scorerExperience",
+   "@type": "rdf:Property",
+   "rdfs:label": "Scorer experience",
+   "rdfs:comment": "The scorer's experience with the dataset: expert, heavy user, light user or never used.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:experienceSelfRating",
+   "@type": "rdf:Property",
+   "rdfs:label": "Experience self rating",
+   "rdfs:comment": "The scorer's own rating of their experience, from 0 to 10.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:triageTier",
+   "@type": "rdf:Property",
+   "rdfs:label": "Triage tier",
+   "rdfs:comment": "The action tier the R* score falls in: Mirror now, Stabilize and mirror, or Monitor.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:triageThresholds",
+   "@type": "rdf:Property",
+   "rdfs:label": "Triage thresholds",
+   "rdfs:comment": "The score ranges of the framework's tiers.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:VulnerabilityFramework"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:frameworkDefinitionVersion",
+   "@type": "rdf:Property",
+   "rdfs:label": "Framework definition version",
+   "rdfs:comment": "A hash that identifies the exact definitions (categories, weights, titles, points) the assessment was made against.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:VulnerabilityFramework"
+    },
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:hasCondition",
+   "@type": "rdf:Property",
+   "rdfs:label": "Has condition",
+   "rdfs:comment": "A condition or component scored under the variable.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:FrameworkVariable"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:FrameworkCondition"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:conditionPoints",
+   "@type": "rdf:Property",
+   "rdfs:label": "Condition points",
+   "rdfs:comment": "The points the condition is worth.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:FrameworkCondition"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:howToFindEvidence",
+   "@type": "rdf:Property",
+   "rdfs:label": "How to find evidence",
+   "rdfs:comment": "Guidance on how to look for evidence on the condition.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:FrameworkCondition"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:whatCounts",
+   "@type": "rdf:Property",
+   "rdfs:label": "What counts",
+   "rdfs:comment": "What counts as evidence on the condition.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:FrameworkCondition"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:rubricLevel",
+   "@type": "rdf:Property",
+   "rdfs:label": "Rubric level",
+   "rdfs:comment": "The wording of one level of the rubric, with its number.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:FrameworkCondition"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:rubricLevelChosen",
+   "@type": "rdf:Property",
+   "rdfs:label": "Rubric level chosen",
+   "rdfs:comment": "The wording of the rubric level the scorer chose.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:prefilledScore",
+   "@type": "rdf:Property",
+   "rdfs:label": "Prefilled score",
+   "rdfs:comment": "The score the site filled in from web research before the scorer saw the form.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:scoreSetBy",
+   "@type": "rdf:Property",
+   "rdfs:label": "Score set by",
+   "rdfs:comment": "Whether the saved answer was chosen by the scorer or left as the web research had it.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:naSetToZero",
+   "@type": "rdf:Property",
+   "rdfs:label": "Na set to zero",
+   "rdfs:comment": "Whether the condition was unanswered and counted as zero by the calculator.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:scoreBasis",
+   "@type": "rdf:Property",
+   "rdfs:label": "Score basis",
+   "rdfs:comment": "What the suggested score rests on: evidence only for, only against, both, or none.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence status",
+   "rdfs:comment": "Whether the research found evidence on the condition.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceForCount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence for count",
+   "rdfs:comment": "The number of evidence items for the condition.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceAgainstCount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence against count",
+   "rdfs:comment": "The number of evidence items against the condition.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceContextCount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence context count",
+   "rdfs:comment": "The number of evidence items that give context only.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:isNotAssessed",
+   "@type": "rdf:Property",
+   "rdfs:label": "Is not assessed",
+   "rdfs:comment": "Whether the score is \"NA\": the evidence or the scorer did not decide it. Different from a score that is simply absent.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    },
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:priorityScore",
+   "@type": "rdf:Property",
+   "rdfs:label": "Priority score",
+   "rdfs:comment": "The UReDI priority score, 0 to 100.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:priorityTier",
+   "@type": "rdf:Property",
+   "rdfs:label": "Priority tier",
+   "rdfs:comment": "The UReDI priority tier: Critical, High, Moderate or Low.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:tierBands",
+   "@type": "rdf:Property",
+   "rdfs:label": "Tier bands",
+   "rdfs:comment": "The score ranges of the UReDI priority tiers.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:VulnerabilityFramework"
+    },
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:urediTriplet",
+   "@type": "rdf:Property",
+   "rdfs:label": "Uredi triplet",
+   "rdfs:comment": "The three UReDI values U, RD* and I*, in that order.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:urgencyLevel",
+   "@type": "rdf:Property",
+   "rdfs:label": "Urgency level",
+   "rdfs:comment": "U: the urgency of loss, 1 to 5.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:recoveryCostMean",
+   "@type": "rdf:Property",
+   "rdfs:label": "Recovery cost mean",
+   "rdfs:comment": "RDc: the mean of the expertise, storage and processing cost levels.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:recoverabilityDifficulty",
+   "@type": "rdf:Property",
+   "rdfs:label": "Recoverability difficulty",
+   "rdfs:comment": "RD: two thirds structural uniqueness plus one third RDc.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:recoverabilityDifficultyRounded",
+   "@type": "rdf:Property",
+   "rdfs:label": "Recoverability difficulty rounded",
+   "rdfs:comment": "RD*: RD rounded to a whole level.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:importanceSum",
+   "@type": "rdf:Property",
+   "rdfs:label": "Importance sum",
+   "rdfs:comment": "I_raw: the sum of the ten importance levels.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:importanceRounded",
+   "@type": "rdf:Property",
+   "rdfs:label": "Importance rounded",
+   "rdfs:comment": "I*: the mean importance level, rounded.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:rawProduct",
+   "@type": "rdf:Property",
+   "rdfs:label": "Raw product",
+   "rdfs:comment": "U times RD* times I*, before scaling to 0 to 100.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:decimal"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:isComplete",
+   "@type": "rdf:Property",
+   "rdfs:label": "Is complete",
+   "rdfs:comment": "Whether every value needed for the priority score was given.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:componentsScored",
+   "@type": "rdf:Property",
+   "rdfs:label": "Components scored",
+   "rdfs:comment": "How many of the components were scored.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:prefillSource",
+   "@type": "rdf:Property",
+   "rdfs:label": "Prefill source",
+   "rdfs:comment": "Where the pre-filled level came from: which research part or metadata field.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:changedFromPrefill",
+   "@type": "rdf:Property",
+   "rdfs:label": "Changed from prefill",
+   "rdfs:comment": "Whether the scorer's level differs from the pre-filled one.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:suggestionEvidence",
+   "@type": "rdf:Property",
+   "rdfs:label": "Suggestion evidence",
+   "rdfs:comment": "The facts behind a suggested level.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:pointsToWeigh",
+   "@type": "rdf:Property",
+   "rdfs:label": "Points to weigh",
+   "rdfs:comment": "Why the level might be one higher or lower.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Rating"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:toolBuild",
+   "@type": "rdf:Property",
+   "rdfs:label": "Tool build",
+   "rdfs:comment": "The build of the tool the form was made with.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Review"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceStance",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence stance",
+   "rdfs:comment": "Whether the item supports the condition's statement (for), contradicts it (against) or only gives context.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:evidenceConfidence",
+   "@type": "rdf:Property",
+   "rdfs:label": "Evidence confidence",
+   "rdfs:comment": "How much confidence the research places in the item: high, moderate or low.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:countsTowardScore",
+   "@type": "rdf:Property",
+   "rdfs:label": "Counts toward score",
+   "rdfs:comment": "Whether the item counts toward the suggested score (high and moderate confidence do; low does not).",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:boolean"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:concernsCondition",
+   "@type": "rdf:Property",
+   "rdfs:label": "Concerns condition",
+   "rdfs:comment": "The framework condition the evidence bears on.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:FrameworkCondition"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:concernsRepository",
+   "@type": "rdf:Property",
+   "rdfs:label": "Concerns repository",
+   "rdfs:comment": "The repository the evidence is about, for repository conditions.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:fromResearchRun",
+   "@type": "rdf:Property",
+   "rdfs:label": "From research run",
+   "rdfs:comment": "The research run the evidence came from.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "pdr:ResearchRun"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:itemNumber",
+   "@type": "rdf:Property",
+   "rdfs:label": "Item number",
+   "rdfs:comment": "The item's place in its condition's list of evidence.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:EvidenceItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gapStatus",
+   "@type": "rdf:Property",
+   "rdfs:label": "Gap status",
+   "rdfs:comment": "Why there is a gap: searched and none found, not public, or not searched.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:GapItem"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:researchPart",
+   "@type": "rdf:Property",
+   "rdfs:label": "Research part",
+   "rdfs:comment": "The number of the run within the research on its subject.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:researchTopic",
+   "@type": "rdf:Property",
+   "rdfs:label": "Research topic",
+   "rdfs:comment": "The topic of the run.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:subQuestion",
+   "@type": "rdf:Property",
+   "rdfs:label": "Sub question",
+   "rdfs:comment": "A sub-question the run set out to answer.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:searchedOn",
+   "@type": "rdf:Property",
+   "rdfs:label": "Searched on",
+   "rdfs:comment": "A line of search the run followed.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:claimCount",
+   "@type": "rdf:Property",
+   "rdfs:label": "Claim count",
+   "rdfs:comment": "The number of claims the run produced.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:integer"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:researchSubject",
+   "@type": "rdf:Property",
+   "rdfs:label": "Research subject",
+   "rdfs:comment": "The dataset, archive or instrument group the run is about.",
+   "schema:domainIncludes": [
+    {
+     "@id": "pdr:ResearchRun"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:Thing"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:gapsNote",
+   "@type": "rdf:Property",
+   "rdfs:label": "Gaps note",
+   "rdfs:comment": "The note on what the research never searched for the dataset, as Markdown.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:dataFlowSummary",
+   "@type": "rdf:Property",
+   "rdfs:label": "Data flow summary",
+   "rdfs:comment": "A summary of how data flow into and out of the dataset.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:string"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:dataFlowCheckedDate",
+   "@type": "rdf:Property",
+   "rdfs:label": "Data flow checked date",
+   "rdfs:comment": "The date the dataset's data flow was last checked.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "xsd:date"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "urn:org:agu:precip-dataset-risk:vocab"
+   }
+  },
+  {
+   "@id": "pdr:dataFlowSection",
+   "@type": "rdf:Property",
+   "rdfs:label": "Data flow section",
+   "rdfs:comment": "A section of the written explanation of the dataset's data flow.",
+   "schema:domainIncludes": [
+    {
+     "@id": "schema:Dataset"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "schema:CreativeWork"
    },
    "rdfs:isDefinedBy": {
     "@id": "urn:org:agu:precip-dataset-risk:vocab"

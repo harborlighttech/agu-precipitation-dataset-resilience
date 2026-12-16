@@ -464,3 +464,183 @@ actionDescription|D|~schema:description|s|What is to be done.|ev:actionItems[].a
 actionResponsible|O|~schema:agent|schema:Person|The person responsible for the action.|ev:actionItems[].responsible
 actionDueDate|D|~schema:endTime|d|The date the action is due.|ev:actionItems[].dueDate
 actionItemStatus|D|~schema:actionStatus|s|How far the action has got: open, in progress or done.|ev:actionItems[].status
+# ==== Terms added for the real workshop data (dataset export and scores). @Class in the last column is where the term is used.
+# ---- classes
+ProcessingStep|C|schema:Intangible||A method or stage in making a dataset, for example a retrieval algorithm, a quality-control step or a merging step.|
+ObservingSystem|C|schema:Thing||A source of observations that feeds datasets, for example satellite sounder radiances, wind profilers or geostationary infrared imagery.|
+ObservingNetwork|C|schema:Thing||A network of stations or observers with an operator, for example COOP, ASOS or CoCoRaHS.|
+ReferenceSource|C|schema:CreativeWork||Something a dataset is checked against, for example neighboring station observations, a climatology or an archive of extremes.|
+DatasetVersion|C|schema:Dataset||One version of a dataset, with its label, status, identifier, period and resolution.|
+RelatedProduct|C|schema:CreativeWork||A sibling product of a dataset, with a statement of how the two differ.|
+MetadataFollowUp|C|schema:CreativeWork||A later answer or note that amended a dataset's metadata after it was first written.|
+LinkClaim|C|schema:Claim||One dataset's own statement of a link between two entities: its wording, grouping, strength, note and sources. Two datasets can describe the same link differently; each description is a claim.|
+FrameworkCondition|C|FrameworkVariable||One scored item of a framework below its variables: a yes/no checklist condition of R*, or a component of UReDI scored against a rubric.|
+EvidenceItem|C|schema:CreativeWork||One piece of web-research evidence bearing on a framework condition for a dataset.|
+GapItem|C|EvidenceItem||Something the research looked for and did not find, could not see because it is not public, or never searched.|
+ResearchRun|C|schema:SearchAction||One web-research run: the question asked, when, and the sources it read.|
+# ---- dataset card and identification
+precipitationBasis|D|~schema:measurementTechnique|s|What the precipitation values are based on, for example gauges, radar, satellite passive microwave or reanalysis.|@schema:Dataset
+dataSourceGroup|D|~schema:keywords|s|The broad source group the workshop dashboard files the dataset under, for example gauge-based or satellite.|@schema:Dataset
+coverageGroup|D|~schema:keywords|s|The broad coverage group the workshop dashboard files the dataset under, for example global land or quasi-global.|@schema:Dataset
+cdrStatus|D||s|Whether, and in what sense, the dataset is a formal Climate Data Record, in the source's words.|@schema:Dataset
+updateStatus|D|~schema:creativeWorkStatus|s|Whether the dataset is still updated and how, in the source's words.|@schema:Dataset
+periodOfRecord|D|~schema:temporalCoverage|s|The span of time the dataset covers, as worded on the dashboard.|@schema:Dataset
+curatorStatement|D|~schema:maintainer|s|Who curates the dataset, as worded on the dashboard. May name an office, a team or a person.|@schema:Dataset
+archiveStatement|D||s|Where the dataset is archived, as worded on the dashboard.|@schema:Dataset
+hasWebResearch|D||b|Whether web research was carried out on the dataset for the workshop.|@schema:Dataset
+fullName|D|schema:alternateName|s|The long official name of the dataset.|@schema:Dataset
+project|D|~schema:isPartOf|s|The programme or project the dataset belongs to.|@schema:Dataset
+productName|D|schema:alternateName|s|The product name the provider uses for the dataset.|@schema:Dataset
+doiNote|D||s|A note on which DOI identifies what, where a dataset has several or none.|@schema:Dataset
+doiSource|D||u|Where the DOI was found.|@schema:Dataset
+citationSource|D||u|Where the recommended citation was found.|@schema:Dataset
+# ---- time and space
+temporalCoverageNote|D||s|A caveat about the dataset's period of record or time sampling.|@schema:Dataset
+earliestObservation|D||s|The date of the earliest observation in the dataset, where that differs from the stated start.|@schema:Dataset
+recordLength|D||s|How long the record is.|@schema:Dataset
+otherTemporalResolution|D||s|Another time step the dataset is offered at, and where.|@schema:Dataset
+inputTemporalResolution|D||s|The time step of the inputs the dataset is made from.|@schema:Dataset
+accumulationPeriod|D||s|The period over which one value is accumulated, for example about 24 hours read at 7 a.m. local time.|@schema:Dataset
+latestDataCheck|D||s|A dated note on how far the data reached when last checked.|@schema:Dataset
+landOceanCoverage|D||s|Whether the dataset covers land, ocean or both.|@schema:Dataset
+gridType|D||s|The kind of grid the data are on.|@schema:Dataset
+gridDimensions|D||s|The number of grid cells in each direction.|@schema:Dataset
+gridSpacingDegrees|D||s|The grid spacing in degrees.|@schema:Dataset
+gridSpacingKm|D||s|The approximate grid spacing in kilometres.|@schema:Dataset
+stationCount|D||s|The number of stations behind the dataset.|@schema:Dataset
+countriesCovered|D||s|The countries the dataset covers.|@schema:Dataset
+swathWidth|D||s|The width of the satellite swath.|@schema:Dataset
+spatialCoverageNote|D||s|A caveat about the dataset's spatial coverage or resolution.|@schema:Dataset
+# ---- format, status, history
+hasFileFormat|O||schema:MediaObject|A file format the dataset is offered in.|@schema:Dataset
+fileExtension|D||s|The file extension of the format.|@schema:MediaObject
+formatDescription|D||s|What is offered in the format and where.|@schema:MediaObject
+formatNote|D||s|A caveat about the dataset's file formats.|@schema:Dataset
+datasetStatus|D|~schema:creativeWorkStatus|s|The state of the dataset: ongoing, ended, superseded and so on.|@schema:Dataset
+datasetStatusLabel|D||s|A short label for the dataset's state.|@schema:Dataset
+statusEvidence|D||s|A dated fact that shows the dataset's state.|@schema:Dataset
+hasVersion|O|~schema:hasPart|DatasetVersion|A version of the dataset.|@schema:Dataset
+versionStatus|D||s|Whether the version is current, superseded, retired and so on.|@DatasetVersion
+hasRelatedProduct|O||RelatedProduct|A sibling product of the dataset.|@schema:Dataset
+productDifference|D||s|How the related product differs from the dataset.|@RelatedProduct
+# ---- provenance of the metadata
+metadataSource|D||s|The file the dataset's description was converted from.|@schema:Dataset
+metadataSourceSection|D||s|The part of the source the description came from. "ChatGPT answer" means the description was drafted by an AI assistant and then checked.|@schema:Dataset
+metadataConvertedDate|D||d|The date the description was converted from its source.|@schema:Dataset
+hasMetadataFollowUp|O||MetadataFollowUp|A later answer that amended the dataset's description.|@schema:Dataset
+reviewNote|D||s|A dated note on what was checked or updated in the dataset's description.|@schema:Dataset
+peopleNote|D||s|A note on who leads the dataset and what the sources do not say.|@schema:Dataset
+# ---- access and archives
+accessRole|D||s|The part an access point plays: primary, mirror and so on.|@schema:DataDownload
+endpointType|D||s|The kind of access point: landing page, S3 bucket, API and so on.|@schema:DataDownload
+endpointPurpose|D||s|What the access point is for.|@schema:DataDownload
+endpointDetails|D||s|Further details of the access point, as text.|@schema:DataDownload
+cloudBucket|D||s|The cloud storage bucket.|@schema:DataDownload
+cloudRegion|D||s|The cloud region.|@schema:DataDownload
+cloudContainer|D||s|The cloud storage container.|@schema:DataDownload
+cloudStorageAccount|D||s|The cloud storage account.|@schema:DataDownload
+cloudDataset|D||s|The dataset name inside a cloud data service.|@schema:DataDownload
+endpointFormats|D||s|The formats served at the access point.|@schema:DataDownload
+endpointStatus|D||s|Whether the access point is still updated.|@schema:DataDownload
+endpointUpdateFrequency|D||s|How often the access point is updated.|@schema:DataDownload
+endpointAccess|D||s|Who may use the access point and how.|@schema:DataDownload
+accessNote|D|~schema:conditionsOfAccess|s|A note on logins and on changes to how the dataset is reached.|@schema:Dataset
+listedArchive|O|~schema:provider|schema:Organization|An archive the dashboard names for the dataset.|@schema:Dataset
+describedArchive|O|~schema:provider|schema:Organization|An archive the dataset's description names, with its role.|@schema:Dataset
+rstarRepository|O||schema:Organization|A repository the R* evidence for the dataset was filed under.|@schema:Dataset
+archiveRole|D|~schema:roleName|s|The part the archive plays for the dataset: primary, mirror and so on.|@schema:Role
+archiveDescription|D||s|What the archive holds for the dataset.|@schema:Role
+repositoryRole|D|~schema:roleName|s|How the repository relates to the dataset in the R* evidence: parent, child or producer site.|@schema:Role
+producerStatement|D|~schema:producer|s|Who makes the dataset, in the source's words.|@schema:Dataset
+producerIsRepository|D||b|Whether the producer also serves as a repository for the dataset.|@schema:Dataset
+hasArchivePage|D||b|Whether the workshop site has a page of research on the archive or instrument group.|@schema:Organization;@Instrument
+# ---- instruments
+instrumentRole|D||s|The part the instrument category plays in the dataset.|@Instrument
+instrumentSummary|D||s|A summary of the instruments behind the dataset.|@schema:Dataset
+instrumentNote|D||s|A caveat about the instruments behind the dataset.|@schema:Dataset
+inputProductStatement|D||s|A product the dataset takes as input, as text.|@schema:Dataset
+processingChainStatement|D||s|A stage of the dataset's processing chain, as text.|@schema:Dataset
+gaugeAdjustment|D||s|How gauge data are used to adjust the estimates.|@schema:Dataset
+legacyInput|D||s|An input used by an earlier version of the dataset.|@schema:Dataset
+instrumentExample|D||s|An example of an instrument behind the dataset.|@schema:Dataset
+# ---- people and network entities
+teamRole|D|~schema:jobTitle|s|The person's role on the dataset, in the source's words.|@schema:Person
+personStatusNote|D||s|What the sources say about whether the person is still in the role.|@schema:Person
+processingOrder|D||i|The step's place in the processing order, 1 first; steps can share a place.|@ProcessingStep
+processingStage|D||s|The name of the stage the step belongs to.|@ProcessingStep
+ownerStatement|D||s|The organization named for the entity, as text.|@schema:Thing
+# ---- links
+linkStrength|D||s|How firm the link is: solid, or dashed for a weaker link.|@Dependency;@LinkClaim
+relationGroup|D||s|The group the workshop site files the link under: inputs, algorithms, distribution, people and so on.|@Dependency;@LinkClaim
+graphBranch|D||s|The branch of the site's dataset graph that draws the link.|@Dependency;@LinkClaim
+linkLayer|D||s|Which view the link came from: hub (an entity linked straight to the dataset) or flow (the processing chain).|@Dependency;@LinkClaim
+hasLinkClaim|O||LinkClaim|A statement the dependency was built from.|@Dependency
+claimSource|O||schema:Thing|The entity at the start of the claimed link.|@LinkClaim
+claimTarget|O||schema:Thing|The entity at the end of the claimed link.|@LinkClaim
+claimedFor|O||schema:Dataset|The dataset whose network makes the claim.|@LinkClaim
+criticalityBasis|D||s|How the criticality was arrived at: assessed by a person, or derived from the relation type.|@Dependency
+relatedTo|O||schema:Thing|An entity that is related but is not an input.|@schema:Thing
+companionOf|O||schema:Dataset|A companion dataset produced alongside this one.|@schema:Dataset
+predecessor|O||schema:Thing|The dataset or system this one took over from.|@schema:Thing
+formerTeamMember|O||schema:Person|A person who used to work on the dataset.|@schema:Thing
+mirroredAt|O||schema:Thing|A place that holds a copy of the dataset.|@schema:Thing
+# ---- assessments: R*
+assessmentSource|D||s|Where the assessment came from: the R* Vulnerability Scoring page, the R* Scoring Calculator, the UReDI Calculator, or a suggestion from web research. The R* pages treat unanswered conditions differently, so scores from different sources are not strictly comparable.|@schema:Review
+scorerExperience|D||s|The scorer's experience with the dataset: expert, heavy user, light user or never used.|@schema:Review
+experienceSelfRating|D||i|The scorer's own rating of their experience, from 0 to 10.|@schema:Review
+triageTier|D||s|The action tier the R* score falls in: Mirror now, Stabilize and mirror, or Monitor.|@schema:Review
+triageThresholds|D||s|The score ranges of the framework's tiers.|@VulnerabilityFramework
+frameworkDefinitionVersion|D||s|A hash that identifies the exact definitions (categories, weights, titles, points) the assessment was made against.|@VulnerabilityFramework;@schema:Review
+hasCondition|O||FrameworkCondition|A condition or component scored under the variable.|@FrameworkVariable
+conditionPoints|D||n|The points the condition is worth.|@FrameworkCondition
+howToFindEvidence|D||s|Guidance on how to look for evidence on the condition.|@FrameworkCondition
+whatCounts|D||s|What counts as evidence on the condition.|@FrameworkCondition
+rubricLevel|D||s|The wording of one level of the rubric, with its number.|@FrameworkCondition
+rubricLevelChosen|D||s|The wording of the rubric level the scorer chose.|@schema:Rating
+prefilledScore|D||n|The score the site filled in from web research before the scorer saw the form.|@schema:Rating
+scoreSetBy|D||s|Whether the saved answer was chosen by the scorer or left as the web research had it.|@schema:Rating
+naSetToZero|D||b|Whether the condition was unanswered and counted as zero by the calculator.|@schema:Rating
+scoreBasis|D||s|What the suggested score rests on: evidence only for, only against, both, or none.|@schema:Rating
+evidenceStatus|D||s|Whether the research found evidence on the condition.|@schema:Rating
+evidenceForCount|D||i|The number of evidence items for the condition.|@schema:Rating
+evidenceAgainstCount|D||i|The number of evidence items against the condition.|@schema:Rating
+evidenceContextCount|D||i|The number of evidence items that give context only.|@schema:Rating
+isNotAssessed|D||b|Whether the score is "NA": the evidence or the scorer did not decide it. Different from a score that is simply absent.|@schema:Rating;@schema:Review
+# ---- assessments: UReDI
+priorityScore|D||n|The UReDI priority score, 0 to 100.|@schema:Review
+priorityTier|D||s|The UReDI priority tier: Critical, High, Moderate or Low.|@schema:Review
+tierBands|D||s|The score ranges of the UReDI priority tiers.|@VulnerabilityFramework;@schema:Review
+urediTriplet|D||s|The three UReDI values U, RD* and I*, in that order.|@schema:Review
+urgencyLevel|D||n|U: the urgency of loss, 1 to 5.|@schema:Review
+recoveryCostMean|D||n|RDc: the mean of the expertise, storage and processing cost levels.|@schema:Review
+recoverabilityDifficulty|D||n|RD: two thirds structural uniqueness plus one third RDc.|@schema:Review
+recoverabilityDifficultyRounded|D||n|RD*: RD rounded to a whole level.|@schema:Review
+importanceSum|D||n|I_raw: the sum of the ten importance levels.|@schema:Review
+importanceRounded|D||n|I*: the mean importance level, rounded.|@schema:Review
+rawProduct|D||n|U times RD* times I*, before scaling to 0 to 100.|@schema:Review
+isComplete|D||b|Whether every value needed for the priority score was given.|@schema:Review
+componentsScored|D||s|How many of the components were scored.|@schema:Review
+prefillSource|D||s|Where the pre-filled level came from: which research part or metadata field.|@schema:Rating
+changedFromPrefill|D||b|Whether the scorer's level differs from the pre-filled one.|@schema:Rating
+suggestionEvidence|D||s|The facts behind a suggested level.|@schema:Rating
+pointsToWeigh|D||s|Why the level might be one higher or lower.|@schema:Rating
+toolBuild|D||s|The build of the tool the form was made with.|@schema:Review
+# ---- evidence file
+evidenceStance|D||s|Whether the item supports the condition's statement (for), contradicts it (against) or only gives context.|@EvidenceItem
+evidenceConfidence|D||s|How much confidence the research places in the item: high, moderate or low.|@EvidenceItem
+countsTowardScore|D||b|Whether the item counts toward the suggested score (high and moderate confidence do; low does not).|@EvidenceItem
+concernsCondition|O||FrameworkCondition|The framework condition the evidence bears on.|@EvidenceItem
+concernsRepository|D||s|The repository the evidence is about, for repository conditions.|@EvidenceItem
+fromResearchRun|O||ResearchRun|The research run the evidence came from.|@EvidenceItem
+itemNumber|D||i|The item's place in its condition's list of evidence.|@EvidenceItem
+gapStatus|D||s|Why there is a gap: searched and none found, not public, or not searched.|@GapItem
+researchPart|D||i|The number of the run within the research on its subject.|@ResearchRun
+researchTopic|D||s|The topic of the run.|@ResearchRun
+subQuestion|D||s|A sub-question the run set out to answer.|@ResearchRun
+searchedOn|D||s|A line of search the run followed.|@ResearchRun
+claimCount|D||i|The number of claims the run produced.|@ResearchRun
+researchSubject|O||schema:Thing|The dataset, archive or instrument group the run is about.|@ResearchRun
+gapsNote|D||s|The note on what the research never searched for the dataset, as Markdown.|@schema:Dataset
+dataFlowSummary|D||s|A summary of how data flow into and out of the dataset.|@schema:Dataset
+dataFlowCheckedDate|D||d|The date the dataset's data flow was last checked.|@schema:Dataset
+dataFlowSection|O||schema:CreativeWork|A section of the written explanation of the dataset's data flow.|@schema:Dataset

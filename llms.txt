@@ -31,6 +31,8 @@ Each record also has its own file at `https://harborlighttech.github.io/agu-prec
 
 ## The graph itself: linked data anyone can reuse
 
+- [The workshop graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip.jsonld): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment. This is what the web page opens on. People are pseudonymized. Large (about 4 MB). The other files in this index summarize the synthetic test graph, not this one.
+- [Evidence for the workshop graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip-evidence.jsonld): evidence items, gap items and research runs; large (about 5 MB)
 - [The graph (JSON-LD)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.
 - [How to reuse the graph](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/llm/reuse.md): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples
 - [Vocabulary (Turtle)](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl): definitions of the project's own classes and properties (prefix pdr); also as [a page](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/) and [JSON-LD](https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld)

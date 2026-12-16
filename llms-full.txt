@@ -111,7 +111,9 @@ The whole knowledge graph is one public JSON-LD file. Anyone may load it into an
 library or a script. This page says where it is and how to read it.
 
 ## Addresses
-- The graph: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld  (68 records, 103 dependencies)
+- The graph described by the files beside this one: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.jsonld  (68 records, 103 dependencies)
+- The workshop graph (real precipitation datasets, pseudonymized people, every R* and UReDI assessment): https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip.jsonld
+- The evidence behind the workshop graph (evidence items, gap items, research runs; large): https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip-evidence.jsonld
 - The vocabulary (definitions of this project's own classes and properties):
   - as a page: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/
   - as Turtle: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl

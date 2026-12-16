@@ -115,6 +115,78 @@ pdr:FrameworkVariable a rdfs:Class ;
     rdfs:subClassOf schema:DefinedTerm ;
     rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
 
+pdr:ProcessingStep a rdfs:Class ;
+    rdfs:label "Processing step" ;
+    rdfs:comment "A method or stage in making a dataset, for example a retrieval algorithm, a quality-control step or a merging step." ;
+    rdfs:subClassOf schema:Intangible ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:ObservingSystem a rdfs:Class ;
+    rdfs:label "Observing system" ;
+    rdfs:comment "A source of observations that feeds datasets, for example satellite sounder radiances, wind profilers or geostationary infrared imagery." ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:ObservingNetwork a rdfs:Class ;
+    rdfs:label "Observing network" ;
+    rdfs:comment "A network of stations or observers with an operator, for example COOP, ASOS or CoCoRaHS." ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:ReferenceSource a rdfs:Class ;
+    rdfs:label "Reference source" ;
+    rdfs:comment "Something a dataset is checked against, for example neighboring station observations, a climatology or an archive of extremes." ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:DatasetVersion a rdfs:Class ;
+    rdfs:label "Dataset version" ;
+    rdfs:comment "One version of a dataset, with its label, status, identifier, period and resolution." ;
+    rdfs:subClassOf schema:Dataset ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:RelatedProduct a rdfs:Class ;
+    rdfs:label "Related product" ;
+    rdfs:comment "A sibling product of a dataset, with a statement of how the two differ." ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:MetadataFollowUp a rdfs:Class ;
+    rdfs:label "Metadata follow up" ;
+    rdfs:comment "A later answer or note that amended a dataset's metadata after it was first written." ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:LinkClaim a rdfs:Class ;
+    rdfs:label "Link claim" ;
+    rdfs:comment "One dataset's own statement of a link between two entities: its wording, grouping, strength, note and sources. Two datasets can describe the same link differently; each description is a claim." ;
+    rdfs:subClassOf schema:Claim ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:FrameworkCondition a rdfs:Class ;
+    rdfs:label "Framework condition" ;
+    rdfs:comment "One scored item of a framework below its variables: a yes/no checklist condition of R*, or a component of UReDI scored against a rubric." ;
+    rdfs:subClassOf pdr:FrameworkVariable ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:EvidenceItem a rdfs:Class ;
+    rdfs:label "Evidence item" ;
+    rdfs:comment "One piece of web-research evidence bearing on a framework condition for a dataset." ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:GapItem a rdfs:Class ;
+    rdfs:label "Gap item" ;
+    rdfs:comment "Something the research looked for and did not find, could not see because it is not public, or never searched." ;
+    rdfs:subClassOf pdr:EvidenceItem ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:ResearchRun a rdfs:Class ;
+    rdfs:label "Research run" ;
+    rdfs:comment "One web-research run: the question asked, when, and the sources it read." ;
+    rdfs:subClassOf schema:SearchAction ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
 # ---- Properties
 
 pdr:shortName a rdf:Property ;
@@ -3202,4 +3274,1107 @@ pdr:actionItemStatus a rdf:Property ;
     rdfs:seeAlso schema:actionStatus ;
     schema:domainIncludes pdr:ActionItem ;
     schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:precipitationBasis a rdf:Property ;
+    rdfs:label "Precipitation basis" ;
+    rdfs:comment "What the precipitation values are based on, for example gauges, radar, satellite passive microwave or reanalysis." ;
+    rdfs:seeAlso schema:measurementTechnique ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:dataSourceGroup a rdf:Property ;
+    rdfs:label "Data source group" ;
+    rdfs:comment "The broad source group the workshop dashboard files the dataset under, for example gauge-based or satellite." ;
+    rdfs:seeAlso schema:keywords ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:coverageGroup a rdf:Property ;
+    rdfs:label "Coverage group" ;
+    rdfs:comment "The broad coverage group the workshop dashboard files the dataset under, for example global land or quasi-global." ;
+    rdfs:seeAlso schema:keywords ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cdrStatus a rdf:Property ;
+    rdfs:label "Cdr status" ;
+    rdfs:comment "Whether, and in what sense, the dataset is a formal Climate Data Record, in the source's words." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:updateStatus a rdf:Property ;
+    rdfs:label "Update status" ;
+    rdfs:comment "Whether the dataset is still updated and how, in the source's words." ;
+    rdfs:seeAlso schema:creativeWorkStatus ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:periodOfRecord a rdf:Property ;
+    rdfs:label "Period of record" ;
+    rdfs:comment "The span of time the dataset covers, as worded on the dashboard." ;
+    rdfs:seeAlso schema:temporalCoverage ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:curatorStatement a rdf:Property ;
+    rdfs:label "Curator statement" ;
+    rdfs:comment "Who curates the dataset, as worded on the dashboard. May name an office, a team or a person." ;
+    rdfs:seeAlso schema:maintainer ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:archiveStatement a rdf:Property ;
+    rdfs:label "Archive statement" ;
+    rdfs:comment "Where the dataset is archived, as worded on the dashboard." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasWebResearch a rdf:Property ;
+    rdfs:label "Has web research" ;
+    rdfs:comment "Whether web research was carried out on the dataset for the workshop." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:fullName a rdf:Property ;
+    rdfs:label "Full name" ;
+    rdfs:comment "The long official name of the dataset." ;
+    rdfs:subPropertyOf schema:alternateName ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:project a rdf:Property ;
+    rdfs:label "Project" ;
+    rdfs:comment "The programme or project the dataset belongs to." ;
+    rdfs:seeAlso schema:isPartOf ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:productName a rdf:Property ;
+    rdfs:label "Product name" ;
+    rdfs:comment "The product name the provider uses for the dataset." ;
+    rdfs:subPropertyOf schema:alternateName ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:doiNote a rdf:Property ;
+    rdfs:label "Doi note" ;
+    rdfs:comment "A note on which DOI identifies what, where a dataset has several or none." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:doiSource a rdf:Property ;
+    rdfs:label "Doi source" ;
+    rdfs:comment "Where the DOI was found." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:anyURI ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:citationSource a rdf:Property ;
+    rdfs:label "Citation source" ;
+    rdfs:comment "Where the recommended citation was found." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:anyURI ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:temporalCoverageNote a rdf:Property ;
+    rdfs:label "Temporal coverage note" ;
+    rdfs:comment "A caveat about the dataset's period of record or time sampling." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:earliestObservation a rdf:Property ;
+    rdfs:label "Earliest observation" ;
+    rdfs:comment "The date of the earliest observation in the dataset, where that differs from the stated start." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:recordLength a rdf:Property ;
+    rdfs:label "Record length" ;
+    rdfs:comment "How long the record is." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:otherTemporalResolution a rdf:Property ;
+    rdfs:label "Other temporal resolution" ;
+    rdfs:comment "Another time step the dataset is offered at, and where." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:inputTemporalResolution a rdf:Property ;
+    rdfs:label "Input temporal resolution" ;
+    rdfs:comment "The time step of the inputs the dataset is made from." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:accumulationPeriod a rdf:Property ;
+    rdfs:label "Accumulation period" ;
+    rdfs:comment "The period over which one value is accumulated, for example about 24 hours read at 7 a.m. local time." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:latestDataCheck a rdf:Property ;
+    rdfs:label "Latest data check" ;
+    rdfs:comment "A dated note on how far the data reached when last checked." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:landOceanCoverage a rdf:Property ;
+    rdfs:label "Land ocean coverage" ;
+    rdfs:comment "Whether the dataset covers land, ocean or both." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gridType a rdf:Property ;
+    rdfs:label "Grid type" ;
+    rdfs:comment "The kind of grid the data are on." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gridDimensions a rdf:Property ;
+    rdfs:label "Grid dimensions" ;
+    rdfs:comment "The number of grid cells in each direction." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gridSpacingDegrees a rdf:Property ;
+    rdfs:label "Grid spacing degrees" ;
+    rdfs:comment "The grid spacing in degrees." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gridSpacingKm a rdf:Property ;
+    rdfs:label "Grid spacing km" ;
+    rdfs:comment "The approximate grid spacing in kilometres." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:stationCount a rdf:Property ;
+    rdfs:label "Station count" ;
+    rdfs:comment "The number of stations behind the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:countriesCovered a rdf:Property ;
+    rdfs:label "Countries covered" ;
+    rdfs:comment "The countries the dataset covers." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:swathWidth a rdf:Property ;
+    rdfs:label "Swath width" ;
+    rdfs:comment "The width of the satellite swath." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:spatialCoverageNote a rdf:Property ;
+    rdfs:label "Spatial coverage note" ;
+    rdfs:comment "A caveat about the dataset's spatial coverage or resolution." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasFileFormat a rdf:Property ;
+    rdfs:label "Has file format" ;
+    rdfs:comment "A file format the dataset is offered in." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:MediaObject ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:fileExtension a rdf:Property ;
+    rdfs:label "File extension" ;
+    rdfs:comment "The file extension of the format." ;
+    schema:domainIncludes schema:MediaObject ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:formatDescription a rdf:Property ;
+    rdfs:label "Format description" ;
+    rdfs:comment "What is offered in the format and where." ;
+    schema:domainIncludes schema:MediaObject ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:formatNote a rdf:Property ;
+    rdfs:label "Format note" ;
+    rdfs:comment "A caveat about the dataset's file formats." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:datasetStatus a rdf:Property ;
+    rdfs:label "Dataset status" ;
+    rdfs:comment "The state of the dataset: ongoing, ended, superseded and so on." ;
+    rdfs:seeAlso schema:creativeWorkStatus ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:datasetStatusLabel a rdf:Property ;
+    rdfs:label "Dataset status label" ;
+    rdfs:comment "A short label for the dataset's state." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:statusEvidence a rdf:Property ;
+    rdfs:label "Status evidence" ;
+    rdfs:comment "A dated fact that shows the dataset's state." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasVersion a rdf:Property ;
+    rdfs:label "Has version" ;
+    rdfs:comment "A version of the dataset." ;
+    rdfs:seeAlso schema:hasPart ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes pdr:DatasetVersion ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:versionStatus a rdf:Property ;
+    rdfs:label "Version status" ;
+    rdfs:comment "Whether the version is current, superseded, retired and so on." ;
+    schema:domainIncludes pdr:DatasetVersion ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasRelatedProduct a rdf:Property ;
+    rdfs:label "Has related product" ;
+    rdfs:comment "A sibling product of the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes pdr:RelatedProduct ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:productDifference a rdf:Property ;
+    rdfs:label "Product difference" ;
+    rdfs:comment "How the related product differs from the dataset." ;
+    schema:domainIncludes pdr:RelatedProduct ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:metadataSource a rdf:Property ;
+    rdfs:label "Metadata source" ;
+    rdfs:comment "The file the dataset's description was converted from." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:metadataSourceSection a rdf:Property ;
+    rdfs:label "Metadata source section" ;
+    rdfs:comment "The part of the source the description came from. \"ChatGPT answer\" means the description was drafted by an AI assistant and then checked." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:metadataConvertedDate a rdf:Property ;
+    rdfs:label "Metadata converted date" ;
+    rdfs:comment "The date the description was converted from its source." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:date ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasMetadataFollowUp a rdf:Property ;
+    rdfs:label "Has metadata follow up" ;
+    rdfs:comment "A later answer that amended the dataset's description." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes pdr:MetadataFollowUp ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:reviewNote a rdf:Property ;
+    rdfs:label "Review note" ;
+    rdfs:comment "A dated note on what was checked or updated in the dataset's description." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:peopleNote a rdf:Property ;
+    rdfs:label "People note" ;
+    rdfs:comment "A note on who leads the dataset and what the sources do not say." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:accessRole a rdf:Property ;
+    rdfs:label "Access role" ;
+    rdfs:comment "The part an access point plays: primary, mirror and so on." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointType a rdf:Property ;
+    rdfs:label "Endpoint type" ;
+    rdfs:comment "The kind of access point: landing page, S3 bucket, API and so on." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointPurpose a rdf:Property ;
+    rdfs:label "Endpoint purpose" ;
+    rdfs:comment "What the access point is for." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointDetails a rdf:Property ;
+    rdfs:label "Endpoint details" ;
+    rdfs:comment "Further details of the access point, as text." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cloudBucket a rdf:Property ;
+    rdfs:label "Cloud bucket" ;
+    rdfs:comment "The cloud storage bucket." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cloudRegion a rdf:Property ;
+    rdfs:label "Cloud region" ;
+    rdfs:comment "The cloud region." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cloudContainer a rdf:Property ;
+    rdfs:label "Cloud container" ;
+    rdfs:comment "The cloud storage container." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cloudStorageAccount a rdf:Property ;
+    rdfs:label "Cloud storage account" ;
+    rdfs:comment "The cloud storage account." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:cloudDataset a rdf:Property ;
+    rdfs:label "Cloud dataset" ;
+    rdfs:comment "The dataset name inside a cloud data service." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointFormats a rdf:Property ;
+    rdfs:label "Endpoint formats" ;
+    rdfs:comment "The formats served at the access point." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointStatus a rdf:Property ;
+    rdfs:label "Endpoint status" ;
+    rdfs:comment "Whether the access point is still updated." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointUpdateFrequency a rdf:Property ;
+    rdfs:label "Endpoint update frequency" ;
+    rdfs:comment "How often the access point is updated." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:endpointAccess a rdf:Property ;
+    rdfs:label "Endpoint access" ;
+    rdfs:comment "Who may use the access point and how." ;
+    schema:domainIncludes schema:DataDownload ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:accessNote a rdf:Property ;
+    rdfs:label "Access note" ;
+    rdfs:comment "A note on logins and on changes to how the dataset is reached." ;
+    rdfs:seeAlso schema:conditionsOfAccess ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:listedArchive a rdf:Property ;
+    rdfs:label "Listed archive" ;
+    rdfs:comment "An archive the dashboard names for the dataset." ;
+    rdfs:seeAlso schema:provider ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:Organization ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:describedArchive a rdf:Property ;
+    rdfs:label "Described archive" ;
+    rdfs:comment "An archive the dataset's description names, with its role." ;
+    rdfs:seeAlso schema:provider ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:Organization ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:rstarRepository a rdf:Property ;
+    rdfs:label "Rstar repository" ;
+    rdfs:comment "A repository the R* evidence for the dataset was filed under." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:Organization ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:archiveRole a rdf:Property ;
+    rdfs:label "Archive role" ;
+    rdfs:comment "The part the archive plays for the dataset: primary, mirror and so on." ;
+    rdfs:seeAlso schema:roleName ;
+    schema:domainIncludes schema:Role ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:archiveDescription a rdf:Property ;
+    rdfs:label "Archive description" ;
+    rdfs:comment "What the archive holds for the dataset." ;
+    schema:domainIncludes schema:Role ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:repositoryRole a rdf:Property ;
+    rdfs:label "Repository role" ;
+    rdfs:comment "How the repository relates to the dataset in the R* evidence: parent, child or producer site." ;
+    rdfs:seeAlso schema:roleName ;
+    schema:domainIncludes schema:Role ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:producerStatement a rdf:Property ;
+    rdfs:label "Producer statement" ;
+    rdfs:comment "Who makes the dataset, in the source's words." ;
+    rdfs:seeAlso schema:producer ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:producerIsRepository a rdf:Property ;
+    rdfs:label "Producer is repository" ;
+    rdfs:comment "Whether the producer also serves as a repository for the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasArchivePage a rdf:Property ;
+    rdfs:label "Has archive page" ;
+    rdfs:comment "Whether the workshop site has a page of research on the archive or instrument group." ;
+    schema:domainIncludes schema:Organization, pdr:Instrument ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:instrumentRole a rdf:Property ;
+    rdfs:label "Instrument role" ;
+    rdfs:comment "The part the instrument category plays in the dataset." ;
+    schema:domainIncludes pdr:Instrument ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:instrumentSummary a rdf:Property ;
+    rdfs:label "Instrument summary" ;
+    rdfs:comment "A summary of the instruments behind the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:instrumentNote a rdf:Property ;
+    rdfs:label "Instrument note" ;
+    rdfs:comment "A caveat about the instruments behind the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:inputProductStatement a rdf:Property ;
+    rdfs:label "Input product statement" ;
+    rdfs:comment "A product the dataset takes as input, as text." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:processingChainStatement a rdf:Property ;
+    rdfs:label "Processing chain statement" ;
+    rdfs:comment "A stage of the dataset's processing chain, as text." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gaugeAdjustment a rdf:Property ;
+    rdfs:label "Gauge adjustment" ;
+    rdfs:comment "How gauge data are used to adjust the estimates." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:legacyInput a rdf:Property ;
+    rdfs:label "Legacy input" ;
+    rdfs:comment "An input used by an earlier version of the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:instrumentExample a rdf:Property ;
+    rdfs:label "Instrument example" ;
+    rdfs:comment "An example of an instrument behind the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:teamRole a rdf:Property ;
+    rdfs:label "Team role" ;
+    rdfs:comment "The person's role on the dataset, in the source's words." ;
+    rdfs:seeAlso schema:jobTitle ;
+    schema:domainIncludes schema:Person ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:personStatusNote a rdf:Property ;
+    rdfs:label "Person status note" ;
+    rdfs:comment "What the sources say about whether the person is still in the role." ;
+    schema:domainIncludes schema:Person ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:processingOrder a rdf:Property ;
+    rdfs:label "Processing order" ;
+    rdfs:comment "The step's place in the processing order, 1 first; steps can share a place." ;
+    schema:domainIncludes pdr:ProcessingStep ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:processingStage a rdf:Property ;
+    rdfs:label "Processing stage" ;
+    rdfs:comment "The name of the stage the step belongs to." ;
+    schema:domainIncludes pdr:ProcessingStep ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:ownerStatement a rdf:Property ;
+    rdfs:label "Owner statement" ;
+    rdfs:comment "The organization named for the entity, as text." ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:linkStrength a rdf:Property ;
+    rdfs:label "Link strength" ;
+    rdfs:comment "How firm the link is: solid, or dashed for a weaker link." ;
+    schema:domainIncludes pdr:Dependency, pdr:LinkClaim ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:relationGroup a rdf:Property ;
+    rdfs:label "Relation group" ;
+    rdfs:comment "The group the workshop site files the link under: inputs, algorithms, distribution, people and so on." ;
+    schema:domainIncludes pdr:Dependency, pdr:LinkClaim ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:graphBranch a rdf:Property ;
+    rdfs:label "Graph branch" ;
+    rdfs:comment "The branch of the site's dataset graph that draws the link." ;
+    schema:domainIncludes pdr:Dependency, pdr:LinkClaim ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:linkLayer a rdf:Property ;
+    rdfs:label "Link layer" ;
+    rdfs:comment "Which view the link came from: hub (an entity linked straight to the dataset) or flow (the processing chain)." ;
+    schema:domainIncludes pdr:Dependency, pdr:LinkClaim ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasLinkClaim a rdf:Property ;
+    rdfs:label "Has link claim" ;
+    rdfs:comment "A statement the dependency was built from." ;
+    schema:domainIncludes pdr:Dependency ;
+    schema:rangeIncludes pdr:LinkClaim ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:claimSource a rdf:Property ;
+    rdfs:label "Claim source" ;
+    rdfs:comment "The entity at the start of the claimed link." ;
+    schema:domainIncludes pdr:LinkClaim ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:claimTarget a rdf:Property ;
+    rdfs:label "Claim target" ;
+    rdfs:comment "The entity at the end of the claimed link." ;
+    schema:domainIncludes pdr:LinkClaim ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:claimedFor a rdf:Property ;
+    rdfs:label "Claimed for" ;
+    rdfs:comment "The dataset whose network makes the claim." ;
+    schema:domainIncludes pdr:LinkClaim ;
+    schema:rangeIncludes schema:Dataset ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:criticalityBasis a rdf:Property ;
+    rdfs:label "Criticality basis" ;
+    rdfs:comment "How the criticality was arrived at: assessed by a person, or derived from the relation type." ;
+    schema:domainIncludes pdr:Dependency ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:relatedTo a rdf:Property ;
+    rdfs:label "Related to" ;
+    rdfs:comment "An entity that is related but is not an input." ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:companionOf a rdf:Property ;
+    rdfs:label "Companion of" ;
+    rdfs:comment "A companion dataset produced alongside this one." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:Dataset ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:predecessor a rdf:Property ;
+    rdfs:label "Predecessor" ;
+    rdfs:comment "The dataset or system this one took over from." ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:formerTeamMember a rdf:Property ;
+    rdfs:label "Former team member" ;
+    rdfs:comment "A person who used to work on the dataset." ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes schema:Person ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:mirroredAt a rdf:Property ;
+    rdfs:label "Mirrored at" ;
+    rdfs:comment "A place that holds a copy of the dataset." ;
+    schema:domainIncludes schema:Thing ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:assessmentSource a rdf:Property ;
+    rdfs:label "Assessment source" ;
+    rdfs:comment "Where the assessment came from: the R* Vulnerability Scoring page, the R* Scoring Calculator, the UReDI Calculator, or a suggestion from web research. The R* pages treat unanswered conditions differently, so scores from different sources are not strictly comparable." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:scorerExperience a rdf:Property ;
+    rdfs:label "Scorer experience" ;
+    rdfs:comment "The scorer's experience with the dataset: expert, heavy user, light user or never used." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:experienceSelfRating a rdf:Property ;
+    rdfs:label "Experience self rating" ;
+    rdfs:comment "The scorer's own rating of their experience, from 0 to 10." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:triageTier a rdf:Property ;
+    rdfs:label "Triage tier" ;
+    rdfs:comment "The action tier the R* score falls in: Mirror now, Stabilize and mirror, or Monitor." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:triageThresholds a rdf:Property ;
+    rdfs:label "Triage thresholds" ;
+    rdfs:comment "The score ranges of the framework's tiers." ;
+    schema:domainIncludes pdr:VulnerabilityFramework ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:frameworkDefinitionVersion a rdf:Property ;
+    rdfs:label "Framework definition version" ;
+    rdfs:comment "A hash that identifies the exact definitions (categories, weights, titles, points) the assessment was made against." ;
+    schema:domainIncludes pdr:VulnerabilityFramework, schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:hasCondition a rdf:Property ;
+    rdfs:label "Has condition" ;
+    rdfs:comment "A condition or component scored under the variable." ;
+    schema:domainIncludes pdr:FrameworkVariable ;
+    schema:rangeIncludes pdr:FrameworkCondition ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:conditionPoints a rdf:Property ;
+    rdfs:label "Condition points" ;
+    rdfs:comment "The points the condition is worth." ;
+    schema:domainIncludes pdr:FrameworkCondition ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:howToFindEvidence a rdf:Property ;
+    rdfs:label "How to find evidence" ;
+    rdfs:comment "Guidance on how to look for evidence on the condition." ;
+    schema:domainIncludes pdr:FrameworkCondition ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:whatCounts a rdf:Property ;
+    rdfs:label "What counts" ;
+    rdfs:comment "What counts as evidence on the condition." ;
+    schema:domainIncludes pdr:FrameworkCondition ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:rubricLevel a rdf:Property ;
+    rdfs:label "Rubric level" ;
+    rdfs:comment "The wording of one level of the rubric, with its number." ;
+    schema:domainIncludes pdr:FrameworkCondition ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:rubricLevelChosen a rdf:Property ;
+    rdfs:label "Rubric level chosen" ;
+    rdfs:comment "The wording of the rubric level the scorer chose." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:prefilledScore a rdf:Property ;
+    rdfs:label "Prefilled score" ;
+    rdfs:comment "The score the site filled in from web research before the scorer saw the form." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:scoreSetBy a rdf:Property ;
+    rdfs:label "Score set by" ;
+    rdfs:comment "Whether the saved answer was chosen by the scorer or left as the web research had it." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:naSetToZero a rdf:Property ;
+    rdfs:label "Na set to zero" ;
+    rdfs:comment "Whether the condition was unanswered and counted as zero by the calculator." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:scoreBasis a rdf:Property ;
+    rdfs:label "Score basis" ;
+    rdfs:comment "What the suggested score rests on: evidence only for, only against, both, or none." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceStatus a rdf:Property ;
+    rdfs:label "Evidence status" ;
+    rdfs:comment "Whether the research found evidence on the condition." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceForCount a rdf:Property ;
+    rdfs:label "Evidence for count" ;
+    rdfs:comment "The number of evidence items for the condition." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceAgainstCount a rdf:Property ;
+    rdfs:label "Evidence against count" ;
+    rdfs:comment "The number of evidence items against the condition." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceContextCount a rdf:Property ;
+    rdfs:label "Evidence context count" ;
+    rdfs:comment "The number of evidence items that give context only." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:isNotAssessed a rdf:Property ;
+    rdfs:label "Is not assessed" ;
+    rdfs:comment "Whether the score is \"NA\": the evidence or the scorer did not decide it. Different from a score that is simply absent." ;
+    schema:domainIncludes schema:Rating, schema:Review ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:priorityScore a rdf:Property ;
+    rdfs:label "Priority score" ;
+    rdfs:comment "The UReDI priority score, 0 to 100." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:priorityTier a rdf:Property ;
+    rdfs:label "Priority tier" ;
+    rdfs:comment "The UReDI priority tier: Critical, High, Moderate or Low." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:tierBands a rdf:Property ;
+    rdfs:label "Tier bands" ;
+    rdfs:comment "The score ranges of the UReDI priority tiers." ;
+    schema:domainIncludes pdr:VulnerabilityFramework, schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:urediTriplet a rdf:Property ;
+    rdfs:label "Uredi triplet" ;
+    rdfs:comment "The three UReDI values U, RD* and I*, in that order." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:urgencyLevel a rdf:Property ;
+    rdfs:label "Urgency level" ;
+    rdfs:comment "U: the urgency of loss, 1 to 5." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:recoveryCostMean a rdf:Property ;
+    rdfs:label "Recovery cost mean" ;
+    rdfs:comment "RDc: the mean of the expertise, storage and processing cost levels." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:recoverabilityDifficulty a rdf:Property ;
+    rdfs:label "Recoverability difficulty" ;
+    rdfs:comment "RD: two thirds structural uniqueness plus one third RDc." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:recoverabilityDifficultyRounded a rdf:Property ;
+    rdfs:label "Recoverability difficulty rounded" ;
+    rdfs:comment "RD*: RD rounded to a whole level." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:importanceSum a rdf:Property ;
+    rdfs:label "Importance sum" ;
+    rdfs:comment "I_raw: the sum of the ten importance levels." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:importanceRounded a rdf:Property ;
+    rdfs:label "Importance rounded" ;
+    rdfs:comment "I*: the mean importance level, rounded." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:rawProduct a rdf:Property ;
+    rdfs:label "Raw product" ;
+    rdfs:comment "U times RD* times I*, before scaling to 0 to 100." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:decimal ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:isComplete a rdf:Property ;
+    rdfs:label "Is complete" ;
+    rdfs:comment "Whether every value needed for the priority score was given." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:componentsScored a rdf:Property ;
+    rdfs:label "Components scored" ;
+    rdfs:comment "How many of the components were scored." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:prefillSource a rdf:Property ;
+    rdfs:label "Prefill source" ;
+    rdfs:comment "Where the pre-filled level came from: which research part or metadata field." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:changedFromPrefill a rdf:Property ;
+    rdfs:label "Changed from prefill" ;
+    rdfs:comment "Whether the scorer's level differs from the pre-filled one." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:suggestionEvidence a rdf:Property ;
+    rdfs:label "Suggestion evidence" ;
+    rdfs:comment "The facts behind a suggested level." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:pointsToWeigh a rdf:Property ;
+    rdfs:label "Points to weigh" ;
+    rdfs:comment "Why the level might be one higher or lower." ;
+    schema:domainIncludes schema:Rating ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:toolBuild a rdf:Property ;
+    rdfs:label "Tool build" ;
+    rdfs:comment "The build of the tool the form was made with." ;
+    schema:domainIncludes schema:Review ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceStance a rdf:Property ;
+    rdfs:label "Evidence stance" ;
+    rdfs:comment "Whether the item supports the condition's statement (for), contradicts it (against) or only gives context." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:evidenceConfidence a rdf:Property ;
+    rdfs:label "Evidence confidence" ;
+    rdfs:comment "How much confidence the research places in the item: high, moderate or low." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:countsTowardScore a rdf:Property ;
+    rdfs:label "Counts toward score" ;
+    rdfs:comment "Whether the item counts toward the suggested score (high and moderate confidence do; low does not)." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes xsd:boolean ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:concernsCondition a rdf:Property ;
+    rdfs:label "Concerns condition" ;
+    rdfs:comment "The framework condition the evidence bears on." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes pdr:FrameworkCondition ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:concernsRepository a rdf:Property ;
+    rdfs:label "Concerns repository" ;
+    rdfs:comment "The repository the evidence is about, for repository conditions." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:fromResearchRun a rdf:Property ;
+    rdfs:label "From research run" ;
+    rdfs:comment "The research run the evidence came from." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes pdr:ResearchRun ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:itemNumber a rdf:Property ;
+    rdfs:label "Item number" ;
+    rdfs:comment "The item's place in its condition's list of evidence." ;
+    schema:domainIncludes pdr:EvidenceItem ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gapStatus a rdf:Property ;
+    rdfs:label "Gap status" ;
+    rdfs:comment "Why there is a gap: searched and none found, not public, or not searched." ;
+    schema:domainIncludes pdr:GapItem ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:researchPart a rdf:Property ;
+    rdfs:label "Research part" ;
+    rdfs:comment "The number of the run within the research on its subject." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:researchTopic a rdf:Property ;
+    rdfs:label "Research topic" ;
+    rdfs:comment "The topic of the run." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:subQuestion a rdf:Property ;
+    rdfs:label "Sub question" ;
+    rdfs:comment "A sub-question the run set out to answer." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:searchedOn a rdf:Property ;
+    rdfs:label "Searched on" ;
+    rdfs:comment "A line of search the run followed." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:claimCount a rdf:Property ;
+    rdfs:label "Claim count" ;
+    rdfs:comment "The number of claims the run produced." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes xsd:integer ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:researchSubject a rdf:Property ;
+    rdfs:label "Research subject" ;
+    rdfs:comment "The dataset, archive or instrument group the run is about." ;
+    schema:domainIncludes pdr:ResearchRun ;
+    schema:rangeIncludes schema:Thing ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:gapsNote a rdf:Property ;
+    rdfs:label "Gaps note" ;
+    rdfs:comment "The note on what the research never searched for the dataset, as Markdown." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:dataFlowSummary a rdf:Property ;
+    rdfs:label "Data flow summary" ;
+    rdfs:comment "A summary of how data flow into and out of the dataset." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:string ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:dataFlowCheckedDate a rdf:Property ;
+    rdfs:label "Data flow checked date" ;
+    rdfs:comment "The date the dataset's data flow was last checked." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes xsd:date ;
+    rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .
+
+pdr:dataFlowSection a rdf:Property ;
+    rdfs:label "Data flow section" ;
+    rdfs:comment "A section of the written explanation of the dataset's data flow." ;
+    schema:domainIncludes schema:Dataset ;
+    schema:rangeIncludes schema:CreativeWork ;
     rdfs:isDefinedBy <urn:org:agu:precip-dataset-risk:vocab> .

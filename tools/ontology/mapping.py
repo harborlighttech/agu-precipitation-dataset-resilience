@@ -137,11 +137,14 @@ def _rows(name):
 def load():
     """Returns (terms, pathmap). terms: name -> dict. pathmap: (collection, path) -> (key, kind, range)."""
     paths = template_paths()
-    terms, pathmap, problems = {}, {}, []
+    terms, pathmap, problems, explicit = {}, {}, [], {}
 
     def expand(spec, key, kind, rng):
         hits = []
         for one in filter(None, (s.strip() for s in spec.split(";"))):
+            if one.startswith("@"):                      # an explicit domain class, for terms that no template field maps to
+                explicit.setdefault(key.split(":", 1)[1], []).append(one[1:] if ":" in one else PFX + ":" + one[1:])
+                continue
             c, suffix = one.split(":", 1)
             if c == "kg":
                 continue
@@ -162,6 +165,9 @@ def load():
         terms[name] = dict(name=name, kind=kind, parent=parent, range=rng, definition=definition, hits=[])
         if kind != "C":
             terms[name]["hits"] = expand(spec, PFX + ":" + name, kind, rng)
+    for name, classes in explicit.items():
+        MANUAL_DOMAIN.setdefault(name, [])
+        MANUAL_DOMAIN[name] += [c for c in classes if c not in MANUAL_DOMAIN[name]]
     for term, spec in _rows("schema_map.txt"):
         key = term if ":" in term else "schema:" + term
         expand(spec, key, "S", "")

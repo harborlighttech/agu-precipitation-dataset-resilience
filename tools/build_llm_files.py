@@ -292,7 +292,9 @@ REUSE = """# Reusing the graph as linked data (JSON-LD)
 library or a script. This page says where it is and how to read it.
 
 ## Addresses
-- The graph: {base}data/kg.jsonld  ({n_records} records, {n_deps} dependencies)
+- The graph described by the files beside this one: {base}data/kg.jsonld  ({n_records} records, {n_deps} dependencies)
+- The workshop graph (real precipitation datasets, pseudonymized people, every R* and UReDI assessment): {base}data/precip.jsonld
+- The evidence behind the workshop graph (evidence items, gap items, research runs; large): {base}data/precip-evidence.jsonld
 - The vocabulary (definitions of this project's own classes and properties):
   - as a page: {base}ontology/
   - as Turtle: {base}ontology/precip-dataset-risk.ttl
@@ -568,6 +570,8 @@ def build(data, base, outdir):
               f"- [Criticality]({u('llm/criticality.md')}): datasets downstream, chance of failure and risk-weighted rank for every record",
               f"- [Communities]({u('llm/communities.md')}): groups found with the Louvain method, and the links that cross between them", "",
               "## The graph itself: linked data anyone can reuse", "",
+              f"- [The workshop graph (JSON-LD)]({u('data/precip.jsonld')}): the real precipitation datasets assessed at the workshop, what they depend on, and every R* and UReDI assessment. This is what the web page opens on. People are pseudonymized. Large (about 4 MB). The other files in this index summarize the synthetic test graph, not this one.",
+              f"- [Evidence for the workshop graph (JSON-LD)]({u('data/precip-evidence.jsonld')}): evidence items, gap items and research runs; large (about 5 MB)",
               f"- [The graph (JSON-LD)]({u('data/kg.jsonld')}): every record, dependency and R* assessment as RDF, using schema.org and the project vocabulary. This is the file the web page reads. Large; read reuse.md first.",
               f"- [How to reuse the graph]({u('llm/reuse.md')}): where the graph and vocabulary are, how ids, dependencies and R* scores are written, and worked Python and SPARQL examples",
               f"- [Vocabulary (Turtle)]({u('ontology/precip-dataset-risk.ttl')}): definitions of the project's own classes and properties (prefix pdr); also as [a page]({u('ontology/')}) and [JSON-LD]({u('ontology/precip-dataset-risk.jsonld')})",
@@ -589,7 +593,7 @@ def build(data, base, outdir):
     order = ["overview.md", "interpret.md", "reuse.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
     full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
