@@ -129,7 +129,13 @@
   #legend .row.off { opacity: .35; }
   #legend svg { width: 20px; height: 20px; flex: none; cursor: inherit; }
   #legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; margin: 0 2px; }
-  #stats { position: absolute; right: 14px; bottom: 14px; font-size: 11px; font-weight: 500; color: var(--ink2); background: var(--surface); border: 1px solid var(--axis); padding: 4px 9px; border-radius: 999px; }
+  #zoomCtl { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(36,76,90,.12); }
+  #zoomCtl button { all: unset; box-sizing: border-box; width: 36px; height: 34px; display: grid; place-items: center; cursor: pointer; color: var(--primary); font: 600 20px/1 var(--f-display); border-bottom: 1px solid var(--axis); }
+  #zoomCtl button:last-child { border-bottom: 0; }
+  #zoomCtl button:hover { background: var(--mark-bg); }
+  #zoomCtl button:focus-visible { outline: 2px solid var(--secondary); outline-offset: -2px; }
+  #zoomCtl svg { width: 15px; height: 15px; fill: currentColor; }
+  #stats { position: absolute; left: 14px; bottom: 14px; white-space: nowrap; font-size: 11px; font-weight: 500; color: var(--ink2); background: var(--surface); border: 1px solid var(--axis); padding: 4px 9px; border-radius: 999px; }
   #err { padding: 24px; color: #A24B2E; font-weight: 600; display: none; }
 
   /* ---- side panel ---- */
@@ -239,6 +245,11 @@
     <div id="tip"></div>
     <div id="legend"></div>
     <div id="stats"></div>
+    <div id="zoomCtl" role="group" aria-label="Zoom">
+      <button id="zoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
+      <button id="zoomFit" type="button" title="Fit the whole graph in view" aria-label="Fit the whole graph in view"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M32 32C14.300 32 0 46.300 0 64v96c0 17.700 14.300 32 32 32s32-14.300 32-32V96h64c17.700 0 32-14.300 32-32s-14.300-32-32-32H32zM64 352c0-17.700-14.300-32-32-32s-32 14.300-32 32v96c0 17.700 14.300 32 32 32h96c17.700 0 32-14.300 32-32s-14.300-32-32-32H64V352zM320 32c-17.700 0-32 14.300-32 32s14.300 32 32 32h64v64c0 17.700 14.300 32 32 32s32-14.300 32-32V64c0-17.700-14.300-32-32-32H320zM448 352c0-17.700-14.300-32-32-32s-32 14.300-32 32v64H320c-17.700 0-32 14.300-32 32s14.300 32 32 32h96c17.700 0 32-14.300 32-32V352z"/></svg></button>
+    </div>
     <div id="err"></div>
   </div>
   <aside id="panel"></aside>
@@ -291,6 +302,7 @@
         <li><b>Group by R* risk tier.</b> The workshop data opens this way. "Group by: R* risk tier" arranges the map in bands, most urgent on the left: Mirror now (R* 70 and up), Stabilize and mirror (40 to 69), Monitor (below 40). Each scored dataset sits in the band for its tier, drawn larger and shaded by its R* score, together with the people, instruments, processing steps and organizations that belong only to it. Records that serve datasets in more than one tier, such as a shared archive or gauge network, are in "Shared across tiers"; datasets with no scored assessment, and their records, are in "Not scored". Lines that cross between bands are the interesting ones: a "Monitor" dataset built from a "Stabilize and mirror" one inherits its risk. The tier comes from the value chosen in "R* shown as" (the median under "All values"); a dataset whose scorers' values fall in two tiers is flagged in the panel. A band is missing when no dataset is in it. "Group by: Louvain community" returns to groups found from the links alone.</li>
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
         <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
+        <li><b>Zoom.</b> Use the +, − and fit buttons at the lower right of the map, or scroll. The fit button brings the whole graph back into view.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
         <li><b>Scroll</b> to zoom, <b>drag the background</b> to move the map, <b>drag an icon</b> to pull it aside.</li>
@@ -849,7 +861,7 @@ function detectCommunities() {
 
 /* ---------- drawing ---------- */
 const svg = d3.select("#svg"), view = d3.select("#view");
-const zoom = d3.zoom().scaleExtent([0.2, 6]).on("zoom", ev => view.attr("transform", ev.transform));
+const zoom = d3.zoom().scaleExtent([0.05, 8]).on("zoom", ev => view.attr("transform", ev.transform));
 svg.call(zoom).on("click", () => select(null));
 const radius = n => ($("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0) * 6 : 13 + Math.sqrt(n.degree) * 2.6) + (state.tierMode && n.type === "datasets" && n.rstar !== null ? 9 : 0);   // scored datasets stand out in the tier view
 // transform that centers a type's icon in a circle of radius r, filling about 60% of its width
@@ -914,6 +926,9 @@ function layout() {
   state.sim.tick(260);                       // settle before the first paint, then fit the view
   state.sim.on("tick", tick);
 }
+$("zoomIn").onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1.4);
+$("zoomOut").onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.4);
+$("zoomFit").onclick = () => { if (state.data) fit(true); };
 function fit(animate) {
   const { width, height } = $("stage").getBoundingClientRect(), pad = 44;
   const xs = d3.extent(state.nodes, d => d.x), ys = d3.extent(state.nodes, d => d.y);
@@ -1045,6 +1060,7 @@ function legend() {
   $("legend").querySelectorAll("[data-hub]").forEach(el => el.onclick = () => select(el.dataset.hub));
   const basis = $("basis").value === "deps" && !state.tierMode ? `${state.activeLinks} dependency links used` : `${state.links.length} links`;
   $("stats").textContent = state.tierMode ? `${state.nodes.length} nodes · ${basis} · grouped by R* risk tier` : `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
+  $("stats").style.left = (14 + $("legend").offsetWidth + 10) + "px";      // to the right of the legend
 }
 function overview() {
   const m = state.meta;
