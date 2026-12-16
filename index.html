@@ -183,7 +183,7 @@
   .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
   .bar > i { display: block; height: 100%; background: var(--secondary); border-radius: 3px; }
   .score span { letter-spacing: 0; }
-  table.rank { table-layout: fixed; } table.rank th { white-space: normal; vertical-align: bottom; } table.rank th:first-child, table.rank td.who { width: 52%; }
+  table.rank { table-layout: fixed; } table.rank th { white-space: normal; vertical-align: bottom; letter-spacing: .02em; } table.rank th:first-child, table.rank td.who { width: 34%; } table.rank th:last-child { width: 25%; }
   .score { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--primary); }
   details summary { cursor: pointer; color: var(--ink2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-top: 20px; padding: 8px 0; border-top: 1px solid var(--axis); }
   details summary:hover { color: var(--secondary); }
@@ -1151,11 +1151,11 @@ function overview() {
   });
   }
   const by = state.critSort || "priority";
-  const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
+  const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : by === "rstar" ? (b.rstar ?? -1) - (a.rstar ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
   h += `<h3>Most critical nodes</h3>`;
   if (top.length) {
-    h += `<table class="rank"><tr><th>Node</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th></tr>`;
-    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a> <span class="muted">${TYPES[n.type].label.toLowerCase()}</span></td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td><td class="num">${n.reach}</td></tr>`; });
+    h += `<table class="rank"><tr><th>Dataset</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th><th data-sort="rstar" title="The dataset's R* vulnerability score, as set in &quot;R* shown as&quot;. Click to sort.">R* score${by === "rstar" ? " ▾" : ""}</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th></tr>`;
+    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a>${n.type === "datasets" ? "" : ` <span class="muted">${TYPES[n.type].label.toLowerCase()}</span>`}</td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td><td class="num">${n.type === "datasets" && n.rstarAll && n.rstarAll.length ? scoreText(n, "rstar") : "–"}</td><td class="num">${n.reach}</td></tr>`; });
     h += `</table><p class="muted" style="font-size:11.5px;margin:6px 0 0">Traced through ${state.depsTraced} dependency records. Risk-weighted multiplies by a rough chance of failure taken from each record (R* for datasets, separation risk for people, stability for funding, risk level for systems); "–" means the record has no such field.</p>`;
   } else h += `<p class="muted">No dependency records at this criticality level.</p>`;
   const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
