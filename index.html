@@ -56,6 +56,10 @@
   header h1 { font-size: 24px; line-height: 1.15; margin: 2px 0 0; font-weight: 800; letter-spacing: -.028em; color: var(--primary); }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; padding: 10px 20px 12px; background: var(--page); border-top: 1px solid var(--line); }
   .field[hidden] { display: none !important; }
+  .typeall { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 2px 0 6px; font: 600 11px var(--f-display); }
+  .typeall a { cursor: pointer; padding: 2px 8px; border: 1px solid var(--axis); border-radius: 999px; color: var(--secondary); }
+  .typeall a.on { background: var(--mark-bg); border-color: var(--secondary); }
+  .typeall .muted { font-weight: 400; flex-basis: 100%; }
   .field { display: flex; flex-direction: column; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
   .field.grow { flex: 1 1 260px; }
   .field .row { display: flex; gap: 6px; align-items: center; }
@@ -287,7 +291,7 @@
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
         <li><b>Scroll</b> to zoom, <b>drag the background</b> to move the map, <b>drag an icon</b> to pull it aside.</li>
         <li><b>Find</b> jumps to a record by name or id.</li>
-        <li><b>Legend:</b> click an entity type to hide or show it; click a group to jump to its central record.</li>
+        <li><b>Legend:</b> click an entity type to show only that type. While some types are hidden, clicking another adds it or removes it, so you can build up a view such as datasets and archives only. "Show all" brings everything back; "Hide all" clears the map so you can add types one at a time. Click a group to jump to its central record.</li>
         <li><b>Underlined names</b> in the panel are links: click one to move to that record.</li>
       </ul>
       <p><b>What the panel shows for a record</b></p>
@@ -989,7 +993,8 @@ function hideTip() { $("tip").style.display = "none"; }
 /* ---------- legend and side panel ---------- */
 function legend() {
   const byType = $("colorBy").value === "type";
-  let h = "<h3>Entity type (click to hide)</h3>";
+  const present = TYPE_KEYS.filter(t => state.nodes.some(n => n.type === t)), shown = present.filter(t => !state.hidden.has(t));
+  let h = `<h3>Entity type (click to show only)</h3><div class="typeall"><a data-all="show"${shown.length === present.length ? ' class="on"' : ""}>Show all</a><a data-all="hide"${shown.length ? "" : ' class="on"'}>Hide all</a>${shown.length && shown.length < present.length ? `<span class="muted">showing ${shown.length} of ${present.length}; click another to add or remove it</span>` : ""}</div>`;
   TYPE_KEYS.forEach((t, i) => {
     const count = state.nodes.filter(n => n.type === t).length; if (!count) return;
     const fill = byType ? SLOT(i) : "var(--ink3)";
@@ -1010,7 +1015,17 @@ function legend() {
     if (state.communities.length > 12) h += `<div class="muted" style="padding:3px 0 0 22px">and ${state.communities.length - 12} smaller groups, listed in the panel</div>`;
   }
   $("legend").innerHTML = h;
-  $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => { const t = el.dataset.type; state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t); legend(); applyStyles(); tick(); });
+  // With everything showing, a click shows only that type. Once some are hidden, a click adds or removes a type.
+  $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => {
+    const t = el.dataset.type;
+    if (!state.hidden.size) present.forEach(x => { if (x !== t) state.hidden.add(x); });
+    else state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t);
+    legend(); applyStyles(); tick();
+  });
+  $("legend").querySelectorAll("[data-all]").forEach(el => el.onclick = () => {
+    state.hidden.clear(); if (el.dataset.all === "hide") present.forEach(x => state.hidden.add(x));
+    legend(); applyStyles(); tick();
+  });
   $("legend").querySelectorAll("[data-hub]").forEach(el => el.onclick = () => select(el.dataset.hub));
   const basis = $("basis").value === "deps" && !state.tierMode ? `${state.activeLinks} dependency links used` : `${state.links.length} links`;
   $("stats").textContent = state.tierMode ? `${state.nodes.length} nodes · ${basis} · grouped by R* risk tier` : `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
