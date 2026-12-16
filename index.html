@@ -325,7 +325,7 @@
         <tr><td>Find a record</td><td>The box at the top right. Type part of a short name (GHCN-Daily, IMERG), a full name or an id. Click a match, or press Enter, and the page does what clicking that record on the map does.</td></tr>
         <tr><td>Graph</td><td><b>Workshop data</b> is the real assessment of precipitation datasets. <b>Synthetic test data</b> is an invented set for trying the tool; a banner says so when it is shown.</td></tr>
         <tr><td>Group by</td><td>How the map is arranged. <b>R* risk tier</b> puts each scored dataset in a band for its tier. <b>Louvain community</b> groups records that are closely linked. See <a data-to="h-groups">Reading groups</a>.</td></tr>
-        <tr><td>Color by</td><td>What color means: the group, the entity type, the R* score or the UReDI score. With a score, datasets are shaded from pale (low) to dark (high), unscored datasets are gray, and other records are pale gray.</td></tr>
+        <tr><td>Color by</td><td>What color means: the entity type (the default), the group, the R* score or the UReDI score. With a score, datasets are shaded from pale (low) to dark (high), unscored datasets are gray, and other records are pale gray.</td></tr>
         <tr><td>Size by</td><td><b>Downstream datasets</b>: the more datasets depend on a record, the bigger its icon. <b>Number of links</b>: the more relationships it has, the bigger.</td></tr>
         <tr><td>On click, show</td><td><b>Direct links</b> highlights the records one step from the one you click. <b>Cascading impact</b> highlights the datasets that would be affected if it failed. See <a data-to="h-deps">Reading dependencies</a>.</td></tr>
         <tr><td>R* shown as</td><td>What lists show when a dataset has several scores: <b>All values</b> side by side, or the median, mean, highest or lowest. Where the map needs one number (color, band, ranking) it uses your choice, and the median under "All values".</td></tr>
@@ -411,7 +411,7 @@
 
     <section id="h-groups">
       <h3>Reading groups</h3>
-      <p><b>R* risk tier</b> (the workshop data opens this way). The map is arranged in bands, most urgent on the left: Mirror now, Stabilize and mirror, Monitor, then records shared across tiers, then datasets with no score. A scored dataset sits in its tier's band with the records that belong only to it.</p>
+      <p><b>R* risk tier</b> (the workshop data opens this way, colored by entity type; set "Color by" to R* score to shade each dataset by its score). The map is arranged in bands, most urgent on the left: Mirror now, Stabilize and mirror, Monitor, then records shared across tiers, then datasets with no score. A scored dataset sits in its tier's band with the records that belong only to it.</p>
       <ul>
         <li>Lines that cross from one band to another are dependencies between datasets in different tiers. A Monitor dataset with a line into a higher band depends on, or feeds, something more vulnerable.</li>
         <li>"Shared across tiers" holds the records that datasets in more than one tier rely on. They are worth attention because a problem there is not confined to one tier.</li>
@@ -1118,7 +1118,7 @@ function legend() {
 function overview() {
   const m = state.meta;
   let h = `<h2>${esc(m.title || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.updated || "?")}</div>`;
-  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">The guide</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. ${state.tierMode ? "Records are grouped by R* risk tier: each scored dataset sits in the band for its tier with the records that belong only to it, and datasets are shaded by R* score. Use \"Group by\" to switch to Louvain communities." : `Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.`}</p>`;
+  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">The guide</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. ${state.tierMode ? "Records are grouped by R* risk tier: each scored dataset sits in the band for its tier with the records that belong only to it. Set \"Color by\" to R* score to shade datasets by their score, and \"Group by\" to switch to Louvain communities." : `Nodes are grouped by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.`}</p>`;
   if (state.tierMode) {
     h += `<h3>R* risk tiers</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">Each scored dataset is in the band for its R* tier, with the records that belong only to it. The tier comes from the ${esc(aggLabel())} of its scorers' values. Lines between bands are dependencies that cross tiers.</p>`;
     state.communities.forEach(c => {
@@ -1344,9 +1344,9 @@ function render(data) {
   if (!state.nodes.length) throw new Error("the file has no dataset, person, organization, system, instrument, platform or funding source records");
   // labels shown before anything is selected: on a small graph every dataset and organization; on a large one the assessed datasets and the best-connected records
   consolidate();                             // needed now to choose the starting view
-  if (!state.userGrouped) {                  // a graph with R* tiers opens grouped by tier and colored by R*; otherwise by Louvain community
+  if (!state.userGrouped) {                  // a graph with R* tiers opens grouped by tier, otherwise by Louvain community; both open colored by entity type
     const tiered = state.nodes.some(n => n.riskIsTier);
-    $("groupBy").value = tiered ? "tier" : "community"; $("colorBy").value = tiered ? "rstar" : "community";
+    $("groupBy").value = tiered ? "tier" : "community"; $("colorBy").value = "type";
   }
   state.chain = { providers: new Map(), dependents: new Map() };            // every dependency, whatever its criticality
   for (const d of state.deps) {
@@ -1399,7 +1399,7 @@ const tour = (() => {
   const steps = [
     { title: "A quick tour", text: () => `<p>This walks through the screen in a few short steps, using the ${state.meta.synthetic ? "synthetic test data" : "workshop data"} now on the map.</p><p>Use <b>Next</b> and <b>Back</b>, or the arrow keys. Press <b>Esc</b> to stop at any time. Your settings are put back when the tour ends.</p>`,
       go: () => { setMode("links"); select(null); } },
-    { el: "#stage", place: "over", title: "The map", text: () => `<p>Each <b>icon</b> is a record: a dataset, or something a dataset depends on. Each <b>line</b> is a relationship between two records.</p><p>${state.tierMode ? "The shaded <b>bands</b> are R* risk tiers, most urgent on the left. Scored datasets are drawn larger and shaded by their score." : "The shaded <b>outlines</b> are groups of closely linked records."}</p><p>Hover over an icon for a summary. Scroll to zoom, drag to move.</p>`,
+    { el: "#stage", place: "over", title: "The map", text: () => `<p>Each <b>icon</b> is a record: a dataset, or something a dataset depends on. Each <b>line</b> is a relationship between two records.</p><p>${state.tierMode ? "The shaded <b>bands</b> are R* risk tiers, most urgent on the left. Scored datasets are drawn larger." : "The shaded <b>outlines</b> are groups of closely linked records."}</p><p>Hover over an icon for a summary. Scroll to zoom, drag to move.</p>`,
       go: () => { setMode("links"); select(null); } },
     { el: "#legend", title: "The legend", text: () => `<p>It lists each <b>entity type</b> with its icon and count, and says what the colors mean right now.</p><p><b>Click a type</b> to show only that type. Click more to add them. "Show all" brings everything back. The arrow at the top right shrinks the legend.</p>` },
     { el: () => $("graph").closest("label"), title: "Choose the graph", text: () => `<p><b>Workshop data</b> is the real assessment of precipitation datasets. <b>Synthetic test data</b> is an invented set for trying the tool out.</p>` },

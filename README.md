@@ -104,7 +104,7 @@ On the page, "Graph" switches between the workshop data and the synthetic test d
   Stabilize and mirror, Monitor. Each scored dataset sits in its band with the records that belong only
   to it; records serving datasets in more than one tier are in "Shared across tiers"; unscored datasets
   and their records are in "Not scored". "Group by: Louvain community" returns to link-based groups.
-- "Color by: R* score" or "UReDI priority" shades datasets from light (low) to dark (high).
+- The map opens colored by entity type. "Color by: R* score" or "UReDI priority" shades datasets from light (low) to dark (high).
 - Archives (organizations that hold data) are their own entity type.
 - A record's links are grouped by kind of relationship: direct inputs together, "built from it" together.
 - Downstream counts, the ranking and the cascade follow the main dependencies only: those rated high or
