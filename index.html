@@ -188,7 +188,6 @@
   details summary { cursor: pointer; color: var(--ink2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-top: 20px; padding: 8px 0; border-top: 1px solid var(--axis); }
   details summary:hover { color: var(--secondary); }
   .muted { color: var(--ink2); }
-  #helpLink { color: var(--secondary); font-weight: 600; }
 
   /* ---- guide ---- */
   dialog { border: 1px solid var(--axis); border-radius: 6px; padding: 0; width: min(900px, 95vw); max-height: 90vh; overflow: auto; color: var(--ink); background: var(--surface); }
@@ -1119,7 +1118,6 @@ function legend() {
 function overview() {
   const m = state.meta;
   let h = `<h2>${esc(m.title || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.updated || "?")}</div>`;
-  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">The guide</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. ${state.tierMode ? "Records are grouped by R* risk tier: each scored dataset sits in the band for its tier with the records that belong only to it. Set \"Color by\" to R* score to shade datasets by their score, and \"Group by\" to switch to Louvain communities." : `Nodes are grouped by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.`}</p>`;
   if (state.tierMode) {
     h += `<h3>R* risk tiers</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">Each scored dataset is in the band for its R* tier, with the records that belong only to it. The tier comes from the ${esc(aggLabel())} of its scorers' values. Lines between bands are dependencies that cross tiers.</p>`;
     state.communities.forEach(c => {
@@ -1135,7 +1133,17 @@ function overview() {
     const empty = Object.keys(TIER_RANGE).filter(t => state.nodes.some(n => n.riskIsTier) && !state.communities.some(c => c.tier === t));
     if (empty.length) h += `<p class="muted" style="font-size:11.5px;margin:6px 0 0">No dataset is in ${empty.join(" or ")} at the ${esc(aggLabel())}.</p>`;
   } else {
-    h += "<h3>Communities</h3>";
+    // grouped by community: the tiers still come first, as a plain list
+    const tiered = state.nodes.filter(n => n.type === "datasets" && n.riskIsTier && n.rstar !== null && n.rstar !== undefined);
+    if (tiered.length) {
+      h += `<h3>R* risk tiers</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">The tier comes from the ${esc(aggLabel())} of each dataset's scored assessments. Set "Group by" to R* risk tier to arrange the map this way.</p>`;
+      Object.keys(TIER_RANGE).forEach(t => {
+        const ds = tiered.filter(n => n.riskLevel === t).sort((a, b) => b.rstar - a.rstar || a.short.localeCompare(b.short));
+        h += `<div class="nb" style="display:block"><span class="dot" style="background:${TIER_COLOR[t]}"></span> <b>${esc(t)}</b> <span class="muted">${TIER_RANGE[t]} · ${ds.length} dataset${ds.length === 1 ? "" : "s"}</span>` +
+             (ds.length ? `<div style="margin-top:4px">` + ds.map(d => `<div><a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a> <span class="muted">R* ${scoreText(d, "rstar")}</span></div>`).join("") + `</div>` : "") + `</div>`;
+      });
+    }
+    h += `<h3>Communities</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">Groups of closely linked records, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only" : "all links between records"}.</p>`;
   state.communities.forEach(c => {
     const mix = TYPE_KEYS.map(t => [TYPES[t].label, state.nodes.filter(n => n.community === c.index && n.type === t).length]).filter(d => d[1]).map(d => `${d[1]} ${d[0].toLowerCase()}${d[1] > 1 ? "s" : ""}`).join(", ");
     h += `<div class="nb" style="display:block"><span class="dot" style="background:${comColor(c.index)}"></span> <a data-go="${esc(c.hub.id)}">${esc(c.label)}</a><div class="muted" style="font-size:11.5px">${mix}</div></div>`;
@@ -1155,7 +1163,6 @@ function overview() {
     ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">R* ${scoreText(n, "rstar")}${n.urediAll.length ? " · UReDI " + scoreText(n, "uredi") : ""}</span></div>`; });
   }
   $("panel").innerHTML = h; wireLinks();
-  $("helpLink").onclick = openHelp; $("aiLink").onclick = openAI; $("dataLink").onclick = openReuse;
   $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => { state.critSort = th.dataset.sort; overview(); });
 }
 const rstar = n => n.rstar;
