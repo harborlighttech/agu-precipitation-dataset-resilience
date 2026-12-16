@@ -8,7 +8,7 @@ Built 2026-12-15 after Adam accepted the criticality table. Decisions are in `re
 - `tools/export_to_jsonld.py`: rebuilds both from a dataset-export folder and an all-scores folder. The secret key is read from the environment variable `PDR_ID_KEY` or `--key-file`; it is not in this repository.
 - Vocabulary: 28 classes and 585 properties (`ontology/`).
 - Crosswalk: `crosswalk/workshop.html` and `workshop.csv`, from `tools/ontology/export_map.txt`.
-- Page: opens on the workshop graph; "Graph" switches to the synthetic data; "R* shown as" and "Scorers counted" set how scorers' R* scores are combined; the panel lists every R* and UReDI assessment; four new entity types with icons.
+- Page: opens on the workshop graph; "Graph" switches to the synthetic data; "R* shown as" and "Scorer experience" set how scorers' R* scores are combined; the panel lists every R* and UReDI assessment; four new entity types with icons.
 
 ## How ids are made
 - Datasets with a DOI use the DOI address. Everything else that is not a person: `urn:org:agu:precip-dataset-risk:{concept}:{uuid5 of the export's entity id}`.
@@ -33,3 +33,13 @@ Built 2026-12-15 after Adam accepted the criticality table. Decisions are in `re
 ## Not done yet
 - Regenerating the synthetic data on the real R* framework and updating the Google Sheet's R* columns.
 - AI-assistant text files (`llms.txt`, `llm/`) for the workshop graph: they summarize the synthetic graph only, though `llms.txt` points to the workshop files.
+
+## Update, 16 December 2026: second scores file
+
+- Rebuilt from `all-scores_20261216T133239Z` with the same export (v1.1) and the same key. The format is unchanged (precip-scoring-record 3.0), so the converter needed no change.
+- The file holds everything the first one did plus 39 new forms: 102 forms in all (45 R* scoring page, 23 R* calculator, 34 UReDI), from 23 scorers (was 19), on 34 datasets (was 24). One earlier form was resubmitted with the same scores and replaces the earlier copy under the same id.
+- No id changed: the rebuilt graph keeps every earlier node id and adds 39 reviews and 4 scorers.
+- One new scorer saved the R* scoring page for 32 datasets; 28 of those have no composite score (7 blank, 10 holding only the untouched web-research prefill, 11 with some answers of the scorer's own). Decision: keep all 28, as "not scored" assessments, the same as the first load.
+- Five new forms give the scorer two experience levels. Decision: the "Scorer experience" filter counts such a form in both groups.
+- Result: 25 datasets have a scored R* assessment (was 20). By the median: 1 in Mirror now, 14 in Stabilize and mirror, 10 in Monitor.
+- Privacy check repeated: no scorer ID in either file; scorer names that appear (13) all come from the export's own text, none from the score files.
