@@ -129,6 +129,12 @@
   #legend .row.off { opacity: .35; }
   #legend svg { width: 20px; height: 20px; flex: none; cursor: inherit; }
   #legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; margin: 0 2px; }
+  #legendToggle { all: unset; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; cursor: pointer; border-radius: 4px; color: var(--ink2); }
+  #legendToggle:hover { background: var(--mark-bg); color: var(--primary); }
+  #legendToggle:focus-visible { outline: 2px solid var(--secondary); }
+  #legendToggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #legend.collapsed { padding: 7px 36px 7px 12px; }
+  #legend.collapsed h3 { margin: 0; }
   #zoomCtl { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(36,76,90,.12); }
   #zoomCtl button { all: unset; box-sizing: border-box; width: 36px; height: 34px; display: grid; place-items: center; cursor: pointer; color: var(--primary); font: 600 20px/1 var(--f-display); border-bottom: 1px solid var(--axis); }
   #zoomCtl button:last-child { border-bottom: 0; }
@@ -1045,7 +1051,12 @@ function legend() {
     state.communities.slice(0, 12).forEach(c => { h += `<div class="row" data-hub="${esc(c.hub.id)}"><span class="sw" style="background:${comColor(c.index)}"></span>${esc(c.label)} <span class="muted">${c.size}</span></div>`; });
     if (state.communities.length > 12) h += `<div class="muted" style="padding:3px 0 0 22px">and ${state.communities.length - 12} smaller groups, listed in the panel</div>`;
   }
-  $("legend").innerHTML = h;
+  // a button in the corner shrinks the legend to its title and brings it back
+  const small = !!state.legendCollapsed;
+  const toggle = `<button id="legendToggle" type="button" title="${small ? "Show the legend" : "Shrink the legend"}" aria-label="${small ? "Show the legend" : "Shrink the legend"}" aria-expanded="${!small}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${small ? "M3 10l5-5 5 5" : "M3 6l5 5 5-5"}"/></svg></button>`;
+  $("legend").classList.toggle("collapsed", small);
+  $("legend").innerHTML = toggle + (small ? "<h3>Legend</h3>" : h);
+  $("legendToggle").onclick = () => { state.legendCollapsed = !state.legendCollapsed; legend(); };
   // With everything showing, a click shows only that type. Once some are hidden, a click adds or removes a type.
   $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => {
     const t = el.dataset.type;
