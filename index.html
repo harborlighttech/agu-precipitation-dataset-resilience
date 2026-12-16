@@ -203,7 +203,12 @@
   .guide table.grid th { background: var(--page); color: var(--ink); font-weight: 700; }
   .guide table.grid td:first-child { width: 22%; background: var(--page); }
 
-  @media (max-width: 760px) { main { flex-direction: column; } aside { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--axis); max-height: 45vh; } }
+  #panelGrip { flex: none; width: 9px; margin: 0 -4px; position: relative; z-index: 3; cursor: col-resize; touch-action: none; }
+  #panelGrip::after { content: ""; position: absolute; top: 50%; left: 3px; width: 3px; height: 44px; margin-top: -22px; border-radius: 2px; background: var(--axis); transition: background .12s; }
+  #panelGrip:hover::after, #panelGrip.drag::after, #panelGrip:focus-visible::after { background: var(--secondary); }
+  #panelGrip:focus-visible { outline: none; }
+  body.resizing { cursor: col-resize; user-select: none; }
+  @media (max-width: 760px) { #panelGrip { display: none; } main { flex-direction: column; } aside { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--axis); max-height: 45vh; } }
 </style>
 </head>
 <body>
@@ -258,6 +263,7 @@
     </div>
     <div id="err"></div>
   </div>
+  <div id="panelGrip" role="separator" aria-orientation="vertical" aria-label="Drag to resize the side panel" tabindex="0" title="Drag to make the side panel wider or narrower. Double-click to reset."></div>
   <aside id="panel"></aside>
 </main>
 
@@ -308,6 +314,7 @@
         <li><b>Group by R* risk tier.</b> The workshop data opens this way. "Group by: R* risk tier" arranges the map in bands, most urgent on the left: Mirror now (R* 70 and up), Stabilize and mirror (40 to 69), Monitor (below 40). Each scored dataset sits in the band for its tier, drawn larger and shaded by its R* score, together with the people, instruments, processing steps and organizations that belong only to it. Records that serve datasets in more than one tier, such as a shared archive or gauge network, are in "Shared across tiers"; datasets with no scored assessment, and their records, are in "Not scored". Lines that cross between bands are the interesting ones: a "Monitor" dataset built from a "Stabilize and mirror" one inherits its risk. The tier comes from the value chosen in "R* shown as" (the median under "All values"); a dataset whose scorers' values fall in two tiers is flagged in the panel. A band is missing when no dataset is in it. "Group by: Louvain community" returns to groups found from the links alone.</li>
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
         <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
+        <li><b>Make the side panel wider.</b> Drag the left edge of the panel (the short bar halfway down) to give it more room, which helps with the score tables. Double-click the bar to return to the normal width.</li>
         <li><b>Zoom.</b> Use the +, − and fit buttons at the lower right of the map, or scroll. The fit button brings the whole graph back into view.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
@@ -1399,6 +1406,18 @@ $("search").onchange = () => { const q = $("search").value.trim().toLowerCase();
 $("load").onclick = () => { const u = $("url").value.trim(); if (u) { history.replaceState(null, "", "?data=" + encodeURIComponent(u)); load(u); } };
 $("url").onkeydown = e => { if (e.key === "Enter") $("load").click(); };
 window.addEventListener("resize", () => { if (state.data) fit(false); });
+/* The side panel can be dragged wider or narrower by its left edge. The width is remembered for the visit. */
+(() => {
+  const grip = $("panelGrip"), panel = $("panel");
+  const limit = w => Math.max(280, Math.min(Math.round(window.innerWidth * 0.7), w));
+  const set = w => { panel.style.width = limit(w) + "px"; panel.style.maxWidth = "none"; panel.style.flex = "none"; };
+  let startX = 0, startW = 0;
+  const move = ev => set(startW + (startX - ev.clientX));
+  const up = () => { grip.classList.remove("drag"); document.body.classList.remove("resizing"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); if (state.data) fit(false); };
+  grip.addEventListener("pointerdown", ev => { ev.preventDefault(); startX = ev.clientX; startW = panel.getBoundingClientRect().width; grip.classList.add("drag"); document.body.classList.add("resizing"); window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); });
+  grip.addEventListener("dblclick", () => { panel.style.width = panel.style.maxWidth = panel.style.flex = ""; if (state.data) fit(false); });
+  grip.addEventListener("keydown", ev => { if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return; ev.preventDefault(); set(panel.getBoundingClientRect().width + (ev.key === "ArrowLeft" ? 40 : -40)); if (state.data) fit(false); });
+})();
 
 const startUrl = new URLSearchParams(location.search).get("data") || DEFAULT_DATA_URL;
 $("url").value = startUrl;
