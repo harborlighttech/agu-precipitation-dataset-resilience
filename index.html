@@ -73,7 +73,15 @@
   button:hover { border-color: var(--ink3); color: var(--ink); }
   button.primary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
   button.primary:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-  #search { width: 200px; flex: 0 1 200px; min-width: 130px; }
+  #searchBox { position: relative; flex: 0 1 240px; min-width: 130px; }
+  #search { width: 100%; }
+  #hits { position: absolute; top: calc(100% + 4px); right: 0; width: 380px; max-width: 92vw; max-height: 60vh; overflow: auto; z-index: 30; background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; box-shadow: 0 6px 22px rgba(0,0,0,.16); text-align: left; }
+  #hits .hit { padding: 7px 11px; cursor: pointer; border-bottom: 1px solid var(--axis); font: 400 13px var(--f-display); }
+  #hits .hit:last-child { border-bottom: 0; }
+  #hits .hit.on, #hits .hit:hover { background: rgba(0,0,0,.06); }
+  #hits .hit b { font-weight: 700; }
+  #hits .hit small { display: block; font-size: 11.5px; opacity: .72; margin-top: 1px; }
+  #hits .none { padding: 9px 11px; font: 400 12.5px var(--f-display); opacity: .7; }
   .guide .body a[data-file], .guide .body a#aiIndexLink { color: var(--secondary); text-decoration: underline; text-underline-offset: 2px; }
   .guide code { font: 500 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--page); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; color: var(--ink); }
   .guide pre { font: 400 12.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--page); border: 1px solid var(--axis); border-radius: 4px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; color: var(--ink); margin: 8px 0; }
@@ -216,7 +224,7 @@
 <header>
   <div class="brandbar">
     <div class="titles"><div class="eyebrow">Dataset risk · knowledge graph</div><h1>Climate data knowledge graph</h1></div>
-    <input id="search" list="names" placeholder="Find a record by name or id" autocomplete="off" aria-label="Find a record"><datalist id="names"></datalist>
+    <div id="searchBox"><input id="search" placeholder="Find a record by name or short name" autocomplete="off" aria-label="Find a record by name, short name or id" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><div id="hits" role="listbox" hidden></div></div>
     <button id="helpBtn" class="primary" type="button" title="How to use this tool and read its results">Read the guide</button>
     <button id="aiBtn" type="button" title="Ask Claude or ChatGPT questions about this data"><svg class="bi" viewBox="0 0 576 512" aria-hidden="true"><path d="M263.4-27L278.2 9.8 315 24.6c3 1.2 5 4.2 5 7.4s-2 6.2-5 7.4L278.2 54.2 263.4 91c-1.2 3-4.2 5-7.4 5s-6.2-2-7.4-5L233.8 54.2 197 39.4c-3-1.2-5-4.2-5-7.4s2-6.2 5-7.4L233.8 9.8 248.6-27c1.2-3 4.2-5 7.4-5s6.2 2 7.4 5zM110.7 41.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7L59.8 164.2 9.7 142.7C3.8 140.2 0 134.4 0 128s3.8-12.2 9.7-14.7L59.8 91.8 81.3 41.7C83.8 35.8 89.6 32 96 32s12.2 3.8 14.7 9.7zM464 304c6.4 0 12.2 3.8 14.7 9.7l21.5 50.1 50.1 21.5c5.9 2.5 9.7 8.3 9.7 14.7s-3.8 12.2-9.7 14.7l-50.1 21.5-21.5 50.1c-2.5 5.9-8.3 9.7-14.7 9.7s-12.2-3.8-14.7-9.7l-21.5-50.1-50.1-21.5c-5.9-2.5-9.7-8.3-9.7-14.7s3.8-12.2 9.7-14.7l50.1-21.5 21.5-50.1c2.5-5.9 8.3-9.7 14.7-9.7zM460 0c11 0 21.6 4.4 29.5 12.2l42.3 42.3C539.6 62.4 544 73 544 84s-4.4 21.6-12.2 29.5l-88.2 88.2-101.3-101.3 88.2-88.2C438.4 4.4 449 0 460 0zM44.2 398.5L308.4 134.3 409.7 235.6 145.5 499.8C137.6 507.6 127 512 116 512s-21.6-4.4-29.5-12.2L44.2 457.5C36.4 449.6 32 439 32 428s4.4-21.6 12.2-29.5z"/></svg>Ask AI</button>
     <button id="dataBtn" type="button" title="The graph as linked data (JSON-LD), the vocabulary that defines its terms, and the crosswalk from the earlier JSON"><svg class="bi" viewBox="0 0 448 512" aria-hidden="true"><path d="M256 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 210.7-41.4-41.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 242.7 256 32zM64 320c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-46.9 0-56.6 56.6c-31.2 31.2-81.9 31.2-113.1 0L110.9 320 64 320zm304 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>Get the data</button>
@@ -316,6 +324,7 @@
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
         <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
         <li><b>Make the side panel wider.</b> Drag the left edge of the panel (the short bar halfway down) to give it more room, which helps with the score tables. Double-click the bar to return to the normal width.</li>
+        <li><b>Find a record.</b> Type in the box at the top right. A list of matches opens as you type; it looks in a record's short name (for example GHCN-D or IMERG), its full name and its id, with short-name matches and datasets first. Click a match, or press Enter for the highlighted one, and the page does what clicking that record on the map does.</li>
         <li><b>Zoom.</b> Use the +, − and fit buttons at the lower right of the map, or scroll. The fit button brings the whole graph back into view.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
         <li><b>Hover</b> over an icon or a line for a quick summary without selecting it.</li>
@@ -699,7 +708,7 @@ function fromJsonLd(doc) {
     if (type === "organizations" && val(node["pdr:isDataArchive"]) === true) type = "archives";      // an organization that holds data is shown as an archive
     if (!type || !id || byId.has(id)) continue;
     const name = val(node.name) || id, sh = val(node["pdr:shortName"]) || name;
-    const n = { id, iri: node["@id"], type, name, short: sh.length > 26 ? sh.slice(0, 24).trimEnd() + "…" : sh, subtype: val(node[KIND[type]]), desc: val(node.description), node, links: [] };
+    const n = { id, iri: node["@id"], type, name, short: sh.length > 26 ? sh.slice(0, 24).trimEnd() + "…" : sh, shortFull: sh, subtype: val(node[KIND[type]]), desc: val(node.description), node, links: [] };
     nodes.push(n); byId.set(id, n); byIri.set(n.iri, id);
   }
   const isDep = x => arr(x["@type"])[0] === "pdr:Dependency";
@@ -1333,7 +1342,6 @@ function render(data) {
     : [...state.nodes.filter(n => n.reviews.length).map(n => n.id), ...[...state.nodes].sort((a, b) => b.degree - a.degree).slice(0, 30).map(n => n.id)]);
   $("notice").style.display = state.meta.synthetic ? "block" : "none";
   $("notice").textContent = "Synthetic. Every organization, dataset, person, score and relationship in this file is invented.";
-  $("names").innerHTML = state.nodes.map(n => `<option value="${esc(n.name)}">`).join("");
   recompute(true);
 }
 function recompute(fitNow) {
@@ -1425,7 +1433,35 @@ $("graph").onchange = () => { const u = $("graph").value; if (!u) return; $("url
 $("mode").onchange = () => { if (state.data) select(state.selected); };
 $("basis").onchange = () => { if (state.data) recompute(false); };
 $("res").oninput = () => { $("resv").textContent = (+$("res").value).toFixed(1); if (state.data) recompute(false); };
-$("search").onchange = () => { const q = $("search").value.trim().toLowerCase(); const n = state.nodes.find(n => n.name.toLowerCase() === q || n.id.toLowerCase() === q) || state.nodes.find(n => q && (n.name + " " + n.short + " " + n.id).toLowerCase().includes(q)); if (n) select(n.id); };
+/* Find a record: a list of matches opens as you type. It looks in the short name (GHCN-D, IMERG…), the full name and
+ * the id; short-name matches and datasets come first. Picking a match does what clicking that record on the map does. */
+(() => {
+  const box = $("search"), list = $("hits"); let found = [], on = -1;
+  const close = () => { list.hidden = true; box.setAttribute("aria-expanded", "false"); on = -1; };
+  const pick = n => { box.value = n.shortFull; close(); select(n.id); };
+  const mark = () => [...list.querySelectorAll(".hit")].forEach((e, i) => { e.classList.toggle("on", i === on); e.setAttribute("aria-selected", i === on); if (i === on) e.scrollIntoView({ block: "nearest" }); });
+  function search() {
+    const q = box.value.trim().toLowerCase();
+    if (!q || !state.nodes) return close();
+    const rank = n => { const sh = n.shortFull.toLowerCase(), nm = n.name.toLowerCase(), id = n.id.toLowerCase();
+      return sh === q || id === q ? 0 : sh.startsWith(q) ? 1 : nm.startsWith(q) ? 2 : sh.includes(q) ? 3 : nm.includes(q) ? 4 : id.includes(q) ? 5 : -1; };
+    found = state.nodes.map(n => [rank(n), n]).filter(x => x[0] >= 0)
+      .sort((a, b) => a[0] - b[0] || (b[1].type === "datasets") - (a[1].type === "datasets") || a[1].shortFull.localeCompare(b[1].shortFull)).slice(0, 12).map(x => x[1]);
+    on = found.length ? 0 : -1;
+    list.innerHTML = found.length ? found.map((n, i) => `<div class="hit" role="option" data-i="${i}"><b>${esc(n.shortFull)}</b> <span class="muted" style="font-size:11.5px">${TYPES[n.type].label}</span>${n.name !== n.shortFull ? `<small>${esc(n.name)}</small>` : ""}</div>`).join("") : `<div class="none">No record matches.</div>`;
+    list.hidden = false; box.setAttribute("aria-expanded", "true"); mark();
+  }
+  box.addEventListener("input", search);
+  box.addEventListener("focus", () => { if (box.value.trim()) search(); });
+  box.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") return close();
+    if (list.hidden || !found.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); on = (on + (ev.key === "ArrowDown" ? 1 : -1) + found.length) % found.length; mark(); }
+    else if (ev.key === "Enter") { ev.preventDefault(); pick(found[Math.max(on, 0)]); }
+  });
+  list.addEventListener("mousedown", ev => { const h = ev.target.closest(".hit"); if (h) { ev.preventDefault(); pick(found[+h.dataset.i]); } });
+  document.addEventListener("mousedown", ev => { if (!ev.target.closest("#searchBox")) close(); });
+})();
 $("load").onclick = () => { const u = $("url").value.trim(); if (u) { history.replaceState(null, "", "?data=" + encodeURIComponent(u)); load(u); } };
 $("url").onkeydown = e => { if (e.key === "Enter") $("load").click(); };
 window.addEventListener("resize", () => { if (state.data) fit(false); });
