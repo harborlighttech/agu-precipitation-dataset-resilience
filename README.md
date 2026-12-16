@@ -226,7 +226,8 @@ impact, workaround, mitigation and monitoring fields.
 everything downstream of it: each affected record is marked with the number of steps from the clicked
 node, the dependency links that carry the effect are drawn in a second color, and the panel lists
 the affected records step by step. Only paths that end at a dataset are shown: a record that is not a
-dataset stays only when a dataset further along depends on it. It uses the same tracing as the ranking.
+dataset stays only when a dataset further along depends on it. Paths through a processing step are left
+out of the cascade (the "datasets downstream" count still includes them). It uses the same tracing as the ranking.
 
 ## Look and feel
 

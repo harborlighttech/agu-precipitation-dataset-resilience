@@ -316,7 +316,7 @@
       <h3>Exploring</h3>
       <ul>
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
-        <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map highlights the datasets that would be affected if that record failed, and the records the effect passes through to reach them: the ones that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. Every highlighted path ends at a dataset; a path that stops at a person, organization or other record without reaching a dataset is left out. The panel lists the same records step by step. It follows the main dependencies (high and critical). It shows what is recorded as depending on what; it does not say a failure is likely.</li>
+        <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map highlights the datasets that would be affected if that record failed, and the records the effect passes through to reach them: the ones that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. Every highlighted path ends at a dataset; a path that stops at a person, organization or other record without reaching a dataset is left out, and so is any path that goes through a processing step. The panel lists the same records step by step. It follows the main dependencies (high and critical). It shows what is recorded as depending on what; it does not say a failure is likely.</li>
         <li><b>Choose the graph.</b> "Graph" switches between the workshop data (real precipitation datasets, as assessed at the workshop) and the synthetic test data (invented, for trying the tool).</li>
         <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". Each scorer said how well they know the dataset: expert, heavy user, light user, or never used. "Scorer experience" counts only the scorers in the group you pick, and each dataset's panel has a "By scorer experience" table that shows the scores of all four groups side by side. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
         <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
@@ -807,13 +807,14 @@ function computeCriticality() {
   state.depsTraced = used; state.dependents = dependents;
 }
 /* What would be affected if n failed: breadth-first through "depends on" (main dependencies only), then cut back
- * so that every branch ends at a dataset. A record that is not a dataset stays only when a dataset further along
+ * so that every branch ends at a dataset. Paths through a processing step are not followed. A record that is not a dataset stays only when a dataset further along
  * depends on it. depth: id -> number of steps from n. edges: the dependency links that carry it. */
 function cascade(n) {
   const dist = new Map([[n.id, 0]]), queue = [n.id], fwd = [];
   while (queue.length) {
     const cur = queue.shift();
     for (const next of state.dependents.get(cur) || []) {
+      if (state.byId.get(next).type === "steps") continue;        // paths that go through a processing step are left out
       if (!dist.has(next)) { dist.set(next, dist.get(cur) + 1); queue.push(next); }
       if (dist.get(next) > dist.get(cur)) fwd.push([cur, next]);
     }
@@ -829,10 +830,10 @@ function cascade(n) {
 function cascadeHtml(n) {
   const c = cascade(n);
   let h = `<h3>Cascading impact</h3>`;
-  if (!c.depth.size) return h + `<p class="muted">No dataset is recorded as depending on this record, directly or through other records. That can mean no dependency has been entered yet.</p>`;
+  if (!c.depth.size) return h + `<p class="muted">No dataset is recorded as depending on this record, directly or through other records${n.reach ? ` (paths through a processing step are left out; ${n.reach} dataset${n.reach === 1 ? " is" : "s are"} downstream when those are counted)` : ""}. That can mean no dependency has been entered yet.</p>`;
   const steps = d3.groups([...c.depth], d => d[1]).sort((a, b) => a[0] - b[0]);
   const nDs = [...c.depth.keys()].filter(id => state.byId.get(id).type === "datasets").length;
-  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${nDs} dataset${nDs === 1 ? "" : "s"} would be affected${c.depth.size > nDs ? `, through ${c.depth.size - nDs} other record${c.depth.size - nDs === 1 ? "" : "s"}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}. Only paths that end at a dataset are shown. The numbers on the map are the steps.</p>`;
+  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${nDs} dataset${nDs === 1 ? "" : "s"} would be affected${c.depth.size > nDs ? `, through ${c.depth.size - nDs} other record${c.depth.size - nDs === 1 ? "" : "s"}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}. Only paths that end at a dataset are shown, and paths through a processing step are left out${n.reach > nDs ? `, so this is fewer than the ${n.reach} datasets downstream counted below` : ""}. The numbers on the map are the steps.</p>`;
   steps.forEach(([step, items]) => {
     const names = items.map(d => state.byId.get(d[0])).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
     h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` +
