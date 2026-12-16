@@ -61,6 +61,7 @@ relationship was invented to test the viewer.
 | `ontology/` | The project vocabulary (`precip-dataset-risk.ttl`, `.jsonld`), the JSON-LD context and a readable term list |
 | `tools/json_to_jsonld.py` | Converts `data/kg.json` to `data/kg.jsonld` |
 | `tools/ontology/` | `terms.txt` (every own class and property, with its definition and the fields it covers), `schema_map.txt` (fields kept as schema.org), and `build_ontology.py` |
+| `docs/decisions/` | The decisions behind loading the real workshop data: privacy and identifiers, new classes, and every field (`real-data-decisions.md`, `real-data-decisions-2-fields.md`) |
 | `tools/template.json` | The JSON template (schema 4.0.0) the converter follows |
 | `tools/generate_synthetic.py` | Regenerates the synthetic data |
 
