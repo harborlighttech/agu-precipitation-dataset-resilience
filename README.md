@@ -15,11 +15,13 @@ relationship was invented to test the viewer.
 
 | What | Address (under the site address above) | On the page |
 |---|---|---|
-| The graph as JSON-LD | `data/kg.jsonld` | "Get the data" button |
+| The synthetic test graph as JSON-LD | `data/kg.jsonld` | "Get the data" button; "Graph: Synthetic test data" on the page |
 | The vocabulary (ontology): readable term list | `ontology/` | "Get the data" button |
 | The vocabulary as RDF | `ontology/precip-dataset-risk.ttl`, `ontology/precip-dataset-risk.jsonld` | "Get the data" button |
 | The JSON-LD context on its own | `ontology/context.jsonld` | "Get the data" button |
-| Crosswalk: each field of the earlier JSON and where it is in the JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
+| The workshop graph as JSON-LD, and its evidence file | `data/precip.jsonld`, `data/precip-evidence.jsonld` | "Get the data" button; "Graph: Workshop data" on the page |
+| Crosswalk: each field of the workshop's export and score files and where it is in the workshop graph | `crosswalk/workshop.html` (searchable page), `crosswalk/workshop.csv` | "Get the data" button |
+| Crosswalk: each field of the earlier JSON and where it is in the synthetic graph's JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
 | Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Ask AI" |
 | Index for AI assistants | `llms.txt` | "Ask AI" button |
 | The earlier plain JSON (schema 4.0.0) | `data/kg.json` | "Get the data" button |
@@ -76,8 +78,21 @@ Ids are stable from one export to the next. Things other than people get a DOI o
 export's own entity id. People and scorers get a keyed UUID, so the same key must be used every time. The
 key is not in this repository and must never be committed; without it, person and scorer ids would change.
 
-Not yet done for the workshop data: the text files for AI assistants (`llms.txt`, `llm/`) and the
-crosswalk still describe the synthetic graph only.
+`crosswalk/workshop.html` lists each field of the export and score files with the property that holds it,
+the node it is on and what changed. It is generated from `tools/ontology/export_map.txt`, a hand-kept table
+that documents what `tools/export_to_jsonld.py` does: change the two together, then run
+`python tools/build_crosswalk.py`.
+
+On the page, "Graph" switches between the workshop data and the synthetic test data. "R* shown as"
+(median, mean, highest, lowest, most recent) and "Scorers counted" (all, experts only) set how several
+scorers' R* scores become the one value the map uses; web-research suggestions are listed but never counted.
+
+Not yet done for the workshop data:
+
+- The text files for AI assistants (`llms.txt`, `llm/`) summarize the synthetic graph only. `llms.txt`
+  points to the workshop files, but there are no ready-made summaries of them yet.
+- The synthetic data still uses the older R* checklist. It is to be regenerated on the real framework
+  (R* 2.0, 19 conditions), with the Google Sheet's R* columns.
 
 ## Files
 
@@ -91,12 +106,13 @@ crosswalk still describe the synthetic graph only.
 | `data/precip-evidence.jsonld` | Evidence items, gap items, research runs and data-flow text behind the workshop graph |
 | `tools/export_to_jsonld.py` | Builds the two files above from the workshop's dataset export and scores (needs the secret key; see below) |
 | `data/kg.jsonld` | The synthetic test graph as JSON-LD (schema.org plus the project vocabulary); pick "Synthetic test data" under "Graph" |
-| `crosswalk/` | Where each field of the JSON is in the JSON-LD (`index.html`, `crosswalk.csv`) |
+| `crosswalk/` | Two crosswalks: the earlier JSON to the synthetic graph (`index.html`, `crosswalk.csv`), and the workshop export and scores to the workshop graph (`workshop.html`, `workshop.csv`) |
+| `tools/ontology/export_map.txt` | The table behind the workshop crosswalk |
 | `tools/build_crosswalk.py` | Rewrites `crosswalk/` from the mapping tables |
 | `ontology/` | The project vocabulary (`precip-dataset-risk.ttl`, `.jsonld`), the JSON-LD context and a readable term list |
 | `tools/json_to_jsonld.py` | Converts `data/kg.json` to `data/kg.jsonld` |
 | `tools/ontology/` | `terms.txt` (every own class and property, with its definition and the fields it covers), `schema_map.txt` (fields kept as schema.org), and `build_ontology.py` |
-| `docs/decisions/` | The decisions behind loading the real workshop data: privacy and identifiers, new classes, and every field (`real-data-decisions.md`, `real-data-decisions-2-fields.md`) |
+| `docs/decisions/` | The decisions behind loading the real workshop data: privacy and identifiers, new classes, and every field (`real-data-decisions.md`, `real-data-decisions-2-fields.md`), and what was built from them (`real-data-build-notes.md`) |
 | `tools/template.json` | The JSON template (schema 4.0.0) the converter follows |
 | `tools/generate_synthetic.py` | Regenerates the synthetic data |
 

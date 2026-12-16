@@ -1,6 +1,6 @@
 # Real workshop data: decisions for loading it into the graph
 
-Started 2026-12-15. Adam supplied three zips from the NYCE precipitation workshop's scoring site: the dataset export (format `precip-dataset-export` 1.1: 35 datasets, 14 archives, 3 instrument groups, `connections.json` with 641 entities and 1,375 links, 2,579 R* evidence items), all scores (39 scoring records, 19 scorers, 24 datasets, 32 R* forms, 31 UReDI forms) and the score schemas. New zips will arrive over time, so everything must be repeatable. Nothing is built yet.
+Started 2026-12-15. Adam supplied three zips from the NYCE precipitation workshop's scoring site: the dataset export (format `precip-dataset-export` 1.1: 35 datasets, 14 archives, 3 instrument groups, `connections.json` with 641 entities and 1,375 links, 2,579 R* evidence items), all scores (39 scoring records, 19 scorers, 24 datasets, 32 R* forms, 31 UReDI forms) and the score schemas. New zips will arrive over time, so everything must be repeatable. The graph was built from these decisions on 2026-12-15; see `real-data-build-notes.md`.
 
 ## Decided so far
 
@@ -40,4 +40,4 @@ Funders: one Organization node, also typed schema:FundingAgency when any link sa
 ## Status
 - Field-by-field rounds are finished; see `real-data-decisions-2-fields.md`.
 - The secret key has been supplied. It is held outside the repository and the project docs.
-- The derived-criticality table in part 2 awaits Adam's confirmation; the build starts after that.
+- Adam accepted the derived-criticality table in part 2 on 2026-12-15, and the graph was built: `data/precip.jsonld` and `data/precip-evidence.jsonld`.

@@ -289,6 +289,11 @@ class Build:
             for o in fmt.get("formats") or []:
                 mo = {"@type": "MediaObject"}; add(mo, "encodingFormat", o.get("format")); add(mo, "pdr:fileExtension", o.get("extension"))
                 add(mo, "pdr:formatDescription", o.get("description")); add(node, "pdr:hasFileFormat", mo)
+            if fmt.get("file_size"):                                     # typical size of one file, on the first format
+                first = (node["pdr:hasFileFormat"] if isinstance(node.get("pdr:hasFileFormat"), dict) else (node.get("pdr:hasFileFormat") or [None])[0])
+                if first is None:
+                    first = {"@type": "MediaObject"}; add(first, "encodingFormat", fmt.get("format")); node["pdr:hasFileFormat"] = first
+                first["contentSize"] = fmt["file_size"]
             # status and history
             add(node, "pdr:datasetStatus", status.get("state")); add(node, "pdr:datasetStatusLabel", status.get("label"))
             add(node, "pdr:purpose", status.get("purpose"))

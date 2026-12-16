@@ -120,6 +120,7 @@ library or a script. This page says where it is and how to read it.
   - as JSON-LD: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld
 - The JSON-LD context on its own: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/context.jsonld
 - Crosswalk from the earlier JSON fields to the JSON-LD properties: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/ (CSV: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/crosswalk.csv)
+- Crosswalk from the workshop's dataset export and score files to the workshop graph: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/workshop.html (CSV: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/crosswalk/workshop.csv)
 - The earlier plain JSON, still published: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/kg.json
 
 ## Vocabularies

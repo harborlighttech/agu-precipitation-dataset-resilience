@@ -1,0 +1,226 @@
+# Crosswalk from the workshop's dataset export and score files to the JSON-LD (data/precip.jsonld and data/precip-evidence.jsonld).
+# source | field | JSON-LD property | where it is | note      ("Left out" in the property column means the field is not in the JSON-LD)
+# This table documents what tools/export_to_jsonld.py does; change both together.
+Dataset file: dataset (card)|id|schema:identifier → schema:PropertyValue|Dataset|Kept as the identifier named "Record id". The @id is the DOI address where the card has a DOI, otherwise urn:org:agu:precip-dataset-risk:dataset:{uuid5 of this id}.
+Dataset file: dataset (card)|name|schema:name|Dataset|
+Dataset file: dataset (card)|identifier|schema:identifier → schema:PropertyValue|Dataset|Written only when the card has no DOI (it then holds an address).
+Dataset file: dataset (card)|doi|@id, and schema:identifier → schema:PropertyValue|Dataset|propertyID is the identifiers.org DOI registry, value "doi:10…", url the DOI address.
+Dataset file: dataset (card)|data_archive|pdr:archiveStatement|Dataset|The card's wording. The archives themselves are linked with pdr:listedArchive (see archives).
+Dataset file: dataset (card)|precipitation_basis|pdr:precipitationBasis|Dataset|
+Dataset file: dataset (card)|period_of_record|pdr:periodOfRecord|Dataset|The wording; the dated period is schema:temporalCoverage (see metadata.temporal).
+Dataset file: dataset (card)|formal_cdr|pdr:cdrStatus, pdr:isClimateDataRecord|Dataset|The wording is kept; isClimateDataRecord is true when it starts with "YES".
+Dataset file: dataset (card)|update_status|pdr:updateStatus|Dataset|
+Dataset file: dataset (card)|spatial_coverage|schema:name|Dataset → schema:spatialCoverage → schema:Place|Used when metadata.spatial.coverage is empty.
+Dataset file: dataset (card)|resolution|pdr:spatialResolution|Dataset|
+Dataset file: dataset (card)|temporal_frequency|pdr:temporalResolution|Dataset|
+Dataset file: dataset (card)|curator|pdr:curatorStatement|Dataset|Text as written; may name a person.
+Dataset file: dataset (card)|notes|pdr:additionalNotes|Dataset|
+Dataset file: dataset (card)|about_url|schema:url|Dataset|
+Dataset file: dataset (card)|data_source|pdr:dataSourceGroup|Dataset|
+Dataset file: dataset (card)|coverage_group|pdr:coverageGroup|Dataset|
+Dataset file: dataset (card)|has_research|pdr:hasWebResearch|Dataset|
+Dataset file: metadata.identification|full_name|pdr:fullName|Dataset|
+Dataset file: metadata.identification|abbreviations[]|pdr:shortName|Dataset|
+Dataset file: metadata.identification|version|schema:version|Dataset|
+Dataset file: metadata.identification|doi, doi_url|Left out||Same DOI as the card's.
+Dataset file: metadata.identification|doi_note|pdr:doiNote|Dataset|
+Dataset file: metadata.identification|doi_source|pdr:doiSource|Dataset|
+Dataset file: metadata.identification|other_dois[] (doi, issuer, note)|schema:identifier → schema:PropertyValue|Dataset|issuer is pdr:pidProvider and note is schema:description on the identifier.
+Dataset file: metadata.identification|data_provider|schema:provider|Dataset|As text.
+Dataset file: metadata.identification|dataset_type|pdr:datasetKind|Dataset|
+Dataset file: metadata.identification|description|schema:description|Dataset|
+Dataset file: metadata.identification|citation|schema:citation|Dataset|
+Dataset file: metadata.identification|citation_source|pdr:citationSource|Dataset|
+Dataset file: metadata.identification|project|pdr:project|Dataset|
+Dataset file: metadata.identification|product|pdr:productName|Dataset|
+Dataset file: metadata.identification|publisher|schema:publisher|Dataset|As text.
+Dataset file: metadata.identification|publication_date|schema:datePublished|Dataset|
+Dataset file: metadata.identification|processing_level|pdr:processingLevel|Dataset|
+Dataset file: metadata.identification|short_names.*|schema:alternateName|Dataset|
+Dataset file: metadata.temporal|start, end|schema:temporalCoverage|Dataset|Joined as "start/end"; an end of "present" is written "start/..".
+Dataset file: metadata.temporal|start_note, end_note, note|pdr:temporalCoverageNote|Dataset|
+Dataset file: metadata.temporal|earliest_observation|pdr:earliestObservation|Dataset|
+Dataset file: metadata.temporal|record_length|pdr:recordLength|Dataset|
+Dataset file: metadata.temporal|frequency|Left out||The card's temporal_frequency is used (pdr:temporalResolution).
+Dataset file: metadata.temporal|update_frequency|pdr:updateFrequency|Dataset|
+Dataset file: metadata.temporal|latency|pdr:latency|Dataset|
+Dataset file: metadata.temporal|other_frequencies[] (frequency, availability)|pdr:otherTemporalResolution|Dataset|Joined as "frequency, availability".
+Dataset file: metadata.temporal|input_frequency|pdr:inputTemporalResolution|Dataset|
+Dataset file: metadata.temporal|accumulation_period|pdr:accumulationPeriod|Dataset|
+Dataset file: metadata.temporal|latest_data_check (note, urls)|pdr:latestDataCheck|Dataset|Note and addresses joined.
+Dataset file: metadata.spatial|coverage|schema:name|Dataset → schema:spatialCoverage → schema:Place|
+Dataset file: metadata.spatial|extent (lat_min, lon_min, lat_max, lon_max)|schema:box|Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape|"south west north east"; written only when all four are numbers.
+Dataset file: metadata.spatial|land_ocean|pdr:landOceanCoverage|Dataset|
+Dataset file: metadata.spatial|resolution|pdr:spatialResolution|Dataset|Added when it differs from the card's resolution.
+Dataset file: metadata.spatial|grid.type|pdr:gridType|Dataset|
+Dataset file: metadata.spatial|grid.dimensions|pdr:gridDimensions|Dataset|
+Dataset file: metadata.spatial|grid.spacing_deg|pdr:gridSpacingDegrees|Dataset|
+Dataset file: metadata.spatial|grid.approx_km, approx_km_at_equator, native_approx_km, spacing|pdr:gridSpacingKm|Dataset|Each value is followed by which of these it is.
+Dataset file: metadata.spatial|station_count|pdr:stationCount|Dataset|
+Dataset file: metadata.spatial|countries|pdr:countriesCovered|Dataset|
+Dataset file: metadata.spatial|swath_width|pdr:swathWidth|Dataset|
+Dataset file: metadata.spatial|vertical|pdr:verticalResolution|Dataset|
+Dataset file: metadata.spatial|note|pdr:spatialCoverageNote|Dataset|
+Dataset file: metadata.data_format|format|schema:encodingFormat|Dataset|
+Dataset file: metadata.data_format|formats[] (format, extension, description)|schema:encodingFormat, pdr:fileExtension, pdr:formatDescription|Dataset → pdr:hasFileFormat → schema:MediaObject|
+Dataset file: metadata.data_format|variable, units|schema:name, schema:unitText|Dataset → schema:variableMeasured → schema:PropertyValue|The Science-on-Schema.org pattern.
+Dataset file: metadata.data_format|conventions|pdr:conformsToConvention|Dataset|
+Dataset file: metadata.data_format|license|schema:license|Dataset|
+Dataset file: metadata.data_format|note|pdr:formatNote|Dataset|
+Dataset file: metadata.data_format|file_size|schema:contentSize|Dataset → pdr:hasFileFormat → schema:MediaObject|The typical size of one file, on the dataset's first file format (a format node is made from metadata.data_format.format when the formats list is empty).
+Dataset file: metadata.status|state|pdr:datasetStatus, pdr:isActive|Dataset|isActive is true when the state starts with "Ongoing".
+Dataset file: metadata.status|label|pdr:datasetStatusLabel|Dataset|
+Dataset file: metadata.status|evidence[]|pdr:statusEvidence|Dataset|
+Dataset file: metadata.status|purpose|pdr:purpose|Dataset|
+Dataset file: metadata.versions[]|version|schema:version, schema:name|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.versions[]|status|pdr:versionStatus|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.versions[]|doi|schema:identifier → schema:PropertyValue|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.versions[]|start, end|schema:temporalCoverage|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.versions[]|resolution|pdr:spatialResolution|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.versions[]|note|schema:description|Dataset → pdr:hasVersion → pdr:DatasetVersion|
+Dataset file: metadata.related_products[]|name|schema:name|Dataset → pdr:hasRelatedProduct → pdr:RelatedProduct|
+Dataset file: metadata.related_products[]|difference|pdr:productDifference|Dataset → pdr:hasRelatedProduct → pdr:RelatedProduct|
+Dataset file: metadata.related_products[]|dashboard_id|Left out||
+Dataset file: metadata.references[]|title, url, type, doi|schema:name, schema:url, schema:additionalType, schema:identifier|Dataset → schema:citation → schema:CreativeWork|
+Dataset file: metadata.references[]|overview|Left out||
+Dataset file: metadata.provenance|file|pdr:metadataSource|Dataset|
+Dataset file: metadata.provenance|section|pdr:metadataSourceSection|Dataset|"ChatGPT answer" means the description was drafted by an AI assistant.
+Dataset file: metadata.provenance|converted|pdr:metadataConvertedDate|Dataset|
+Dataset file: metadata.provenance|followups[] (file, date, from)|schema:name, schema:dateCreated, schema:description|Dataset → pdr:hasMetadataFollowUp → pdr:MetadataFollowUp|
+Dataset file: metadata|review_notes[]|pdr:reviewNote|Dataset|
+Dataset file: people|curator (name, organization, role)|pdr:curatorStatement|Dataset|Joined as text, beside the card's curator text.
+Dataset file: people|leads[] (name, organization, role)|pdr:teamRole on the person; pdr:Dependency|Person; pdr:Dependency (source the dataset, target the person)|The person is pseudonymized: the name is used only to derive the keyed id. A "Lead" dependency (High, derived) is written when the network has no link between the two.
+Dataset file: people|contributors[]|schema:contributor|Dataset|A link to a pseudonymized person node; the name is used only to derive the keyed id.
+Dataset file: people|note|pdr:peopleNote|Dataset|Text as written; may name people.
+Dataset file: people|graph_people[], graph_organizations[]|Left out||The same entities and links are taken from connections.json.
+Dataset file: archives|producer|pdr:producerStatement|Dataset|
+Dataset file: archives|producer_is_repository|pdr:producerIsRepository|Dataset|
+Dataset file: archives|data_archive_names[] (name, archive_id)|pdr:listedArchive|Dataset|A link to the archive's Organization, when the name is matched to an archive file.
+Dataset file: archives|metadata_archives[] (name, role, description)|pdr:describedArchive, pdr:archiveRole, pdr:archiveDescription|Dataset → pdr:describedArchive → schema:Role|The Role holds a small Organization with the name as written; it is not matched to an organization node.
+Dataset file: archives|rstar_repositories[] (name, role)|pdr:rstarRepository, pdr:repositoryRole|Dataset → pdr:rstarRepository → schema:Role|As above.
+Dataset file: archives|archive_pages[]|Left out||The link is carried by pdr:listedArchive; the reason for it (linked_by) is not kept.
+Dataset file: access|note|pdr:accessNote|Dataset|
+Dataset file: access|endpoints[].name, url|schema:name, schema:contentUrl|Dataset → schema:distribution → schema:DataDownload|
+Dataset file: access|endpoints[].role|pdr:accessRole|Dataset → schema:distribution → schema:DataDownload|
+Dataset file: access|endpoints[].type|pdr:endpointType|Dataset → schema:distribution → schema:DataDownload|
+Dataset file: access|endpoints[].purpose|pdr:endpointPurpose|Dataset → schema:distribution → schema:DataDownload|
+Dataset file: access|endpoints[].details (bucket, region, container, storage_account, dataset, formats, status, update_frequency, access)|pdr:cloudBucket, pdr:cloudRegion, pdr:cloudContainer, pdr:cloudStorageAccount, pdr:cloudDataset, pdr:endpointFormats, pdr:endpointStatus, pdr:endpointUpdateFrequency, pdr:endpointAccess|Dataset → schema:distribution → schema:DataDownload|Details given as plain text, and any other key, go to pdr:endpointDetails.
+Dataset file: instruments|summary|pdr:instrumentSummary|Dataset|
+Dataset file: instruments|note|pdr:instrumentNote|Dataset|
+Dataset file: instruments|categories[] (name, type, role)|schema:name, pdr:instrumentType, pdr:instrumentRole|Dataset → schema:measurementTechnique → pdr:Instrument|One Instrument record per category per dataset, with pdr:instrumentKind "Instrument category".
+Dataset file: instruments|platforms[] (platform, instrument, type)|schema:name, pdr:instrumentType, pdr:mountedOnPlatform|pdr:Platform and pdr:Instrument, linked from the dataset by schema:measurementTechnique|The platform also gets pdr:carriesInstrument.
+Dataset file: instruments|input_products[]|pdr:inputProductStatement|Dataset|
+Dataset file: instruments|processing_chain[]|pdr:processingChainStatement|Dataset|
+Dataset file: instruments|gauge_adjustment|pdr:gaugeAdjustment|Dataset|
+Dataset file: instruments|legacy_inputs (items, version)|pdr:legacyInput|Dataset|The version is added in brackets.
+Dataset file: instruments|examples[]|pdr:instrumentExample|Dataset|
+Dataset file: instruments|groups[] (group_id)|schema:measurementTechnique|Dataset|A link to the instrument group's Instrument record; linked_by is not kept.
+Dataset file: rstar|total|schema:ratingValue, or pdr:isNotAssessed|Review (pdr:assessmentSource "Web-research suggestion") → schema:reviewRating → schema:Rating|"NA" becomes pdr:isNotAssessed true on the rating and the review.
+Dataset file: rstar|categories[].total, weight|schema:ratingValue or pdr:isNotAssessed; pdr:variableWeight|Review → pdr:componentRating → schema:Rating|schema:reviewAspect is D, P, RRS or DIRS; pdr:ratedVariable links to the framework variable.
+Dataset file: rstar|categories[].scored, of, known_points, max_points|Left out||Can be worked out from the condition ratings.
+Dataset file: rstar|subcategories[].score|schema:ratingValue or pdr:isNotAssessed|Review → pdr:componentRating → pdr:factorRating → schema:Rating|schema:reviewAspect is the condition id (P-1); pdr:ratedVariable links to the condition; bestRating and worstRating come from its points.
+Dataset file: rstar|subcategories[].basis|pdr:scoreBasis|the condition's Rating|
+Dataset file: rstar|subcategories[].status|pdr:evidenceStatus|the condition's Rating|
+Dataset file: rstar|subcategories[].evidence[] (counts)|pdr:evidenceForCount, pdr:evidenceAgainstCount, pdr:evidenceContextCount|the condition's Rating|The items themselves are in the evidence file.
+Dataset file: rstar|subcategories[].evidence[] (stance, confidence, text, links, source_run, repository)|pdr:evidenceStance, pdr:evidenceConfidence, pdr:countsTowardScore, schema:text, schema:citation, pdr:fromResearchRun, pdr:concernsRepository|Evidence file: pdr:EvidenceItem|Each item has schema:about (the dataset), pdr:concernsCondition and pdr:itemNumber.
+Dataset file: rstar|subcategories[].gaps[] (status, text, links)|pdr:gapStatus, schema:text, schema:citation|Evidence file: pdr:GapItem|With schema:about and pdr:concernsCondition.
+Dataset file: rstar|subcategories[].repositories, html|Left out||The repositories are on the dataset (pdr:rstarRepository); the HTML repeats the evidence.
+Dataset file: uredi|part_a|Left out||Repeats the card's name, identifier and curator; curator email and ORCID are not published.
+Dataset file: uredi|components[].score, suggested|schema:ratingValue, or pdr:isNotAssessed|Review (UReDI, "Web-research suggestion") → pdr:componentRating → schema:Rating|schema:reviewAspect is the component key; pdr:ratedVariable links to the component.
+Dataset file: uredi|components[].evidence|pdr:suggestionEvidence|the component's Rating|
+Dataset file: uredi|components[].reasoning|schema:ratingExplanation|the component's Rating|
+Dataset file: uredi|components[].source|pdr:prefillSource|the component's Rating|
+Dataset file: uredi|components[].to_weigh|pdr:pointsToWeigh|the component's Rating|
+Dataset file: data_flow|summary|pdr:dataFlowSummary|Dataset|
+Dataset file: data_flow|checked_on|pdr:dataFlowCheckedDate|Dataset|
+Dataset file: data_flow|sections[] (heading, markdown)|schema:headline, schema:text|Evidence file: Dataset → pdr:dataFlowSection → schema:CreativeWork|
+Dataset file: data_flow|sources[] (title, url, note)|schema:citation|Evidence file: Dataset|
+Dataset file: data_flow|groups, used_by, differences, graph|Left out||The same entities and links are taken from connections.json.
+Dataset file: dataset_graph|hub, branches|Left out||Taken from connections.json.
+Dataset file: dataset_connections|nodes, edges|Left out||Taken from connections.json, which joins every dataset's network; each dataset's own wording survives as a pdr:LinkClaim.
+Dataset file: research|runs[], cited_from_elsewhere[] (folder, date, part, topic, question, subquestions, searched_on, claim_count)|schema:name, schema:startTime, pdr:researchPart, pdr:researchTopic, schema:query, pdr:subQuestion, pdr:searchedOn, pdr:claimCount|Evidence file: pdr:ResearchRun|pdr:researchSubject links to the dataset. A run cited by several datasets is written once.
+Dataset file: research|runs[].sources[] (title, url, author_org)|schema:citation → schema:CreativeWork (name, url, publisher)|Evidence file: pdr:ResearchRun|The other source fields (published, source type, access level, retrieved, limitations) are left out.
+Dataset file: gaps|note_markdown|pdr:gapsNote|Evidence file: Dataset|
+Dataset file: export|built_at, format, format_version, rstar_framework_version|schema:dateModified, schema:schemaVersion, schema:version, pdr:frameworkDefinitionVersion|The schema:Dataset that describes each file|git_commit, git_dirty and source_files are left out.
+connections.json: nodes|id|schema:identifier → schema:PropertyValue ("Record id")|The entity|For a person the id is a name, so it is not published: the person gets a keyed id and a record id of the form person-xxxxxxxx.
+connections.json: nodes|kind|@type|The entity|dataset: schema:Dataset. person: schema:Person. organization and team: schema:Organization (also schema:FundingAgency when any link says it funds). algorithm: pdr:ProcessingStep. observing-system: pdr:ObservingSystem. network: pdr:ObservingNetwork. instrument: pdr:Instrument. reference: pdr:ReferenceSource. A network that is also an exported dataset has both types.
+connections.json: nodes|name|schema:name|The entity|Not for people: a person's name is replaced by a role label, for example "Team member at NOAA CPC (person 3F9A)".
+connections.json: nodes|label|pdr:shortName|The entity|For a person: "Person 3F9A".
+connections.json: nodes|organization|pdr:ownerStatement|The entity|
+connections.json: nodes|dataset_id, archive_id, file|Left out||Used to match the entity to its dataset or archive file.
+connections.json: nodes|in_datasets[].title|pdr:teamRole|Person|Text as written.
+connections.json: nodes|in_datasets[].status|pdr:personStatusNote|Person|Text as written.
+connections.json: nodes|in_datasets[].branch_group|schema:affiliation|Person|A link to the organization, when the network has a node for it.
+connections.json: nodes|in_datasets[].step, step_label|pdr:processingOrder, pdr:processingStage|pdr:ProcessingStep|The first dataset's values are used.
+connections.json: nodes|in_datasets[].branches, groups|Left out||On each link claim instead (pdr:graphBranch, pdr:relationGroup).
+connections.json: edges|claims[] (every claim)|pdr:LinkClaim|A node of its own|pdr:claimSource and pdr:claimTarget are the edge's from and to; pdr:claimedFor is the dataset whose network makes the claim.
+connections.json: edges|claims[].relation|pdr:relationshipType|pdr:LinkClaim; pdr:Dependency|On a dependency, "Uses it: " is removed.
+connections.json: edges|claims[].relation_type|Left out as a value||Decides whether the link is a dependency or a plain link, and its criticality (below).
+connections.json: edges|claims[].group, branch|pdr:relationGroup, pdr:graphBranch|pdr:LinkClaim; pdr:Dependency|
+connections.json: edges|layer|pdr:linkLayer|pdr:LinkClaim; pdr:Dependency|
+connections.json: edges|claims[].strength|pdr:linkStrength|pdr:LinkClaim; pdr:Dependency|
+connections.json: edges|claims[].note|schema:description|pdr:LinkClaim; pdr:Dependency|Text as written.
+connections.json: edges|claims[].source[] (label, url, research_part)|schema:citation → schema:CreativeWork|pdr:LinkClaim|research_part becomes schema:isPartOf, a link to the research run in the evidence file.
+connections.json: edges|claims[].direction, directed|Left out as values||Used to decide which end depends on which.
+connections.json: edges|Relation types: related, companion-dataset, predecessor, previous-version, former-team-member, mirror, contributor|pdr:relatedTo, pdr:companionOf, pdr:predecessor, prov:wasRevisionOf, pdr:formerTeamMember, pdr:mirroredAt, schema:contributor|The dataset whose network makes the claim|Plain links, from hub-layer claims. They are not dependencies and are not traced.
+connections.json: edges|Every other relation type|pdr:Dependency (pdr:dependencySource, pdr:dependencyTarget, pdr:hasLinkClaim)|A node of its own|One dependency per pair of entities. The flow chain is used where an entity is in it; otherwise the hub link. An edge runs from what is relied on to what relies on it, except "maintained by" and "access service", where the dataset relies on the far end.
+connections.json: edges|Criticality (not in the export)|pdr:criticality, pdr:criticalityBasis|pdr:Dependency|Derived. High: direct input, processing method, quality control, observing system, instrument, contributing network, producer, maintained by, main funder, team member, built from it. Medium: every other dependency type. A dashed link drops one level. The basis says it was derived, not assessed.
+Archive file|id, name, full_name|schema:identifier, pdr:shortName, schema:name, schema:alternateName|schema:Organization|Merged into the network's organization node where there is one; pdr:isDataArchive is true.
+Archive file|data_archive_names[]|schema:alternateName|schema:Organization|
+Archive file|urls[]|schema:url|schema:Organization|
+Archive file|on_site|pdr:hasArchivePage|schema:Organization|
+Archive file|runs[]|pdr:ResearchRun|Evidence file|As for a dataset's research runs, with the archive as pdr:researchSubject.
+Archive file|datasets[]|Left out||The links are on the datasets (pdr:listedArchive).
+Instrument group file|id, name, full_name|schema:identifier, pdr:shortName, schema:name|pdr:Instrument|With pdr:instrumentKind "Instrument group".
+Instrument group file|on_site|pdr:hasArchivePage|pdr:Instrument|
+Instrument group file|runs[]|pdr:ResearchRun|Evidence file|With the group as pdr:researchSubject.
+Instrument group file|datasets[]|Left out||The links are on the datasets (schema:measurementTechnique).
+framework.json: rstar|name, version, authors, formula, rcs_reference|schema:name, schema:version, schema:author, pdr:formula, schema:citation|pdr:VulnerabilityFramework|
+framework.json: rstar|triage_thresholds|pdr:triageThresholds|pdr:VulnerabilityFramework|
+framework.json: rstar|framework_version|pdr:frameworkDefinitionVersion|pdr:VulnerabilityFramework|
+framework.json: rstar|categories[] (prefix, title, definition, definition_more, weight)|schema:termCode, schema:name, schema:description, pdr:variableWeight|pdr:FrameworkVariable, linked from the framework by pdr:frameworkVariable|
+framework.json: rstar|subcategories[] (id, title, description, how_to_find, what_counts, points)|schema:termCode, schema:name, schema:description, pdr:howToFindEvidence, pdr:whatCounts, pdr:conditionPoints|pdr:FrameworkCondition, linked from its variable by pdr:hasCondition|schema:alternateName holds the title in snake_case, the key the score forms use.
+framework.json: rstar|what_counts_more, heading, key, source_file|Left out||
+framework.json: uredi|dimensions[] (id, name)|schema:termCode, schema:name|pdr:FrameworkVariable|
+framework.json: uredi|components[] (key, name, question, definition, levels)|schema:termCode, schema:name, schema:description, pdr:rubricLevel|pdr:FrameworkCondition|Each rubric level is written as "1: text".
+Score record|record.scorer_id|@id of the scorer|schema:Person named "Scorer XXXX", linked from the review by schema:author|The scorer ID is not published; a keyed id stands in for it.
+Score record|record.scorer (name, email, orcid, role)|Left out||Never read into the output.
+Score record|record.scorer.experience, supplement.scorer.experience|pdr:scorerExperience|Review|
+Score record|record.dataset_id|schema:itemReviewed|Review|The dataset also points at the review with schema:review.
+Score record|record.dataset, record.exported_at|Left out||
+Saved form: submission|source|pdr:assessmentSource|Review|"R* Vulnerability Scoring page", "R* Scoring Calculator" or "UReDI Calculator".
+Saved form: submission|framework_version|pdr:frameworkDefinitionVersion|Review|
+Saved form: submission|id, received_at, utc_offset, save_day, schema, file_version, prefill_version|Left out||The latest save of each form is used.
+R* form|assessmentTimestamp|schema:dateCreated|Review|
+R* form|rStarCompositeScore|schema:ratingValue, or pdr:isNotAssessed|Review → schema:reviewRating → schema:Rating|
+R* form|triageTier|pdr:triageTier|Review|
+R* form|components.{D,P,RRS,DIRS}.rawScore|schema:ratingValue, or pdr:isNotAssessed|Review → pdr:componentRating → schema:Rating|
+R* form|components.*.weight, weightedContribution, scoringMethod|pdr:variableWeight, pdr:weightedContribution, pdr:scoringMethod|the variable's Rating|
+R* form|components.*.justification|schema:ratingExplanation|the variable's Rating|The scorer's notes, as written.
+R* form|components.RRS.rcsScore|pdr:rcsScore|the variable's Rating|
+R* form|components.*.factors.* (points, present)|schema:ratingValue or pdr:isNotAssessed; pdr:factorPresent|Review → pdr:componentRating → pdr:factorRating → schema:Rating|The factor key is matched to its condition; maxPoints sets bestRating and worstRating.
+R* form|dataset, primaryDataCurator, formula, framework, components.*.label, definition, factors.*.condition|Left out||Held once on the dataset and the framework. The curator's email is not published.
+R* supplement|web_evidence_prefill.*.prefilled_score|pdr:prefilledScore|the condition's Rating|
+R* supplement|web_evidence_prefill.*.score_from|pdr:scoreSetBy|the condition's Rating|
+R* supplement|na_set_to_zero[]|pdr:naSetToZero|the condition's Rating|
+R* supplement|scorer.name, scorer.email|Left out||Never read into the output.
+UReDI form|exported_at|schema:dateCreated|Review|
+UReDI form|tool_build|pdr:toolBuild|Review|
+UReDI form|operator.experience_self_rating|pdr:experienceSelfRating|Review|
+UReDI form|operator.notes|schema:description|Review|The scorer's notes, as written.
+UReDI form|operator.name, email, orcid, assessment_date|Left out||Never read into the output.
+UReDI form|dataset.*|Left out||Held on the dataset; curator email and ORCID are not published.
+UReDI form|components.*.score|schema:ratingValue, or pdr:isNotAssessed|Review → pdr:componentRating → schema:Rating|
+UReDI form|components.*.rubric_level|pdr:rubricLevelChosen|the component's Rating|
+UReDI form|components.*.reasoning|schema:ratingExplanation|the component's Rating|The scorer's notes, as written.
+UReDI form|results.priority_score|schema:ratingValue; pdr:priorityScore|Review → schema:reviewRating; Review|
+UReDI form|results.priority_tier|pdr:priorityTier|Review|
+UReDI form|results.uredi_triplet|pdr:urediTriplet|Review|
+UReDI form|results.U, RDc, RD, RD_star, I_raw, I_star, raw_product|pdr:urgencyLevel, pdr:recoveryCostMean, pdr:recoverabilityDifficulty, pdr:recoverabilityDifficultyRounded, pdr:importanceSum, pdr:importanceRounded, pdr:rawProduct|Review|
+UReDI form|results.complete, components_scored|pdr:isComplete, pdr:componentsScored|Review|
+UReDI form|results.tier_bands, framework, components.*.name, dimension|Left out||Held once on the framework (pdr:tierBands and the components).
+UReDI supplement|components.*.prefilled_score, source, changed|pdr:prefilledScore, pdr:prefillSource, pdr:changedFromPrefill|the component's Rating|
+Written by the converter|(which framework a review used)|pdr:usesFramework|Review|Links to the R* or UReDI framework node.
+Written by the converter|(score ranges)|pdr:scoreRange, pdr:variableRange|pdr:VulnerabilityFramework; pdr:FrameworkVariable|States the range and which end is worse. For R*, D, P and DIRS a higher score is worse; for RRS a higher score is better. bestRating and worstRating on each rating say the same.
+Written by the converter|(a second wording of a merged dependency)|pdr:dependencyRole|pdr:Dependency|When several claims describe the same pair, the wording of the most critical one is the relationshipType and the others are kept here.
+Written by the converter|(real or synthetic)|pdr:isSyntheticData|The schema:Dataset that describes each file|false for the workshop files.

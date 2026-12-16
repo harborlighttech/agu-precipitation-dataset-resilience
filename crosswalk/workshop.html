@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosswalk: workshop export and scores to JSON-LD</title>
+<link rel="alternate" type="text/csv" href="workshop.csv">
+<style>
+@font-face{font-family:Montserrat;src:url(../lib/fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Lora;src:url(../lib/fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+body{font-family:Lora,Georgia,serif;color:#244C5A;margin:0;line-height:1.5}
+main{max-width:1400px;margin:0 auto;padding:24px 20px 60px}
+h1,h2,th,nav,label,select,input{font-family:Montserrat,system-ui,sans-serif} h1{font-size:1.7rem;margin:.2em 0} h2{font-size:1.15rem;margin-top:1.6em}
+a{color:#007DBA} code{background:#F5F7F8;padding:1px 5px;border-radius:3px;font-size:.9em}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;position:sticky;top:0;background:#fff;padding:10px 0;border-bottom:1px solid #D5DFE3;z-index:2}
+label{font-size:.78rem;font-weight:600;display:flex;flex-direction:column;gap:3px}
+input,select{font-size:.9rem;padding:6px 8px;border:1px solid #D5DFE3;border-radius:4px;color:#244C5A;background:#fff} input{min-width:280px}
+.wrap{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:6px 9px;border-bottom:1px solid #E8EEF0}
+thead th{background:#E4F2FA} td:nth-child(2),td:nth-child(3){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;overflow-wrap:anywhere}
+td:nth-child(2){min-width:230px} td:nth-child(5){min-width:200px} td:nth-child(6){min-width:260px}
+#count{font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;color:#587380}
+</style></head><body><main>
+<nav><a href="../">Back to the knowledge graph</a></nav>
+<h1>Crosswalk: the workshop export and scores to JSON-LD</h1>
+<p>The workshop graph, <a href="../data/precip.jsonld">data/precip.jsonld</a>, and its evidence file,
+<a href="../data/precip-evidence.jsonld">data/precip-evidence.jsonld</a>, are built from the NYCE precipitation workshop's dataset export
+(format <code>precip-dataset-export</code> 1.1) and its score files (format 3.0). This table lists the fields of those files and says which
+property holds each one, on which node, and what changed on the way. 223 rows (a row can cover several closely related fields):
+145 project vocabulary, 51 schema.org, 27 left out. Generated 2026-12-15. <a href="workshop.csv">Download as CSV</a>. The crosswalk for the earlier JSON and the synthetic graph is
+<a href="./">here</a>.</p>
+<h2>How to read it</h2>
+<ul>
+<li><b>Source</b> is the file and section a field is in. In <b>JSON-LD property</b>, <code>schema:</code> is schema.org, <code>pdr:</code> is the project vocabulary (<a href="../ontology/">definitions</a>), <code>prov:</code> is W3C PROV.</li>
+<li><b>Where it is</b> names the node that holds the value, with arrows from the record where it is nested. "Evidence file" means the value is in <code>precip-evidence.jsonld</code>, not the main graph.</li>
+<li><b>Ids.</b> A dataset's <code>@id</code> is its DOI address where it has one. Every other thing that is not a person has <code>urn:org:agu:precip-dataset-risk:{concept}:{uuid}</code>, with the uuid derived from the export's own id, which is also kept as the identifier named "Record id". The ids are the same from one export to the next.</li>
+<li><b>People are pseudonymized.</b> A person node has a role label, not a name, and an id derived from a secret key; scorers appear as "Scorer XXXX". Names, emails and ORCIDs in the score files are never read. Free text is kept as written and can name people.</li>
+<li><b>Assessments.</b> Every web-research suggestion and every scorer's form is its own <code>schema:Review</code>, linked from the dataset by <code>schema:review</code>. "NA" is written as <code>pdr:isNotAssessed</code>, not as a missing value.</li>
+<li>"Left out" fields are not in the JSON-LD; the note says why or where the same information is.</li>
+</ul>
+<div class="bar">
+<label>Search fields, properties and notes <input id="q" type="search" placeholder="for example doi, successor, pdr:criticality"></label>
+<label>Source <select id="t"><option value="">All</option><option>Dataset file: dataset (card)</option><option>Dataset file: metadata.identification</option><option>Dataset file: metadata.temporal</option><option>Dataset file: metadata.spatial</option><option>Dataset file: metadata.data_format</option><option>Dataset file: metadata.status</option><option>Dataset file: metadata.versions[]</option><option>Dataset file: metadata.related_products[]</option><option>Dataset file: metadata.references[]</option><option>Dataset file: metadata.provenance</option><option>Dataset file: metadata</option><option>Dataset file: people</option><option>Dataset file: archives</option><option>Dataset file: access</option><option>Dataset file: instruments</option><option>Dataset file: rstar</option><option>Dataset file: uredi</option><option>Dataset file: data_flow</option><option>Dataset file: dataset_graph</option><option>Dataset file: dataset_connections</option><option>Dataset file: research</option><option>Dataset file: gaps</option><option>Dataset file: export</option><option>connections.json: nodes</option><option>connections.json: edges</option><option>Archive file</option><option>Instrument group file</option><option>framework.json: rstar</option><option>framework.json: uredi</option><option>Score record</option><option>Saved form: submission</option><option>R* form</option><option>R* supplement</option><option>UReDI form</option><option>UReDI supplement</option><option>Written by the converter</option></select></label>
+<label>Vocabulary <select id="v"><option value="">All</option><option>schema.org</option><option>Project vocabulary</option><option>Left out</option></select></label>
+<span id="count"></span>
+</div>
+<div class="wrap"><table><thead><tr><th>Source</th><th>Field</th><th>JSON-LD property</th><th>Vocabulary</th><th>Where it is in the JSON-LD</th><th>Notes</th></tr></thead><tbody id="rows">
+<tr><td>Dataset file: dataset (card)</td><td>id</td><td>schema:identifier → schema:PropertyValue</td><td>schema.org</td><td>Dataset</td><td>Kept as the identifier named &quot;Record id&quot;. The @id is the DOI address where the card has a DOI, otherwise urn:org:agu:precip-dataset-risk:dataset:{uuid5 of this id}.</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>name</td><td>schema:name</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>identifier</td><td>schema:identifier → schema:PropertyValue</td><td>schema.org</td><td>Dataset</td><td>Written only when the card has no DOI (it then holds an address).</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>doi</td><td>@id, and schema:identifier → schema:PropertyValue</td><td>schema.org</td><td>Dataset</td><td>propertyID is the identifiers.org DOI registry, value &quot;doi:10…&quot;, url the DOI address.</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>data_archive</td><td>pdr:archiveStatement</td><td>Project vocabulary</td><td>Dataset</td><td>The card&#x27;s wording. The archives themselves are linked with pdr:listedArchive (see archives).</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>precipitation_basis</td><td>pdr:precipitationBasis</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>period_of_record</td><td>pdr:periodOfRecord</td><td>Project vocabulary</td><td>Dataset</td><td>The wording; the dated period is schema:temporalCoverage (see metadata.temporal).</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>formal_cdr</td><td>pdr:cdrStatus, pdr:isClimateDataRecord</td><td>Project vocabulary</td><td>Dataset</td><td>The wording is kept; isClimateDataRecord is true when it starts with &quot;YES&quot;.</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>update_status</td><td>pdr:updateStatus</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>spatial_coverage</td><td>schema:name</td><td>schema.org</td><td>Dataset → schema:spatialCoverage → schema:Place</td><td>Used when metadata.spatial.coverage is empty.</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>resolution</td><td>pdr:spatialResolution</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>temporal_frequency</td><td>pdr:temporalResolution</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>curator</td><td>pdr:curatorStatement</td><td>Project vocabulary</td><td>Dataset</td><td>Text as written; may name a person.</td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>notes</td><td>pdr:additionalNotes</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>about_url</td><td>schema:url</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>data_source</td><td>pdr:dataSourceGroup</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>coverage_group</td><td>pdr:coverageGroup</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: dataset (card)</td><td>has_research</td><td>pdr:hasWebResearch</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>full_name</td><td>pdr:fullName</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>abbreviations[]</td><td>pdr:shortName</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>version</td><td>schema:version</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>doi, doi_url</td><td></td><td>Left out</td><td></td><td>Same DOI as the card&#x27;s.</td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>doi_note</td><td>pdr:doiNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>doi_source</td><td>pdr:doiSource</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>other_dois[] (doi, issuer, note)</td><td>schema:identifier → schema:PropertyValue</td><td>schema.org</td><td>Dataset</td><td>issuer is pdr:pidProvider and note is schema:description on the identifier.</td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>data_provider</td><td>schema:provider</td><td>schema.org</td><td>Dataset</td><td>As text.</td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>dataset_type</td><td>pdr:datasetKind</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>description</td><td>schema:description</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>citation</td><td>schema:citation</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>citation_source</td><td>pdr:citationSource</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>project</td><td>pdr:project</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>product</td><td>pdr:productName</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>publisher</td><td>schema:publisher</td><td>schema.org</td><td>Dataset</td><td>As text.</td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>publication_date</td><td>schema:datePublished</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>processing_level</td><td>pdr:processingLevel</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.identification</td><td>short_names.*</td><td>schema:alternateName</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>start, end</td><td>schema:temporalCoverage</td><td>schema.org</td><td>Dataset</td><td>Joined as &quot;start/end&quot;; an end of &quot;present&quot; is written &quot;start/..&quot;.</td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>start_note, end_note, note</td><td>pdr:temporalCoverageNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>earliest_observation</td><td>pdr:earliestObservation</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>record_length</td><td>pdr:recordLength</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>frequency</td><td></td><td>Left out</td><td></td><td>The card&#x27;s temporal_frequency is used (pdr:temporalResolution).</td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>update_frequency</td><td>pdr:updateFrequency</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>latency</td><td>pdr:latency</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>other_frequencies[] (frequency, availability)</td><td>pdr:otherTemporalResolution</td><td>Project vocabulary</td><td>Dataset</td><td>Joined as &quot;frequency, availability&quot;.</td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>input_frequency</td><td>pdr:inputTemporalResolution</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>accumulation_period</td><td>pdr:accumulationPeriod</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.temporal</td><td>latest_data_check (note, urls)</td><td>pdr:latestDataCheck</td><td>Project vocabulary</td><td>Dataset</td><td>Note and addresses joined.</td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>coverage</td><td>schema:name</td><td>schema.org</td><td>Dataset → schema:spatialCoverage → schema:Place</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>extent (lat_min, lon_min, lat_max, lon_max)</td><td>schema:box</td><td>schema.org</td><td>Dataset → schema:spatialCoverage → schema:Place → schema:geo → schema:GeoShape</td><td>&quot;south west north east&quot;; written only when all four are numbers.</td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>land_ocean</td><td>pdr:landOceanCoverage</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>resolution</td><td>pdr:spatialResolution</td><td>Project vocabulary</td><td>Dataset</td><td>Added when it differs from the card&#x27;s resolution.</td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>grid.type</td><td>pdr:gridType</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>grid.dimensions</td><td>pdr:gridDimensions</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>grid.spacing_deg</td><td>pdr:gridSpacingDegrees</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>grid.approx_km, approx_km_at_equator, native_approx_km, spacing</td><td>pdr:gridSpacingKm</td><td>Project vocabulary</td><td>Dataset</td><td>Each value is followed by which of these it is.</td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>station_count</td><td>pdr:stationCount</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>countries</td><td>pdr:countriesCovered</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>swath_width</td><td>pdr:swathWidth</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>vertical</td><td>pdr:verticalResolution</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.spatial</td><td>note</td><td>pdr:spatialCoverageNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>format</td><td>schema:encodingFormat</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>formats[] (format, extension, description)</td><td>schema:encodingFormat, pdr:fileExtension, pdr:formatDescription</td><td>Project vocabulary</td><td>Dataset → pdr:hasFileFormat → schema:MediaObject</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>variable, units</td><td>schema:name, schema:unitText</td><td>schema.org</td><td>Dataset → schema:variableMeasured → schema:PropertyValue</td><td>The Science-on-Schema.org pattern.</td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>conventions</td><td>pdr:conformsToConvention</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>license</td><td>schema:license</td><td>schema.org</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>note</td><td>pdr:formatNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.data_format</td><td>file_size</td><td>schema:contentSize</td><td>schema.org</td><td>Dataset → pdr:hasFileFormat → schema:MediaObject</td><td>The typical size of one file, on the dataset&#x27;s first file format (a format node is made from metadata.data_format.format when the formats list is empty).</td></tr>
+<tr><td>Dataset file: metadata.status</td><td>state</td><td>pdr:datasetStatus, pdr:isActive</td><td>Project vocabulary</td><td>Dataset</td><td>isActive is true when the state starts with &quot;Ongoing&quot;.</td></tr>
+<tr><td>Dataset file: metadata.status</td><td>label</td><td>pdr:datasetStatusLabel</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.status</td><td>evidence[]</td><td>pdr:statusEvidence</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.status</td><td>purpose</td><td>pdr:purpose</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>version</td><td>schema:version, schema:name</td><td>schema.org</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>status</td><td>pdr:versionStatus</td><td>Project vocabulary</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>doi</td><td>schema:identifier → schema:PropertyValue</td><td>schema.org</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>start, end</td><td>schema:temporalCoverage</td><td>schema.org</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>resolution</td><td>pdr:spatialResolution</td><td>Project vocabulary</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.versions[]</td><td>note</td><td>schema:description</td><td>schema.org</td><td>Dataset → pdr:hasVersion → pdr:DatasetVersion</td><td></td></tr>
+<tr><td>Dataset file: metadata.related_products[]</td><td>name</td><td>schema:name</td><td>schema.org</td><td>Dataset → pdr:hasRelatedProduct → pdr:RelatedProduct</td><td></td></tr>
+<tr><td>Dataset file: metadata.related_products[]</td><td>difference</td><td>pdr:productDifference</td><td>Project vocabulary</td><td>Dataset → pdr:hasRelatedProduct → pdr:RelatedProduct</td><td></td></tr>
+<tr><td>Dataset file: metadata.related_products[]</td><td>dashboard_id</td><td></td><td>Left out</td><td></td><td></td></tr>
+<tr><td>Dataset file: metadata.references[]</td><td>title, url, type, doi</td><td>schema:name, schema:url, schema:additionalType, schema:identifier</td><td>schema.org</td><td>Dataset → schema:citation → schema:CreativeWork</td><td></td></tr>
+<tr><td>Dataset file: metadata.references[]</td><td>overview</td><td></td><td>Left out</td><td></td><td></td></tr>
+<tr><td>Dataset file: metadata.provenance</td><td>file</td><td>pdr:metadataSource</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.provenance</td><td>section</td><td>pdr:metadataSourceSection</td><td>Project vocabulary</td><td>Dataset</td><td>&quot;ChatGPT answer&quot; means the description was drafted by an AI assistant.</td></tr>
+<tr><td>Dataset file: metadata.provenance</td><td>converted</td><td>pdr:metadataConvertedDate</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: metadata.provenance</td><td>followups[] (file, date, from)</td><td>schema:name, schema:dateCreated, schema:description</td><td>schema.org</td><td>Dataset → pdr:hasMetadataFollowUp → pdr:MetadataFollowUp</td><td></td></tr>
+<tr><td>Dataset file: metadata</td><td>review_notes[]</td><td>pdr:reviewNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: people</td><td>curator (name, organization, role)</td><td>pdr:curatorStatement</td><td>Project vocabulary</td><td>Dataset</td><td>Joined as text, beside the card&#x27;s curator text.</td></tr>
+<tr><td>Dataset file: people</td><td>leads[] (name, organization, role)</td><td>pdr:teamRole on the person; pdr:Dependency</td><td>Project vocabulary</td><td>Person; pdr:Dependency (source the dataset, target the person)</td><td>The person is pseudonymized: the name is used only to derive the keyed id. A &quot;Lead&quot; dependency (High, derived) is written when the network has no link between the two.</td></tr>
+<tr><td>Dataset file: people</td><td>contributors[]</td><td>schema:contributor</td><td>schema.org</td><td>Dataset</td><td>A link to a pseudonymized person node; the name is used only to derive the keyed id.</td></tr>
+<tr><td>Dataset file: people</td><td>note</td><td>pdr:peopleNote</td><td>Project vocabulary</td><td>Dataset</td><td>Text as written; may name people.</td></tr>
+<tr><td>Dataset file: people</td><td>graph_people[], graph_organizations[]</td><td></td><td>Left out</td><td></td><td>The same entities and links are taken from connections.json.</td></tr>
+<tr><td>Dataset file: archives</td><td>producer</td><td>pdr:producerStatement</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: archives</td><td>producer_is_repository</td><td>pdr:producerIsRepository</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: archives</td><td>data_archive_names[] (name, archive_id)</td><td>pdr:listedArchive</td><td>Project vocabulary</td><td>Dataset</td><td>A link to the archive&#x27;s Organization, when the name is matched to an archive file.</td></tr>
+<tr><td>Dataset file: archives</td><td>metadata_archives[] (name, role, description)</td><td>pdr:describedArchive, pdr:archiveRole, pdr:archiveDescription</td><td>Project vocabulary</td><td>Dataset → pdr:describedArchive → schema:Role</td><td>The Role holds a small Organization with the name as written; it is not matched to an organization node.</td></tr>
+<tr><td>Dataset file: archives</td><td>rstar_repositories[] (name, role)</td><td>pdr:rstarRepository, pdr:repositoryRole</td><td>Project vocabulary</td><td>Dataset → pdr:rstarRepository → schema:Role</td><td>As above.</td></tr>
+<tr><td>Dataset file: archives</td><td>archive_pages[]</td><td></td><td>Left out</td><td></td><td>The link is carried by pdr:listedArchive; the reason for it (linked_by) is not kept.</td></tr>
+<tr><td>Dataset file: access</td><td>note</td><td>pdr:accessNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: access</td><td>endpoints[].name, url</td><td>schema:name, schema:contentUrl</td><td>schema.org</td><td>Dataset → schema:distribution → schema:DataDownload</td><td></td></tr>
+<tr><td>Dataset file: access</td><td>endpoints[].role</td><td>pdr:accessRole</td><td>Project vocabulary</td><td>Dataset → schema:distribution → schema:DataDownload</td><td></td></tr>
+<tr><td>Dataset file: access</td><td>endpoints[].type</td><td>pdr:endpointType</td><td>Project vocabulary</td><td>Dataset → schema:distribution → schema:DataDownload</td><td></td></tr>
+<tr><td>Dataset file: access</td><td>endpoints[].purpose</td><td>pdr:endpointPurpose</td><td>Project vocabulary</td><td>Dataset → schema:distribution → schema:DataDownload</td><td></td></tr>
+<tr><td>Dataset file: access</td><td>endpoints[].details (bucket, region, container, storage_account, dataset, formats, status, update_frequency, access)</td><td>pdr:cloudBucket, pdr:cloudRegion, pdr:cloudContainer, pdr:cloudStorageAccount, pdr:cloudDataset, pdr:endpointFormats, pdr:endpointStatus, pdr:endpointUpdateFrequency, pdr:endpointAccess</td><td>Project vocabulary</td><td>Dataset → schema:distribution → schema:DataDownload</td><td>Details given as plain text, and any other key, go to pdr:endpointDetails.</td></tr>
+<tr><td>Dataset file: instruments</td><td>summary</td><td>pdr:instrumentSummary</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>note</td><td>pdr:instrumentNote</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>categories[] (name, type, role)</td><td>schema:name, pdr:instrumentType, pdr:instrumentRole</td><td>Project vocabulary</td><td>Dataset → schema:measurementTechnique → pdr:Instrument</td><td>One Instrument record per category per dataset, with pdr:instrumentKind &quot;Instrument category&quot;.</td></tr>
+<tr><td>Dataset file: instruments</td><td>platforms[] (platform, instrument, type)</td><td>schema:name, pdr:instrumentType, pdr:mountedOnPlatform</td><td>Project vocabulary</td><td>pdr:Platform and pdr:Instrument, linked from the dataset by schema:measurementTechnique</td><td>The platform also gets pdr:carriesInstrument.</td></tr>
+<tr><td>Dataset file: instruments</td><td>input_products[]</td><td>pdr:inputProductStatement</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>processing_chain[]</td><td>pdr:processingChainStatement</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>gauge_adjustment</td><td>pdr:gaugeAdjustment</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>legacy_inputs (items, version)</td><td>pdr:legacyInput</td><td>Project vocabulary</td><td>Dataset</td><td>The version is added in brackets.</td></tr>
+<tr><td>Dataset file: instruments</td><td>examples[]</td><td>pdr:instrumentExample</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: instruments</td><td>groups[] (group_id)</td><td>schema:measurementTechnique</td><td>schema.org</td><td>Dataset</td><td>A link to the instrument group&#x27;s Instrument record; linked_by is not kept.</td></tr>
+<tr><td>Dataset file: rstar</td><td>total</td><td>schema:ratingValue, or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review (pdr:assessmentSource &quot;Web-research suggestion&quot;) → schema:reviewRating → schema:Rating</td><td>&quot;NA&quot; becomes pdr:isNotAssessed true on the rating and the review.</td></tr>
+<tr><td>Dataset file: rstar</td><td>categories[].total, weight</td><td>schema:ratingValue or pdr:isNotAssessed; pdr:variableWeight</td><td>Project vocabulary</td><td>Review → pdr:componentRating → schema:Rating</td><td>schema:reviewAspect is D, P, RRS or DIRS; pdr:ratedVariable links to the framework variable.</td></tr>
+<tr><td>Dataset file: rstar</td><td>categories[].scored, of, known_points, max_points</td><td></td><td>Left out</td><td></td><td>Can be worked out from the condition ratings.</td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].score</td><td>schema:ratingValue or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review → pdr:componentRating → pdr:factorRating → schema:Rating</td><td>schema:reviewAspect is the condition id (P-1); pdr:ratedVariable links to the condition; bestRating and worstRating come from its points.</td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].basis</td><td>pdr:scoreBasis</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].status</td><td>pdr:evidenceStatus</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].evidence[] (counts)</td><td>pdr:evidenceForCount, pdr:evidenceAgainstCount, pdr:evidenceContextCount</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td>The items themselves are in the evidence file.</td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].evidence[] (stance, confidence, text, links, source_run, repository)</td><td>pdr:evidenceStance, pdr:evidenceConfidence, pdr:countsTowardScore, schema:text, schema:citation, pdr:fromResearchRun, pdr:concernsRepository</td><td>Project vocabulary</td><td>Evidence file: pdr:EvidenceItem</td><td>Each item has schema:about (the dataset), pdr:concernsCondition and pdr:itemNumber.</td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].gaps[] (status, text, links)</td><td>pdr:gapStatus, schema:text, schema:citation</td><td>Project vocabulary</td><td>Evidence file: pdr:GapItem</td><td>With schema:about and pdr:concernsCondition.</td></tr>
+<tr><td>Dataset file: rstar</td><td>subcategories[].repositories, html</td><td></td><td>Left out</td><td></td><td>The repositories are on the dataset (pdr:rstarRepository); the HTML repeats the evidence.</td></tr>
+<tr><td>Dataset file: uredi</td><td>part_a</td><td></td><td>Left out</td><td></td><td>Repeats the card&#x27;s name, identifier and curator; curator email and ORCID are not published.</td></tr>
+<tr><td>Dataset file: uredi</td><td>components[].score, suggested</td><td>schema:ratingValue, or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review (UReDI, &quot;Web-research suggestion&quot;) → pdr:componentRating → schema:Rating</td><td>schema:reviewAspect is the component key; pdr:ratedVariable links to the component.</td></tr>
+<tr><td>Dataset file: uredi</td><td>components[].evidence</td><td>pdr:suggestionEvidence</td><td>Project vocabulary</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: uredi</td><td>components[].reasoning</td><td>schema:ratingExplanation</td><td>schema.org</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: uredi</td><td>components[].source</td><td>pdr:prefillSource</td><td>Project vocabulary</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: uredi</td><td>components[].to_weigh</td><td>pdr:pointsToWeigh</td><td>Project vocabulary</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>Dataset file: data_flow</td><td>summary</td><td>pdr:dataFlowSummary</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: data_flow</td><td>checked_on</td><td>pdr:dataFlowCheckedDate</td><td>Project vocabulary</td><td>Dataset</td><td></td></tr>
+<tr><td>Dataset file: data_flow</td><td>sections[] (heading, markdown)</td><td>schema:headline, schema:text</td><td>schema.org</td><td>Evidence file: Dataset → pdr:dataFlowSection → schema:CreativeWork</td><td></td></tr>
+<tr><td>Dataset file: data_flow</td><td>sources[] (title, url, note)</td><td>schema:citation</td><td>schema.org</td><td>Evidence file: Dataset</td><td></td></tr>
+<tr><td>Dataset file: data_flow</td><td>groups, used_by, differences, graph</td><td></td><td>Left out</td><td></td><td>The same entities and links are taken from connections.json.</td></tr>
+<tr><td>Dataset file: dataset_graph</td><td>hub, branches</td><td></td><td>Left out</td><td></td><td>Taken from connections.json.</td></tr>
+<tr><td>Dataset file: dataset_connections</td><td>nodes, edges</td><td></td><td>Left out</td><td></td><td>Taken from connections.json, which joins every dataset&#x27;s network; each dataset&#x27;s own wording survives as a pdr:LinkClaim.</td></tr>
+<tr><td>Dataset file: research</td><td>runs[], cited_from_elsewhere[] (folder, date, part, topic, question, subquestions, searched_on, claim_count)</td><td>schema:name, schema:startTime, pdr:researchPart, pdr:researchTopic, schema:query, pdr:subQuestion, pdr:searchedOn, pdr:claimCount</td><td>Project vocabulary</td><td>Evidence file: pdr:ResearchRun</td><td>pdr:researchSubject links to the dataset. A run cited by several datasets is written once.</td></tr>
+<tr><td>Dataset file: research</td><td>runs[].sources[] (title, url, author_org)</td><td>schema:citation → schema:CreativeWork (name, url, publisher)</td><td>schema.org</td><td>Evidence file: pdr:ResearchRun</td><td>The other source fields (published, source type, access level, retrieved, limitations) are left out.</td></tr>
+<tr><td>Dataset file: gaps</td><td>note_markdown</td><td>pdr:gapsNote</td><td>Project vocabulary</td><td>Evidence file: Dataset</td><td></td></tr>
+<tr><td>Dataset file: export</td><td>built_at, format, format_version, rstar_framework_version</td><td>schema:dateModified, schema:schemaVersion, schema:version, pdr:frameworkDefinitionVersion</td><td>Project vocabulary</td><td>The schema:Dataset that describes each file</td><td>git_commit, git_dirty and source_files are left out.</td></tr>
+<tr><td>connections.json: nodes</td><td>id</td><td>schema:identifier → schema:PropertyValue (&quot;Record id&quot;)</td><td>schema.org</td><td>The entity</td><td>For a person the id is a name, so it is not published: the person gets a keyed id and a record id of the form person-xxxxxxxx.</td></tr>
+<tr><td>connections.json: nodes</td><td>kind</td><td>@type</td><td>schema.org</td><td>The entity</td><td>dataset: schema:Dataset. person: schema:Person. organization and team: schema:Organization (also schema:FundingAgency when any link says it funds). algorithm: pdr:ProcessingStep. observing-system: pdr:ObservingSystem. network: pdr:ObservingNetwork. instrument: pdr:Instrument. reference: pdr:ReferenceSource. A network that is also an exported dataset has both types.</td></tr>
+<tr><td>connections.json: nodes</td><td>name</td><td>schema:name</td><td>schema.org</td><td>The entity</td><td>Not for people: a person&#x27;s name is replaced by a role label, for example &quot;Team member at NOAA CPC (person 3F9A)&quot;.</td></tr>
+<tr><td>connections.json: nodes</td><td>label</td><td>pdr:shortName</td><td>Project vocabulary</td><td>The entity</td><td>For a person: &quot;Person 3F9A&quot;.</td></tr>
+<tr><td>connections.json: nodes</td><td>organization</td><td>pdr:ownerStatement</td><td>Project vocabulary</td><td>The entity</td><td></td></tr>
+<tr><td>connections.json: nodes</td><td>dataset_id, archive_id, file</td><td></td><td>Left out</td><td></td><td>Used to match the entity to its dataset or archive file.</td></tr>
+<tr><td>connections.json: nodes</td><td>in_datasets[].title</td><td>pdr:teamRole</td><td>Project vocabulary</td><td>Person</td><td>Text as written.</td></tr>
+<tr><td>connections.json: nodes</td><td>in_datasets[].status</td><td>pdr:personStatusNote</td><td>Project vocabulary</td><td>Person</td><td>Text as written.</td></tr>
+<tr><td>connections.json: nodes</td><td>in_datasets[].branch_group</td><td>schema:affiliation</td><td>schema.org</td><td>Person</td><td>A link to the organization, when the network has a node for it.</td></tr>
+<tr><td>connections.json: nodes</td><td>in_datasets[].step, step_label</td><td>pdr:processingOrder, pdr:processingStage</td><td>Project vocabulary</td><td>pdr:ProcessingStep</td><td>The first dataset&#x27;s values are used.</td></tr>
+<tr><td>connections.json: nodes</td><td>in_datasets[].branches, groups</td><td></td><td>Left out</td><td></td><td>On each link claim instead (pdr:graphBranch, pdr:relationGroup).</td></tr>
+<tr><td>connections.json: edges</td><td>claims[] (every claim)</td><td>pdr:LinkClaim</td><td>Project vocabulary</td><td>A node of its own</td><td>pdr:claimSource and pdr:claimTarget are the edge&#x27;s from and to; pdr:claimedFor is the dataset whose network makes the claim.</td></tr>
+<tr><td>connections.json: edges</td><td>claims[].relation</td><td>pdr:relationshipType</td><td>Project vocabulary</td><td>pdr:LinkClaim; pdr:Dependency</td><td>On a dependency, &quot;Uses it: &quot; is removed.</td></tr>
+<tr><td>connections.json: edges</td><td>claims[].relation_type</td><td>Left out as a value</td><td>Left out</td><td></td><td>Decides whether the link is a dependency or a plain link, and its criticality (below).</td></tr>
+<tr><td>connections.json: edges</td><td>claims[].group, branch</td><td>pdr:relationGroup, pdr:graphBranch</td><td>Project vocabulary</td><td>pdr:LinkClaim; pdr:Dependency</td><td></td></tr>
+<tr><td>connections.json: edges</td><td>layer</td><td>pdr:linkLayer</td><td>Project vocabulary</td><td>pdr:LinkClaim; pdr:Dependency</td><td></td></tr>
+<tr><td>connections.json: edges</td><td>claims[].strength</td><td>pdr:linkStrength</td><td>Project vocabulary</td><td>pdr:LinkClaim; pdr:Dependency</td><td></td></tr>
+<tr><td>connections.json: edges</td><td>claims[].note</td><td>schema:description</td><td>schema.org</td><td>pdr:LinkClaim; pdr:Dependency</td><td>Text as written.</td></tr>
+<tr><td>connections.json: edges</td><td>claims[].source[] (label, url, research_part)</td><td>schema:citation → schema:CreativeWork</td><td>schema.org</td><td>pdr:LinkClaim</td><td>research_part becomes schema:isPartOf, a link to the research run in the evidence file.</td></tr>
+<tr><td>connections.json: edges</td><td>claims[].direction, directed</td><td>Left out as values</td><td>Left out</td><td></td><td>Used to decide which end depends on which.</td></tr>
+<tr><td>connections.json: edges</td><td>Relation types: related, companion-dataset, predecessor, previous-version, former-team-member, mirror, contributor</td><td>pdr:relatedTo, pdr:companionOf, pdr:predecessor, prov:wasRevisionOf, pdr:formerTeamMember, pdr:mirroredAt, schema:contributor</td><td>Project vocabulary</td><td>The dataset whose network makes the claim</td><td>Plain links, from hub-layer claims. They are not dependencies and are not traced.</td></tr>
+<tr><td>connections.json: edges</td><td>Every other relation type</td><td>pdr:Dependency (pdr:dependencySource, pdr:dependencyTarget, pdr:hasLinkClaim)</td><td>Project vocabulary</td><td>A node of its own</td><td>One dependency per pair of entities. The flow chain is used where an entity is in it; otherwise the hub link. An edge runs from what is relied on to what relies on it, except &quot;maintained by&quot; and &quot;access service&quot;, where the dataset relies on the far end.</td></tr>
+<tr><td>connections.json: edges</td><td>Criticality (not in the export)</td><td>pdr:criticality, pdr:criticalityBasis</td><td>Project vocabulary</td><td>pdr:Dependency</td><td>Derived. High: direct input, processing method, quality control, observing system, instrument, contributing network, producer, maintained by, main funder, team member, built from it. Medium: every other dependency type. A dashed link drops one level. The basis says it was derived, not assessed.</td></tr>
+<tr><td>Archive file</td><td>id, name, full_name</td><td>schema:identifier, pdr:shortName, schema:name, schema:alternateName</td><td>Project vocabulary</td><td>schema:Organization</td><td>Merged into the network&#x27;s organization node where there is one; pdr:isDataArchive is true.</td></tr>
+<tr><td>Archive file</td><td>data_archive_names[]</td><td>schema:alternateName</td><td>schema.org</td><td>schema:Organization</td><td></td></tr>
+<tr><td>Archive file</td><td>urls[]</td><td>schema:url</td><td>schema.org</td><td>schema:Organization</td><td></td></tr>
+<tr><td>Archive file</td><td>on_site</td><td>pdr:hasArchivePage</td><td>Project vocabulary</td><td>schema:Organization</td><td></td></tr>
+<tr><td>Archive file</td><td>runs[]</td><td>pdr:ResearchRun</td><td>Project vocabulary</td><td>Evidence file</td><td>As for a dataset&#x27;s research runs, with the archive as pdr:researchSubject.</td></tr>
+<tr><td>Archive file</td><td>datasets[]</td><td></td><td>Left out</td><td></td><td>The links are on the datasets (pdr:listedArchive).</td></tr>
+<tr><td>Instrument group file</td><td>id, name, full_name</td><td>schema:identifier, pdr:shortName, schema:name</td><td>Project vocabulary</td><td>pdr:Instrument</td><td>With pdr:instrumentKind &quot;Instrument group&quot;.</td></tr>
+<tr><td>Instrument group file</td><td>on_site</td><td>pdr:hasArchivePage</td><td>Project vocabulary</td><td>pdr:Instrument</td><td></td></tr>
+<tr><td>Instrument group file</td><td>runs[]</td><td>pdr:ResearchRun</td><td>Project vocabulary</td><td>Evidence file</td><td>With the group as pdr:researchSubject.</td></tr>
+<tr><td>Instrument group file</td><td>datasets[]</td><td></td><td>Left out</td><td></td><td>The links are on the datasets (schema:measurementTechnique).</td></tr>
+<tr><td>framework.json: rstar</td><td>name, version, authors, formula, rcs_reference</td><td>schema:name, schema:version, schema:author, pdr:formula, schema:citation</td><td>Project vocabulary</td><td>pdr:VulnerabilityFramework</td><td></td></tr>
+<tr><td>framework.json: rstar</td><td>triage_thresholds</td><td>pdr:triageThresholds</td><td>Project vocabulary</td><td>pdr:VulnerabilityFramework</td><td></td></tr>
+<tr><td>framework.json: rstar</td><td>framework_version</td><td>pdr:frameworkDefinitionVersion</td><td>Project vocabulary</td><td>pdr:VulnerabilityFramework</td><td></td></tr>
+<tr><td>framework.json: rstar</td><td>categories[] (prefix, title, definition, definition_more, weight)</td><td>schema:termCode, schema:name, schema:description, pdr:variableWeight</td><td>Project vocabulary</td><td>pdr:FrameworkVariable, linked from the framework by pdr:frameworkVariable</td><td></td></tr>
+<tr><td>framework.json: rstar</td><td>subcategories[] (id, title, description, how_to_find, what_counts, points)</td><td>schema:termCode, schema:name, schema:description, pdr:howToFindEvidence, pdr:whatCounts, pdr:conditionPoints</td><td>Project vocabulary</td><td>pdr:FrameworkCondition, linked from its variable by pdr:hasCondition</td><td>schema:alternateName holds the title in snake_case, the key the score forms use.</td></tr>
+<tr><td>framework.json: rstar</td><td>what_counts_more, heading, key, source_file</td><td></td><td>Left out</td><td></td><td></td></tr>
+<tr><td>framework.json: uredi</td><td>dimensions[] (id, name)</td><td>schema:termCode, schema:name</td><td>schema.org</td><td>pdr:FrameworkVariable</td><td></td></tr>
+<tr><td>framework.json: uredi</td><td>components[] (key, name, question, definition, levels)</td><td>schema:termCode, schema:name, schema:description, pdr:rubricLevel</td><td>Project vocabulary</td><td>pdr:FrameworkCondition</td><td>Each rubric level is written as &quot;1: text&quot;.</td></tr>
+<tr><td>Score record</td><td>record.scorer_id</td><td>@id of the scorer</td><td>schema.org</td><td>schema:Person named &quot;Scorer XXXX&quot;, linked from the review by schema:author</td><td>The scorer ID is not published; a keyed id stands in for it.</td></tr>
+<tr><td>Score record</td><td>record.scorer (name, email, orcid, role)</td><td></td><td>Left out</td><td></td><td>Never read into the output.</td></tr>
+<tr><td>Score record</td><td>record.scorer.experience, supplement.scorer.experience</td><td>pdr:scorerExperience</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>Score record</td><td>record.dataset_id</td><td>schema:itemReviewed</td><td>schema.org</td><td>Review</td><td>The dataset also points at the review with schema:review.</td></tr>
+<tr><td>Score record</td><td>record.dataset, record.exported_at</td><td></td><td>Left out</td><td></td><td></td></tr>
+<tr><td>Saved form: submission</td><td>source</td><td>pdr:assessmentSource</td><td>Project vocabulary</td><td>Review</td><td>&quot;R* Vulnerability Scoring page&quot;, &quot;R* Scoring Calculator&quot; or &quot;UReDI Calculator&quot;.</td></tr>
+<tr><td>Saved form: submission</td><td>framework_version</td><td>pdr:frameworkDefinitionVersion</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>Saved form: submission</td><td>id, received_at, utc_offset, save_day, schema, file_version, prefill_version</td><td></td><td>Left out</td><td></td><td>The latest save of each form is used.</td></tr>
+<tr><td>R* form</td><td>assessmentTimestamp</td><td>schema:dateCreated</td><td>schema.org</td><td>Review</td><td></td></tr>
+<tr><td>R* form</td><td>rStarCompositeScore</td><td>schema:ratingValue, or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review → schema:reviewRating → schema:Rating</td><td></td></tr>
+<tr><td>R* form</td><td>triageTier</td><td>pdr:triageTier</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>R* form</td><td>components.{D,P,RRS,DIRS}.rawScore</td><td>schema:ratingValue, or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review → pdr:componentRating → schema:Rating</td><td></td></tr>
+<tr><td>R* form</td><td>components.*.weight, weightedContribution, scoringMethod</td><td>pdr:variableWeight, pdr:weightedContribution, pdr:scoringMethod</td><td>Project vocabulary</td><td>the variable&#x27;s Rating</td><td></td></tr>
+<tr><td>R* form</td><td>components.*.justification</td><td>schema:ratingExplanation</td><td>schema.org</td><td>the variable&#x27;s Rating</td><td>The scorer&#x27;s notes, as written.</td></tr>
+<tr><td>R* form</td><td>components.RRS.rcsScore</td><td>pdr:rcsScore</td><td>Project vocabulary</td><td>the variable&#x27;s Rating</td><td></td></tr>
+<tr><td>R* form</td><td>components.*.factors.* (points, present)</td><td>schema:ratingValue or pdr:isNotAssessed; pdr:factorPresent</td><td>Project vocabulary</td><td>Review → pdr:componentRating → pdr:factorRating → schema:Rating</td><td>The factor key is matched to its condition; maxPoints sets bestRating and worstRating.</td></tr>
+<tr><td>R* form</td><td>dataset, primaryDataCurator, formula, framework, components.*.label, definition, factors.*.condition</td><td></td><td>Left out</td><td></td><td>Held once on the dataset and the framework. The curator&#x27;s email is not published.</td></tr>
+<tr><td>R* supplement</td><td>web_evidence_prefill.*.prefilled_score</td><td>pdr:prefilledScore</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td></td></tr>
+<tr><td>R* supplement</td><td>web_evidence_prefill.*.score_from</td><td>pdr:scoreSetBy</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td></td></tr>
+<tr><td>R* supplement</td><td>na_set_to_zero[]</td><td>pdr:naSetToZero</td><td>Project vocabulary</td><td>the condition&#x27;s Rating</td><td></td></tr>
+<tr><td>R* supplement</td><td>scorer.name, scorer.email</td><td></td><td>Left out</td><td></td><td>Never read into the output.</td></tr>
+<tr><td>UReDI form</td><td>exported_at</td><td>schema:dateCreated</td><td>schema.org</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>tool_build</td><td>pdr:toolBuild</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>operator.experience_self_rating</td><td>pdr:experienceSelfRating</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>operator.notes</td><td>schema:description</td><td>schema.org</td><td>Review</td><td>The scorer&#x27;s notes, as written.</td></tr>
+<tr><td>UReDI form</td><td>operator.name, email, orcid, assessment_date</td><td></td><td>Left out</td><td></td><td>Never read into the output.</td></tr>
+<tr><td>UReDI form</td><td>dataset.*</td><td></td><td>Left out</td><td></td><td>Held on the dataset; curator email and ORCID are not published.</td></tr>
+<tr><td>UReDI form</td><td>components.*.score</td><td>schema:ratingValue, or pdr:isNotAssessed</td><td>Project vocabulary</td><td>Review → pdr:componentRating → schema:Rating</td><td></td></tr>
+<tr><td>UReDI form</td><td>components.*.rubric_level</td><td>pdr:rubricLevelChosen</td><td>Project vocabulary</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>UReDI form</td><td>components.*.reasoning</td><td>schema:ratingExplanation</td><td>schema.org</td><td>the component&#x27;s Rating</td><td>The scorer&#x27;s notes, as written.</td></tr>
+<tr><td>UReDI form</td><td>results.priority_score</td><td>schema:ratingValue; pdr:priorityScore</td><td>Project vocabulary</td><td>Review → schema:reviewRating; Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>results.priority_tier</td><td>pdr:priorityTier</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>results.uredi_triplet</td><td>pdr:urediTriplet</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>results.U, RDc, RD, RD_star, I_raw, I_star, raw_product</td><td>pdr:urgencyLevel, pdr:recoveryCostMean, pdr:recoverabilityDifficulty, pdr:recoverabilityDifficultyRounded, pdr:importanceSum, pdr:importanceRounded, pdr:rawProduct</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>results.complete, components_scored</td><td>pdr:isComplete, pdr:componentsScored</td><td>Project vocabulary</td><td>Review</td><td></td></tr>
+<tr><td>UReDI form</td><td>results.tier_bands, framework, components.*.name, dimension</td><td></td><td>Left out</td><td></td><td>Held once on the framework (pdr:tierBands and the components).</td></tr>
+<tr><td>UReDI supplement</td><td>components.*.prefilled_score, source, changed</td><td>pdr:prefilledScore, pdr:prefillSource, pdr:changedFromPrefill</td><td>Project vocabulary</td><td>the component&#x27;s Rating</td><td></td></tr>
+<tr><td>Written by the converter</td><td>(which framework a review used)</td><td>pdr:usesFramework</td><td>Project vocabulary</td><td>Review</td><td>Links to the R* or UReDI framework node.</td></tr>
+<tr><td>Written by the converter</td><td>(score ranges)</td><td>pdr:scoreRange, pdr:variableRange</td><td>Project vocabulary</td><td>pdr:VulnerabilityFramework; pdr:FrameworkVariable</td><td>States the range and which end is worse. For R*, D, P and DIRS a higher score is worse; for RRS a higher score is better. bestRating and worstRating on each rating say the same.</td></tr>
+<tr><td>Written by the converter</td><td>(a second wording of a merged dependency)</td><td>pdr:dependencyRole</td><td>Project vocabulary</td><td>pdr:Dependency</td><td>When several claims describe the same pair, the wording of the most critical one is the relationshipType and the others are kept here.</td></tr>
+<tr><td>Written by the converter</td><td>(real or synthetic)</td><td>pdr:isSyntheticData</td><td>Project vocabulary</td><td>The schema:Dataset that describes each file</td><td>false for the workshop files.</td></tr>
+</tbody></table></div>
+</main>
+<script>
+const rows = [...document.querySelectorAll("#rows tr")].map(tr => ({ tr, type: tr.cells[0].textContent, vocab: tr.cells[3].textContent, text: tr.textContent.toLowerCase() }));
+function apply() {
+  const q = document.getElementById("q").value.trim().toLowerCase(), t = document.getElementById("t").value, v = document.getElementById("v").value;
+  let n = 0;
+  for (const r of rows) { const show = (!t || r.type === t) && (!v || r.vocab === v) && (!q || r.text.includes(q)); r.tr.hidden = !show; n += show; }
+  document.getElementById("count").textContent = n + " of " + rows.length + " fields";
+}
+["q", "t", "v"].forEach(id => document.getElementById(id).addEventListener("input", apply)); apply();
+</script></body></html>

@@ -300,9 +300,68 @@ function apply() {{
 }}
 ["q", "t", "v"].forEach(id => document.getElementById(id).addEventListener("input", apply)); apply();
 </script></body></html>"""
+    page = page.replace("<h2>How to read it</h2>", '<p><b>Looking for the workshop data?</b> <a href="workshop.html">The second crosswalk</a> covers the '
+                        "dataset export and score files behind <code>data/precip.jsonld</code>.</p>\n<h2>How to read it</h2>", 1)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
     print(f"crosswalk: {len(data)} fields ({summary}) -> {OUT}")
+    build_workshop(page, today)
     return data
+
+
+def workshop_rows():
+    out = []
+    for line in open(os.path.join(HERE, "ontology", "export_map.txt"), encoding="utf-8"):
+        line = line.rstrip("\n")
+        if not line or line.startswith("#"):
+            continue
+        src, field, prop, where_, note = [x.strip() for x in line.split("|")]
+        left_out = prop.startswith("Left out")
+        vocab = OUT_MSG if left_out else "Project vocabulary" if "pdr:" in prop else "PROV" if prop.startswith("prov:") else "schema.org"
+        out.append([src, field, "" if prop == "Left out" else prop, vocab, where_, note])
+    return out
+
+
+def build_workshop(template, today):
+    """The second crosswalk: the workshop's dataset export and score files to data/precip.jsonld and its evidence file.
+    It reuses the first page's layout and swaps the heading, the introduction and the rows."""
+    data, e = workshop_rows(), html.escape
+    head = ["Source", "Field", "JSON-LD property", "Vocabulary", "Where it is in the JSON-LD", "Notes"]
+    with open(os.path.join(OUT, "workshop.csv"), "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(head); w.writerows(data)
+    counts = {}
+    for r in data:
+        counts[r[3]] = counts.get(r[3], 0) + 1
+    summary = ", ".join(f"{n} {k.lower() if k != 'PROV' else k}" for k, n in sorted(counts.items(), key=lambda x: -x[1]))
+    intro = f"""<h1>Crosswalk: the workshop export and scores to JSON-LD</h1>
+<p>The workshop graph, <a href="../data/precip.jsonld">data/precip.jsonld</a>, and its evidence file,
+<a href="../data/precip-evidence.jsonld">data/precip-evidence.jsonld</a>, are built from the NYCE precipitation workshop's dataset export
+(format <code>precip-dataset-export</code> 1.1) and its score files (format 3.0). This table lists the fields of those files and says which
+property holds each one, on which node, and what changed on the way. {len(data)} rows (a row can cover several closely related fields):
+{summary}. Generated {today}. <a href="workshop.csv">Download as CSV</a>. The crosswalk for the earlier JSON and the synthetic graph is
+<a href="./">here</a>.</p>
+<h2>How to read it</h2>
+<ul>
+<li><b>Source</b> is the file and section a field is in. In <b>JSON-LD property</b>, <code>schema:</code> is schema.org, <code>pdr:</code> is the project vocabulary (<a href="../ontology/">definitions</a>), <code>prov:</code> is W3C PROV.</li>
+<li><b>Where it is</b> names the node that holds the value, with arrows from the record where it is nested. "Evidence file" means the value is in <code>precip-evidence.jsonld</code>, not the main graph.</li>
+<li><b>Ids.</b> A dataset's <code>@id</code> is its DOI address where it has one. Every other thing that is not a person has <code>urn:org:agu:precip-dataset-risk:{{concept}}:{{uuid}}</code>, with the uuid derived from the export's own id, which is also kept as the identifier named "Record id". The ids are the same from one export to the next.</li>
+<li><b>People are pseudonymized.</b> A person node has a role label, not a name, and an id derived from a secret key; scorers appear as "Scorer XXXX". Names, emails and ORCIDs in the score files are never read. Free text is kept as written and can name people.</li>
+<li><b>Assessments.</b> Every web-research suggestion and every scorer's form is its own <code>schema:Review</code>, linked from the dataset by <code>schema:review</code>. "NA" is written as <code>pdr:isNotAssessed</code>, not as a missing value.</li>
+<li>"Left out" fields are not in the JSON-LD; the note says why or where the same information is.</li>
+</ul>
+"""
+    page = re.sub(r"<h1>.*?(?=<div class=\"bar\">)", lambda m: intro, template, count=1, flags=re.S)
+    page = page.replace("<title>Crosswalk: JSON fields to JSON-LD</title>", "<title>Crosswalk: workshop export and scores to JSON-LD</title>")
+    page = page.replace('href="crosswalk.csv"', 'href="workshop.csv"')
+    body = "\n".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in data)
+    page = re.sub(r"(<thead><tr>).*?(</tr></thead><tbody id=\"rows\">).*?(</tbody>)",
+                  lambda m: m.group(1) + "".join(f"<th>{e(h)}</th>" for h in head) + m.group(2) + "\n" + body + "\n" + m.group(3), page, count=1, flags=re.S)
+    types = "".join(f"<option>{e(t)}</option>" for t in dict.fromkeys(r[0] for r in data))
+    vocabs = "".join(f"<option>{e(t)}</option>" for t in dict.fromkeys(r[3] for r in data))
+    page = re.sub(r'(<select id="t"><option value="">All</option>).*?(</select>)', lambda m: m.group(1) + types + m.group(2), page, count=1, flags=re.S)
+    page = re.sub(r'(<select id="v"><option value="">All</option>).*?(</select>)', lambda m: m.group(1) + vocabs + m.group(2), page, count=1, flags=re.S)
+    page = page.replace(">Record type <select", ">Source <select").replace("td:nth-child(7){{min-width:220px}}", "").replace("td:nth-child(7){min-width:220px}", "td:nth-child(6){min-width:260px}")
+    open(os.path.join(OUT, "workshop.html"), "w", encoding="utf-8").write(page)
+    print(f"crosswalk (workshop): {len(data)} rows ({summary}) -> {os.path.join(OUT, 'workshop.html')}")
 
 
 if __name__ == "__main__":

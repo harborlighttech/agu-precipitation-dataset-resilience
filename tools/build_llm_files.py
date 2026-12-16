@@ -301,6 +301,7 @@ library or a script. This page says where it is and how to read it.
   - as JSON-LD: {base}ontology/precip-dataset-risk.jsonld
 - The JSON-LD context on its own: {base}ontology/context.jsonld
 - Crosswalk from the earlier JSON fields to the JSON-LD properties: {base}crosswalk/ (CSV: {base}crosswalk/crosswalk.csv)
+- Crosswalk from the workshop's dataset export and score files to the workshop graph: {base}crosswalk/workshop.html (CSV: {base}crosswalk/workshop.csv)
 - The earlier plain JSON, still published: {base}data/kg.json
 
 ## Vocabularies
@@ -593,7 +594,7 @@ def build(data, base, outdir):
     order = ["overview.md", "interpret.md", "reuse.md", *FILES.values(), "dependencies.md", "criticality.md", "communities.md"]
     full = "\n".join(index[:6]) + "\n\n" + "\n\n---\n\n".join([files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv", "crosswalk/workshop.html", "crosswalk/workshop.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

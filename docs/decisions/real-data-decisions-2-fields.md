@@ -1,6 +1,6 @@
 # Real workshop data, part 2: field and class decisions
 
-Recorded 2026-12-15 from Adam's answers. Continues `real-data-decisions.md`. "Own" means a new property in the project vocabulary (`urn:org:agu:precip-dataset-risk:vocab:`). Nothing is built yet: the derived-criticality table at the end awaits Adam's confirmation.
+Recorded 2026-12-15 from Adam's answers. Continues `real-data-decisions.md`. "Own" means a new property in the project vocabulary (`urn:org:agu:precip-dataset-risk:vocab:`). Adam accepted the derived-criticality table at the end on 2026-12-15 and the graph was built; see `real-data-build-notes.md`.
 
 ## New classes
 
@@ -87,7 +87,7 @@ EvidenceItem with stance, confidence, countsTowardScore, text, links, repository
 ## Synthetic data
 Regenerated on the real R* framework. Adam approved updating the R* columns of the `datasets` tab in the Google Sheet (other columns and tabs untouched).
 
-## Proposed criticality by relation type (awaiting confirmation)
+## Criticality by relation type (accepted 2026-12-15)
 - High: direct input, processing method, quality control, observing system, instrument, contributing network, producer, maintained by, main funder, team member, and "built from it" (the derived dataset depends on this one).
 - Medium: indirect, secondary and supporting input, historical source, used in quality control, validated against, evaluation method, indirect method, consistency reference, access service, smaller funding route, contractor, cooperative institute, oversees the team.
 - A dashed link drops one level (high to medium, medium to low). No link is rated critical. Each is marked as derived from the relation type, not assessed.
