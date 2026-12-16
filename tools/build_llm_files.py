@@ -297,6 +297,7 @@ library or a script. This page says where it is and how to read it.
 - The evidence behind the workshop graph (evidence items, gap items, research runs; large): {base}data/precip-evidence.jsonld
 - The vocabulary (definitions of this project's own classes and properties):
   - as a page: {base}ontology/
+  - as a diagram of the classes, their superclasses and subclasses, and the properties that connect them (needs JavaScript): {base}ontology/diagram.html
   - as Turtle: {base}ontology/precip-dataset-risk.ttl
   - as JSON-LD: {base}ontology/precip-dataset-risk.jsonld
 - The JSON-LD context on its own: {base}ontology/context.jsonld
@@ -613,7 +614,7 @@ def build(data, base, outdir):
     wfull = ["# PART 1. THE WORKSHOP GRAPH (REAL DATA)"] + [wfiles[f] for f in worder] + ["# PART 2. THE SYNTHETIC TEST GRAPH (INVENTED DATA)"] if wfiles else []
     full = "\n".join(head) + "\n\n" + "\n\n---\n\n".join(wfull + [files[f] for f in order] + ["# All records in full"] + [records[k] for k in sorted(records)])
     open(os.path.join(outdir, "llms-full.txt"), "w", encoding="utf-8").write(full)
-    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv", "crosswalk/workshop.html", "crosswalk/workshop.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
+    pages = ["", "llms.txt", "llms-full.txt", "llm/graph.json", "data/kg.json", "data/kg.jsonld", "data/precip.jsonld", "data/precip-evidence.jsonld", "ontology/", "ontology/diagram.html", "ontology/precip-dataset-risk.ttl", "ontology/precip-dataset-risk.jsonld", "ontology/context.jsonld", "crosswalk/", "crosswalk/crosswalk.csv", "crosswalk/workshop.html", "crosswalk/workshop.csv"] + ["llm/" + f for f in order] + [f"llm/records/{k}.md" for k in sorted(records)]
     pages += wpages
     stamp = f"<lastmod>{meta['lastUpdated']}</lastmod>" if meta.get("lastUpdated") else ""
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write(

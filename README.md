@@ -24,6 +24,7 @@ relationship was invented to test the viewer.
 | Crosswalk: each field of the earlier JSON and where it is in the synthetic graph's JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
 | Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Ask AI" |
 | Index for AI assistants | `llms.txt` | "Ask AI" button |
+| Conceptual model: a diagram of the classes, their superclasses and subclasses, and the properties that connect them | `ontology/diagram.html` | "Get the data" button |
 | Guided tour of the page | built into `index.html` | "Read the guide", then "Take the tour" |
 | The earlier plain JSON (schema 4.0.0) | `data/kg.json` | "Get the data" button |
 
@@ -275,6 +276,7 @@ To change a mapping or a definition, edit `tools/ontology/terms.txt` or `schema_
 
 ```
 python tools/ontology/build_ontology.py     # rewrites ontology/
+python tools/ontology/build_diagram.py      # rewrites ontology/diagram.html, the conceptual model
 python tools/json_to_jsonld.py              # rewrites data/kg.jsonld
 python tools/build_crosswalk.py             # rewrites crosswalk/
 python tools/ontology/mapping.py            # lists template fields that have no mapping

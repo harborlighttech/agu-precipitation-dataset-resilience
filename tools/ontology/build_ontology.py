@@ -149,7 +149,7 @@ a{{color:#007DBA}} code{{background:#F5F7F8;padding:1px 5px;border-radius:3px;fo
 th,td{{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #D5DFE3}}
 thead th{{background:#E4F2FA;position:sticky;top:0}} tbody th{{font-weight:600;white-space:nowrap}}
 </style></head><body><main>
-<nav><a href="../">Back to the knowledge graph</a></nav>
+<nav><a href="../">Back to the knowledge graph</a> · <a href="diagram.html">Conceptual model (diagram of the classes)</a></nav>
 <h1>{e(TITLE)}</h1>
 <p>{e(ABOUT)}</p>
 <p>Namespace: <code>{e(M.VOCAB)}</code> (prefix <code>pdr</code>). Version {VERSION}, generated {today}.

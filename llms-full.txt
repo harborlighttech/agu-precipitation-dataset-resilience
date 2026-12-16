@@ -1697,6 +1697,7 @@ library or a script. This page says where it is and how to read it.
 - The evidence behind the workshop graph (evidence items, gap items, research runs; large): https://harborlighttech.github.io/agu-precipitation-dataset-resilience/data/precip-evidence.jsonld
 - The vocabulary (definitions of this project's own classes and properties):
   - as a page: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/
+  - as a diagram of the classes, their superclasses and subclasses, and the properties that connect them (needs JavaScript): https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/diagram.html
   - as Turtle: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.ttl
   - as JSON-LD: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/precip-dataset-risk.jsonld
 - The JSON-LD context on its own: https://harborlighttech.github.io/agu-precipitation-dataset-resilience/ontology/context.jsonld

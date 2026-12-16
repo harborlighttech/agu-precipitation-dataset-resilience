@@ -194,6 +194,7 @@
   dialog::backdrop { background: rgba(36, 76, 90, .55); }
   .guide .head { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 16px 26px 12px; border-bottom: 1px solid var(--axis); border-top: 4px solid var(--secondary); }
   .guide .top { display: flex; justify-content: space-between; align-items: center; }
+  .guide .body a.btnlink { display: inline-block; font: 700 11px var(--f-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; background: var(--secondary); color: #fff; border-radius: 4px; padding: 8px 12px; margin-right: 8px; }
   .guide .topbtns { display: flex; gap: 8px; }
   #tour { position: fixed; inset: 0; z-index: 1000; }
   #tour[hidden] { display: none; }
@@ -492,11 +493,13 @@
   <div class="body">
     <section>
       <h3>The graph and its vocabulary</h3>
+      <p><a class="btnlink" data-file="ontology/diagram.html">See the conceptual model</a> <span class="muted" style="font-size:13.5px">A diagram of how the classes are connected, with their superclasses and subclasses.</span></p>
       <p>Everything this page draws is in one public file of linked data. You can load it into your own tools, query it, or combine it with other data. The vocabulary tells you what each term means.</p>
       <table>
         <tr><td><a data-file="data/precip.jsonld">data/precip.jsonld</a></td><td><b>The workshop graph.</b> The precipitation datasets assessed at the workshop, everything they depend on, and every R* and UReDI assessment, as JSON-LD (RDF). People are pseudonymized: person nodes carry a role label and a keyed id, not a name. Notes and other free text are kept as the sources have them and can name people.</td></tr>
         <tr><td><a data-file="data/precip-evidence.jsonld">data/precip-evidence.jsonld</a></td><td><b>The evidence behind it.</b> Web-research evidence items, gap items, research runs with their sources, and the written data-flow explanations. Each item points at a dataset and a framework condition in the workshop graph. Large (about 5 MB).</td></tr>
         <tr><td><a data-file="data/kg.jsonld">data/kg.jsonld</a></td><td><b>The synthetic test graph.</b> Every record, dependency and R* assessment as JSON-LD (RDF). It uses schema.org wherever schema.org has a fitting term, and this project's own vocabulary for the rest.</td></tr>
+        <tr><td><a data-file="ontology/diagram.html">ontology/diagram.html</a></td><td><b>The conceptual model, as a diagram.</b> Every class the graphs use, drawn as a tree of superclasses and subclasses from schema.org's Thing down to this project's own classes, with arrows for the properties that connect one class to another. Click a class for its definition and connections.</td></tr>
         <tr><td><a data-file="ontology/">ontology/</a></td><td><b>The vocabulary, as a page.</b> Every class and property this project defines, with its definition, what it is used on and how it relates to schema.org.</td></tr>
         <tr><td><a data-file="ontology/precip-dataset-risk.ttl">precip-dataset-risk.ttl</a><br><a data-file="ontology/precip-dataset-risk.jsonld">precip-dataset-risk.jsonld</a></td><td><b>The vocabulary, as RDF</b> (Turtle and JSON-LD), for loading next to the graph.</td></tr>
         <tr><td><a data-file="ontology/context.jsonld">ontology/context.jsonld</a></td><td>The JSON-LD context the graph uses, on its own.</td></tr>

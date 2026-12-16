@@ -12,7 +12,7 @@
     dcterms:title "AGU Precipitation Dataset Risk vocabulary" ;
     dcterms:description "Classes and properties for describing the resilience and risk of US federal precipitation datasets: the people, organizations, systems, instruments, platforms and funding they depend on, and the R* vulnerability assessment. It extends schema.org; terms are defined here only where schema.org has no good match." ;
     owl:versionInfo "0.1.0" ;
-    dcterms:modified "2026-12-15"^^xsd:date ;
+    dcterms:modified "2026-12-16"^^xsd:date ;
     vann:preferredNamespacePrefix "pdr" ;
     vann:preferredNamespaceUri "urn:org:agu:precip-dataset-risk:vocab:" ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
