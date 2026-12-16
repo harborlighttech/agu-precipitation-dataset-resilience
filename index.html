@@ -203,6 +203,7 @@
   .guide table.grid th { background: var(--page); color: var(--ink); font-weight: 700; }
   .guide table.grid td:first-child { width: 22%; background: var(--page); }
 
+  #credit { flex: none; padding: 5px 16px; border-top: 1px solid var(--axis); background: var(--surface); font: 400 12px var(--f-display); color: var(--muted, #555); text-align: center; }
   #panelGrip { flex: none; width: 9px; margin: 0 -4px; position: relative; z-index: 3; cursor: col-resize; touch-action: none; }
   #panelGrip::after { content: ""; position: absolute; top: 50%; left: 3px; width: 3px; height: 44px; margin-top: -22px; border-radius: 2px; background: var(--axis); transition: background .12s; }
   #panelGrip:hover::after, #panelGrip.drag::after, #panelGrip:focus-visible::after { background: var(--secondary); }
@@ -229,7 +230,7 @@
     <label class="field" title="What node size shows. Downstream datasets: how many datasets would be affected if this node failed, following the dependency records.">Size by <select id="sizeBy"><option value="links">Number of links</option><option value="reach" selected>Downstream datasets</option></select></label>
     <label class="field" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: everything that would be affected if it failed, following dependencies step by step.">On click, show <select id="mode"><option value="links">Direct links</option><option value="cascade">Cascading impact</option></select></label>
     <label class="field" title="A dataset can have R* and UReDI assessments from several scorers. All values: lists show every scorer's value side by side. Median, Mean, Highest, Lowest: lists show that one value. The panel for a dataset always shows every assessment with the lowest and highest. Where the map needs a single number (size, color, ranking, chance of failure) it uses this choice, and the median when All values is chosen.">R* shown as <select id="agg"><option value="all">All values</option><option value="median">Median</option><option value="mean">Mean</option><option value="max">Highest</option><option value="min">Lowest</option></select></label>
-    <label class="field" title="Whose assessments are combined. Web-research suggestions are never counted.">Scorers counted <select id="aggWho"><option value="all">All scorers</option><option value="expert">Experts only</option></select></label>
+    <label class="field" title="Each scorer said how well they know the dataset they scored: expert, heavy user, light user, or never used. Pick one to count only those scorers' assessments. Web-research suggestions are never counted.">Scorer experience <select id="aggWho"><option value="all">All scorers</option><option value="expert">Expert</option><option value="heavy user">Heavy user</option><option value="light user">Light user</option><option value="never used">Never used</option></select></label>
     <label class="field" title="How strong a dependency must be to be followed when working out what is downstream of a record (the cascade, datasets downstream, the most critical records). Every dependency has a criticality: Critical = it cannot work without this; High = important, losing it would seriously degrade it; Medium and Low = helpful or supplementary. High and critical follows the first two and ignores the rest. Critical only follows hard requirements. All follows every dependency. In the workshop data the criticality is derived from the kind of relationship, not judged by a person, and nothing is rated Critical, so Critical only finds nothing there.">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
     <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
   </div>
@@ -266,6 +267,7 @@
   <div id="panelGrip" role="separator" aria-orientation="vertical" aria-label="Drag to resize the side panel" tabindex="0" title="Drag to make the side panel wider or narrower. Double-click to reset."></div>
   <aside id="panel"></aside>
 </main>
+<footer id="credit" hidden>All the metadata used for this knowledge graph came from research done by Lynne Merchant.</footer>
 
 <dialog id="help" class="guide" aria-labelledby="helpTitle">
   <div class="head">
@@ -309,7 +311,7 @@
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
         <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map now highlights everything that would be affected if that record failed: the records that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. The panel lists the same records step by step. It follows the dependencies at the level set in "Dependencies traced", so try "All" to include the weaker ones. It shows what is recorded as depending on what; it does not say a failure is likely.</li>
         <li><b>Choose the graph.</b> "Graph" switches between the workshop data (real precipitation datasets, as assessed at the workshop) and the synthetic test data (invented, for trying the tool).</li>
-        <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". "Scorers counted" can limit it to scorers who said they are experts on the dataset. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
+        <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". Each scorer said how well they know the dataset: expert, heavy user, light user, or never used. "Scorer experience" counts only the scorers in the group you pick, and each dataset's panel has a "By scorer experience" table that shows the scores of all four groups side by side. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
         <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
         <li><b>Group by R* risk tier.</b> The workshop data opens this way. "Group by: R* risk tier" arranges the map in bands, most urgent on the left: Mirror now (R* 70 and up), Stabilize and mirror (40 to 69), Monitor (below 40). Each scored dataset sits in the band for its tier, drawn larger and shaded by its R* score, together with the people, instruments, processing steps and organizations that belong only to it. Records that serve datasets in more than one tier, such as a shared archive or gauge network, are in "Shared across tiers"; datasets with no scored assessment, and their records, are in "Not scored". Lines that cross between bands are the interesting ones: a "Monitor" dataset built from a "Stabilize and mirror" one inherits its risk. The tier comes from the value chosen in "R* shown as" (the median under "All values"); a dataset whose scorers' values fall in two tiers is flagged in the panel. A band is missing when no dataset is in it. "Group by: Louvain community" returns to groups found from the links alone.</li>
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
@@ -1128,12 +1130,13 @@ const AGG = {
   median: v => { const a = [...v].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; },
   mean: v => v.reduce((x, y) => x + y, 0) / v.length, max: v => Math.max(...v), min: v => Math.min(...v),
 };
+const EXPERIENCE = [["expert", "Expert"], ["heavy user", "Heavy user"], ["light user", "Light user"], ["never used", "Never used"]];
 const round1 = x => Math.round(x * 10) / 10;
 /* Scorers' assessments that count toward the consolidated value, for one framework ("rstar" or "uredi").
  * Web-research suggestions are listed in the panel but never counted. */
 function counted(n, kind) {
   const who = $("aggWho").value;
-  return n.reviews.filter(r => r.kind === kind && !r.suggestion && r.score !== null && (who === "all" || !r.experience.length || r.experience.includes("expert")));   // a file with no experience recorded is not filtered
+  return n.reviews.filter(r => r.kind === kind && !r.suggestion && r.score !== null && (who === "all" || !r.experience.length || r.experience.includes(who)));   // a file with no experience recorded is not filtered
 }
 function combine(reviews, pick) {
   const how = $("agg").value, vals = reviews.map(pick).filter(v => typeof v === "number");
@@ -1196,16 +1199,28 @@ function assessmentsHtml(n) {
   const who = r => `${esc(r.source || "Assessment")}${r.scorer ? `<div class="muted" style="font-size:11px">${esc(r.scorer)}${r.experience.length ? " · " + esc(r.experience.join(", ")) : ""}</div>` : ""}`;
   const head = (kind, unit) => {
     const all = n[kind + "All"], v = n[kind];
-    if (!all.length) return `<p class="muted">No scorer assessment with a ${unit}${$("aggWho").value === "all" ? "" : " from an expert"}, so this dataset has no value on the map.</p>`;
+    if (!all.length) return `<p class="muted">No scorer assessment with a ${unit}${$("aggWho").value === "all" ? "" : ` from a scorer with "${esc($("aggWho").selectedOptions[0].textContent)}" experience`}, so this dataset has no value on the map.</p>`;
     if (all.length === 1) return `<div class="score">${all[0]} <span class="muted" style="font-size:13px;font-weight:400">of 100 · one scored assessment</span></div>`;
     const range = `<div class="score">${all[0]} to ${all[all.length - 1]}</div><div class="muted" style="font:400 13px var(--f-display);margin:2px 0 4px">of 100 · lowest and highest of ${all.length} scored assessments</div>`;
     return range + `<p class="muted" style="font-size:11.5px;margin:2px 0 6px">All values: ${all.join(", ")}. ${aggLabel()[0].toUpperCase() + aggLabel().slice(1)}: ${v}${$("agg").value === "all" ? " (used where the map needs one number)" : ' (chosen in "R* shown as"; used on the map)'}.</p>`;
+  };
+  /* The scores split by how well each scorer knows the dataset. It always shows every group, whatever the toolbar counts. */
+  const byExperience = kind => {
+    const rv = n.reviews.filter(r => r.kind === kind && !r.suggestion && r.score !== null);
+    if (!rv.some(r => r.experience.length)) return "";
+    const sel = $("aggWho").value;
+    const rows = EXPERIENCE.map(([key, label]) => { const v = rv.filter(r => r.experience.includes(key)).map(r => r.score).sort((a, b) => a - b); return [key, label, v]; });
+    const none = rv.filter(r => !r.experience.length).map(r => r.score).sort((a, b) => a - b);
+    if (none.length) rows.push(["", "Not recorded", none]);
+    return `<table style="margin:6px 0 8px"><tr><th style="text-align:left">By scorer experience</th><th style="text-align:left">Scores</th></tr>` + rows.map(([key, label, v]) =>
+      `<tr${sel !== "all" && key === sel ? ' style="background:var(--tint, rgba(0,0,0,.05))"' : ""}><td>${esc(label)}${sel !== "all" && key === sel ? ' <span class="muted" style="font-size:11px">(counted)</span>' : ""}</td><td>${v.length ? `<b>${v.join(", ")}</b>${v.length > 1 ? ` <span class="muted" style="font-size:11px">median ${round1(AGG.median(v))}</span>` : ""}` : '<span class="muted">none</span>'}</td></tr>`).join("") + "</table>";
   };
   let h = "";
   const rs = n.reviews.filter(r => r.kind === "rstar"), us = n.reviews.filter(r => r.kind === "uredi");
   if (rs.length) {
     h += `<h3>R* vulnerability</h3>` + head("rstar", "composite score");
     if (n.rstar !== null && n.riskLevel) h += `<p style="margin:0 0 6px"><span class="pill">${esc(n.riskLevel)}${n.riskIsTier ? "" : " risk"}</span>${n.rstarAll.length > 1 ? ` <span class="muted" style="font-size:11.5px">tier of the ${esc(aggLabel())}</span>` : ""}</p>`;
+    h += byExperience("rstar");
     const comp = r => COMPONENT.map(k => { const c = r.components.find(x => x[0] === k); return `${k} ${c && typeof c[1] === "number" ? c[1] : "–"}`; }).join(" · ");
     h += `<table><tr><th style="text-align:left">Assessment</th><th style="text-align:left">R*</th></tr>` + rs.map(r => `<tr><td>${who(r)}<div class="muted" style="font-size:11px">${esc(comp(r))}</div></td><td>${r.score === null ? '<span class="muted">not scored</span>' : `<b>${r.score}</b>`}${r.tier || r.level ? `<div class="muted" style="font-size:11px">${esc(r.tier || r.level)}</div>` : ""}<div class="muted" style="font-size:11px">${esc(r.date)}</div></td></tr>`).join("") + "</table>";
     if (n.rstarAll.length > 1) {
@@ -1221,7 +1236,7 @@ function assessmentsHtml(n) {
     }
   }
   if (us.length) {
-    h += `<h3>UReDI priority</h3>` + head("uredi", "priority score");
+    h += `<h3>UReDI priority</h3>` + head("uredi", "priority score") + byExperience("uredi");
     h += `<table><tr><th style="text-align:left">Assessment</th><th style="text-align:left">UReDI</th></tr>` + us.map(r => `<tr><td>${who(r)}${r.triplet ? `<div class="muted" style="font-size:11px">U, RD*, I*: ${esc(r.triplet)}</div>` : ""}</td><td>${r.score === null ? '<span class="muted">not scored</span>' : `<b>${r.score}</b>`}${r.tier ? `<div class="muted" style="font-size:11px">${esc(r.tier)}</div>` : ""}<div class="muted" style="font-size:11px">${esc(r.date)}</div></td></tr>`).join("") + "</table>";
   }
   return h;
@@ -1325,6 +1340,8 @@ async function load(url) {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
     render(await r.json());
+    $("credit").hidden = url !== DEFAULT_DATA_URL;   // the credit is for the workshop metadata, not the made-up test data
+    if (state.data) fit(false);
   } catch (e) {
     $("err").style.display = "block";
     $("err").textContent = `Could not load ${url}: ${e.message}. Check the address and that the host allows cross-origin requests.`;

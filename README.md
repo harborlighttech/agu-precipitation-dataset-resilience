@@ -51,6 +51,9 @@ relationship was invented to test the viewer.
 
 ## The workshop data
 
+All the metadata used for this knowledge graph came from research done by Lynne Merchant. The page shows
+this credit at the bottom whenever the workshop data is loaded.
+
 The page opens on `data/precip.jsonld`, built from the NYCE precipitation workshop's dataset export and
 scores. `docs/decisions/` records every choice behind it. In short:
 
@@ -88,7 +91,9 @@ On the page, "Graph" switches between the workshop data and the synthetic test d
 - A dataset's panel always lists every R* and UReDI assessment, with the lowest and highest value.
 - "R* shown as" sets what lists show: every scorer's value side by side ("All values", the default), or
   the median, mean, highest or lowest. Where the map needs one number (size, color, ranking) it uses that
-  choice, and the median under "All values". "Scorers counted" can limit it to experts. Web-research
+  choice, and the median under "All values". "Scorer experience" counts only scorers who
+  rated their own experience with the dataset as expert, heavy user, light user or never used; the panel
+  shows the scores of all four groups in a "By scorer experience" table. Web-research
   suggestions are listed but never counted.
 - "Scores along the dependency chain" in a dataset's panel puts its R* and UReDI values beside those of
   the datasets it is built from and the datasets built from it (following inputs through processing steps).
