@@ -316,7 +316,7 @@
         <li><b>The toolbar</b> changes how the map is grouped, colored and sized, and what a click shows.</li>
         <li><b>The map shows only what has been recorded.</b> A dataset with no score, or a record with no links, means "not entered", not "safe".</li>
       </ul>
-      <div class="note"><b>New here?</b> Press <b>Take the tour</b> at the top of this guide. It walks through the screen in 16 short steps, using the data now on the map, and puts everything back when it ends.</div>
+      <div class="note"><b>New here?</b> Press <b>Take the tour</b> at the top of this guide. It walks through the screen in 15 short steps, using the data now on the map, and puts everything back when it ends.</div>
     </section>
 
     <section id="h-controls">
@@ -1403,7 +1403,6 @@ const tour = (() => {
     { el: "#stage", place: "over", title: "The map", text: () => `<p>Each <b>icon</b> is a record: a dataset, or something a dataset depends on. Each <b>line</b> is a relationship between two records.</p><p>${state.tierMode ? "The shaded <b>bands</b> are R* risk tiers, most urgent on the left. Scored datasets are drawn larger." : "The shaded <b>outlines</b> are groups of closely linked records."}</p><p>Hover over an icon for a summary. Scroll to zoom, drag to move.</p>`,
       go: () => { setMode("links"); select(null); } },
     { el: "#legend", title: "The legend", text: () => `<p>It lists each <b>entity type</b> with its icon and count, and says what the colors mean right now.</p><p><b>Click a type</b> to show only that type. Click more to add them. "Show all" brings everything back. The arrow at the top right shrinks the legend.</p>` },
-    { el: () => $("graph").closest("label"), title: "Choose the graph", text: () => `<p><b>Workshop data</b> is the real assessment of precipitation datasets. <b>Synthetic test data</b> is an invented set for trying the tool out.</p>` },
     { el: () => [$("groupBy").closest("label"), $("colorBy").closest("label"), $("sizeBy").closest("label")], title: "Group, color and size", text: () => `<p><b>Group by</b> arranges the map by R* risk tier or by Louvain community (records that are closely linked).</p><p><b>Color by</b> sets what color means: the group, the entity type, or the R* or UReDI score.</p><p><b>Size by</b> makes an icon bigger the more datasets depend on it, or the more links it has.</p>` },
     { el: () => [$("agg").closest("label"), $("aggWho").closest("label")], title: "Which scores count", text: () => `<p>A dataset can have several R* scores from different scorers. <b>R* shown as</b> sets what lists show: all values, or the median, mean, highest or lowest.</p><p><b>Scorer experience</b> counts only scorers who know the dataset as an expert, heavy user, light user, or not at all. The map's colors and bands follow.</p>` },
     { el: "#searchBox", title: "Find a record", text: () => `<p>Type part of a short name, a full name or an id. Picking a match does the same as clicking that record on the map.</p><p>The next step selects <b>${esc(demo.shortFull)}</b> for you.</p>`,
