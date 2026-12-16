@@ -92,6 +92,10 @@ On the page, "Graph" switches between the workshop data and the synthetic test d
   suggestions are listed but never counted.
 - "Scores along the dependency chain" in a dataset's panel puts its R* and UReDI values beside those of
   the datasets it is built from and the datasets built from it (following inputs through processing steps).
+- "Group by: R* risk tier" (how the workshop data opens) arranges the map in bands by tier: Mirror now,
+  Stabilize and mirror, Monitor. Each scored dataset sits in its band with the records that belong only
+  to it; records serving datasets in more than one tier are in "Shared across tiers"; unscored datasets
+  and their records are in "Not scored". "Group by: Louvain community" returns to link-based groups.
 - "Color by: R* score" or "UReDI priority" shades datasets from light (low) to dark (high).
 - Archives (organizations that hold data) are their own entity type.
 - A record's links are grouped by kind of relationship: direct inputs together, "built from it" together.

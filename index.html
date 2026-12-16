@@ -197,6 +197,7 @@
   </div>
   <div class="toolbar">
     <label class="field" title="Which graph to show. The workshop data is the real assessment of precipitation datasets; the synthetic data is an invented test set.">Graph <select id="graph"><option value="data/precip.jsonld">Workshop data</option><option value="data/kg.jsonld">Synthetic test data</option><option value="" hidden>Other address</option></select></label>
+    <label class="field" title="How records are arranged into groups on the map. Louvain community: groups found from the links alone. R* risk tier: each scored dataset sits in the band for its R* tier, together with the people, instruments, steps and organizations that belong only to it; records serving datasets in more than one tier are in their own band.">Group by <select id="groupBy"><option value="community">Louvain community</option><option value="tier">R* risk tier</option></select></label>
     <label class="field">Color by <select id="colorBy"><option value="community">Louvain community</option><option value="type">Entity type</option><option value="rstar">R* score (datasets)</option><option value="uredi">UReDI priority (datasets)</option></select></label>
     <label class="field" title="Which links the Louvain method uses. Dependencies only: just the records in the dependencies collection, weighted by criticality (critical 4, high 3, medium 2, low 1).">Communities from <select id="basis"><option value="all">All links</option><option value="deps">Dependencies only</option></select></label>
     <label class="field" title="Higher values split the graph into more, smaller communities">Resolution <span class="row"><input id="res" type="range" min="0.4" max="2" step="0.1" value="1"><span id="resv">1.0</span></span></label>
@@ -278,6 +279,7 @@
         <li><b>Choose the graph.</b> "Graph" switches between the workshop data (real precipitation datasets, as assessed at the workshop) and the synthetic test data (invented, for trying the tool).</li>
         <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". "Scorers counted" can limit it to scorers who said they are experts on the dataset. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
         <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
+        <li><b>Group by R* risk tier.</b> The workshop data opens this way. "Group by: R* risk tier" arranges the map in bands, most urgent on the left: Mirror now (R* 70 and up), Stabilize and mirror (40 to 69), Monitor (below 40). Each scored dataset sits in the band for its tier, drawn larger and shaded by its R* score, together with the people, instruments, processing steps and organizations that belong only to it. Records that serve datasets in more than one tier, such as a shared archive or gauge network, are in "Shared across tiers"; datasets with no scored assessment, and their records, are in "Not scored". Lines that cross between bands are the interesting ones: a "Monitor" dataset built from a "Stabilize and mirror" one inherits its risk. The tier comes from the value chosen in "R* shown as" (the median under "All values"); a dataset whose scorers' values fall in two tiers is flagged in the panel. A band is missing when no dataset is in it. "Group by: Louvain community" returns to groups found from the links alone.</li>
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
         <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
         <li><b>Click the background</b> to clear the selection and return to the overview.</li>
@@ -802,6 +804,10 @@ function detectCommunities() {
   const G = new graphology.UndirectedGraph();
   used.forEach(id => G.addNode(id));
   state.links.forEach(l => { if (l.active) G.addEdge(idOf(l.source), idOf(l.target), { weight: l.w }); });
+  state.activeLinks = state.links.filter(l => l.active).length;
+  state.tierMode = $("groupBy").value === "tier";
+  $("basis").disabled = $("res").disabled = state.tierMode;
+  if (state.tierMode) return tierGroups();
   const res = G.size ? graphologyLibrary.communitiesLouvain.detailed(G, { resolution: +$("res").value, rng: mulberry32(42), getEdgeWeight: "weight" }) : { communities: {}, modularity: 0 };
   // order communities by size so color slots stay stable, largest first
   const sizes = new Map();
@@ -824,10 +830,40 @@ function detectCommunities() {
 const svg = d3.select("#svg"), view = d3.select("#view");
 const zoom = d3.zoom().scaleExtent([0.2, 6]).on("zoom", ev => view.attr("transform", ev.transform));
 svg.call(zoom).on("click", () => select(null));
-const radius = n => $("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0) * 6 : 13 + Math.sqrt(n.degree) * 2.6;
+const radius = n => ($("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0) * 6 : 13 + Math.sqrt(n.degree) * 2.6) + (state.tierMode && n.type === "datasets" && n.rstar !== null ? 9 : 0);   // scored datasets stand out in the tier view
 // transform that centers a type's icon in a circle of radius r, filling about 60% of its width
 const iconFit = (type, r) => { const t = TYPES[type], k = (r * 1.16) / Math.max(t.w, t.h); return `translate(${-t.w * k / 2},${-t.h * k / 2}) scale(${k})`; };
-const comColor = i => state.communities[i].none ? "var(--other)" : SLOT(i);
+const comColor = i => state.communities[i].color || (state.communities[i].none ? "var(--other)" : SLOT(i));
+const TIER_ORDER = ["Mirror now", "Stabilize and mirror", "Monitor", "Critical", "High", "Medium", "Low", "Scored", "Shared across tiers", "Not scored"];
+const TIER_COLOR = { "Mirror now": "#8C2F12", "Stabilize and mirror": "#C27A1A", "Monitor": "#2F7D5C", "Critical": "#8C2F12", "High": "#C27A1A", "Medium": "#8C6410", "Low": "#2F7D5C",
+                     "Scored": "#007DBA", "Shared across tiers": "#6B4C93", "Not scored": "#9AA9B0" };
+const TIER_RANGE = { "Mirror now": "R* 70 and up", "Stabilize and mirror": "R* 40 to 69", "Monitor": "R* below 40" };
+const tierOf = n => n.rstar === null ? "Not scored" : n.riskLevel || "Scored";
+/* Group by R* risk tier. A scored dataset goes in the band for its tier. Every other record goes with the datasets
+ * nearest to it in the graph: one tier among them puts it in that band; several put it in "Shared across tiers". */
+function tierGroups() {
+  const band = new Map();
+  state.nodes.forEach(n => { if (n.type === "datasets") band.set(n.id, tierOf(n)); });
+  for (const n of state.nodes) {
+    if (n.type === "datasets") continue;
+    let frontier = [n], seen = new Set([n.id]), found = [];
+    for (let hop = 0; hop < 6 && frontier.length && !found.length; hop++) {
+      const next = [];
+      for (const m of frontier) for (const l of m.links) { const sid = l.source.id || l.source, tid = l.target.id || l.target, o = state.byId.get(sid === m.id ? tid : sid); if (seen.has(o.id)) continue; seen.add(o.id); o.type === "datasets" ? found.push(o) : next.push(o); }
+      frontier = next;
+    }
+    const tiers = new Set(found.map(tierOf).filter(t => t !== "Not scored"));
+    band.set(n.id, tiers.size === 1 ? [...tiers][0] : tiers.size > 1 ? "Shared across tiers" : "Not scored");
+  }
+  const present = TIER_ORDER.filter(t => state.nodes.some(n => band.get(n.id) === t));
+  state.nodes.forEach(n => n.community = present.indexOf(band.get(n.id)));
+  state.communities = present.map((t, i) => {
+    const members = state.nodes.filter(n => n.community === i), ds = members.filter(n => n.type === "datasets");
+    const hub = (ds.length ? ds : members).slice().sort((a, b) => (b.rstar ?? -1) - (a.rstar ?? -1) || b.degree - a.degree)[0];
+    return { index: i, size: members.length, hub, tier: t, color: TIER_COLOR[t], label: t, datasets: ds.length };
+  });
+  state.assigned = present.length; state.modularity = 0;
+}
 const SCORE_RAMP = { rstar: ["#F3DED6", "#8C2F12"], uredi: ["#DCE6F4", "#1F3F7A"] };      // one hue each, light (low) to dark (high)
 const scoreColor = (mode, v) => d3.interpolateRgb(...SCORE_RAMP[mode])(Math.max(0, Math.min(100, v)) / 100);
 const colorOf = n => {
@@ -840,14 +876,19 @@ const colorOf = n => {
 function layout() {
   const { width, height } = $("stage").getBoundingClientRect();
   const k = state.communities.length, R = k > 1 ? 72 + 32 * Math.sqrt(state.nodes.length) : 0, squash = Math.max(0.55, Math.min(1, height / width));
-  const centers = state.communities.map((c, i) => ({ x: width / 2 + R * Math.cos(2 * Math.PI * i / k - Math.PI / 2), y: height / 2 + R * squash * Math.sin(2 * Math.PI * i / k - Math.PI / 2) }));
+  let centers = state.communities.map((c, i) => ({ x: width / 2 + R * Math.cos(2 * Math.PI * i / k - Math.PI / 2), y: height / 2 + R * squash * Math.sin(2 * Math.PI * i / k - Math.PI / 2) }));
+  if (state.tierMode) {                      // tier bands side by side, most urgent on the left, each given room for its size
+    const w = state.communities.map(c => 150 + 44 * Math.sqrt(c.size)); let x = 0;
+    centers = w.map(wi => { const c = { x: x + wi / 2, y: height / 2 }; x += wi + 260; return c; });
+  }
+  const pull = state.tierMode ? 0.42 : 0.16, across = state.tierMode ? 0.004 : 0.04;      // bands are held apart more firmly than communities
   if (state.sim) state.sim.stop();
   state.sim = d3.forceSimulation(state.nodes)
-    .force("link", d3.forceLink(state.links).id(d => d.id).distance(l => l.source.community === l.target.community ? 82 : 220).strength(l => !l.active ? 0 : l.source.community === l.target.community ? 0.5 : 0.04))
+    .force("link", d3.forceLink(state.links).id(d => d.id).distance(l => l.source.community === l.target.community ? 82 : 220).strength(l => !l.active ? 0 : l.source.community === l.target.community ? 0.5 : across))
     .force("charge", d3.forceManyBody().strength(-430))
     .force("collide", d3.forceCollide().radius(d => radius(d) + 11))
-    .force("x", d3.forceX(d => centers[d.community].x).strength(0.16))
-    .force("y", d3.forceY(d => centers[d.community].y).strength(0.16))
+    .force("x", d3.forceX(d => centers[d.community].x).strength(pull))
+    .force("y", d3.forceY(d => centers[d.community].y).strength(state.tierMode ? 0.1 : 0.16))
     .stop();
   state.sim.tick(260);                       // settle before the first paint, then fit the view
   state.sim.on("tick", tick);
@@ -902,7 +943,7 @@ function tick() {
     state.nodes.filter(n => n.community === c.index && !state.hidden.has(n.type)).forEach(n => { const r = radius(n) + 14; for (let a = 0; a < 8; a++) pts.push([n.x + r * Math.cos(a * Math.PI / 4), n.y + r * Math.sin(a * Math.PI / 4)]); });
     const hull = pts.length > 2 && !c.none ? d3.polygonHull(pts) : null;
     c.top = hull ? d3.min(hull, p => p[1]) : null; c.cx = hull ? d3.mean(hull, p => p[0]) : null;
-    d3.select(this).attr("d", hull ? "M" + hull.join("L") + "Z" : null).attr("fill", byColor ? comColor(c.index) : "var(--other)").attr("stroke", byColor ? comColor(c.index) : "var(--other)");
+    d3.select(this).attr("d", hull ? "M" + hull.join("L") + "Z" : null).attr("fill", byColor || state.tierMode ? comColor(c.index) : "var(--other)").attr("stroke", byColor || state.tierMode ? comColor(c.index) : "var(--other)");
   });
   d3.select("#hlabels").selectAll("text").attr("x", c => c.cx).attr("y", c => c.top - 6).attr("display", c => c.top === null ? "none" : null);
 }
@@ -954,11 +995,15 @@ function legend() {
     h += `<div class="row ${state.hidden.has(t) ? "off" : ""}" data-type="${t}"><svg viewBox="-11 -11 22 22"><circle r="11" fill="${fill}"/><path d="${TYPES[t].d}" transform="${iconFit(t, 11)}" fill="#fff"/></svg>${TYPES[t].label} <span class="muted">${count}</span></div>`;
   });
   const scoreMode = ["rstar", "uredi"].includes($("colorBy").value) ? $("colorBy").value : null;
+  if (state.tierMode) {
+    h += "<h3 style='margin-top:8px'>R* risk tier</h3>";
+    state.communities.forEach(c => { h += `<div class="row" data-hub="${esc(c.hub.id)}"><span class="sw" style="background:${c.color}"></span>${esc(c.label)} <span class="muted">${c.datasets} dataset${c.datasets === 1 ? "" : "s"}</span></div>`; });
+  }
   if (scoreMode) {
     const name = scoreMode === "rstar" ? "R* score" : "UReDI priority", scored = state.nodes.filter(n => n.type === "datasets" && typeof n[scoreMode] === "number").length;
     h += `<h3 style='margin-top:8px'>${name}</h3><div style="height:10px;border-radius:5px;background:linear-gradient(90deg, ${SCORE_RAMP[scoreMode][0]}, ${SCORE_RAMP[scoreMode][1]})"></div><div style="display:flex;justify-content:space-between" class="muted"><span>0</span><span>${scoreMode === "rstar" ? "more vulnerable" : "higher priority"}</span><span>100</span></div>`;
     h += `<div class="row"><span class="sw" style="background:#9AA9B0"></span>Dataset with no score</div><div class="row"><span class="sw" style="background:#D3DBDF"></span>Not a dataset</div><div class="muted" style="padding-top:3px">${scored} datasets scored${$("agg").value === "all" ? "; color uses the median" : "; color uses the " + $("agg").selectedOptions[0].textContent.toLowerCase()}</div>`;
-  } else if (!byType) {
+  } else if (!byType && !state.tierMode) {
     h += "<h3 style='margin-top:8px'>Louvain community</h3>";
     state.communities.slice(0, 12).forEach(c => { h += `<div class="row" data-hub="${esc(c.hub.id)}"><span class="sw" style="background:${comColor(c.index)}"></span>${esc(c.label)} <span class="muted">${c.size}</span></div>`; });
     if (state.communities.length > 12) h += `<div class="muted" style="padding:3px 0 0 22px">and ${state.communities.length - 12} smaller groups, listed in the panel</div>`;
@@ -966,18 +1011,34 @@ function legend() {
   $("legend").innerHTML = h;
   $("legend").querySelectorAll("[data-type]").forEach(el => el.onclick = () => { const t = el.dataset.type; state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t); legend(); applyStyles(); tick(); });
   $("legend").querySelectorAll("[data-hub]").forEach(el => el.onclick = () => select(el.dataset.hub));
-  const basis = $("basis").value === "deps" ? `${state.activeLinks} dependency links used` : `${state.links.length} links`;
-  $("stats").textContent = `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
+  const basis = $("basis").value === "deps" && !state.tierMode ? `${state.activeLinks} dependency links used` : `${state.links.length} links`;
+  $("stats").textContent = state.tierMode ? `${state.nodes.length} nodes · ${basis} · grouped by R* risk tier` : `${state.nodes.length} nodes · ${basis} · ${state.assigned} communities · modularity ${state.modularity.toFixed(2)}`;
 }
 function overview() {
   const m = state.meta;
   let h = `<h2>${esc(m.title || "Knowledge graph")}</h2><div class="sub">Schema ${esc(m.schemaVersion || "?")} · updated ${esc(m.updated || "?")}</div>`;
-  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">The guide</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.</p>`;
-  h += "<h3>Communities</h3>";
+  h += `<p class="muted">Click a node to see what it is and to highlight its links. Drag nodes to rearrange, scroll to zoom. <a id="helpLink" style="cursor:pointer;text-decoration:underline">The guide</a> explains how to read the results, and <a id="aiLink" style="cursor:pointer;text-decoration:underline;color:var(--secondary);font-weight:600">Ask AI</a> lets you ask questions in plain language. <a id="dataLink" style="cursor:pointer;text-decoration:underline">Get the data</a> has the graph as JSON-LD and the vocabulary that defines its terms. ${state.tierMode ? "Records are grouped by R* risk tier: each scored dataset sits in the band for its tier with the records that belong only to it, and datasets are shaded by R* score. Use \"Group by\" to switch to Louvain communities." : `Nodes are grouped and colored by community, found with the Louvain method on ${$("basis").value === "deps" ? "the dependency records only, weighted by criticality. Other links are drawn faint and dashed, and nodes that no dependency record mentions are gray" : "all links between records"}.`}</p>`;
+  if (state.tierMode) {
+    h += `<h3>R* risk tiers</h3><p class="muted" style="font-size:11.5px;margin:4px 0 6px">Each scored dataset is in the band for its R* tier, with the records that belong only to it. The tier comes from the ${esc(aggLabel())} of its scorers' values. Lines between bands are dependencies that cross tiers.</p>`;
+    state.communities.forEach(c => {
+      const ds = state.nodes.filter(n => n.community === c.index && n.type === "datasets").sort((a, b) => (b.rstar ?? -1) - (a.rstar ?? -1) || a.short.localeCompare(b.short));
+      const others = c.size - ds.length, scoredBand = !["Shared across tiers", "Not scored"].includes(c.tier);
+      h += `<div class="nb" style="display:block"><span class="dot" style="background:${c.color}"></span> <b>${esc(c.label)}</b> <span class="muted">${TIER_RANGE[c.tier] ? TIER_RANGE[c.tier] + " · " : ""}${ds.length} dataset${ds.length === 1 ? "" : "s"}, ${others} other record${others === 1 ? "" : "s"}</span>`;
+      if (scoredBand) h += `<div style="margin-top:4px">` + ds.map(d => { const span = d.rstarAll.length > 1 && tierName(d.rstarAll[0], d) !== tierName(d.rstarAll[d.rstarAll.length - 1], d);
+        return `<div><a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a> <span class="muted">R* ${scoreText(d, "rstar")}${span ? " · scorers' values span two tiers" : ""}</span></div>`; }).join("") + `</div>`;
+      else if (c.tier === "Shared across tiers") h += `<div class="muted" style="font-size:11.5px">Records that serve datasets in more than one tier, such as shared archives, networks and instruments.</div>`;
+      else h += `<div class="muted" style="font-size:11.5px">Datasets with no scored R* assessment, and the records that belong to them.</div>`;
+      h += `</div>`;
+    });
+    const empty = Object.keys(TIER_RANGE).filter(t => state.nodes.some(n => n.riskIsTier) && !state.communities.some(c => c.tier === t));
+    if (empty.length) h += `<p class="muted" style="font-size:11.5px;margin:6px 0 0">No dataset is in ${empty.join(" or ")} at the ${esc(aggLabel())}.</p>`;
+  } else {
+    h += "<h3>Communities</h3>";
   state.communities.forEach(c => {
     const mix = TYPE_KEYS.map(t => [TYPES[t].label, state.nodes.filter(n => n.community === c.index && n.type === t).length]).filter(d => d[1]).map(d => `${d[1]} ${d[0].toLowerCase()}${d[1] > 1 ? "s" : ""}`).join(", ");
     h += `<div class="nb" style="display:block"><span class="dot" style="background:${comColor(c.index)}"></span> <a data-go="${esc(c.hub.id)}">${esc(c.label)}</a><div class="muted" style="font-size:11.5px">${mix}</div></div>`;
   });
+  }
   const by = state.critSort || "reach";
   const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
   h += `<h3>Most critical nodes</h3>`;
@@ -1013,6 +1074,7 @@ function combine(reviews, pick) {
   if (!vals.length) return null;
   return round1(AGG[how === "all" ? "median" : how](vals));          // "All values" lists every value; where one number is needed it is the median
 }
+const tierName = (score, n) => n.riskIsTier ? (score >= 70 ? "Mirror now" : score >= 40 ? "Stabilize and mirror" : "Monitor") : n.riskLevel;
 function consolidate() {
   for (const n of state.nodes) {
     if (n.type !== "datasets") continue;
@@ -1021,7 +1083,7 @@ function consolidate() {
     n.components = COMPONENT.map(key => { const c = rs.map(r => r.components.find(x => x[0] === key)).filter(Boolean); return [key, combine(c.map(x => ({ v: x[1], date: "" })), x => x.v), (c[0] || [])[2]]; });
     const tiered = rs.some(r => r.hasTiers);
     n.riskIsTier = tiered;
-    n.riskLevel = n.rstar === null ? "" : tiered ? (n.rstar >= 70 ? "Mirror now" : n.rstar >= 40 ? "Stabilize and mirror" : "Monitor") : (rs.length === 1 ? rs[0].level : "");
+    n.riskLevel = n.rstar === null ? "" : tiered ? tierName(n.rstar, n) : (rs.length === 1 ? rs[0].level : "");
     const us = counted(n, "uredi");
     n.urediN = us.length; n.uredi = combine(us, r => r.score);
     n.rstarAll = rs.map(r => r.score).sort((a, b) => a - b); n.urediAll = us.map(r => r.score).sort((a, b) => a - b);
@@ -1167,6 +1229,11 @@ function render(data) {
   Object.assign(state, fromJsonLd(data));
   if (!state.nodes.length) throw new Error("the file has no dataset, person, organization, system, instrument, platform or funding source records");
   // labels shown before anything is selected: on a small graph every dataset and organization; on a large one the assessed datasets and the best-connected records
+  consolidate();                             // needed now to choose the starting view
+  if (!state.userGrouped) {                  // a graph with R* tiers opens grouped by tier and colored by R*; otherwise by Louvain community
+    const tiered = state.nodes.some(n => n.riskIsTier);
+    $("groupBy").value = tiered ? "tier" : "community"; $("colorBy").value = tiered ? "rstar" : "community";
+  }
   state.chain = { providers: new Map(), dependents: new Map() };            // every dependency, whatever its criticality
   for (const d of state.deps) {
     if (!state.byId.has(d.source) || !state.byId.has(d.target)) continue;
@@ -1197,7 +1264,7 @@ async function load(url) {
     $("err").textContent = `Could not load ${url}: ${e.message}. Check the address and that the host allows cross-origin requests.`;
   }
 }
-$("colorBy").onchange = () => { legend(); applyStyles(); tick(); };
+$("colorBy").onchange = () => { state.userGrouped = true; legend(); applyStyles(); tick(); };
 function openHelp() { const d = $("help"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); d.scrollTop = 0; }
 $("helpBtn").onclick = openHelp;
 document.querySelectorAll("dialog.guide [data-to]").forEach(a => a.onclick = () => { const d = a.closest("dialog"), t = $(a.dataset.to); d.scrollTo({ top: t.offsetTop - d.querySelector(".head").offsetHeight - 6, behavior: "smooth" }); });
@@ -1261,7 +1328,8 @@ $("copyUrl").onclick = () => copyText(fileUrl("llms.txt"), $("aiIndexUrl"), "Add
 $("helpClose").onclick = () => $("help").close();
 $("help").addEventListener("click", e => { if (e.target === $("help")) $("help").close(); });
 $("sizeBy").onchange = () => { if (state.data) recompute(false); };
-const reAggregate = () => { if (!state.data) return; consolidate(); computeCriticality(); draw(); tick(); legend(); select(state.selected); };
+const reAggregate = () => { if (!state.data) return; if (state.tierMode) return recompute(false); consolidate(); computeCriticality(); draw(); tick(); legend(); select(state.selected); };
+$("groupBy").onchange = () => { state.userGrouped = true; if (state.data) recompute(false); };
 $("agg").onchange = reAggregate; $("aggWho").onchange = reAggregate;
 $("graph").onchange = () => { const u = $("graph").value; if (!u) return; $("url").value = u; history.replaceState(null, "", u === DEFAULT_DATA_URL ? location.pathname : "?data=" + encodeURIComponent(u)); load(u); };
 $("mode").onchange = () => { if (state.data) select(state.selected); };
