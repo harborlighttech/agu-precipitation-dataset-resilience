@@ -231,7 +231,6 @@
     <label class="field" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: everything that would be affected if it failed, following dependencies step by step.">On click, show <select id="mode"><option value="links">Direct links</option><option value="cascade">Cascading impact</option></select></label>
     <label class="field" title="A dataset can have R* and UReDI assessments from several scorers. All values: lists show every scorer's value side by side. Median, Mean, Highest, Lowest: lists show that one value. The panel for a dataset always shows every assessment with the lowest and highest. Where the map needs a single number (size, color, ranking, chance of failure) it uses this choice, and the median when All values is chosen.">R* shown as <select id="agg"><option value="all">All values</option><option value="median">Median</option><option value="mean">Mean</option><option value="max">Highest</option><option value="min">Lowest</option></select></label>
     <label class="field" title="Each scorer said how well they know the dataset they scored: expert, heavy user, light user, or never used. Pick one to count only those scorers' assessments. Web-research suggestions are never counted.">Scorer experience <select id="aggWho"><option value="all">All scorers</option><option value="expert">Expert</option><option value="heavy user">Heavy user</option><option value="light user">Light user</option><option value="never used">Never used</option></select></label>
-    <label class="field" title="How strong a dependency must be to be followed when working out what is downstream of a record (the cascade, datasets downstream, the most critical records). Every dependency has a criticality: Critical = it cannot work without this; High = important, losing it would seriously degrade it; Medium and Low = helpful or supplementary. High and critical follows the first two and ignores the rest. Critical only follows hard requirements. All follows every dependency. In the workshop data the criticality is derived from the kind of relationship, not judged by a person, and nothing is rated Critical, so Critical only finds nothing there.">Dependencies traced <select id="critMin"><option value="3">High and critical</option><option value="4">Critical only</option><option value="0">All</option></select></label>
     <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
   </div>
 </header>
@@ -309,7 +308,7 @@
       <h3>Exploring</h3>
       <ul>
         <li><b>Click an icon.</b> The map highlights that record and everything directly linked to it, and fades the rest. The panel on the right describes it.</li>
-        <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map now highlights everything that would be affected if that record failed: the records that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. The panel lists the same records step by step. It follows the dependencies at the level set in "Dependencies traced", so try "All" to include the weaker ones. It shows what is recorded as depending on what; it does not say a failure is likely.</li>
+        <li><b>See what a failure would set off.</b> Set "On click, show" to <b>Cascading impact</b>, then click an icon. The map highlights the datasets that would be affected if that record failed, and the records the effect passes through to reach them: the ones that depend on it directly are marked 1, the ones that depend on those are marked 2, and so on, with the dependency lines that carry the effect drawn in red-brown. Every highlighted path ends at a dataset; a path that stops at a person, organization or other record without reaching a dataset is left out. The panel lists the same records step by step. It follows the main dependencies (high and critical). It shows what is recorded as depending on what; it does not say a failure is likely.</li>
         <li><b>Choose the graph.</b> "Graph" switches between the workshop data (real precipitation datasets, as assessed at the workshop) and the synthetic test data (invented, for trying the tool).</li>
         <li><b>Several scorers, one number.</b> In the workshop data a dataset can have R* assessments from several scorers, and a suggestion from web research. The panel lists every one. The panel for a dataset always shows every scorer's R* and UReDI value, with the lowest and highest. "R* shown as" sets what the lists show: every value side by side ("All values"), or one of median, mean, highest or lowest. Where the map needs a single number it uses that choice, and the median under "All values". Each scorer said how well they know the dataset: expert, heavy user, light user, or never used. "Scorer experience" counts only the scorers in the group you pick, and each dataset's panel has a "By scorer experience" table that shows the scores of all four groups side by side. Web-research suggestions are shown but never counted. A dataset with no scored assessment has no R* value. The two R* pages treat unanswered conditions differently (one leaves the score empty, the calculator counts them as zero), so scores from different pages are not strictly comparable.</li>
         <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
@@ -417,7 +416,7 @@
         <li>The <b>Most critical nodes</b> list in the overview ranks records by "Datasets downstream". Click the "Risk-weighted" heading to rank by that instead.</li>
         <li><b>When the two rankings disagree, that is informative.</b> A person with the widest reach but a trained successor drops down the risk-weighted list; a person with a smaller reach, near retirement and with no successor, rises.</li>
         <li><b>Size by: Downstream datasets</b> shows the same count on the map: the bigger the icon, the more depends on it.</li>
-        <li><b>Dependencies traced</b> sets how strong a dependency must be to be followed. Every dependency carries a criticality. <b>Critical</b> means the dependent record cannot work without the other. <b>High</b> means it is important and losing it would seriously degrade the record. <b>Medium</b> and <b>low</b> mean helpful or supplementary. "High and critical" follows the first two and ignores the rest, which is the default because it shows what would really break. "Critical only" follows hard requirements alone. "All" follows everything recorded. In the workshop data the criticality was not judged by a person: it is derived from the kind of relationship (a direct input, processing step, producer, maintainer, main funder or team member is high; indirect inputs, validation and smaller funders are medium; a weak link drops a level), and nothing is rated critical. So there "High and critical" means the high ones, and "Critical only" finds nothing.</li>
+        <li><b>Which dependencies are followed.</b> Downstream counts, the criticality ranking and the cascade follow the main dependencies: the ones rated high or critical. Weaker ones (medium and low: helpful or supplementary) are listed in a record's links but not followed. In the workshop data the rating was not judged by a person: it is derived from the kind of relationship (a direct input, processing step, producer, maintainer, main funder or team member is high; indirect inputs, validation and smaller funders are medium; a weak link drops a level).</li>
         <li><b>A dash</b> in the risk-weighted column means nothing recorded for that record says how fragile it is.</li>
       </ul>
     </section>
@@ -775,8 +774,9 @@ function likelihood(n) {                     // rough 0-1 chance of failure, fro
   if (n.type === "organizations" || n.type === "archives") { const l = val(e["pdr:organizationalRiskLevel"]), p = lv(l); return p === undefined ? null : { p, why: `organizational risk level ${String(l).toLowerCase()}` }; }
   return null;
 }
+const CRIT_MIN = 3;   // dependencies followed: high and critical. Medium and low ones are listed in a record's links but not traced.
 function computeCriticality() {
-  const min = +$("critMin").value, dependents = new Map();   // provider id -> ids that depend on it
+  const min = CRIT_MIN, dependents = new Map();   // provider id -> ids that depend on it
   let used = 0;
   for (const d of state.deps) {
     const rank = CRIT_RANK[d.criticality.toLowerCase()] || 2;
@@ -797,26 +797,33 @@ function computeCriticality() {
   }
   state.depsTraced = used; state.dependents = dependents;
 }
-/* Everything that would be affected if n failed: breadth-first through "depends on", at the criticality level
- * chosen in "Dependencies traced". depth: id -> number of steps from n. edges: the dependency links that carry it. */
+/* What would be affected if n failed: breadth-first through "depends on" (main dependencies only), then cut back
+ * so that every branch ends at a dataset. A record that is not a dataset stays only when a dataset further along
+ * depends on it. depth: id -> number of steps from n. edges: the dependency links that carry it. */
 function cascade(n) {
-  const depth = new Map(), edges = new Set(), queue = [n.id], dist = new Map([[n.id, 0]]);
+  const dist = new Map([[n.id, 0]]), queue = [n.id], fwd = [];
   while (queue.length) {
     const cur = queue.shift();
     for (const next of state.dependents.get(cur) || []) {
-      if (!dist.has(next)) { dist.set(next, dist.get(cur) + 1); depth.set(next, dist.get(next)); queue.push(next); }
-      if (dist.get(next) > dist.get(cur)) { edges.add(cur + "|" + next); edges.add(next + "|" + cur); }
+      if (!dist.has(next)) { dist.set(next, dist.get(cur) + 1); queue.push(next); }
+      if (dist.get(next) > dist.get(cur)) fwd.push([cur, next]);
     }
   }
+  const keep = new Set([...dist.keys()].filter(id => id !== n.id && state.byId.get(id).type === "datasets"));
+  fwd.sort((a, b) => dist.get(b[1]) - dist.get(a[1]));          // farthest first, so a kept record keeps the ones leading to it
+  for (const [cur, next] of fwd) if (keep.has(next) && cur !== n.id) keep.add(cur);
+  const depth = new Map(), edges = new Set();
+  for (const id of keep) depth.set(id, dist.get(id));
+  for (const [cur, next] of fwd) if (keep.has(next)) { edges.add(cur + "|" + next); edges.add(next + "|" + cur); }
   return { depth, edges };
 }
 function cascadeHtml(n) {
-  const c = cascade(n), level = $("critMin").selectedOptions[0].textContent.toLowerCase();
+  const c = cascade(n);
   let h = `<h3>Cascading impact</h3>`;
-  if (!c.depth.size) return h + `<p class="muted">Nothing recorded depends on this record at the level traced (${esc(level)}). That can mean no dependency has been entered yet.</p>`;
+  if (!c.depth.size) return h + `<p class="muted">No dataset is recorded as depending on this record, directly or through other records. That can mean no dependency has been entered yet.</p>`;
   const steps = d3.groups([...c.depth], d => d[1]).sort((a, b) => a[0] - b[0]);
   const nDs = [...c.depth.keys()].filter(id => state.byId.get(id).type === "datasets").length;
-  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${c.depth.size} record${c.depth.size === 1 ? "" : "s"} would be affected (${nDs} dataset${nDs === 1 ? "" : "s"}), in ${steps.length} step${steps.length === 1 ? "" : "s"}. Dependencies traced: ${esc(level)}. The numbers on the map are the steps.</p>`;
+  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${nDs} dataset${nDs === 1 ? "" : "s"} would be affected${c.depth.size > nDs ? `, through ${c.depth.size - nDs} other record${c.depth.size - nDs === 1 ? "" : "s"}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}. Only paths that end at a dataset are shown. The numbers on the map are the steps.</p>`;
   steps.forEach(([step, items]) => {
     const names = items.map(d => state.byId.get(d[0])).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
     h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` +
@@ -970,7 +977,7 @@ function draw() {
   node.select("text.step").attr("x", d => -radius(d) * .78).attr("y", d => -radius(d) * .78);
   node.on("click", (ev, d) => { ev.stopPropagation(); select(d.id); })
       .on("keydown", (ev, d) => { if (ev.key === "Enter") select(d.id); })
-      .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.name)}</b><br>${TYPES[d.type].label} · ${d.degree} link${d.degree === 1 ? "" : "s"} · ${d.reach} dataset${d.reach === 1 ? "" : "s"} downstream · ${esc(state.communities[d.community].label)}`))
+      .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.name)}</b><br>${TYPES[d.type].label} · ${d.degree} link${d.degree === 1 ? "" : "s"} · ${d.reach} dataset${d.reach === 1 ? "" : "s"} downstream · ${esc(state.communities[d.community].label)}${d.type === "datasets" ? `<br>R*: ${d.rstarAll && d.rstarAll.length ? d.rstarAll.join(", ") : "no score"}<br>UReDI: ${d.urediAll && d.urediAll.length ? d.urediAll.join(", ") : "no score"}` : ""}`))
       .on("mouseleave", hideTip)
       .call(d3.drag().on("start", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
         .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
@@ -1416,7 +1423,6 @@ $("groupBy").onchange = () => { state.userGrouped = true; if (state.data) recomp
 $("agg").onchange = reAggregate; $("aggWho").onchange = reAggregate;
 $("graph").onchange = () => { const u = $("graph").value; if (!u) return; $("url").value = u; history.replaceState(null, "", u === DEFAULT_DATA_URL ? location.pathname : "?data=" + encodeURIComponent(u)); load(u); };
 $("mode").onchange = () => { if (state.data) select(state.selected); };
-$("critMin").onchange = () => { if (!state.data) return; if ($("sizeBy").value === "reach") recompute(false); else { computeCriticality(); select(state.selected); } };
 $("basis").onchange = () => { if (state.data) recompute(false); };
 $("res").oninput = () => { $("resv").textContent = (+$("res").value).toFixed(1); if (state.data) recompute(false); };
 $("search").onchange = () => { const q = $("search").value.trim().toLowerCase(); const n = state.nodes.find(n => n.name.toLowerCase() === q || n.id.toLowerCase() === q) || state.nodes.find(n => q && (n.name + " " + n.short + " " + n.id).toLowerCase().includes(q)); if (n) select(n.id); };

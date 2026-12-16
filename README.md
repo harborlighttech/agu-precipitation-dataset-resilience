@@ -104,10 +104,11 @@ On the page, "Graph" switches between the workshop data and the synthetic test d
 - "Color by: R* score" or "UReDI priority" shades datasets from light (low) to dark (high).
 - Archives (organizations that hold data) are their own entity type.
 - A record's links are grouped by kind of relationship: direct inputs together, "built from it" together.
-- "Dependencies traced" sets how strong a dependency must be to be followed. Critical: cannot work without
-  it. High: important, losing it seriously degrades the record. Medium and low: helpful or supplementary.
-  In the workshop data the criticality is derived from the kind of relationship and nothing is rated
-  critical, so "High and critical" follows the high ones and "Critical only" finds nothing.
+- Downstream counts, the ranking and the cascade follow the main dependencies only: those rated high or
+  critical. Medium and low ones are listed in a record's links but not followed. In the workshop data
+  the rating is derived from the kind of relationship, not judged by a person. (An earlier "Dependencies
+  traced" control for this was removed.)
+- Hovering over a dataset shows all its R* and UReDI scores.
 
 Not yet done for the workshop data:
 
@@ -198,7 +199,7 @@ graph (a pair with several relationships gets a higher weight).
 
 The side panel ranks nodes by **datasets downstream**: how many datasets would be affected,
 directly or through a chain, if that node failed. It is traced through the merged
-dependencies only, at the level chosen in "Dependencies traced" (default: high and critical).
+dependencies only, and only those rated high or critical.
 
 Direction: a dependency record reads "source *relationship* target". The source depends on
 the target (`Requires`), except when the relationship starts with funds, produces,
@@ -224,8 +225,8 @@ impact, workaround, mitigation and monitoring fields.
 "On click, show: Cascading impact" switches what a click highlights from a node's direct links to
 everything downstream of it: each affected record is marked with the number of steps from the clicked
 node, the dependency links that carry the effect are drawn in a second color, and the panel lists
-the affected records step by step (all record types, not only datasets). It uses the same tracing
-and the same "Dependencies traced" level.
+the affected records step by step. Only paths that end at a dataset are shown: a record that is not a
+dataset stays only when a dataset further along depends on it. It uses the same tracing as the ranking.
 
 ## Look and feel
 
