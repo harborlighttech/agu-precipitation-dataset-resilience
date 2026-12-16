@@ -218,11 +218,10 @@ record. The scales are a starting point, set in `likelihood()` in `index.html`:
 
 "Size by: Downstream datasets" sizes the nodes by the same count.
 
-Clicking a line shows the relationship between its two records in the side panel: every link recorded
-between them with its direction, and for a dependency who depends on whom, the criticality, and the
-impact, workaround, mitigation and monitoring fields.
+Hovering over a line names the relationships between its two records. Lines are not clickable; a
+record's panel lists its links grouped by kind of relationship.
 
-"On click, show: Cascading impact" switches what a click highlights from a node's direct links to
+The "On click, show" toggle (Direct links, the default, or Cascading impact) switches what a click highlights from a node's direct links to
 everything downstream of it: each affected record is marked with the number of steps from the clicked
 node, the dependency links that carry the effect are drawn in a second color, and the panel lists
 the affected records step by step. Only paths that end at a dataset are shown: a record that is not a

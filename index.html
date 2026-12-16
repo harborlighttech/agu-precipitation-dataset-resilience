@@ -65,6 +65,13 @@
   .typeall .muted { font-weight: 400; flex-basis: 100%; }
   .field { display: flex; flex-direction: column; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
   .field.grow { flex: 1 1 260px; }
+  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 4px; overflow: hidden; background: var(--surface); height: 34px; }
+  .seg label { display: flex; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: flex; align-items: center; padding: 0 12px; font: 500 13px var(--f-display); letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
+  .seg label + label span { border-left: 1px solid var(--axis); }
+  .seg input:checked + span { background: var(--secondary); color: #fff; }
+  .seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: -2px; }
   .field .row { display: flex; gap: 6px; align-items: center; }
   input, select, button { font: 500 13px/1.2 var(--f-display); color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; padding: 7px 9px; }
   input:focus, select:focus, button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; border-color: var(--secondary); }
@@ -118,8 +125,7 @@
   .node text { font: 600 13px var(--f-display); fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
   #aiBtn, #dataBtn { display: inline-flex; align-items: center; white-space: nowrap; }
   button .bi { width: 14px; height: 14px; flex: none; fill: currentColor; margin-right: 7px; }
-  .linkhit { stroke: transparent; stroke-width: 12; cursor: pointer; }
-  .linkhit:focus { outline: none; stroke: rgba(0,125,186,.18); }
+  .linkhit { stroke: transparent; stroke-width: 12; }
   .link.picked { stroke: var(--secondary); stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
   .link.casc { stroke: var(--c2); stroke-opacity: .95; stroke-width: 2.4; stroke-dasharray: none; }
   .node.hit1 .bg { stroke: var(--c2); stroke-width: 3; }
@@ -236,7 +242,8 @@
     <label class="field" title="Which links the Louvain method uses. Dependencies only: just the records in the dependencies collection, weighted by criticality (critical 4, high 3, medium 2, low 1).">Communities from <select id="basis"><option value="all">All links</option><option value="deps">Dependencies only</option></select></label>
     <label class="field" title="Higher values split the graph into more, smaller communities">Resolution <span class="row"><input id="res" type="range" min="0.4" max="2" step="0.1" value="1"><span id="resv">1.0</span></span></label>
     <label class="field" title="What node size shows. Downstream datasets: how many datasets would be affected if this node failed, following the dependency records.">Size by <select id="sizeBy"><option value="links">Number of links</option><option value="reach" selected>Downstream datasets</option></select></label>
-    <label class="field" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: everything that would be affected if it failed, following dependencies step by step.">On click, show <select id="mode"><option value="links">Direct links</option><option value="cascade">Cascading impact</option></select></label>
+    <div class="field" role="radiogroup" aria-label="On click, show" title="What clicking a node highlights. Direct links: the records it is linked to. Cascading impact: the datasets that would be affected if it failed, following dependencies step by step.">On click, show
+      <div class="seg" id="mode"><label><input type="radio" name="mode" value="links" checked><span>Direct links</span></label><label><input type="radio" name="mode" value="cascade"><span>Cascading impact</span></label></div></div>
     <label class="field" title="A dataset can have R* and UReDI assessments from several scorers. All values: lists show every scorer's value side by side. Median, Mean, Highest, Lowest: lists show that one value. The panel for a dataset always shows every assessment with the lowest and highest. Where the map needs a single number (size, color, ranking, chance of failure) it uses this choice, and the median when All values is chosen.">R* shown as <select id="agg"><option value="all">All values</option><option value="median">Median</option><option value="mean">Mean</option><option value="max">Highest</option><option value="min">Lowest</option></select></label>
     <label class="field" title="Each scorer said how well they know the dataset they scored: expert, heavy user, light user, or never used. Pick one to count only those scorers' assessments. Web-research suggestions are never counted.">Scorer experience <select id="aggWho"><option value="all">All scorers</option><option value="expert">Expert</option><option value="heavy user">Heavy user</option><option value="light user">Light user</option><option value="never used">Never used</option></select></label>
     <label class="field grow">Data URL <span class="row"><input id="url" spellcheck="false"><button id="load" type="button">Load</button></span></label>
@@ -322,7 +329,6 @@
         <li><b>See how scores connect along the chain.</b> Click a dataset. "Scores along the dependency chain" lists the datasets it is built from and the datasets built from it, each with its R* and UReDI values, so you can see a vulnerable input sitting under a product that looks safe, or a vulnerable dataset feeding many others. "Color by: R* score" or "UReDI priority" shades the datasets on the map from light (low) to dark (high); combine it with "On click, show: Cascading impact" to see the scores of everything downstream of a record.</li>
         <li><b>Group by R* risk tier.</b> The workshop data opens this way. "Group by: R* risk tier" arranges the map in bands, most urgent on the left: Mirror now (R* 70 and up), Stabilize and mirror (40 to 69), Monitor (below 40). Each scored dataset sits in the band for its tier, drawn larger and shaded by its R* score, together with the people, instruments, processing steps and organizations that belong only to it. Records that serve datasets in more than one tier, such as a shared archive or gauge network, are in "Shared across tiers"; datasets with no scored assessment, and their records, are in "Not scored". Lines that cross between bands are the interesting ones: a "Monitor" dataset built from a "Stabilize and mirror" one inherits its risk. The tier comes from the value chosen in "R* shown as" (the median under "All values"); a dataset whose scorers' values fall in two tiers is flagged in the panel. A band is missing when no dataset is in it. "Group by: Louvain community" returns to groups found from the links alone.</li>
         <li><b>Archives</b> are organizations that hold data. They have their own entry under "Entity type" so they can be hidden or picked out.</li>
-        <li><b>Click a line.</b> The panel shows the relationship between the two records it joins: every link recorded between them and which way each runs. For a dependency it also shows who depends on whom, the criticality, and whatever was recorded about impact, workarounds, mitigation and monitoring. Lines are thin, so the clickable area around each one is wider than it looks.</li>
         <li><b>Make the side panel wider.</b> Drag the left edge of the panel (the short bar halfway down) to give it more room, which helps with the score tables. Double-click the bar to return to the normal width.</li>
         <li><b>Find a record.</b> Type in the box at the top right. A list of matches opens as you type; it looks in a record's short name (for example GHCN-D or IMERG), its full name and its id, with short-name matches and datasets first. Click a match, or press Enter for the highlighted one, and the page does what clicking that record on the map does.</li>
         <li><b>Zoom.</b> Use the +, − and fit buttons at the lower right of the map, or scroll. The fit button brings the whole graph back into view.</li>
@@ -993,10 +999,8 @@ function draw() {
         .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
         .on("end", (ev, d) => { if (!ev.active) state.sim.alphaTarget(0); d.fx = d.fy = null; }));
   // a wide invisible line over each link, so a thin line is easy to hover and click
-  d3.select("#linkhits").selectAll("line").data(state.links, d => d.source.id + "|" + d.target.id).join("line").attr("class", "linkhit").attr("tabindex", 0)
-    .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}<br><span style="opacity:.75">Click for details</span>`)).on("mouseleave", hideTip)
-    .on("click", (ev, d) => { ev.stopPropagation(); selectLink(d); })
-    .on("keydown", (ev, d) => { if (ev.key === "Enter") selectLink(d); });
+  d3.select("#linkhits").selectAll("line").data(state.links, d => d.source.id + "|" + d.target.id).join("line").attr("class", "linkhit")
+    .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.short)} – ${esc(d.target.short)}</b><br>${d.rels.map(r => esc(r.label)).join(", ")}`)).on("mouseleave", hideTip);
   d3.select("#hulls").selectAll("path").data(state.communities, d => d.index).join("path").attr("class", "hull");
   d3.select("#hlabels").selectAll("text").data(state.communities, d => d.index).join("text").attr("class", "hull-label").text(d => d.label);
   applyStyles();
@@ -1030,7 +1034,7 @@ function applyStyles() {
     d3.select("#hlabels").selectAll("text").classed("dim", true);
     return;
   }
-  const casc = sel && $("mode").value === "cascade" ? cascade(sel) : null;        // null: highlight direct links
+  const casc = sel && modeVal() === "cascade" ? cascade(sel) : null;        // null: highlight direct links
   const near = new Set(!sel ? [] : casc ? [sel.id, ...casc.depth.keys()] : [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)]);
   const inCascade = d => casc && casc.edges.has(d.source.id + "|" + d.target.id);
   d3.select("#nodes").selectAll("g.node")
@@ -1050,6 +1054,7 @@ function applyStyles() {
     .classed("dim", d => sel && (casc ? !inCascade(d) : d.source.id !== sel.id && d.target.id !== sel.id));
   d3.select("#hlabels").selectAll("text").classed("dim", !!sel);
 }
+const modeVal = () => document.querySelector('input[name="mode"]:checked').value;
 function showTip(ev, html) { const t = $("tip"), r = $("stage").getBoundingClientRect(); t.innerHTML = html; t.style.display = "block"; t.style.left = Math.min(ev.clientX - r.left + 14, r.width - 290) + "px"; t.style.top = (ev.clientY - r.top + 14) + "px"; }
 function hideTip() { $("tip").style.display = "none"; }
 
@@ -1263,7 +1268,7 @@ function detail(n) {
   if (n.desc) h += `<p>${esc(n.desc)}</p>`;
   if (n.type === "datasets" && n.reviews.length) h += assessmentsHtml(n);
   if (n.type === "datasets") h += chainHtml(n);
-  if ($("mode").value === "cascade") h += cascadeHtml(n);
+  if (modeVal() === "cascade") h += cascadeHtml(n);
   h += `<h3>Criticality</h3><table><tr><td>Datasets downstream</td><td>${n.reach}${n.reach ? ": " + n.downstream.sort((a, b) => a.short.localeCompare(b.short)).map(d => `<a data-go="${esc(d.id)}" style="cursor:pointer;text-decoration:underline">${esc(d.short)}</a>`).join(", ") : ""}</td></tr><tr><td>Direct dependents</td><td>${n.direct}</td></tr><tr><td>Chance of failure (rough)</td><td>${n.like ? `${n.like.p.toFixed(2)} <span class="muted">from ${esc(n.like.why)}</span>` : `<span class="muted">no field to base it on</span>`}</td></tr><tr><td>Risk-weighted</td><td>${n.priority === null ? "–" : n.priority.toFixed(1)}</td></tr></table>`;
   h += `<h3>Links (${n.degree})</h3>`;
   // grouped by kind of relationship: all direct inputs together, everything built from it together, and so on
