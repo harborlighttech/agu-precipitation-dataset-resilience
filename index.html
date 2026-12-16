@@ -316,7 +316,7 @@
         <li><b>The toolbar</b> changes how the map is grouped, colored and sized, and what a click shows.</li>
         <li><b>The map shows only what has been recorded.</b> A dataset with no score, or a record with no links, means "not entered", not "safe".</li>
       </ul>
-      <div class="note"><b>New here?</b> Press <b>Take the tour</b> at the top of this guide. It walks through the screen in 15 short steps, using the data now on the map, and puts everything back when it ends.</div>
+      <div class="note"><b>New here?</b> Press <b>Take the tour</b> at the top of this guide. It walks through the screen in 16 short steps, using the data now on the map, and puts everything back when it ends.</div>
     </section>
 
     <section id="h-controls">
@@ -1390,6 +1390,7 @@ $("helpBtn").onclick = openHelp;
 const tour = (() => {
   let i = 0, saved = null, demo = null;
   const setMode = v => { const r = document.querySelector(`input[name="mode"][value="${v}"]`); if (!r.checked) { r.checked = true; if (state.data) select(state.selected); } };
+  const setGroup = v => { if ($("groupBy").value !== v && [...$("groupBy").options].some(o => o.value === v)) { $("groupBy").value = v; recompute(false); } };
   const pickDemo = () => {            // a dataset with scores, something it is built from and something built from it
     const ds = state.nodes.filter(n => n.type === "datasets");
     const rate = n => (n.rstarAll && n.rstarAll.length ? 4 : 0) + (n.rstarAll && n.rstarAll.length > 1 ? 2 : 0) + (cascade(n).depth.size ? 3 : 0) + (n.links.some(l => l.rels.some(r => r.dep)) ? 1 : 0);
@@ -1404,6 +1405,8 @@ const tour = (() => {
       go: () => { setMode("links"); select(null); } },
     { el: "#legend", title: "The legend", text: () => `<p>It lists each <b>entity type</b> with its icon and count, and says what the colors mean right now.</p><p><b>Click a type</b> to show only that type. Click more to add them. "Show all" brings everything back. The arrow at the top right shrinks the legend.</p>` },
     { el: () => [$("groupBy").closest("label"), $("colorBy").closest("label"), $("sizeBy").closest("label")], title: "Group, color and size", text: () => `<p><b>Group by</b> arranges the map by R* risk tier or by Louvain community (records that are closely linked).</p><p><b>Color by</b> sets what color means: the group, the entity type, or the R* or UReDI score.</p><p><b>Size by</b> makes an icon bigger the more datasets depend on it, or the more links it has.</p>` },
+    { el: "#stage", place: "over", group: "community", title: "Grouping by Louvain community", text: () => `<p>${saved.group === "community" ? "The map is <b>grouped by Louvain community</b>. It gathers" : "The tour has switched <b>Group by</b> to <b>Louvain community</b>. The map now gathers"} records that are much more linked to each other than to the rest, each group inside a shaded outline. Nobody assigns the groups; they are found from the pattern of links.</p><p>Read a community as records that <b>share a fate</b>, such as a family of datasets with the people and organizations behind them. It shows what is connected, <b>not what is at risk</b>.</p><p>The strip under the toolbar explains the method, and two more controls appear: <b>Communities from</b> and <b>Resolution</b>.${saved.group === "community" ? "" : " The next step puts the grouping back."}</p>`,
+      go: () => { setMode("links"); select(null); } },
     { el: () => [$("agg").closest("label"), $("aggWho").closest("label")], title: "Which scores count", text: () => `<p>A dataset can have several R* scores from different scorers. <b>R* shown as</b> sets what lists show: all values, or the median, mean, highest or lowest.</p><p><b>Scorer experience</b> counts only scorers who know the dataset as an expert, heavy user, light user, or not at all. The map's colors and bands follow.</p>` },
     { el: "#searchBox", title: "Find a record", text: () => `<p>Type part of a short name, a full name or an id. Picking a match does the same as clicking that record on the map.</p><p>The next step selects <b>${esc(demo.shortFull)}</b> for you.</p>`,
       go: () => { setMode("links"); select(null); } },
@@ -1448,14 +1451,14 @@ const tour = (() => {
   }
   function showStep() {
     const s = list[i];
-    if (s.last) restore(); else if (s.go) s.go();
+    if (s.last) restore(); else { setGroup(s.group || saved.group); if (s.go) s.go(); }
     $("tourCount").textContent = `Step ${i + 1} of ${list.length}`;
     $("tourTitle").textContent = s.title; $("tourText").innerHTML = s.text();
     $("tourBack").disabled = i === 0; $("tourNext").textContent = i === list.length - 1 ? "Finish" : "Next";
-    requestAnimationFrame(place);
+    requestAnimationFrame(place); setTimeout(() => { if (!$("tour").hidden) place(); }, 450);     // again once the toolbar and map have settled
     $("tourNext").focus();
   }
-  function restore() { if (!saved) return; setMode(saved.mode); select(saved.selected); }
+  function restore() { if (!saved) return; setGroup(saved.group); setMode(saved.mode); select(saved.selected); }
   function end() { if ($("tour").hidden) return; restore(); saved = null; $("tour").hidden = true; removeEventListener("resize", place); removeEventListener("keydown", keys, true); $("helpBtn").focus(); }
   function keys(ev) {
     if (ev.key === "Escape") { ev.preventDefault(); end(); }
@@ -1469,7 +1472,7 @@ const tour = (() => {
     if (!state.data) return;
     $("help").close();
     if (state.legendCollapsed) { state.legendCollapsed = false; legend(); }
-    saved = { mode: modeVal(), selected: state.selected };
+    saved = { mode: modeVal(), selected: state.selected, group: $("groupBy").value };
     demo = pickDemo(); select(demo.id); list = usable(); select(null);     // the panel has to be drawn once to know which steps apply
     i = 0; $("tour").hidden = false;
     addEventListener("resize", place); addEventListener("keydown", keys, true);

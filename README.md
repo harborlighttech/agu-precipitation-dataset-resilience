@@ -235,9 +235,10 @@ out of the cascade (the "datasets downstream" count still includes them). It use
 between scorers, tiers, scorer experience), dependencies (the chain of scores, downstream counts, the
 cascade) and groups (tier bands, Louvain communities), with common questions and limits.
 
-"Take the tour", at the top of the guide, walks through the page in 15 steps: a spotlight on one part of
+"Take the tour", at the top of the guide, walks through the page in 16 steps: a spotlight on one part of
 the screen with a short explanation. It uses whichever graph is loaded, selects a scored dataset to show
-the side panel and a cascade, and puts the visitor's click mode and selection back when it ends. Next and
+the side panel and a cascade, switches to the Louvain grouping for one step, and puts the visitor's
+grouping, click mode and selection back when it ends. Next and
 Back, the arrow keys, and Esc to stop. The steps are the `steps` list in the tour section of `index.html`.
 
 ## Look and feel
