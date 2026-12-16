@@ -24,6 +24,7 @@ relationship was invented to test the viewer.
 | Crosswalk: each field of the earlier JSON and where it is in the synthetic graph's JSON-LD | `crosswalk/` (searchable page), `crosswalk/crosswalk.csv` | "Get the data" button; also linked from "All filled fields" on any record |
 | Guide to reusing the graph, readable by AI assistants | `llm/reuse.md` | "Get the data" and "Ask AI" |
 | Index for AI assistants | `llms.txt` | "Ask AI" button |
+| Guided tour of the page | built into `index.html` | "Read the guide", then "Take the tour" |
 | The earlier plain JSON (schema 4.0.0) | `data/kg.json` | "Get the data" button |
 
 ### If you used the earlier JSON
@@ -226,6 +227,17 @@ node, the dependency links that carry the effect are drawn in a second color, an
 the affected records step by step. Only paths that end at a dataset are shown: a record that is not a
 dataset stays only when a dataset further along depends on it. Paths through a processing step are left
 out of the cascade (the "datasets downstream" count still includes them). It uses the same tracing as the ranking.
+
+## Guide and tour
+
+"Read the guide" explains what each control does and how to interpret the results: scores (the spread
+between scorers, tiers, scorer experience), dependencies (the chain of scores, downstream counts, the
+cascade) and groups (tier bands, Louvain communities), with common questions and limits.
+
+"Take the tour", at the top of the guide, walks through the page in 16 steps: a spotlight on one part of
+the screen with a short explanation. It uses whichever graph is loaded, selects a scored dataset to show
+the side panel and a cascade, and puts the visitor's click mode and selection back when it ends. Next and
+Back, the arrow keys, and Esc to stop. The steps are the `steps` list in the tour section of `index.html`.
 
 ## Look and feel
 
