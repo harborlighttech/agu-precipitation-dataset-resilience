@@ -196,10 +196,12 @@ graph (a pair with several relationships gets a higher weight).
   dashed, and still show when you click a node. Records that no dependency mentions are
   gray and belong to no community.
 
-## Most critical nodes
+## Most critical datasets
 
-The side panel's "Most critical nodes" table opens ranked by **risk-weighted** (first column), highest
-first; click the "Datasets downstream" heading to rank by that instead. **Datasets downstream** is how
+The side panel's "Most critical datasets" table lists only datasets that other datasets depend on (12 at
+first, with a "Show all" link). It opens ranked by **risk-weighted** (first number column), highest
+first; click any heading to sort by it and click again to reverse the order. Datasets with no value for
+the sorted column always come last. The columns are risk-weighted, R* score and datasets downstream. **Datasets downstream** is how
 many datasets would be affected, directly or through a chain, if that node failed. It is traced through the merged
 dependencies only, and only those rated high or critical.
 
@@ -224,9 +226,10 @@ Lines do not respond to hovering or clicking; a record's panel lists its links g
 relationship.
 
 The "On click, show" toggle (Direct links, the default, or Cascading impact) switches what a click highlights from a node's direct links to
-everything downstream of it: each affected record is marked with the number of steps from the clicked
-node, the dependency links that carry the effect are drawn in a second color, and the panel lists
-the affected records step by step. Only paths that end at a dataset are shown: a record that is not a
+its dependencies in both directions, drawn as arrows that point from a record to what depends on it.
+Red arrows lead to everything downstream: each affected record is marked with the number of steps from
+the clicked node, and the panel lists them step by step. Blue arrows lead in from the records the
+clicked node depends on directly (one step only). Only downstream paths that end at a dataset are shown: a record that is not a
 dataset stays only when a dataset further along depends on it. Paths through a processing step are left
 out of the cascade (the "datasets downstream" count still includes them). It uses the same tracing as the ranking.
 

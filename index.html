@@ -126,10 +126,15 @@
   #aiBtn, #dataBtn { display: inline-flex; align-items: center; white-space: nowrap; }
   button .bi { width: 14px; height: 14px; flex: none; fill: currentColor; margin-right: 7px; }
   .link.picked { stroke: var(--secondary); stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
-  .link.casc { stroke: var(--c2); stroke-opacity: .95; stroke-width: 2.4; stroke-dasharray: none; }
-  .node.hit1 .bg { stroke: var(--c2); stroke-width: 3; }
-  .node .step { font: 800 14px var(--f-display); fill: var(--c2); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; text-anchor: middle; pointer-events: none; }
-  .stepno { display: inline-block; min-width: 20px; text-align: center; font: 800 11px var(--f-display); color: var(--c2); border: 1.5px solid var(--c2); border-radius: 999px; padding: 0 5px; margin-right: 6px; }
+  :root { --down: #C62828; --up: #1565C0; }                      /* cascade view: red = what would be affected, blue = what it depends on */
+  .arrow { fill: none; stroke-width: var(--aw, 2.4); pointer-events: none; }
+  .arrow.down { stroke: var(--down); } .arrow.up { stroke: var(--up); }
+  .node.hit1 .bg { stroke: var(--down); stroke-width: 3; }
+  .node.up1 .bg { stroke: var(--up); stroke-width: 3; }
+  .key-line { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; position: relative; }
+  .key-line::after { content: ""; position: absolute; right: -2px; top: -6px; border: 4.5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
+  .node .step { font: 800 14px var(--f-display); fill: var(--down); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; text-anchor: middle; pointer-events: none; }
+  .stepno { display: inline-block; min-width: 20px; text-align: center; font: 800 11px var(--f-display); color: var(--down); border: 1.5px solid var(--down); border-radius: 999px; padding: 0 5px; margin-right: 6px; }
   .dim { opacity: .13; }
   .link.dim { stroke-opacity: .06; opacity: 1; }
   .hit { fill: transparent; stroke: none !important; }
@@ -183,7 +188,7 @@
   .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
   .bar > i { display: block; height: 100%; background: var(--secondary); border-radius: 3px; }
   .score span { letter-spacing: 0; }
-  table.rank { table-layout: fixed; } table.rank th { white-space: normal; vertical-align: bottom; letter-spacing: .02em; } table.rank th:first-child, table.rank td.who { width: 34%; } table.rank th:last-child { width: 25%; }
+  table.rank { table-layout: fixed; } table.rank th { white-space: normal; vertical-align: bottom; letter-spacing: .02em; } table.rank th[data-sort] { cursor: pointer; } table.rank th:first-child, table.rank td.who { width: 34%; } table.rank th:last-child { width: 25%; }
   .score { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--primary); }
   details summary { cursor: pointer; color: var(--ink2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-top: 20px; padding: 8px 0; border-top: 1px solid var(--axis); }
   details summary:hover { color: var(--secondary); }
@@ -281,7 +286,10 @@
 </noscript>
 <main>
   <div id="stage">
-    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><g id="view"><g id="hulls"></g><g id="links"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
+    <svg id="svg" role="img" aria-label="Node graph of datasets, people, organizations, systems, instruments, platforms and funding sources, grouped by Louvain community"><defs>
+      <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C62828"/></marker>
+      <marker id="arrow-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565C0"/></marker>
+    </defs><g id="view"><g id="hulls"></g><g id="links"></g><g id="arrows"></g><g id="nodes"></g><g id="hlabels"></g></g></svg>
     <div id="tip"></div>
     <div id="legend"></div>
     <div id="stats"></div>
@@ -327,7 +335,7 @@
         <tr><td>Group by</td><td>How the map is arranged. <b>R* risk tier</b> puts each scored dataset in a band for its tier. <b>Louvain community</b> groups records that are closely linked. See <a data-to="h-groups">Reading groups</a>.</td></tr>
         <tr><td>Color by</td><td>What color means: the entity type (the default), the group, the R* score or the UReDI score. With a score, datasets are shaded from pale (low) to dark (high), unscored datasets are gray, and other records are pale gray.</td></tr>
         <tr><td>Size by</td><td><b>Downstream datasets</b>: the more datasets depend on a record, the bigger its icon. <b>Number of links</b>: the more relationships it has, the bigger.</td></tr>
-        <tr><td>On click, show</td><td><b>Direct links</b> highlights the records one step from the one you click. <b>Cascading impact</b> highlights the datasets that would be affected if it failed. See <a data-to="h-deps">Reading dependencies</a>.</td></tr>
+        <tr><td>On click, show</td><td><b>Direct links</b> highlights the records one step from the one you click. <b>Cascading impact</b> draws red arrows to the datasets that would be affected if it failed and blue arrows from what it depends on directly. See <a data-to="h-deps">Reading dependencies</a>.</td></tr>
         <tr><td>R* shown as</td><td>What lists show when a dataset has several scores: <b>All values</b> side by side, or the median, mean, highest or lowest. Where the map needs one number (color, band, ranking) it uses your choice, and the median under "All values".</td></tr>
         <tr><td>Scorer experience</td><td>Counts only the scorers who rated their own experience with the dataset as expert, heavy user, light user or never used. Colors, bands and rankings change to match.</td></tr>
         <tr><td>Communities from, Resolution</td><td>Shown only with "Group by: Louvain community". They change what the grouping is based on and how fine it is.</td></tr>
@@ -348,7 +356,7 @@
         <tr><td>Color and size</td><td>Whatever "Color by" and "Size by" are set to. The legend shows the current meaning.</td></tr>
         <tr><td>Position</td><td>Records are pulled toward their group and toward what they are linked to. Left, right, up and down have no other meaning.</td></tr>
         <tr><td>Hover</td><td>A box with the record's name, type, link count and datasets downstream. For a dataset it also lists every R* and UReDI score.</td></tr>
-        <tr><td>Numbers on icons</td><td>Only with "Cascading impact": the number of steps from the record you clicked.</td></tr>
+        <tr><td>Arrows and numbers</td><td>Only with "Cascading impact". An arrow points from a record to what depends on it: red for what would be affected, blue for what the clicked record depends on. A number is the count of steps downstream from the record you clicked.</td></tr>
         <tr><td>Figures under the map</td><td>How many records and links are shown and how the map is grouped.</td></tr>
       </table>
       <p>Click the background to clear the selection and return to the overview.</p>
@@ -356,14 +364,14 @@
 
     <section id="h-panel">
       <h3>The side panel</h3>
-      <p><b>With nothing selected</b> it is an overview: the groups, the records the most datasets depend on, and the datasets ranked by R*. Underlined names are links; click one to go to that record.</p>
+      <p><b>With nothing selected</b> it is an overview: the R* risk tiers or groups, the datasets that most other datasets depend on, and the datasets ranked by R*. Underlined names are links; click one to go to that record.</p>
       <p><b>With a record selected</b> it shows, top to bottom:</p>
       <table>
         <tr><td>Heading</td><td>Name, entity type, group and id, then the description.</td></tr>
         <tr><td>R* vulnerability</td><td>Datasets only. The lowest and highest score, all values, the tier, a table of scores by scorer experience, every assessment with its four component scores, and each component as a bar.</td></tr>
         <tr><td>UReDI priority</td><td>Datasets only. The same layout for the UReDI score.</td></tr>
         <tr><td>Scores along the dependency chain</td><td>Datasets only. The datasets this one is built from and the datasets built from it, each with its R* and UReDI values.</td></tr>
-        <tr><td>Cascading impact</td><td>Only when that mode is on. The affected datasets, step by step.</td></tr>
+        <tr><td>Cascading impact</td><td>Only when that mode is on. What the record depends on directly, then the datasets that would be affected if it failed, step by step.</td></tr>
         <tr><td>Criticality</td><td>How many datasets are downstream of this record, and which.</td></tr>
         <tr><td>Links</td><td>Every record it is linked to, grouped by kind of relationship. → means this record points to the other; ← means the other points to this one.</td></tr>
         <tr><td>All filled fields</td><td>Everything recorded about it.</td></tr>
@@ -399,13 +407,13 @@
         <tr><td>Scores along the dependency chain</td><td>Click a dataset. Compare its scores with those of the datasets it is built from. A product that scores as safe can sit on an input that scores as vulnerable, and a vulnerable dataset can feed many others. A dataset in the chain with no score is a gap, not a pass.</td></tr>
         <tr><td>Datasets downstream</td><td>How many datasets depend on a record, directly or through a chain. It applies to any record, so an archive, an organization or an instrument can rank above every dataset. "Size by: Downstream datasets" shows it on the map.</td></tr>
         <tr><td>Direct dependents</td><td>How many records depend on it in one step. A large gap between this and "datasets downstream" means its importance comes from long chains.</td></tr>
-        <tr><td>Cascading impact</td><td>Turn it on, then click a record. The map highlights the datasets that would be affected, numbered by how many steps away they are, and the records the effect passes through. Every highlighted path ends at a dataset. Paths through a processing step are left out, so this can show fewer datasets than the downstream count; the panel says when it does.</td></tr>
+        <tr><td>Cascading impact</td><td>Turn it on, then click a record. The map shows both directions with arrows, each pointing from a record to what depends on it. <b>Red arrows</b> lead away from the record to the datasets that would be affected if it failed, numbered by how many steps away they are, with the records the effect passes through. <b>Blue arrows</b> lead into the record from what it depends on directly, one step only. Every red path ends at a dataset. Paths through a processing step are left out of both, so this can show fewer datasets than the downstream count; the panel says when it does.</td></tr>
       </table>
       <ul>
         <li><b>Only the main dependencies are followed</b>: those rated high or critical. Weaker ones are listed under Links but not followed.</li>
         <li><b>In the workshop data the rating was not judged by a person.</b> It is derived from the kind of relationship: a direct input, processing step, producer, maintainer, main funder or team member is high; an indirect input, validation source or smaller funder is medium; a weak link drops a level. Treat it as a first sorting, not a finding.</li>
         <li><b>Downstream is not likelihood.</b> A long cascade says a lot rests on the record. It does not say the record is likely to fail. Pair it with the scores: a record with much downstream and a high R* (or, for a person, no successor) is where to look first.</li>
-        <li><b>"Most critical nodes"</b> in the overview opens ranked by <b>Risk-weighted</b>: datasets downstream multiplied by a rough chance of failure. It puts first the records that much rests on and that are themselves fragile. Click a column heading to rank by the other figure.</li>
+        <li><b>"Most critical datasets"</b> in the overview lists the datasets that other datasets depend on. It opens ranked by <b>Risk-weighted</b>, highest first: datasets downstream multiplied by a rough chance of failure taken from the R* score. That puts first the datasets that much rests on and that are themselves vulnerable. Click a column heading to sort by it, and again to reverse the order. Records that are not datasets are not in this table; to see what rests on an organization, archive or instrument, use "Size by: Downstream datasets" or the cascade.</li>
         <li><b>"Chance of failure" and "Risk-weighted"</b> appear where a record has something to base them on (a dataset's R*, a person's recorded risk). They are rough, and mostly filled in for the synthetic data. A dash means nothing recorded says how fragile the record is.</li>
       </ul>
     </section>
@@ -437,7 +445,7 @@
         <tr><td>How do a dataset's scores relate to those of its inputs?</td><td>Click the dataset and read "Scores along the dependency chain".</td></tr>
         <tr><td>If this archive, organization or person failed, what is affected?</td><td>Set "On click, show" to Cascading impact, then find and click the record.</td></tr>
         <tr><td>What does this dataset rely on?</td><td>Click it and read Links, which are grouped by kind of relationship.</td></tr>
-        <tr><td>What do the most datasets rest on?</td><td>Overview, "Most critical nodes": click the "Datasets downstream" heading to rank by it. Or set "Size by: Downstream datasets" and look for the largest icons.</td></tr>
+        <tr><td>What do the most datasets rest on?</td><td>For datasets: overview, "Most critical datasets", and click the "Datasets downstream" heading. For everything else (organizations, archives, instruments): set "Size by: Downstream datasets" and look for the largest icons.</td></tr>
         <tr><td>Do experts see it differently?</td><td>Set "Scorer experience" to Expert and watch which datasets change band or lose their score.</td></tr>
         <tr><td>Where is a vulnerable dataset feeding others?</td><td>Set "Color by: R* score", turn on Cascading impact, and click the darkest datasets.</td></tr>
         <tr><td>What has not been assessed?</td><td>The "Not scored" band, and gray datasets with "Color by: R* score".</td></tr>
@@ -847,20 +855,29 @@ function cascade(n) {
   for (const [cur, next] of fwd) if (keep.has(next) && cur !== n.id) keep.add(cur);
   const depth = new Map(), edges = new Set();
   for (const id of keep) depth.set(id, dist.get(id));
-  for (const [cur, next] of fwd) if (keep.has(next)) { edges.add(cur + "|" + next); edges.add(next + "|" + cur); }
-  return { depth, edges };
+  const arrows = [];                                             // [the record that fails, the record that is then affected]
+  for (const [cur, next] of fwd) if (keep.has(next)) { edges.add(cur + "|" + next); edges.add(next + "|" + cur); arrows.push([cur, next]); }
+  return { depth, edges, arrows };
+}
+/* One step the other way: the records n depends on directly (main dependencies; processing steps left out, as above). */
+function upstream(n) {
+  const out = [];
+  for (const [provider, deps] of state.dependents) if (provider !== n.id && deps.has(n.id) && state.byId.get(provider).type !== "steps") out.push(provider);
+  return out;
 }
 function cascadeHtml(n) {
-  const c = cascade(n);
-  let h = `<h3>Cascading impact</h3>`;
-  if (!c.depth.size) return h + `<p class="muted">No dataset is recorded as depending on this record, directly or through other records${n.reach ? ` (paths through a processing step are left out; ${n.reach} dataset${n.reach === 1 ? " is" : "s are"} downstream when those are counted)` : ""}. That can mean no dependency has been entered yet.</p>`;
+  const c = cascade(n), ups = upstream(n).map(id => state.byId.get(id)).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
+  const who = x => `<a data-go="${esc(x.id)}" style="cursor:pointer;text-decoration:underline">${esc(x.short)}</a> <span class="muted">${TYPES[x.type].label.toLowerCase()}${x.type === "datasets" && x.rstarAll.length ? ` (R* ${x.rstarAll.length > 1 ? x.rstarAll[0] + "–" + x.rstarAll[x.rstarAll.length - 1] : x.rstarAll[0]})` : ""}</span>`;
+  let h = `<h3>Cascading impact</h3><p class="muted" style="margin:4px 0 8px;font-size:12px">Arrows point from a record to what depends on it. <span class="key-line" style="color:var(--up)"></span>&nbsp;blue: what this record depends on directly. <span class="key-line" style="color:var(--down)"></span>&nbsp;red: what would be affected if it failed. Paths through a processing step are left out of both.</p>`;
+  h += `<div class="nb" style="display:block"><b style="color:var(--up)">Upstream, one step</b> <span class="muted">${ups.length ? `${ups.length} record${ups.length === 1 ? "" : "s"} this one depends on directly` : "nothing recorded"}</span>${ups.length ? `<div style="margin-top:3px">${ups.map(who).join(", ")}</div>` : ""}</div>`;
+  h += `<div class="nb" style="display:block;border-bottom:0;padding-bottom:0"><b style="color:var(--down)">Downstream, every step</b></div>`;
+  if (!c.depth.size) return h + `<p class="muted">No dataset is recorded as depending on this record, directly or through other records${n.reach ? ` (${n.reach} dataset${n.reach === 1 ? " is" : "s are"} downstream when paths through a processing step are counted)` : ""}. That can mean no dependency has been entered yet.</p>`;
   const steps = d3.groups([...c.depth], d => d[1]).sort((a, b) => a[0] - b[0]);
   const nDs = [...c.depth.keys()].filter(id => state.byId.get(id).type === "datasets").length;
-  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${nDs} dataset${nDs === 1 ? "" : "s"} would be affected${c.depth.size > nDs ? `, through ${c.depth.size - nDs} other record${c.depth.size - nDs === 1 ? "" : "s"}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}. Only paths that end at a dataset are shown, and paths through a processing step are left out${n.reach > nDs ? `, so this is fewer than the ${n.reach} datasets downstream counted below` : ""}. The numbers on the map are the steps.</p>`;
+  h += `<p class="muted" style="margin:4px 0 8px">If this record failed, ${nDs} dataset${nDs === 1 ? "" : "s"} would be affected${c.depth.size > nDs ? `, through ${c.depth.size - nDs} other record${c.depth.size - nDs === 1 ? "" : "s"}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}. Only paths that end at a dataset are shown${n.reach > nDs ? `, so this is fewer than the ${n.reach} datasets downstream counted below` : ""}. The numbers on the map are the steps.</p>`;
   steps.forEach(([step, items]) => {
     const names = items.map(d => state.byId.get(d[0])).sort((a, b) => TYPE_KEYS.indexOf(a.type) - TYPE_KEYS.indexOf(b.type) || a.short.localeCompare(b.short));
-    h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` +
-         names.map(x => `<a data-go="${esc(x.id)}" style="cursor:pointer;text-decoration:underline">${esc(x.short)}</a> <span class="muted">${TYPES[x.type].label.toLowerCase()}${x.type === "datasets" && x.rstarAll.length ? ` (R* ${x.rstarAll.length > 1 ? x.rstarAll[0] + "–" + x.rstarAll[x.rstarAll.length - 1] : x.rstarAll[0]})` : ""}</span>`).join(", ") + `</div></div>`;
+    h += `<div class="nb" style="display:block"><span class="stepno">${step}</span><span class="muted">${step === 1 ? "depend on it directly" : "affected through step " + (step - 1)}</span><div style="margin-top:3px">` + names.map(who).join(", ") + `</div></div>`;
   });
   return h;
 }
@@ -916,7 +933,8 @@ function detectCommunities() {
 
 /* ---------- drawing ---------- */
 const svg = d3.select("#svg"), view = d3.select("#view");
-const zoom = d3.zoom().scaleExtent([0.05, 8]).on("zoom", ev => view.attr("transform", ev.transform));
+const zoom = d3.zoom().scaleExtent([0.05, 8]).on("zoom", ev => { view.attr("transform", ev.transform);
+  $("arrows").style.setProperty("--aw", Math.min(9, Math.max(2.4, 2 / ev.transform.k)).toFixed(2)); });     // cascade arrows stay about 2px wide on screen when zoomed out; the heads scale with them
 svg.call(zoom).on("click", () => select(null));
 const radius = n => ($("sizeBy").value === "reach" ? 13 + Math.sqrt(n.reach || 0) * 6 : 13 + Math.sqrt(n.degree) * 2.6) + (state.tierMode && n.type === "datasets" && n.rstar !== null ? 9 : 0);   // scored datasets stand out in the tier view
 // transform that centers a type's icon in a circle of radius r, filling about 60% of its width
@@ -1022,6 +1040,7 @@ function draw() {
 function tick() {
   d3.select("#links").selectAll("line").attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
   d3.select("#nodes").selectAll("g.node").attr("transform", d => `translate(${d.x},${d.y})`);
+  placeArrows();
   const byColor = $("colorBy").value === "community";
   d3.select("#hulls").selectAll("path").each(function (c) {
     const pts = [];
@@ -1032,27 +1051,43 @@ function tick() {
   });
   d3.select("#hlabels").selectAll("text").attr("x", c => c.cx).attr("y", c => c.top - 6).attr("display", c => c.top === null ? "none" : null);
 }
+/* The arrows of the cascade view, drawn from the edge of one icon to the edge of the other so the heads stay visible. */
+function placeArrows() {
+  d3.select("#arrows").selectAll("line").each(function (d) {
+    const a = state.byId.get(d.a), b = state.byId.get(d.b), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const ra = Math.min(radius(a) + 2, len / 2), rb = Math.min(radius(b) + 5, len / 2);
+    d3.select(this).attr("x1", a.x + dx / len * ra).attr("y1", a.y + dy / len * ra).attr("x2", b.x - dx / len * rb).attr("y2", b.y - dy / len * rb);
+  });
+}
+function drawArrows(list) {
+  state.arrows = list.filter(d => !state.hidden.has(state.byId.get(d.a).type) && !state.hidden.has(state.byId.get(d.b).type));
+  d3.select("#arrows").selectAll("line").data(state.arrows, d => d.kind + "|" + d.a + "|" + d.b).join("line").attr("class", d => "arrow " + d.kind).attr("marker-end", d => `url(#arrow-${d.kind})`);
+  placeArrows();
+}
 function applyStyles() {
   const sel = state.selected ? state.byId.get(state.selected) : null;
+  if (state.pickedLink && !sel) drawArrows([]);
   if (state.pickedLink && !sel) {                       // a relationship line is selected: show the line and its two records
     const L = state.pickedLink, ends = new Set([L.source.id, L.target.id]);
     d3.select("#nodes").selectAll("g.node").attr("display", d => state.hidden.has(d.type) ? "none" : null)
-      .classed("sel", false).classed("hit1", false).classed("dim", d => !ends.has(d.id))
+      .classed("sel", false).classed("hit1", false).classed("up1", false).classed("dim", d => !ends.has(d.id))
       .select("text.lab").attr("display", d => ends.has(d.id) ? null : "none");
     d3.select("#nodes").selectAll("g.node").select("text.step").text("");
     d3.select("#nodes").selectAll("g.node").select(".bg").attr("fill", colorOf);
     d3.select("#links").selectAll("line").attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
-      .classed("off", d => !d.active).classed("casc", false).classed("hi", false).classed("picked", d => d === L).classed("dim", d => d !== L);
+      .classed("off", d => !d.active).classed("hi", false).classed("picked", d => d === L).classed("dim", d => d !== L);
     d3.select("#hlabels").selectAll("text").classed("dim", true);
     return;
   }
   const casc = sel && modeVal() === "cascade" ? cascade(sel) : null;        // null: highlight direct links
-  const near = new Set(!sel ? [] : casc ? [sel.id, ...casc.depth.keys()] : [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)]);
-  const inCascade = d => casc && casc.edges.has(d.source.id + "|" + d.target.id);
+  const ups = casc ? upstream(sel) : [], upSet = new Set(ups);
+  drawArrows(casc ? [...casc.arrows.map(([a, b]) => ({ a, b, kind: "down" })), ...ups.map(p => ({ a: p, b: sel.id, kind: "up" }))] : []);
+  const near = new Set(!sel ? [] : casc ? [sel.id, ...casc.depth.keys(), ...ups] : [sel.id, ...sel.links.map(l => l.source.id === sel.id ? l.target.id : l.source.id)]);
   d3.select("#nodes").selectAll("g.node")
     .attr("display", d => state.hidden.has(d.type) ? "none" : null)
     .classed("sel", d => sel && d.id === sel.id)
     .classed("hit1", d => !!casc && casc.depth.has(d.id))
+    .classed("up1", d => upSet.has(d.id) && !casc.depth.has(d.id))
     .classed("dim", d => sel && !near.has(d.id))
     .select("text.lab").attr("display", d => (sel ? near.has(d.id) : state.labelled.has(d.id)) ? null : "none");
   d3.select("#nodes").selectAll("g.node").select("text.step").text(d => casc && casc.depth.has(d.id) ? casc.depth.get(d.id) : "");
@@ -1061,9 +1096,8 @@ function applyStyles() {
     .attr("display", d => state.hidden.has(d.source.type) || state.hidden.has(d.target.type) ? "none" : null)
     .classed("off", d => !d.active)
     .classed("picked", false)
-    .classed("casc", d => inCascade(d))
     .classed("hi", d => sel && !casc && (d.source.id === sel.id || d.target.id === sel.id))
-    .classed("dim", d => sel && (casc ? !inCascade(d) : d.source.id !== sel.id && d.target.id !== sel.id));
+    .classed("dim", d => sel && (casc ? true : d.source.id !== sel.id && d.target.id !== sel.id));      // in the cascade view the arrows are drawn instead
   d3.select("#hlabels").selectAll("text").classed("dim", !!sel);
 }
 const modeVal = () => document.querySelector('input[name="mode"]:checked').value;
@@ -1150,21 +1184,31 @@ function overview() {
     h += `<div class="nb" style="display:block"><span class="dot" style="background:${comColor(c.index)}"></span> <a data-go="${esc(c.hub.id)}">${esc(c.label)}</a><div class="muted" style="font-size:11.5px">${mix}</div></div>`;
   });
   }
-  const by = state.critSort || "priority";
-  const top = state.nodes.filter(n => n.reach > 0).sort((a, b) => (by === "priority" ? (b.priority ?? -1) - (a.priority ?? -1) : by === "rstar" ? (b.rstar ?? -1) - (a.rstar ?? -1) : 0) || b.reach - a.reach || (b.priority ?? -1) - (a.priority ?? -1) || a.short.localeCompare(b.short)).slice(0, 12);
-  h += `<h3>Most critical nodes</h3>`;
+  /* The datasets that other datasets depend on. Click a heading to sort by it; click it again to reverse the order. */
+  const by = state.critSort || "priority", dir = state.critDir || "desc", sign = dir === "desc" ? -1 : 1;
+  const sortVal = { priority: n => n.priority, rstar: n => n.rstar ?? null, reach: n => n.reach, name: n => n.short.toLowerCase() }[by];
+  const cmp = (a, b) => { const x = sortVal(a), y = sortVal(b);
+    if ((x === null || x === undefined) !== (y === null || y === undefined)) return x === null || x === undefined ? 1 : -1;      // no value: always last
+    return (x === y || x == null ? 0 : by === "name" ? sign * x.localeCompare(y) : sign * (x - y)) || b.reach - a.reach || a.short.localeCompare(b.short); };
+  const crit = state.nodes.filter(n => n.type === "datasets" && n.reach > 0).sort(cmp), top = state.critAll ? crit : crit.slice(0, 12);
+  const th = (key, label, tip) => `<th data-sort="${key}" title="${tip} Click to sort; click again to reverse." aria-sort="${by === key ? (dir === "desc" ? "descending" : "ascending") : "none"}">${label}${by === key ? (dir === "desc" ? " ▾" : " ▴") : ""}</th>`;
+  h += `<h3>Most critical datasets</h3>`;
   if (top.length) {
-    h += `<table class="rank"><tr><th>Dataset</th><th data-sort="priority" title="Datasets downstream × chance of failure. Click to sort.">Risk-weighted${by === "priority" ? " ▾" : ""}</th><th data-sort="rstar" title="The dataset's R* vulnerability score, as set in &quot;R* shown as&quot;. Click to sort.">R* score${by === "rstar" ? " ▾" : ""}</th><th data-sort="reach" title="Datasets that would be affected if this node failed. Click to sort.">Datasets downstream${by === "reach" ? " ▾" : ""}</th></tr>`;
-    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a>${n.type === "datasets" ? "" : ` <span class="muted">${TYPES[n.type].label.toLowerCase()}</span>`}</td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td><td class="num">${n.type === "datasets" && n.rstarAll && n.rstarAll.length ? scoreText(n, "rstar") : "–"}</td><td class="num">${n.reach}</td></tr>`; });
-    h += `</table><p class="muted" style="font-size:11.5px;margin:6px 0 0">Traced through ${state.depsTraced} dependency records. Risk-weighted multiplies by a rough chance of failure taken from each record (R* for datasets, separation risk for people, stability for funding, risk level for systems); "–" means the record has no such field.</p>`;
-  } else h += `<p class="muted">No dependency records at this criticality level.</p>`;
+    h += `<table class="rank"><tr>${th("name", "Dataset", "The dataset.")}${th("priority", "Risk-weighted", "Datasets downstream × chance of failure.")}${th("rstar", "R* score", "The dataset's R* vulnerability score, as set in &quot;R* shown as&quot;.")}${th("reach", "Datasets downstream", "Datasets that would be affected if this dataset failed.")}</tr>`;
+    top.forEach(n => { h += `<tr><td class="who"><a data-go="${esc(n.id)}" style="cursor:pointer;text-decoration:underline">${esc(n.short)}</a></td><td class="num">${n.priority === null ? "–" : n.priority.toFixed(1)}</td><td class="num">${n.rstarAll && n.rstarAll.length ? scoreText(n, "rstar") : "–"}</td><td class="num">${n.reach}</td></tr>`; });
+    h += `</table><p class="muted" style="font-size:11.5px;margin:6px 0 0">${crit.length > 12 ? `Showing ${top.length} of the ${crit.length} datasets that other datasets depend on. <a id="critAll" style="cursor:pointer;text-decoration:underline">${state.critAll ? "Show the first 12" : "Show all"}</a>. ` : ""}Click a heading to sort, and again to reverse the order. Risk-weighted multiplies datasets downstream by a rough chance of failure taken from the dataset's R*; "–" means it has no R* score. Traced through ${state.depsTraced} dependency records.</p>`;
+  } else h += `<p class="muted">No dataset is recorded as depending on another.</p>`;
   const ds = state.nodes.filter(n => n.type === "datasets" && rstar(n) !== null).sort((a, b) => rstar(b) - rstar(a));
   if (ds.length) {
     h += `<h3>Datasets by R* vulnerability (0–100, higher = more vulnerable)</h3>${ds.some(n => n.rstarAll.length > 1) ? `<p class="muted" style="font-size:11.5px;margin:4px 0 6px">${$("agg").value === "all" ? "Where several scorers assessed a dataset, every value is listed. Ordered by the median." : `Where several scorers assessed a dataset, this is the ${esc(aggLabel())}, with the lowest and highest in brackets.`} Click a dataset to see its scores beside those of the datasets it depends on.</p>` : ""}`;
     ds.forEach(n => { h += `<div class="nb"><a data-go="${esc(n.id)}">${esc(n.short)}</a><span class="rel">R* ${scoreText(n, "rstar")}${n.urediAll.length ? " · UReDI " + scoreText(n, "uredi") : ""}</span></div>`; });
   }
   $("panel").innerHTML = h; wireLinks();
-  $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => { state.critSort = th.dataset.sort; overview(); });
+  $("panel").querySelectorAll("[data-sort]").forEach(th => th.onclick = () => {
+    const cur = state.critSort || "priority";
+    state.critDir = th.dataset.sort === cur ? ((state.critDir || "desc") === "desc" ? "asc" : "desc") : th.dataset.sort === "name" ? "asc" : "desc";
+    state.critSort = th.dataset.sort; overview(); });
+  if ($("critAll")) $("critAll").onclick = () => { state.critAll = !state.critAll; overview(); };
 }
 const rstar = n => n.rstar;
 const COMPONENT = ["D", "P", "RRS", "DIRS"];
@@ -1424,10 +1468,10 @@ const tour = (() => {
       go: () => { setMode("links"); select(demo.id); }, skip: () => !panelHead("scores along") },
     { el: () => show(panelHead("links")) && $("panel"), place: "left", title: "Links and all fields", text: () => `<p><b>Links</b> lists every record this one is linked to, grouped by kind of relationship. Underlined names take you to that record.</p><p>Below it, <b>All filled fields</b> has everything recorded about the record.</p>`,
       go: () => { setMode("links"); select(demo.id); } },
-    { el: () => $("mode").closest(".field"), title: "Direct links or cascading impact", text: () => `<p>This sets what a click shows. <b>Direct links</b> highlights the records one step away.</p><p><b>Cascading impact</b> highlights the datasets that would be affected if the record failed. The tour has switched it on.</p>`,
+    { el: () => $("mode").closest(".field"), title: "Direct links or cascading impact", text: () => `<p>This sets what a click shows. <b>Direct links</b> highlights the records one step away.</p><p><b>Cascading impact</b> shows both directions: what the record depends on, and the datasets that would be affected if it failed. The tour has switched it on.</p>`,
       go: () => { select(demo.id); setMode("cascade"); } },
     { el: "#stage", place: "over", title: "Reading a cascade", text: () => { const c = cascade(demo), nd = [...c.depth.keys()].filter(id => state.byId.get(id).type === "datasets").length;
-        return `<p>${nd ? `If <b>${esc(demo.shortFull)}</b> failed, <b>${nd} dataset${nd === 1 ? "" : "s"}</b> would be affected. Each is marked with the number of steps from it, and the lines that carry the effect are drawn in red-brown.` : `Nothing is recorded as depending on <b>${esc(demo.shortFull)}</b>, so no cascade is drawn. Try an archive or an organization.`}</p><p>A long cascade means a lot rests on the record. It does not mean the record is likely to fail. Pair it with the scores.</p>`; },
+        return `<p>${nd ? `If <b>${esc(demo.shortFull)}</b> failed, <b>${nd} dataset${nd === 1 ? "" : "s"}</b> would be affected. <b style="color:var(--down)">Red arrows</b> lead to them, and each is marked with the number of steps from it.` : `Nothing is recorded as depending on <b>${esc(demo.shortFull)}</b>, so no red arrows are drawn. Try an archive or an organization.`}</p><p><b style="color:var(--up)">Blue arrows</b> lead in from what it depends on directly${upstream(demo).length ? ` (${upstream(demo).length} record${upstream(demo).length === 1 ? "" : "s"})` : ""}. Every arrow points from a record to what depends on it.</p><p>A long cascade means a lot rests on the record. It does not mean the record is likely to fail. Pair it with the scores.</p>`; },
       go: () => { select(demo.id); setMode("cascade"); } },
     { el: "#zoomCtl", title: "Zoom", text: () => `<p><b>+</b> and <b>−</b> zoom the map. The third button fits the whole graph back into view.</p>`, go: () => { setMode("links"); select(null); } },
     { el: "#panelGrip", place: "left", title: "Make the panel wider", text: () => `<p>Drag this bar to give the side panel more room, which helps with the score tables. Double-click it to reset.</p>` },
