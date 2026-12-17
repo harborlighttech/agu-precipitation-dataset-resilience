@@ -228,8 +228,8 @@ relationship.
 The "On click, show" toggle (Direct links, the default, or Cascading impact) switches what a click highlights from a node's direct links to
 its dependencies in both directions, drawn as arrows that point from a record to what depends on it.
 Red arrows lead to everything downstream: each affected record is marked with the number of steps from
-the clicked node, and the panel lists them step by step. Blue arrows lead in from the records the
-clicked node depends on directly (one step only). Only downstream paths that end at a dataset are shown: a record that is not a
+the clicked node, and the panel lists them step by step. Blue arrows lead in from the datasets the
+clicked node depends on directly (one step only; other kinds of record it depends on are in its links). Only downstream paths that end at a dataset are shown: a record that is not a
 dataset stays only when a dataset further along depends on it. Paths through a processing step are left
 out of the cascade (the "datasets downstream" count still includes them). It uses the same tracing as the ranking.
 
