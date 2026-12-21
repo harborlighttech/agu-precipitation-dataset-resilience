@@ -20,7 +20,7 @@ TAB = {"datasets": "Datasets", "people": "People", "organizations": "Organizatio
 VALUE = {"s": "Text", "b": "true / false (other text kept as text)", "d": "Date (other text kept as text)", "n": "Number",
          "i": "Whole number", "u": "Web address"}
 OUT_MSG = "Left out"
-ID_NOTE = ("The spreadsheet id is kept as an identifier named \"Record id\". The node's @id is a DOI or ROR where the record has one, "
+ID_NOTE = ("The short record id is kept as an identifier named \"Record id\". The node's @id is a DOI or ROR where the record has one, "
            "otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id.")
 DOC = "{0} → schema:DigitalDocument"
 REVIEW = "schema:Review, reached from the dataset by schema:review"
@@ -276,7 +276,7 @@ and says which property holds it in the JSON-LD, on which node, and anything tha
 <ul>
 <li><b>JSON field</b> is the path inside one record; <code>[]</code> marks a list. In <b>JSON-LD property</b>, <code>schema:</code> is schema.org, <code>pdr:</code> is the project vocabulary (<a href="../ontology/">definitions</a>), <code>prov:</code> is W3C PROV.</li>
 <li><b>Where it is</b> starts at the record and follows arrows to the node that holds the value. Groupings in the JSON such as <code>basicInformation</code> or <code>riskAssessment</code> are gone: their fields sit directly on the record unless an arrow says otherwise.</li>
-<li>Records refer to each other by <code>@id</code>, not by spreadsheet id. Every record keeps its spreadsheet id as a <code>schema:identifier</code> named "Record id", so you can still look a record up by it.</li>
+<li>Records refer to each other by <code>@id</code>, not by the short record id. Every record keeps that id as a <code>schema:identifier</code> named "Record id", so you can still look a record up by it.</li>
 <li>Yes/No fields are written as <code>true</code> / <code>false</code>. Empty fields are not written.</li>
 <li>"Left out" fields are not in the JSON-LD; the note says where to find the same information. <a href="../data/kg.json">data/kg.json</a> still holds every field.</li>
 </ul>

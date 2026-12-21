@@ -18,8 +18,8 @@ All the metadata used for the workshop knowledge graph came from research done b
 | Shared vocabulary | **schema.org** (the default `@vocab`), following **Science-on-Schema.org 1.3.0** for dataset fields; **W3C PROV** for derivation | `schema:Dataset`, `Person`, `Organization`; an assessment is a `schema:Review` whose scores are `schema:Rating` nodes; `prov:wasDerivedFrom` and `prov:wasRevisionOf` between datasets |
 | Project vocabulary (ontology) | **RDFS** classes and properties with an **OWL** ontology header, published as **Turtle** and JSON-LD | Prefix `pdr`, namespace `urn:org:agu:precip-dataset-risk:vocab:`: 28 classes and 585 properties for what schema.org lacks (dependencies, R* and UReDI frameworks, instruments, processing steps and so on). In `ontology/`, with a JSON-LD context and a class diagram |
 | Identifiers | DOIs and RORs where they exist; otherwise URNs with a name-based **UUID** (version 5) | Ids do not change between builds. People and scorers in the workshop graph get a keyed UUID (HMAC-SHA256), so they are pseudonymous but stable |
-| Building the graphs | **Python 3**, standard library only for the converters | `tools/export_to_jsonld.py` (workshop export and scores to JSON-LD), `tools/json_to_jsonld.py` (synthetic JSON to JSON-LD), `tools/ontology/build_ontology.py` (vocabulary). Optional: `openpyxl` to read the spreadsheet and `networkx` for one summary file. The output loads in any RDF library; `llm/reuse.md` has worked `rdflib` and SPARQL examples |
-| Editing the synthetic data | **Google Sheets** (or an .xlsx export) | One tab per record type; `tools/sheet_to_json.py` converts it |
+| Building the graphs | **Python 3**, standard library only for the converters | `tools/export_to_jsonld.py` (workshop export and scores to JSON-LD), `tools/json_to_jsonld.py` (synthetic JSON to JSON-LD), `tools/ontology/build_ontology.py` (vocabulary). Optional: `openpyxl` to read the synthetic data's workbook and `networkx` for one summary file. The output loads in any RDF library; `llm/reuse.md` has worked `rdflib` and SPARQL examples |
+| Editing the synthetic data | An **Excel workbook** (.xlsx) | `data/kg-workbook.xlsx`, one tab per record type; `tools/sheet_to_json.py` converts it |
 | Visualization | **D3 v7** drawing **SVG** | `d3-force` lays out the node map, `d3-zoom` and `d3-drag` handle interaction, `d3.polygonHull` draws the group outlines, and `d3.tree` lays out the ontology's class diagram |
 | Community detection | **graphology** with its **Louvain** implementation | Finds groups of closely linked records in the browser, with a fixed random seed so the groups are repeatable |
 | The app | One static **HTML** file with plain JavaScript and CSS; no build step, no server, no framework | `index.html`; D3, graphology and the fonts are vendored in `lib/`. Hosted on **GitHub Pages** |
@@ -30,7 +30,7 @@ All the metadata used for the workshop knowledge graph came from research done b
 
 ```
 workshop dataset export + score files ──tools/export_to_jsonld.py──►  data/precip.jsonld  (+ data/precip-evidence.jsonld)
-Google Sheet ──tools/sheet_to_json.py──► data/kg.json ──tools/json_to_jsonld.py──►  data/kg.jsonld
+data/kg-workbook.xlsx ──tools/sheet_to_json.py──► data/kg.json ──tools/json_to_jsonld.py──►  data/kg.jsonld
 tools/ontology/terms.txt ──tools/ontology/build_ontology.py──►  ontology/  (Turtle, JSON-LD, context, term list, diagram)
 
 data/*.jsonld ──► index.html           D3 node map, Louvain groups, side panel, guide and tour
@@ -46,7 +46,7 @@ data/*.jsonld ──► tools/build_llm_files.py ──► llms.txt, llm/   text
 | `data/precip.jsonld` | **Real workshop data** | The workshop graph: real precipitation datasets, what they depend on, and every R* and UReDI assessment. **The page opens on this file.** About 4.6 MB |
 | `data/precip-evidence.jsonld` | **Real workshop data** | The evidence behind the workshop graph: evidence items, gap items, research runs with their source citations, and data-flow text. Linked from the graph, not drawn on the map. About 5.4 MB |
 | `data/kg.jsonld` | Synthetic | The synthetic test graph as JSON-LD. Every organization, dataset, person, score and relationship in it was invented to test the tools. On the page: "Graph: Synthetic test data" |
-| `data/kg.json` | Synthetic | The same synthetic data as plain JSON (template schema 4.0.0), the earlier format, written from the spreadsheet. Kept for people who used it; the page does not read it |
+| `data/kg.json` | Synthetic | The same synthetic data as plain JSON (template schema 4.0.0), the earlier format, written from the workbook. Kept for people who used it; the page does not read it |
 | `data/kg-workbook.xlsx` | Synthetic | The same synthetic data as a workbook, one tab per record type |
 
 What each graph contains:
@@ -57,7 +57,7 @@ What each graph contains:
 | Dependencies | 677 (strength derived from the kind of relationship) | 103 (strength entered by hand) |
 | Assessments | 159: R* and UReDI forms from 23 scorers, plus web-research suggestions. 25 datasets have a scored R* | 14 R* assessments, one each for 14 of the 15 datasets |
 | People | Pseudonymized: a role label and a keyed id, no names on the nodes | Invented |
-| Source | The workshop's dataset export (v1.1) and score files, 16 December 2026 | `tools/generate_synthetic.py` and the Google Sheet |
+| Source | The workshop's dataset export (v1.1) and score files, 16 December 2026 | `tools/generate_synthetic.py` |
 
 The page shows a banner whenever the synthetic graph is loaded, and the credit line whenever the workshop
 graph is loaded.
@@ -148,21 +148,24 @@ as a small graph (68 records) that is safe to experiment with. Choose "Graph: Sy
 page to see it.
 
 The synthetic data still uses the older R* checklist. It is to be regenerated on the real framework
-(R* 2.0, 19 conditions), with the Google Sheet's R* columns.
+(R* 2.0, 19 conditions).
 
-### Update the synthetic data from the Google Spreadsheet
+### Update the synthetic data from the workbook
+
+The workshop graph is not built this way; it comes straight from the workshop's export and score files
+(see "The workshop data"). This section is only for the synthetic test data.
+
+Edit `data/kg-workbook.xlsx`, then:
 
 ```
 pip install openpyxl
-python tools/sheet_to_json.py --sheet <spreadsheet id or URL> --out data/kg.json
-git commit -am "Update knowledge graph" && git push
+python tools/sheet_to_json.py --xlsx data/kg-workbook.xlsx --out data/kg.json
+git commit -am "Update synthetic graph" && git push
 ```
 
-`--sheet` downloads the spreadsheet as .xlsx, which works only while the sheet is shared
-as "Anyone with the link can view". Otherwise use File > Download > Microsoft Excel and
-run `python tools/sheet_to_json.py --xlsx <file> --out data/kg.json`.
+That rewrites `data/kg.json`, `data/kg.jsonld` and the text files for AI assistants in one go.
 
-#### Spreadsheet layout
+#### Workbook layout
 
 - One tab per content type: `datasets`, `people`, `organizations`, `systems`,
   `instruments`, `platforms`, `fundingSources`, `dependencies`
@@ -185,7 +188,7 @@ run `python tools/sheet_to_json.py --xlsx <file> --out data/kg.json`.
   vocabulary, 255 to schema.org, 1 to PROV, and 22 are left out with a note saying where the same
   information is.
 - **Ids.** Records point at each other by `@id` (a DOI or ROR, otherwise
-  `urn:org:agu:precip-dataset-risk:{concept}:{uuid}`). The short spreadsheet id (`ds-...`, `p-...`) is
+  `urn:org:agu:precip-dataset-risk:{concept}:{uuid}`). The short record id (`ds-...`, `p-...`) is
   kept on every record as an identifier named "Record id".
 - **Dependencies.** Rows of the `dependencies` tab and the lists nested inside records (a dataset's
   required people, systems, funding and input datasets; a system's upstream and downstream systems) are
@@ -284,7 +287,7 @@ be opened in a browser; `ontology/index.html` lists every term with its definiti
 
 - Record ids: a DOI or ROR is the node's `@id` where one exists; otherwise
   `urn:org:agu:precip-dataset-risk:{concept}:{uuid}`. The uuid is derived from the record's
-  own id in its source (the spreadsheet id, or the workshop export's entity id), so it does not change
+  own id in its source (the workbook's `id` column, or the workshop export's entity id), so it does not change
   between runs. Every record also carries that id, and any DOI or ROR, as `schema:identifier` →
   `schema:PropertyValue` (the one named "Record id" is the short id the page shows).
 - Dataset fields follow Science-on-Schema.org 1.3.0 where it has a recommendation
@@ -402,7 +405,7 @@ The files in `data/` are described under "The data folder" above.
 | Path | What it is |
 |---|---|
 | `index.html` | The web app (one file; libraries and fonts are in `lib/`) |
-| `tools/sheet_to_json.py` | Converts the Google Spreadsheet (or an .xlsx export) to JSON |
+| `tools/sheet_to_json.py` | Converts the synthetic data's workbook (`data/kg-workbook.xlsx`) to JSON and JSON-LD |
 | `tools/export_to_jsonld.py` | Builds `data/precip.jsonld` and `data/precip-evidence.jsonld` from the workshop's dataset export and scores (needs the secret key; see "The workshop data") |
 | `crosswalk/` | Two crosswalks: the earlier JSON to the synthetic graph (`index.html`, `crosswalk.csv`), and the workshop export and scores to the workshop graph (`workshop.html`, `workshop.csv`) |
 | `tools/ontology/export_map.txt` | The table behind the workshop crosswalk |

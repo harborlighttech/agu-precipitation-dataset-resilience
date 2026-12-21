@@ -655,7 +655,7 @@
       <h3>Keeping it current (for the site maintainer)</h3>
       <ul>
         <li>The map reads <code>data/precip.jsonld</code> (workshop) and <code>data/kg.jsonld</code> (synthetic). The text files for both are generated from the same data by <code>tools/build_llm_files.py</code>, which calls <code>tools/build_llm_workshop.py</code> for the workshop graph. Run it after every rebuild of the workshop graph.</li>
-        <li><code>tools/sheet_to_json.py</code> runs that step automatically each time the spreadsheet is converted, so one command updates the map and the assistant files together.</li>
+        <li>The workshop graph is rebuilt from the workshop's export and score files with <code>tools/export_to_jsonld.py</code>; the synthetic graph from its workbook with <code>tools/sheet_to_json.py</code>, which runs the text-file step itself.</li>
         <li>Commit <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code> and the <code>llm/</code> folder along with the data files.</li>
         <li>If the site moves to a new address, rebuild with <code>--base-url</code> so the links inside <code>llms.txt</code> point to the right place.</li>
         <li>The build also writes <code>sitemap.xml</code>. Submitting it to search engines helps assistants find the site by searching, which is another way they are allowed to open it.</li>

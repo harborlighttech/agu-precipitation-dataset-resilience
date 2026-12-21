@@ -1,5 +1,5 @@
 ﻿Record type,JSON field,JSON-LD property,Vocabulary,Where it is in the JSON-LD,Value,Notes
-Datasets,id,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Datasets,id,schema:identifier → schema:PropertyValue,schema.org,Dataset,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Datasets,type,@type,schema.org,Dataset,,"The type comes from the tab the record is on, not from this field."
 Datasets,subtype,pdr:datasetKind,Project vocabulary,Dataset,Text,
 Datasets,basicInformation.name,schema:name,schema.org,Dataset,As in the JSON,
@@ -341,7 +341,7 @@ Datasets,recordHistory.lastModified,pdr:recordLastModified,Project vocabulary,Da
 Datasets,recordHistory.modifiedBy,pdr:recordModifiedBy,Project vocabulary,Dataset,Link to a record (text kept if it is not a known id),
 Datasets,recordHistory.reviewSchedule,pdr:reviewSchedule,Project vocabulary,Dataset,Text,
 Datasets,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Dataset,Date (other text kept as text),
-People,id,schema:identifier → schema:PropertyValue,schema.org,Person,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+People,id,schema:identifier → schema:PropertyValue,schema.org,Person,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 People,type,@type,schema.org,Person,,"The type comes from the tab the record is on, not from this field."
 People,basicInformation.name,schema:name,schema.org,Person,As in the JSON,
 People,basicInformation.nameVariants[],schema:alternateName,schema.org,Person,As in the JSON,
@@ -408,7 +408,7 @@ People,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Person,Dat
 People,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,Person,Date (other text kept as text),
 People,recordHistory.reviewFrequency,pdr:reviewSchedule,Project vocabulary,Person,Text,
 People,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Person,Date (other text kept as text),
-Organizations,id,schema:identifier → schema:PropertyValue,schema.org,Organization,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Organizations,id,schema:identifier → schema:PropertyValue,schema.org,Organization,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Organizations,type,@type,schema.org,Organization,,"The type comes from the tab the record is on, not from this field."
 Organizations,subtype,pdr:organizationKind,Project vocabulary,Organization,Text,
 Organizations,basicInformation.name,schema:name,schema.org,Organization,As in the JSON,
@@ -477,7 +477,7 @@ Organizations,continuityAndRisk.successionPlanForLeadership,pdr:hasLeadershipSuc
 Organizations,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,Organization,Date (other text kept as text),
 Organizations,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,Organization,Date (other text kept as text),
 Organizations,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,Organization,Date (other text kept as text),
-Systems,id,schema:identifier → schema:PropertyValue,schema.org,pdr:System,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Systems,id,schema:identifier → schema:PropertyValue,schema.org,pdr:System,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Systems,type,@type,schema.org,pdr:System,,"The type comes from the tab the record is on, not from this field."
 Systems,subtype,pdr:systemKind,Project vocabulary,pdr:System,Text,
 Systems,basicInformation.name,schema:name,schema.org,pdr:System,As in the JSON,
@@ -594,7 +594,7 @@ Systems,riskAssessment.modernizationNeeded,pdr:modernizationNeeded,Project vocab
 Systems,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:System,Date (other text kept as text),
 Systems,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:System,Date (other text kept as text),
 Systems,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,pdr:System,Date (other text kept as text),
-Instruments,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Instrument,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Instruments,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Instrument,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Instruments,type,@type,schema.org,pdr:Instrument,,"The type comes from the tab the record is on, not from this field."
 Instruments,subtype,pdr:instrumentKind,Project vocabulary,pdr:Instrument,Text,
 Instruments,basicInformation.name,schema:name,schema.org,pdr:Instrument,As in the JSON,
@@ -630,7 +630,7 @@ Instruments,maintenance.lastMaintenance,pdr:lastMaintenanceDate,Project vocabula
 Instruments,maintenance.sparePartsAvailable,pdr:sparePartsAvailable,Project vocabulary,pdr:Instrument,true / false (other text kept as text),
 Instruments,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Instrument,Date (other text kept as text),
 Instruments,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Instrument,Date (other text kept as text),
-Platforms,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Platform,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Platforms,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Platform,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Platforms,type,@type,schema.org,pdr:Platform,,"The type comes from the tab the record is on, not from this field."
 Platforms,subtype,pdr:platformKind,Project vocabulary,pdr:Platform,Text,
 Platforms,basicInformation.name,schema:name,schema.org,pdr:Platform,As in the JSON,
@@ -655,7 +655,7 @@ Platforms,communication.dataRate,pdr:dataRate,Project vocabulary,pdr:Platform,Te
 Platforms,communication.groundStations[],pdr:groundStation,Project vocabulary,pdr:Platform,Text,
 Platforms,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Platform,Date (other text kept as text),
 Platforms,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Platform,Date (other text kept as text),
-Funding sources,id,schema:identifier → schema:PropertyValue,schema.org,FundingAgency,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Funding sources,id,schema:identifier → schema:PropertyValue,schema.org,FundingAgency,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Funding sources,type,@type,schema.org,FundingAgency,,"The type comes from the tab the record is on, not from this field."
 Funding sources,subtype,pdr:fundingSourceKind,Project vocabulary,FundingAgency,Text,
 Funding sources,basicInformation.name,schema:name,schema.org,FundingAgency,As in the JSON,
@@ -692,7 +692,7 @@ Funding sources,contingency.alternativeFundingSources[],pdr:alternativeFundingSo
 Funding sources,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,FundingAgency,Date (other text kept as text),
 Funding sources,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,FundingAgency,Date (other text kept as text),
 Funding sources,recordHistory.nextReviewDate,pdr:nextReviewDate,Project vocabulary,FundingAgency,Date (other text kept as text),
-Dependencies,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Dependency,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Dependencies,id,schema:identifier → schema:PropertyValue,schema.org,pdr:Dependency,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Dependencies,type,@type,schema.org,pdr:Dependency,,"The type comes from the tab the record is on, not from this field."
 Dependencies,subtype,pdr:dependencyKind,Project vocabulary,pdr:Dependency,Text,
 Dependencies,dependencyDetails.description,schema:description,schema.org,pdr:Dependency,As in the JSON,
@@ -716,7 +716,7 @@ Dependencies,monitoring.verificationFrequency,pdr:verificationFrequency,Project 
 Dependencies,monitoring.alertOnFailure,pdr:alertOnFailure,Project vocabulary,pdr:Dependency,true / false (other text kept as text),
 Dependencies,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,pdr:Dependency,Date (other text kept as text),
 Dependencies,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,pdr:Dependency,Date (other text kept as text),
-Documentation,id,schema:identifier → schema:PropertyValue,schema.org,DigitalDocument,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Documentation,id,schema:identifier → schema:PropertyValue,schema.org,DigitalDocument,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Documentation,type,@type,schema.org,DigitalDocument,,"The type comes from the tab the record is on, not from this field."
 Documentation,subtype,pdr:documentKind,Project vocabulary,DigitalDocument,Text,
 Documentation,basicInformation.title,schema:name,schema.org,DigitalDocument,As in the JSON,
@@ -742,7 +742,7 @@ Documentation,preservation.archiveURL,pdr:archiveUrl,Project vocabulary,DigitalD
 Documentation,preservation.preservationStatus,pdr:preservationStatus,Project vocabulary,DigitalDocument,Text,
 Documentation,recordHistory.dateCreated,pdr:recordCreated,Project vocabulary,DigitalDocument,Date (other text kept as text),
 Documentation,recordHistory.lastUpdated,pdr:recordLastModified,Project vocabulary,DigitalDocument,Date (other text kept as text),
-Events,id,schema:identifier → schema:PropertyValue,schema.org,Event,,"The spreadsheet id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
+Events,id,schema:identifier → schema:PropertyValue,schema.org,Event,,"The short record id is kept as an identifier named ""Record id"". The node's @id is a DOI or ROR where the record has one, otherwise urn:org:agu:precip-dataset-risk:{concept}:{uuid}, with the uuid derived from this id."
 Events,type,@type,schema.org,Event,,"The type comes from the tab the record is on, not from this field."
 Events,subtype,pdr:eventKind,Project vocabulary,Event,Text,
 Events,eventDetails.title,schema:name,schema.org,Event,As in the JSON,
